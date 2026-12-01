@@ -1,42 +1,16 @@
 # DevStack
 
-This will be a structured learning and professional reference for the development stack, combining theoretical foundations with practical engineering knowledge. It is intended to serve three purposes:
-
-1. **Learn:** Understand how each technology works internally, including its underlying principles and design decisions.
-2. **Apply:** Write practical, maintainable, secure, and performant software using modern engineering practices.
-3. **Recall:** Quickly revisit important concepts, standard libraries, tools, terminology, and common implementation patterns.
-
-The material will distinguish between language specifications, standard libraries, platform APIs, and third-party ecosystem tools. This is important because knowing a language and knowing its ecosystem are separate skills.
-
-## **1. Documentation structure**
-
-The documentation will have three levels of depth.
-
-Level 1 — Deep technical reference
-
 **Core technologies**
 
-C and Embedded C · Rust · Python · PostgreSQL · Redis · HTML5 · CSS3 · TypeScript · Git · Linux
-
-Foundations, internals, concepts, standard libraries, practical code, architecture, security, performance, testing, tooling, and best practices.
-
-Level 2 — Ecosystem reference
+- C/ Embedded C · Rust · Python · PostgreSQL · Redis · HTML5 · CSS3 · TypeScript · Git · Linux
+- Foundations, internals, concepts, standard libraries, practical code, architecture, security, performance, testing, tooling, and best practices.
 
 **Frameworks, libraries, platforms, and engineering tools**
 
-Django, Django REST Framework, Flask, Node.js, Angular, OpenAPI, Swagger, SQLite, scientific Python, PyTorch, ROS2, AWS, Google Cloud, Docker, Nginx, and others.
+- Django, Django REST Framework, Flask, Node.js, Angular, OpenAPI, Swagger, SQLite, scientific Python, PyTorch, ROS2, AWS, Google Cloud, Docker, Nginx, and others.
+- Purpose, architecture, primary concepts, common workflows, typical applications, and how each relates to the core technologies.
 
-Purpose, architecture, primary concepts, common workflows, typical applications, and how each relates to the core technologies.
-
-Level 3 — Quick recall
-
-**Reference sheets and cross-technology knowledge**
-
-Terminology, comparisons, command references, design principles, common pitfalls, decision guides, and revision checklists.
-
-A compact companion to the more detailed chapters.
-
-## **2. Full chapter roadmap**
+## **Index**
 
 | Part | Technology                                   |
 | ---- | -------------------------------------------- |
@@ -50,10 +24,10 @@ A compact companion to the more detailed chapters.
 | 08   | [TypeScript](./typescript.md)                               |
 | 09   | [Git](./git.md)                                      |
 | 10   | [Linux](./linux.md)                                    |
-| 11   | [Frameworks and development tools]()         |
-| 12   | [AI, scientific computing, and data tools]() |
-| 13   | [Cloud, infrastructure, and observability]() |
-| 14   | [Cross-stack engineering reference]()        |
+| 11   | [Frameworks and development tools](./framework_and_devtools.md)         |
+| 12   | [AI, scientific computing, and data tools](./ai_scicomp_datatools.md) |
+| 13   | [Cloud, infrastructure, and observability](./cloudinfra_and_observability.md) |
+| 14   | [Cross-stack engineering reference](./cross_stack_reference.md)        |
 
 Structure ForEach:
 

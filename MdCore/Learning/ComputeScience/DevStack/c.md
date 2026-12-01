@@ -51,21 +51,9 @@ The most relevant revisions are:
 | C17      | 2018      | Defect corrections and clarifications to C11.                                                                            |
 | C23      | 2024      | Modernized language, additional standard features, removals and deprecations.                                            |
 
-The current published standard is **ISO/IEC 9899:2024 (C23)**, published in October 2024.&#x20;
+> The current published standard is **ISO/IEC 9899:2024 (C23)**, published in October 2024.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.iso.org\&sz=32)
-
-C+1
-
-
-
-An important practical distinction is that a standard can exist before all compilers and embedded toolchains fully implement it. GCC 15 uses C23 as its default language mode, while Clang's official compatibility information still describes its C23 implementation as partial.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://gcc.gnu.org\&sz=32)
-
-GNU Project+1
-
-
+> An important practical distinction is that a standard can exist before all compilers and embedded toolchains fully implement it. GCC 15 uses C23 as its default language mode, while Clang's official compatibility information still describes its C23 implementation as partial.
 
 **Recommended learning approach:**
 
@@ -108,7 +96,7 @@ ELF, executable binary, or target-specific image
 
 The preprocessor handles directives beginning with `#`.
 
-Common directives:
+**Common directives:**
 
 | Directive  | Purpose                                                  |
 | ---------- | -------------------------------------------------------- |
@@ -126,7 +114,7 @@ Common directives:
 
 Example:
 
-```
+```c
 #include <stdio.h>
 
 #define APP_VERSION 1
@@ -209,7 +197,7 @@ project/
 
 `calculator.h`:
 
-```
+```c
 #ifndef CALCULATOR_H
 #define CALCULATOR_H
 
@@ -220,7 +208,7 @@ int add(int a, int b);
 
 `calculator.c`:
 
-```
+```c
 #include "calculator.h"
 
 int add(int a, int b)
@@ -231,7 +219,7 @@ int add(int a, int b)
 
 `main.c`:
 
-```
+```c
 #include <stdio.h>
 #include "calculator.h"
 
@@ -244,7 +232,7 @@ int main(void)
 
 Build:
 
-```
+```bash
 gcc -std=c17 -Wall -Wextra -Wpedantic \
     -Iinclude \
     src/main.c src/calculator.c \
@@ -253,7 +241,7 @@ gcc -std=c17 -Wall -Wextra -Wpedantic \
 
 Run:
 
-```
+```bash
 ./calculator
 ```
 
@@ -265,7 +253,7 @@ Expected output:
 
 A more explicit build process:
 
-```
+```bash
 gcc -E src/main.c -Iinclude -o build/main.i
 
 gcc -std=c17 -S src/main.c \
@@ -362,7 +350,7 @@ For instance, `int` is not universally guaranteed to be 32 bits.
 
 ### **3.2 Signed and unsigned integers**
 
-```
+```c
 int temperature = -10;
 unsigned int count = 100;
 ```
@@ -375,7 +363,7 @@ Signed integer overflow is undefined behavior.
 
 Example:
 
-```
+```c
 #include <limits.h>
 #include <stdio.h>
 
@@ -397,7 +385,7 @@ Do not assume signed arithmetic wraps around. Validate operations before perform
 
 For systems programming, use `<stdint.h>` when specific widths matter.
 
-```
+```c
 #include <stdint.h>
 
 int8_t   a;
@@ -430,7 +418,7 @@ Other useful types:
 
 Example:
 
-```
+```c
 #include <stdint.h>
 #include <stddef.h>
 
@@ -442,7 +430,7 @@ size_t buffer_length = 256;
 
 ### **3.4 Boolean values**
 
-```
+```c
 #include <stdbool.h>
 
 bool connected = true;
@@ -461,7 +449,7 @@ Avoid arbitrary numeric values as semantic state indicators when a named Boolean
 
 C typically implements floating-point types using IEEE 754 representations, but the exact implementation characteristics depend on the target.
 
-```
+```c
 float sensor_value = 23.5f;
 double precise_value = 23.500012;
 ```
@@ -477,7 +465,7 @@ Floating-point arithmetic introduces:
 
 For example:
 
-```
+```c
 #include <stdio.h>
 
 int main(void)
@@ -500,7 +488,7 @@ Embedded systems may also lack hardware floating-point support, making fixed-poi
 
 C performs implicit conversions in many operations.
 
-```
+```c
 int a = 10;
 double b = 2.5;
 
@@ -520,7 +508,7 @@ Common conversion concerns include:
 
 Example of a dangerous assumption:
 
-```
+```c
 int count = -1;
 unsigned int value = count;
 ```
@@ -537,13 +525,13 @@ Qualifiers modify how objects may be accessed.
 
 Prevents modification through a particular qualified access path.
 
-```
+```c
 const int maximum_attempts = 5;
 ```
 
 With pointers:
 
-```
+```c
 const int *p;       /* Pointer to const int */
 int *const p2 = 0;  /* Invalid example if used: initialization must be valid */
 int *p3 = NULL;     /* Modifiable pointer to int */
@@ -551,7 +539,7 @@ int *p3 = NULL;     /* Modifiable pointer to int */
 
 The useful distinctions are:
 
-```
+```c
 const int *p;       /* Cannot modify *p through p */
 int *const p = &x;  /* Cannot change p */
 const int *const q = &x; /* Cannot change q or *q through q */
@@ -570,7 +558,7 @@ Common applications:
 
 Example:
 
-```
+```c
 volatile uint32_t *status_register;
 ```
 
@@ -582,7 +570,7 @@ A pointer qualifier that communicates a restricted aliasing contract to the comp
 
 Example:
 
-```
+```c
 void add_arrays(
     size_t n,
     int *restrict output,
@@ -627,7 +615,7 @@ These produce integer truth values in C.
 
 Logical operators use short-circuit evaluation.
 
-```
+```c
 if (pointer != NULL && *pointer == 10) {
     /* Safe due to short-circuit evaluation */
 }
@@ -648,25 +636,25 @@ Bitwise operations are particularly important in embedded development, protocols
 
 Setting a bit:
 
-```
+```c
 register_value |= (1U << 3);
 ```
 
 Clearing a bit:
 
-```
+```c
 register_value &= ~(1U << 3);
 ```
 
 Toggling a bit:
 
-```
+```c
 register_value ^= (1U << 3);
 ```
 
 Checking a bit:
 
-```
+```c
 if ((register_value & (1U << 3)) != 0U) {
     /* Bit 3 is set */
 }
@@ -682,7 +670,7 @@ Shifts require particular care: shift counts must be valid for the promoted left
 
 ### **4.6 Ternary operator**
 
-```
+```c
 int result = (a > b) ? a : b;
 ```
 
@@ -690,7 +678,7 @@ int result = (a > b) ? a : b;
 
 Understand precedence and associativity, but use parentheses for expressions that may be difficult to interpret.
 
-```
+```c
 int result = (a + b) * (c - d);
 ```
 
@@ -700,7 +688,7 @@ Clarity is more important than saving parentheses.
 
 ### **5.1 Conditional statements**
 
-```
+```c
 if (condition) {
     /* Code */
 } else if (another_condition) {
@@ -712,7 +700,7 @@ if (condition) {
 
 ### **5.2 Switch**
 
-```
+```c
 switch (status) {
     case 0:
         /* Idle */
@@ -736,27 +724,27 @@ Avoid unintended fall-through. Where supported, use an explicit compiler-recogni
 
 ### **5.3 Loops**
 
-```
+```c
 for (int i = 0; i < 10; i++) {
     /* Repeated operation */
 }
 ```
 
-```
+```c
 while (condition) {
     /* Repeat while true */
 }
 ```
 
-```
+```c
 do {
     /* Executes at least once */
 } while (condition);
 ```
 
-### **5.4&#x20;**`break`**&#x20;and&#x20;**`continue`
+### **5.4** `break` **and** `continue`
 
-```
+```c
 for (int i = 0; i < 10; i++) {
 
     if (i == 3) {
@@ -769,11 +757,11 @@ for (int i = 0; i < 10; i++) {
 }
 ```
 
-### **5.5&#x20;**`goto`
+### **5.5**`goto`
 
 C supports `goto`. It can be useful for centralized resource cleanup in C, particularly when a function has multiple resources to release.
 
-```
+```c
 int process(void)
 {
     FILE *file = NULL;
@@ -814,13 +802,13 @@ Functions are the primary unit of behavior in procedural C.
 
 Declaration:
 
-```
+```c
 int calculate_total(int price, int quantity);
 ```
 
 Definition:
 
-```
+```c
 int calculate_total(int price, int quantity)
 {
     return price * quantity;
@@ -829,7 +817,7 @@ int calculate_total(int price, int quantity)
 
 Usage:
 
-```
+```c
 int total = calculate_total(100, 5);
 ```
 
@@ -837,7 +825,7 @@ int total = calculate_total(100, 5);
 
 C uses pass-by-value.
 
-```
+```c
 void increment(int value)
 {
     value++;
@@ -848,7 +836,7 @@ The caller's original variable remains unchanged.
 
 To modify the original object, pass a pointer:
 
-```
+```c
 void increment(int *value)
 {
     if (value != NULL) {
@@ -859,7 +847,7 @@ void increment(int *value)
 
 Usage:
 
-```
+```c
 int count = 10;
 
 increment(&count);
@@ -878,7 +866,7 @@ A function cannot directly return an array, but can return a pointer or a struct
 
 Avoid returning pointers to local automatic objects:
 
-```
+```c
 int *incorrect(void)
 {
     int value = 10;
@@ -892,7 +880,7 @@ The pointer becomes invalid when the function returns.
 
 Function pointers allow callbacks and runtime selection of operations.
 
-```
+```c
 #include <stdio.h>
 
 int add(int a, int b)
@@ -932,7 +920,7 @@ Function pointers are used in:
 
 Variadic functions accept a variable number of arguments.
 
-```
+```c
 #include <stdarg.h>
 #include <stdio.h>
 
@@ -965,25 +953,25 @@ For application-specific APIs, prefer explicit parameter structures when they im
 
 Arrays hold a fixed number of elements of the same type.
 
-```
+```c
 int numbers[5] = {10, 20, 30, 40, 50};
 ```
 
 Indexing:
 
-```
+```c
 printf("%d\n", numbers[0]);
 ```
 
 C arrays do not automatically perform bounds checking.
 
-```
+```c
 numbers[5] = 100; /* Out of bounds: undefined behavior */
 ```
 
 ### **7.2 Multidimensional arrays**
 
-```
+```c
 int matrix[2][3] = {
     {1, 2, 3},
     {4, 5, 6}
@@ -998,7 +986,7 @@ A two-dimensional array is an array of arrays; its memory layout is contiguous.
 
 In many expressions, an array expression is converted to a pointer to its first element.
 
-```
+```c
 int numbers[5] = {1, 2, 3, 4, 5};
 
 int *pointer = numbers;
@@ -1008,13 +996,13 @@ However, an array is not itself a pointer.
 
 For example:
 
-```
+```c
 sizeof(numbers)
 ```
 
 returns the size of the entire array in bytes, whereas:
 
-```
+```c
 sizeof(pointer)
 ```
 
@@ -1022,7 +1010,7 @@ returns the size of the pointer.
 
 ### **7.4 Passing arrays to functions**
 
-```
+```c
 #include <stddef.h>
 
 int sum(const int *numbers, size_t length)
@@ -1045,13 +1033,13 @@ Therefore, the length should be passed explicitly.
 
 C strings are null-terminated character sequences.
 
-```
+```c
 char name[] = "Sudesh";
 ```
 
 The array contains:
 
-```
+```c
 S u d e s h \0
 ```
 
@@ -1093,7 +1081,7 @@ A common mistake is writing into a buffer without validating its capacity.
 
 Prefer bounded formatted output:
 
-```
+```c
 #include <stdio.h>
 
 int main(void)
@@ -1129,7 +1117,7 @@ A pointer contains an address referring to an object or function, subject to the
 
 ### **8.1 Pointer declaration**
 
-```
+```c
 int value = 100;
 
 int *pointer = &value;
@@ -1142,13 +1130,13 @@ Here:
 - `pointer` stores the address.
 - `*pointer` accesses the pointed-to object.
 
-```
+```c
 printf("%d\n", *pointer);
 ```
 
 ### **8.2 Pointer modification**
 
-```
+```c
 *pointer = 200;
 ```
 
@@ -1156,7 +1144,7 @@ This modifies the original object.
 
 ### **8.3 Null pointers**
 
-```
+```c
 int *pointer = NULL;
 ```
 
@@ -1168,7 +1156,7 @@ Check pointers before dereferencing when null is allowed by the function contrac
 
 For a pointer into an array:
 
-```
+```c
 int values[] = {10, 20, 30};
 
 int *p = values;
@@ -1182,11 +1170,11 @@ Pointer arithmetic moves according to the size of the pointed-to type.
 
 C permits forming a pointer one position past the end of an array for iteration and comparison, but that pointer must not be dereferenced.
 
-### **8.5&#x20;**`void *`
+### **8.5** `void *`
 
 A generic object pointer:
 
-```
+```c
 void *pointer;
 ```
 
@@ -1198,7 +1186,7 @@ A `void *` cannot be directly dereferenced without converting it to an appropria
 
 ### **8.6 Pointer to pointer**
 
-```
+```c
 int value = 10;
 
 int *pointer = &value;
@@ -1217,7 +1205,7 @@ Common applications:
 
 ### **8.7 Pointers and arrays: crucial distinction**
 
-```
+```c
 int values[5];
 int *pointer = values;
 ```
@@ -1250,9 +1238,8 @@ C exposes several aspects of object lifetime and memory allocation.
 
 A typical process memory layout may contain:
 
-[cs 465 Introduction to Security and Privacy](https://images.openai.com/static-rsc-4/pst7hME2IVHOWY1M4PBUyQLYvhVBujKyd5GMu3D_xro74BCRW8-jjnj3SnZSlwvmtBRiA3QAbI5PmP5z4gyZCpSOgqP-1v52ees7VcZbUnLwFeSd6PHYxUhdmLd43BaiXsCjfxkOhv9ZHyS8jY7BhpnKw-0xY0G51IDAFpdTXuM?purpose=inline)
+![cs 465 Introduction to Security and Privacy](./assets/typical_process_memory_layout.jpg)
 
-[cs465.zappala.org](https://cs465.zappala.org/winter2025/notes/stack-overflows/?utm_source=chatgpt.com)
 
 | Region           | Purpose                                                                 |
 | ---------------- | ----------------------------------------------------------------------- |
@@ -1276,7 +1263,7 @@ C defines four storage durations:
 
 Example:
 
-```
+```c
 int global_value = 10; /* Static storage duration */
 
 void function(void)
@@ -1305,7 +1292,7 @@ Available through `<stdlib.h>`.
 
 Example:
 
-```
+```c
 #include <stdlib.h>
 #include <stdint.h>
 
@@ -1336,13 +1323,13 @@ For production code, validate allocation-size arithmetic as well.
 
 This pattern is unsafe when multiplication can overflow:
 
-```
+```c
 items = malloc(count * sizeof *items);
 ```
 
 A safer approach:
 
-```
+```c
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -1357,11 +1344,11 @@ int *allocate_items(size_t count)
 }
 ```
 
-### **9.5 Safe&#x20;**`realloc()`**&#x20;usage**
+### **9.5 Safe** `realloc()` **usage**
 
 A critical mistake is overwriting the original pointer directly:
 
-```
+```c
 items = realloc(items, new_size);
 ```
 
@@ -1369,7 +1356,7 @@ When allocation fails, the original allocation remains allocated, but its pointe
 
 Prefer:
 
-```
+```c
 int *temporary = realloc(items, new_size);
 
 if (temporary == NULL) {
@@ -1380,12 +1367,7 @@ if (temporary == NULL) {
 items = temporary;
 ```
 
-Handle zero-size cases separately. Do not rely on `realloc(pointer, 0)` for deallocation; C23 makes that behavior undefined.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://en.cppreference.com\&sz=32)
-
-cppreference.com+1
-
+Handle zero-size cases separately. Do not rely on `realloc(pointer, 0)` for deallocation; C23 makes that behavior undefined.
 
 
 ### **9.6 Ownership and lifetime**
@@ -1405,7 +1387,7 @@ A useful API contract specifies:
 
 Example:
 
-```
+```c
 /*
  * Caller owns input.
  * Function does not modify input.
@@ -1431,7 +1413,7 @@ This discipline is especially useful when moving from C to Rust, where ownership
 
 Structures group related data.
 
-```
+```c
 #include <stdint.h>
 
 typedef struct {
@@ -1443,7 +1425,7 @@ typedef struct {
 
 Usage:
 
-```
+```c
 transaction_t transaction = {
     .transaction_id = 1001,
     .amount_minor_units = 25000,
@@ -1453,13 +1435,13 @@ transaction_t transaction = {
 
 Access members using `.`:
 
-```
+```c
 transaction.status = 2;
 ```
 
 For a pointer, use `->`:
 
-```
+```c
 transaction_t *ptr = &transaction;
 
 ptr->status = 3;
@@ -1469,7 +1451,7 @@ ptr->status = 3;
 
 Structure members may be separated by padding to satisfy alignment requirements.
 
-```
+```c
 struct Example {
     char a;
     int b;
@@ -1491,7 +1473,7 @@ Important consequences:
 
 A union allows members to share the same storage.
 
-```
+```c
 union Data {
     uint32_t integer;
     float decimal;
@@ -1507,7 +1489,7 @@ For portable protocol serialization, explicitly encode and decode fields rather 
 
 ### **10.4 Enumerations**
 
-```
+```c
 typedef enum {
     DEVICE_IDLE,
     DEVICE_INITIALIZING,
@@ -1518,7 +1500,7 @@ typedef enum {
 
 Enums improve readability compared with unexplained integer constants.
 
-```
+```c
 device_state_t state = DEVICE_READY;
 ```
 
@@ -1536,7 +1518,7 @@ Do not assume enum representation or width is portable across binary interfaces.
 
 Bit-fields can represent compact groups of flags:
 
-```
+```c
 struct Status {
     unsigned int ready : 1;
     unsigned int error : 1;
@@ -1565,7 +1547,7 @@ C has several forms of identifier scope:
 
 Example:
 
-```
+```c
 int global_count = 0;
 
 void process(void)
@@ -1589,7 +1571,7 @@ Linkage determines whether declarations in different scopes or translation units
 
 Allows an identifier to refer to an entity defined in another translation unit.
 
-```
+```c
 /* calculator.c */
 int calculate(int a, int b)
 {
@@ -1597,7 +1579,7 @@ int calculate(int a, int b)
 }
 ```
 
-```
+```c
 /* main.c */
 extern int calculate(int a, int b);
 ```
@@ -1606,7 +1588,7 @@ extern int calculate(int a, int b);
 
 The identifier is restricted to the current translation unit.
 
-```
+```c
 static int internal_counter = 0;
 
 static void internal_function(void)
@@ -1619,7 +1601,7 @@ static void internal_function(void)
 
 Commonly applies to local variables and structure members.
 
-### **11.3 The meaning of&#x20;**`static`
+### **11.3 The meaning of** `static`
 
 The meaning depends on where it is used.
 
@@ -1632,7 +1614,7 @@ The meaning depends on where it is used.
 
 Example:
 
-```
+```c
 #include <stdio.h>
 
 void counter(void)
@@ -1647,22 +1629,22 @@ void counter(void)
 
 Calling `counter()` three times prints:
 
-```
+```c
 1
 2
 3
 ```
 
-### **11.4&#x20;**`extern`
+### **11.4** `extern`
 
 Declares an entity defined elsewhere.
 
-```
+```c
 /* config.h */
 extern int application_mode;
 ```
 
-```
+```c
 /* config.c */
 int application_mode = 1;
 ```
@@ -1699,7 +1681,7 @@ project/
 
 ### **12.1 Header guards**
 
-```
+```c
 #ifndef TRANSACTION_H
 #define TRANSACTION_H
 
@@ -1723,7 +1705,7 @@ Some compilers also support `#pragma once`, but it is not an ISO C feature.
 
 `transaction.h`:
 
-```
+```c
 #ifndef TRANSACTION_H
 #define TRANSACTION_H
 
@@ -1741,7 +1723,7 @@ int transaction_validate(const transaction_t *transaction);
 
 `transaction.c`:
 
-```
+```c
 #include "transaction.h"
 
 static int validate_amount(uint32_t amount)
@@ -1767,7 +1749,7 @@ C supports abstraction through incomplete types.
 
 Header:
 
-```
+```c
 #ifndef DEVICE_H
 #define DEVICE_H
 
@@ -1783,7 +1765,7 @@ int device_start(device_t *device);
 
 Implementation:
 
-```
+```c
 #include "device.h"
 #include <stdlib.h>
 
@@ -1885,11 +1867,11 @@ The exact availability of newer headers depends on the compiler's standard-libra
 
 ### **13.2 Important standard library groups**
 
-**A. Input and output —&#x20;**`<stdio.h>`
+**A. Input and output** `<stdio.h>`
 
 Important functions:
 
-```
+```c
 printf()
 fprintf()
 snprintf()
@@ -1918,11 +1900,11 @@ Recommended practices:
 - Handle partial reads and writes.
 - Check whether file operations completed successfully.
 
-**B. Memory and general utilities —&#x20;**`<stdlib.h>`
+**B. Memory and general utilities** `<stdlib.h>`
 
 Functions include:
 
-```
+```c
 malloc()
 calloc()
 realloc()
@@ -1948,7 +1930,7 @@ atexit()
 
 For parsing external numbers, prefer functions such as `strtol()` over `atoi()`, because `strtol()` provides error and range detection.
 
-**C. String and byte manipulation —&#x20;**`<string.h>`
+**C. String and byte manipulation** `<string.h>`
 
 Useful for:
 
@@ -1960,11 +1942,11 @@ Useful for:
 
 Remember that `memcpy()` and `memmove()` have different overlap requirements.
 
-**D. Mathematical operations —&#x20;**`<math.h>`
+**D. Mathematical operations** `<math.h>`
 
 Examples:
 
-```
+```c
 sqrt()
 pow()
 sin()
@@ -1986,15 +1968,15 @@ hypot()
 
 The implementation may require linking the math library explicitly on some toolchains, for example:
 
-```
+```bash
 gcc main.c -lm -o application
 ```
 
-**E. Time —&#x20;**`<time.h>`
+**E. Time** `<time.h>`
 
 Common functions:
 
-```
+```c
 time()
 clock()
 difftime()
@@ -2032,7 +2014,7 @@ Error handling is therefore an API and architectural responsibility.
 
 ### **14.1 Return codes**
 
-```
+```c
 typedef enum {
     STATUS_OK = 0,
     STATUS_INVALID_INPUT,
@@ -2044,7 +2026,7 @@ typedef enum {
 
 Function:
 
-```
+```c
 status_t validate_transaction(uint32_t amount)
 {
     if (amount == 0U) {
@@ -2057,7 +2039,7 @@ status_t validate_transaction(uint32_t amount)
 
 Usage:
 
-```
+```c
 status_t result = validate_transaction(1000U);
 
 if (result != STATUS_OK) {
@@ -2069,7 +2051,7 @@ if (result != STATUS_OK) {
 
 Sometimes a function needs to return both a status and a result.
 
-```
+```c
 #include <stddef.h>
 
 typedef enum {
@@ -2103,7 +2085,7 @@ A real implementation would define its range constraints in relation to the actu
 
 ### **14.3 Parse external numeric input safely**
 
-```
+```c
 #include <errno.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -2167,7 +2149,7 @@ A data race can occur when multiple threads access the same memory location conc
 
 Consider:
 
-```
+```c
 int counter = 0;
 
 /* Thread A */
@@ -2183,7 +2165,7 @@ If these execute concurrently without synchronization, the program has a data ra
 
 Use `<stdatomic.h>`:
 
-```
+```c
 #include <stdatomic.h>
 #include <stdio.h>
 #include <threads.h>
@@ -2234,7 +2216,7 @@ C defines several memory-ordering modes.
 
 Example:
 
-```
+```c
 #include <stdatomic.h>
 
 atomic_bool ready = false;
@@ -2285,7 +2267,7 @@ Release mutex
 
 When using POSIX:
 
-```
+```c
 #include <pthread.h>
 ```
 
@@ -2318,17 +2300,6 @@ The appropriate solution depends on the architecture and execution context.
 
 # **16. Embedded C — Understanding the hardware-oriented environment**
 
-Deep technical reference
-
-Microcontrollers and firmware
-
-[STM32F103 Development Board](https://images.openai.com/static-rsc-4/l1Cgn1ozOCFkHwb7aUxcWfXQad2Kh2OmucEqF25OgWhy9IsrmeWwQsa-TJj4MHogfxY9YiWobqb_ttn3PRWwCeMaX6ULOiU9L1tpdgcyo7ki58GtkHZTX-D9naeflYdcH7l6AwJzKJNZL9eHAIY2LoWGxDpX6T6nwvhljP3exKs?purpose=inline)
-
-[Projects - Benjamin Andrew Cyr](https://images.openai.com/static-rsc-4/Z50Duvz79Git57DDJgcriuSbB2v1_XiO5KTEJqqpVyrl8fW32NTBeCV20FLM3miNP730lRqbDxgwa_1g-HcwZtpdpvxqRunjEzE3wrvA4HeWNzL6hBbJUkKdv1qpOtiNcAbaxmLmSPS9GfNPsgk-ZOHa27d5ooUC34g2TxRaJ7w?purpose=inline)
-
-[CMSIS v6 — The Complete Guide for Indian Cortex-M… | GSAS](https://images.openai.com/static-rsc-4/BIUrQ3MHnwdyKlnowyZ3kdKlHjC9KI331QwhkOkPNTgAW70haBdeoTdLo2FliqwFtlE0EJ4oPoSEVrYNjYQhJPKfWrjCxHNuCxWgUXjW09yaA15OY6HHBHLBcUi9KjawzJlE8_ZwQRMr6VGTZHeFuffkFr6JfpPFNXi8oeGs5Ak?purpose=inline)
-
-12
 
 Embedded C is C programming applied to systems that interact directly with physical hardware or operate under resource and timing constraints.
 
@@ -2336,7 +2307,7 @@ It is not a completely separate general-purpose language.
 
 It is better understood as:
 
-\\[ \text{Embedded C} = \text{C} + \text{Hardware Architecture} + \text{Toolchain} + \text{Firmware Constraints} \\]
+$$ \text{Embedded C} = \text{C} + \text{Hardware Architecture} + \text{Toolchain} + \text{Firmware Constraints} $$
 
 The same C source code may need to work within environments having radically different memory, execution, and peripheral characteristics.
 
@@ -2426,7 +2397,7 @@ For example:
 
 An illustrative pattern:
 
-```
+```c
 #include <stdint.h>
 
 /*
@@ -2453,7 +2424,7 @@ A microcontroller vendor may provide a header describing a peripheral as a C str
 
 Conceptually:
 
-```
+```c
 typedef struct {
     volatile uint32_t CONTROL;
     volatile uint32_t STATUS;
@@ -2464,24 +2435,24 @@ typedef struct {
 
 A peripheral pointer may then be defined using a device-specific base address.
 
-```
+```c
 #define PERIPHERAL \
     ((peripheral_registers_t *)DEVICE_PERIPHERAL_BASE)
 ```
 
 Access:
 
-```
+```c
 PERIPHERAL->CONTROL = 1U;
 ```
 
 Register offsets, reserved memory regions, register widths, and access semantics must match the vendor reference manual. Do not assume that the structure shown above matches any particular MCU.
 
-### **17.3 Why&#x20;**`volatile`**&#x20;matters here**
+### **17.3 Why** `volatile` **matters here**
 
 For hardware registers, a compiler must not treat every read or write as an ordinary memory operation that can freely disappear due to optimization.
 
-```
+```c
 volatile uint32_t *status;
 ```
 
@@ -2503,7 +2474,7 @@ Depending on the architecture, additional compiler or CPU barriers may be necess
 
 Example:
 
-```
+```c
 #define BIT(n) (1UL << (n))
 
 void enable_peripheral(volatile uint32_t *control)
@@ -2616,13 +2587,13 @@ Applications include:
 
 Suppose:
 
-\\[ f\_{\text{timer}} = \frac{f\_{\text{input}}}{PSC+1} \\]
+$$ f_{\text{timer}} = \frac{f_{\text{input}}}{\text{PSC} + 1} $$
 
 Where:
 
-- \\(f\_{\text{timer}}\\) is the timer counter frequency.
-- \\(f\_{\text{input}}\\) is the input clock frequency.
-- \\(PSC\\) is the prescaler value.
+- $(f_{\text{timer}}$) is the timer counter frequency.
+- $(f_{\text{input}}$) is the input clock frequency.
+- $(PSC)$ is the prescaler value.
 
 The exact timer behavior and update event configuration depend on the specific peripheral.
 
@@ -2675,7 +2646,7 @@ An ISR should normally do the minimum necessary work and leave longer processing
 
 Suppose an ISR increments a counter and the main application reads it.
 
-```
+```c
 volatile uint32_t event_count = 0;
 
 /* ISR */
@@ -2735,13 +2706,10 @@ For embedded development, bounded execution time and predictable resource usage 
 
 Embedded systems rely heavily on hardware communication interfaces.
 
-[51单片机入门——UART串口通信_51 uart-CSDN博客](https://images.openai.com/static-rsc-4/ofkX6BwqmRFII1XNE8cLJflgAsQvwFT8ipMBtYl5wIqBJuK1D_0alGEjZw-f4yH1oG58707qMyyMIt6mzu_VVM9RQCT1o7A1kJrQulQg6alVY02kr9zAVQU99SPMVPByLQQUkl2UHlflpykh8YDbq4OVExsVrRwT07Rza_HPW5A?purpose=inline)
+![A Comprehensive Guide to SPI Communication Protocol](https://images.openai.com/static-rsc-4/92_NbTYGSEpDBwX1j-PttOGcGiw9eQ9sQWbHhI-tGbwjmv_oP4TetfAQXdkW_ChUh_edJrx73A8X1e_U4HDsHhNdL0aTJd7vkwuukF6RU7Y8jY1Fm-BKHZ0wskvqkYQyo2VYSjfc-vG5j5GG6xL5a4tNSbn58DsiJQLEAr8jMX4?purpose=inline)
 
-[A Comprehensive Guide to SPI Communication Protocol](https://images.openai.com/static-rsc-4/92_NbTYGSEpDBwX1j-PttOGcGiw9eQ9sQWbHhI-tGbwjmv_oP4TetfAQXdkW_ChUh_edJrx73A8X1e_U4HDsHhNdL0aTJd7vkwuukF6RU7Y8jY1Fm-BKHZ0wskvqkYQyo2VYSjfc-vG5j5GG6xL5a4tNSbn58DsiJQLEAr8jMX4?purpose=inline)
+![I2C Concepts 2-I2C : SDA & SCL state, pullup | EWskills](https://images.openai.com/static-rsc-4/ysye9FMB47_efCXq7J-PzvxtIp-eorPsa9Y-BRAg0KaCPeqsP1umYCK3aSlsThfhKa-TgOWVZjv8o2m5Hp3DfGW835PGliY8-U1R411TNo9us--7Bdehj9BzufcLCesMI9gwRf3-pi93oq21T6A-PGhk53t2XoKbw41xuK7QNJY?purpose=inline)
 
-[I2C Concepts 2-I2C : SDA & SCL state, pullup | EWskills](https://images.openai.com/static-rsc-4/ysye9FMB47_efCXq7J-PzvxtIp-eorPsa9Y-BRAg0KaCPeqsP1umYCK3aSlsThfhKa-TgOWVZjv8o2m5Hp3DfGW835PGliY8-U1R411TNo9us--7Bdehj9BzufcLCesMI9gwRf3-pi93oq21T6A-PGhk53t2XoKbw41xuK7QNJY?purpose=inline)
-
-6
 
 ### **20.1 UART**
 
@@ -2927,7 +2895,7 @@ Not every memory region is necessarily accessible to every DMA controller.
 
 The software needs a defined ownership transition when a DMA operation completes.
 
-### **21.3 DMA and&#x20;**`volatile`
+### **21.3 DMA and** `volatile`
 
 A DMA buffer is not automatically made correct by declaring it `volatile`.
 
@@ -2943,7 +2911,7 @@ Bare-metal software runs without a full operating system.
 
 A simple superloop:
 
-```
+```c
 int main(void)
 {
     hardware_initialize();
@@ -2998,7 +2966,7 @@ COMPLETED
 
 A C implementation:
 
-```
+```c
 #include <stdint.h>
 
 typedef enum {
@@ -3114,12 +3082,7 @@ Receive message
 Process sensor value
 ```
 
-FreeRTOS provides queue operations for task-to-task and ISR-to-task communication, with specific APIs for interrupt context.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://developer.freertos.org\&sz=32)
-
-FreeRTOS™+1
-
+FreeRTOS provides queue operations for task-to-task and ISR-to-task communication, with specific APIs for interrupt context.
 
 
 ### **22.6 Mutex and semaphore distinction**
@@ -3228,12 +3191,7 @@ For example, it may include:
 - System service handlers.
 - Peripheral interrupt handlers.
 
-For Arm Cortex-M devices, CMSIS-Core provides standardized definitions and interfaces for core registers, interrupt control, exception names, and system configuration.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://arm-software.github.io\&sz=32)
-
-arm-software.github.io+1
-
+For Arm Cortex-M devices, CMSIS-Core provides standardized definitions and interfaces for core registers, interrupt control, exception names, and system configuration.
 
 
 ### **23.3 Linker script**
@@ -3316,7 +3274,7 @@ The cause might be:
 
 Useful tools:
 
-```
+```bash
 arm-none-eabi-size firmware.elf
 
 arm-none-eabi-nm -S --size-sort firmware.elf
@@ -3345,12 +3303,7 @@ Embedded compiler implementations frequently provide:
 - Compiler intrinsics.
 - Section-placement attributes.
 
-WG14's Embedded C technical report, ISO/IEC TR 18037, addresses extensions relevant to embedded environments, including named address spaces and fixed-point arithmetic. These facilities are not universally supported as ordinary portable C features.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://www.open-std.org\&sz=32)
-
-open-std.org+1
-
+WG14's Embedded C technical report, ISO/IEC TR 18037, addresses extensions relevant to embedded environments, including named address spaces and fixed-point arithmetic. These facilities are not universally supported as ordinary portable C features.
 
 
 ### **24.1 Fixed-point arithmetic**
@@ -3361,11 +3314,11 @@ Suppose a value has 8 fractional bits.
 
 Then:
 
-\\[ x\_{\text{actual}} = \frac{x\_{\text{stored}}}{2^8} \\]
+$$[ x{\text{actual}} = \frac{x_{\text{stored}}}{2^8} ]$$
 
 For example:
 
-```
+```c
 #include <stdint.h>
 
 #define FIXED_SCALE 256
@@ -3419,7 +3372,7 @@ A network protocol or file format must define its byte order independently of th
 
 Prefer explicit serialization:
 
-```
+```c
 #include <stdint.h>
 
 void encode_u32_be(uint32_t value, uint8_t output[4])
@@ -3513,7 +3466,7 @@ The application should not directly depend on every peripheral register.
 
 An application-facing interface might expose:
 
-```
+```c
 typedef enum {
     DEVICE_OK,
     DEVICE_ERROR,
@@ -3532,7 +3485,7 @@ A Hardware Abstraction Layer (HAL) wraps device-specific operations in reusable 
 
 For example:
 
-```
+```c
 gpio_write(LED_PORT, LED_PIN, true);
 uart_transmit(UART_1, buffer, length);
 spi_transfer(SPI_1, tx_buffer, rx_buffer, length);
@@ -3560,7 +3513,7 @@ A good abstraction should make common use cases simple without hiding hardware p
 
 The most useful surrounding technologies to understand are:
 
-[Arm Community](https://images.openai.com/static-rsc-4/84SKQ5J4tjRuHjbz3PndKohM4kW1TPnZp_wBNck8MqbXoIBZdwa0vqCmSIBJxRX8jl812gm9YGWzGrmLa9RYvyzcYG9d5OYOOPY8nJXxivk9M6ulDfOliyNgqxfKBA8GiwgwsPCTPxHCyMiLdyj1qzz36qQECsvC5pKeXka7saA?purpose=inline)
+![Arm Community](./assets/CMSIS.jpg)
 
 **CMSIS — Cortex Microcontroller Software Interface Standard**
 
@@ -3568,39 +3521,26 @@ A standardized collection of interfaces for Arm Cortex-M processors. Covers core
 
 Documentation: [CMSIS documentation](https://arm-software.github.io/CMSIS_6/latest/?utm_source=chatgpt.com).
 
-[Qomu | Crowd Supply](https://images.openai.com/static-rsc-4/RAGrsklWNgUEqhHS7LFjzNpoIG5-JQmMisk01rCOgpNGWmAK0oVdRj-6Xg-Q6ePIMWPq7WMJGnCUcz5Hhr5_X_NPcMP-vnBiT14D4Akvltges6QCp7AP7ToRRiVo6YtJWjTwNFwV6xKuCMcLu3ZfU5T9pDdsaQTZB4J2zkzOoE0?purpose=inline)
-
 **FreeRTOS**
 
 Real-time kernel supporting tasks, scheduling, queues, notifications, mutexes, semaphores, timers, and memory management.
 
 Documentation: [FreeRTOS](https://www.freertos.org/?utm_source=chatgpt.com).
 
-[Why We Moved from FreeRTOS to Zephyr](https://images.openai.com/static-rsc-4/C3Dxv0uej2x9u3MgRBTHySB44oMfsrERD5xVQxpdKuuxvuF8AUW6bZGVbtajWZk3q1k-fZK18jqi5-F9skwjhzxVYWhGYbapfAWsK2I4B4HFUhoI0rkX4oFk6-LhnkcUyanbC5CPwZyQvBOfdX0NKa2IQTI-4te524m9AtVWDrc?purpose=inline)
 
 **Zephyr RTOS**
 
 Open-source RTOS with a broad device-driver model, device tree, build configuration, networking, and board support.
 
-Its generic device-driver APIs support interfaces such as UART, SPI, and I²C.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
-
-GitHub+1
-
-
+Its generic device-driver APIs support interfaces such as UART, SPI, and I²C.
 
 Documentation: [Zephyr documentation](https://docs.zephyrproject.org/latest/?utm_source=chatgpt.com).
-
-[Platformio Logo PNG Transparent & SVG Vector - Freebie Supply](https://images.openai.com/static-rsc-4/7oO5y364At6nb1CwLaQI0bhVP9eFKMcDdmcQjah7JfeUDAwCzN908pN8KAsUvlk8aujZ2ydO71aJMGbiB9vbMP48QRtQpOXPmp5YEajTrVf3xLxPMBnEcWGY8duf_J9TtUXFN4H9TtVNDvLGWqCfkD-ohD6i780WKxmwJ-pdgMQ?purpose=inline)
 
 **PlatformIO**
 
 Embedded development ecosystem for configuring projects, managing platforms and libraries, building firmware, uploading, and debugging.
 
 Documentation: [PlatformIO](https://docs.platformio.org/?utm_source=chatgpt.com).
-
-[从ARM官方获取自己想要的gcc交叉编译工具链接(Arm GNU Toolchain),并在Ubuntu系统中进行配置-CSDN博客](https://images.openai.com/static-rsc-4/Xo3E_WQb2I6a0CX9S1k7xTpkyYuqGck21lenIs4RZn2Hv7C_KnR79Oj0ti3wEkPEwGzWuMFU2XZP8VmBIWPy45RPmPLKeQ6_S7tQiCuCMiNyTIsd6VkmNcHeJ-sgDSj7nFvUcLS3DYpW7Yjp6g8Cew7xMLwtEar7cAEy9scUS9k?purpose=inline)
 
 **GNU Arm toolchain**
 
@@ -3645,7 +3585,7 @@ Additional tools worth knowing:
 
 For development with GCC or Clang:
 
-```
+```bash
 gcc \
   -std=c17 \
   -Wall \
@@ -3669,7 +3609,7 @@ CMake is a build-system configuration tool, not a compiler.
 
 Example:
 
-```
+```cmake
 cmake_minimum_required(VERSION 3.20)
 
 project(my_application LANGUAGES C)
@@ -3698,7 +3638,7 @@ target_compile_options(application
 
 Build:
 
-```
+```bash
 cmake -S . -B build
 
 cmake --build build
@@ -3731,7 +3671,7 @@ The build configuration must account for:
 
 Example compiler invocation concept:
 
-```
+```bash
 arm-none-eabi-gcc \
   -mcpu=cortex-m4 \
   -mthumb \
@@ -3784,7 +3724,7 @@ C gives programmers significant control over memory and execution. That control 
 
 Unsafe:
 
-```
+```c
 printf(user_input);
 ```
 
@@ -3792,7 +3732,7 @@ An attacker-controlled format string could introduce unintended formatting opera
 
 Safe:
 
-```
+```c
 printf("%s", user_input);
 ```
 
@@ -3800,7 +3740,7 @@ printf("%s", user_input);
 
 Do not assume uninitialized dynamically allocated memory contains zeroes.
 
-```
+```c
 int *values = malloc(100U * sizeof *values);
 ```
 
@@ -3808,7 +3748,7 @@ The contents are indeterminate.
 
 Where zero-initialized storage is required:
 
-```
+```c
 int *values = calloc(100U, sizeof *values);
 ```
 
@@ -3938,7 +3878,7 @@ Where supported, use compiler sanitizers on host-side builds.
 
 AddressSanitizer:
 
-```
+```bash
 gcc -g -O1 \
     -fsanitize=address \
     -fno-omit-frame-pointer \
@@ -3948,7 +3888,7 @@ gcc -g -O1 \
 
 UndefinedBehaviorSanitizer:
 
-```
+```bash
 gcc -g -O1 \
     -fsanitize=undefined \
     main.c \
@@ -4025,12 +3965,7 @@ Two particularly important references are:
 
 **SEI CERT C Coding Standard**
 
-Provides rules and recommendations for safe and secure C programming, covering areas such as integers, expressions, pointers, arrays, strings, memory management, and concurrency.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://cmu-sei.github.io\&sz=32)
-
-CERT Secure Coding+1
-
+Provides rules and recommendations for safe and secure C programming, covering areas such as integers, expressions, pointers, arrays, strings, memory management, and concurrency.
 
 
 **MISRA C**
@@ -4303,7 +4238,7 @@ These are useful references for progressing from language fundamentals to profes
 
 **Small correction to the pointer examples above:** `int *const p2 = 0;` is a valid initialization of a constant pointer to a null pointer. The distinction is that it cannot subsequently be reassigned. Use these three declarations to recall the difference:
 
-```
+```c
 const int *p1;        // Pointer to const int
 int *const p2 = NULL; // Constant pointer to int
 const int *const p3 = NULL; // Constant pointer to const int
