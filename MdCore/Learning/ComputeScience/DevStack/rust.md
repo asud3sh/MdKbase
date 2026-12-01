@@ -1,6 +1,6 @@
-# **Rust — Modern systems programming**
+# **Rust**
 
-Coverage :
+Covers :
 
 1. Language philosophy, compilation, editions, and toolchain.
 2. Ownership, borrowing, and lifetimes in depth.
@@ -19,9 +19,6 @@ Coverage :
 15. Embedded Rust and comparison with Embedded C.
 16. Practical implementation patterns and projects.
 
-The remaining sequence will then cover Python, PostgreSQL, Redis, HTML5, CSS3, TypeScript, Git, Linux, and finally the concise ecosystem reference for your other technologies.
-
-**The goal is to build a connected understanding of the technologies, not just a collection of syntax tutorials.**
 
 ## **1. Introduction: What is Rust?**
 
@@ -100,19 +97,13 @@ The relevant editions are:
 | Rust 2021 | 2021 | Improved closure behavior, array iteration, and language ergonomics.                     |
 | Rust 2024 | 2025 | Modern edition with updated language semantics and stricter safety-related requirements. |
 
-As of **November 19, 2026**, the current stable compiler release is Rust **1.100.0**, released November 12, 2026.&#x20;
-
-![image](https://www.google.com/s2/favicons?domain=https://blog.rust-lang.org\&sz=32)
-
-blog.rust-lang.org+1
-
-
+As of **November, 2026**, the current stable compiler release is Rust **1.100.0**, released November 12, 2026. 
 
 For new projects, Rust 2024 is the recommended edition unless an existing dependency or compatibility requirement dictates otherwise.
 
 Example:
 
-```
+```toml
 [package]
 name = "my_application"
 version = "0.1.0"
@@ -123,12 +114,7 @@ edition = "2024"
 
 The edition is a compatibility and language-behavior setting; it is not the compiler version.
 
-Rust editions are designed to allow language evolution without forcing every existing project to migrate simultaneously.&#x20;
-
-![image](https://www.google.com/s2/favicons?domain=https://doc.rust-lang.org\&sz=32)
-
-The Rust Edition Guide+1
-
+Rust editions are designed to allow language evolution without forcing every existing project to migrate simultaneously.
 
 
 # **2. Rust compilation and execution architecture**
@@ -247,7 +233,7 @@ One important Rust compilation concept is monomorphization.
 
 Consider:
 
-```
+```rust
 fn display_value<T: std::fmt::Display>(value: T) {
     println!("{value}");
 }
@@ -263,7 +249,7 @@ The generic function can generate specialized machine-code implementations for t
 
 Conceptually:
 
-```
+```rust
 display_value<i32>
 display_value<&str>
 display_value<f64>
@@ -290,11 +276,11 @@ Rust development is based around the integrated toolchain.
 
 ## **3.1 Installing Rust**
 
-The standard installation manager is [rustup](https://rustup.rs/?utm_source=chatgpt.com).
+The standard installation manager is [rustup](https://rustup.rs).
 
 After installation:
 
-```
+```bash
 rustc --version
 cargo --version
 rustup --version
@@ -302,19 +288,19 @@ rustup --version
 
 Update the stable toolchain:
 
-```
+```bash
 rustup update stable
 ```
 
 Check installed toolchains:
 
-```
+```bash
 rustup toolchain list
 ```
 
 Set stable as the default:
 
-```
+```bash
 rustup default stable
 ```
 
@@ -332,14 +318,14 @@ Rust offers three commonly used release channels:
 
 Application:
 
-```
+```bash
 cargo new payment_service
 cd payment_service
 ```
 
 Library:
 
-```
+```bash
 cargo new payment_core --lib
 ```
 
@@ -373,7 +359,7 @@ payment_service/
 
 The manifest describes the project.
 
-```
+```toml
 [package]
 name = "payment_service"
 version = "0.1.0"
@@ -428,7 +414,7 @@ Important sections:
 
 Check and lint:
 
-```
+```bash
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-targets
@@ -475,7 +461,7 @@ Cargo's dependency version requirements are not always exact pins. For productio
 
 ## **4.1 Hello World**
 
-```
+```rs
 fn main() {
     println!("Hello, Rust!");
 }
@@ -489,7 +475,7 @@ fn main() {
 
 Rust variables are immutable by default.
 
-```
+```rs
 fn main() {
     let value = 100;
 
@@ -499,7 +485,7 @@ fn main() {
 
 Modifiable variable:
 
-```
+```rs
 fn main() {
     let mut value = 100;
 
@@ -513,7 +499,7 @@ This design encourages explicit mutation.
 
 ### **4.3 Constants**
 
-```
+```rs
 const MAX_RETRIES: u32 = 5;
 ```
 
@@ -526,7 +512,7 @@ Constants:
 
 ### **4.4 Static variables**
 
-```
+```rs
 static APPLICATION_NAME: &str = "PaymentService";
 ```
 
@@ -534,7 +520,7 @@ A static item represents a value with program-wide lifetime.
 
 Mutable global static state is more restricted:
 
-```
+```rs
 static mut COUNTER: u32 = 0;
 ```
 
@@ -546,7 +532,7 @@ Prefer atomics or explicit synchronization over mutable global state.
 
 Rust permits declaring a new variable using the same name.
 
-```
+```rs
 let value = "100";
 
 let value: u32 = value.parse().unwrap();
@@ -560,7 +546,7 @@ It differs from mutation because the second `value` is a new binding with potent
 
 Rust infers types from the surrounding context.
 
-```
+```rs
 let count = 10;
 let price = 10.50;
 let active = true;
@@ -568,7 +554,7 @@ let active = true;
 
 Explicit types:
 
-```
+```rs
 let count: u32 = 10;
 let price: f64 = 10.50;
 let active: bool = true;
@@ -595,7 +581,7 @@ Its types describe not only the kind of data being represented but also importan
 
 Example:
 
-```
+```rs
 let temperature: i32 = -10;
 let quantity: u32 = 100;
 let amount: u64 = 250_000;
@@ -608,7 +594,7 @@ let symbol: char = 'অ';
 
 Integer widths are explicit.
 
-```
+```rs
 let small: i8 = 127;
 let medium: i32 = 100_000;
 let large: u64 = 9_000_000_000;
@@ -635,7 +621,7 @@ Do not use this configuration difference as a correctness mechanism.
 
 Explicit methods are better:
 
-```
+```rs
 fn main() {
     let value: u8 = 250;
 
@@ -666,7 +652,7 @@ Apply the same principles to subtraction, multiplication, division, and shifts.
 
 For transaction software, monetary values should generally use integer minor units or an explicitly chosen decimal arithmetic model.
 
-```
+```rs
 let amount_minor_units: u64 = 12_500;
 ```
 
@@ -678,14 +664,14 @@ However, currency scale is not universally two decimal places. The currency's co
 
 Rust provides:
 
-```
+```rs
 f32
 f64
 ```
 
 Important methods:
 
-```
+```rs
 abs()
 sqrt()
 powf()
@@ -698,7 +684,7 @@ is_finite()
 
 Example:
 
-```
+```rs
 fn main() {
     let value = 0.1_f64 + 0.2_f64;
 
@@ -710,7 +696,7 @@ Just like C, Rust floating-point values have precision limitations.
 
 ### **5.6 Boolean**
 
-```
+```rs
 let authenticated = true;
 
 if authenticated {
@@ -720,7 +706,7 @@ if authenticated {
 
 Rust does not automatically treat integers as booleans.
 
-```
+```rs
 // Invalid Rust:
 // if 1 { }
 ```
@@ -731,7 +717,7 @@ Conditions must evaluate to `bool`.
 
 Rust `char` represents a Unicode scalar value, not necessarily one displayed character or grapheme.
 
-```
+```rs
 let letter: char = 'A';
 let symbol: char = 'ॐ';
 ```
@@ -744,7 +730,7 @@ Rust has several built-in compound types.
 
 **Tuples**
 
-```
+```rs
 let transaction = (1001, 25000, true);
 
 let (id, amount, approved) = transaction;
@@ -754,7 +740,7 @@ Tuples can contain different types.
 
 **Arrays**
 
-```
+```rs
 let values: [i32; 5] = [1, 2, 3, 4, 5];
 ```
 
@@ -762,7 +748,7 @@ Arrays have fixed length, and their length is part of their type.
 
 **Slices**
 
-```
+```rs
 let numbers = [10, 20, 30, 40, 50];
 
 let first_three: &[i32] = &numbers[0..3];
@@ -784,7 +770,7 @@ Understanding ownership deeply is more important than memorizing Rust syntax.
 
 In C, a programmer is responsible for managing memory manually.
 
-```
+```rs
 int *value = malloc(sizeof(int));
 
 if (value != NULL) {
@@ -818,7 +804,7 @@ Rust values can occupy stack or heap storage depending on their types and implem
 
 For example:
 
-```
+```rs
 let number = 100;
 ```
 
@@ -826,15 +812,13 @@ A typical implementation stores this small integer directly in a stack frame.
 
 However:
 
-```
+```rs
 let text = String::from("Hello");
 ```
 
 A `String` owns a dynamically allocated UTF-8 buffer. Its bookkeeping data is stored in the `String` value, while its contents are stored in allocated memory.
 
-[liveBook · Manning](https://images.openai.com/static-rsc-4/vbHOXTngw8hgBGz_56kvCjRHcBDtR9gXLQieOtohE652lCJ95Ue4Fj4jtjxEcpFRYc95yzLU8okmwV_RAgPAj0FvSCvNZ-9_7nwS9gdnpqoHk5jAbu1YKgUKQvxCyYNiBzPdODGoEbJSAOfcK7h3X6ylaRVvMG2LLNv0b_kHfM4?purpose=inline)
-
-[livebook.manning.com](https://livebook.manning.com/wiki/categories/rust/str?utm_source=chatgpt.com)
+![](./assets/stack_heap_rs.jpg)
 
 Conceptually:
 
@@ -857,7 +841,7 @@ Rust does not automatically place every object on the stack. Ownership and stora
 
 A move transfers ownership from one variable to another.
 
-```
+```rs
 fn main() {
     let first = String::from("Rust");
 
@@ -877,7 +861,7 @@ This avoids two independently owned values accidentally releasing the same alloc
 
 ### **Moving through functions**
 
-```
+```rs
 fn display(value: String) {
     println!("{value}");
 }
@@ -895,7 +879,7 @@ Calling `display()` transfers ownership to its parameter.
 
 If the function returns the value, ownership can be transferred back.
 
-```
+```rs
 fn display_and_return(value: String) -> String {
     println!("{value}");
     value
@@ -920,7 +904,7 @@ A bitwise/simple value copy governed by the `Copy` trait. It does not transfer o
 
 Common `Copy` types:
 
-```
+```rs
 i32
 u64
 f64
@@ -930,7 +914,7 @@ char
 
 Example:
 
-```
+```rs
 let a = 10;
 let b = a;
 
@@ -944,7 +928,7 @@ Both bindings remain usable.
 
 Creates an explicit duplicate through the `Clone` trait.
 
-```
+```rs
 let first = String::from("Rust");
 
 let second = first.clone();
@@ -963,7 +947,7 @@ Do not use `.clone()` automatically to silence borrow-checker errors. First unde
 
 A useful Rust design pattern is to make ownership transfer explicit.
 
-```
+```rs
 fn create_message() -> String {
     String::from("Payment processed")
 }
@@ -983,7 +967,7 @@ Unlike C, this does not return a pointer to a local stack variable. The ownershi
 
 Rust implements deterministic resource cleanup through the `Drop` trait.
 
-```
+```rs
 struct Resource {
     name: String,
 }
@@ -1028,7 +1012,7 @@ This is one of the most frequently used concepts in everyday Rust programming.
 
 ## **7.1 Immutable references**
 
-```
+```rs
 fn display(value: &String) {
     println!("{value}");
 }
@@ -1052,7 +1036,7 @@ The original owner retains ownership.
 
 The previous function can normally use `&str` instead:
 
-```
+```rs
 fn display(value: &str) {
     println!("{value}");
 }
@@ -1071,7 +1055,7 @@ This makes the function more flexible because it accepts string slices from diff
 
 A mutable reference allows mutation through the reference.
 
-```
+```rs
 fn increment(value: &mut i32) {
     *value += 1;
 }
@@ -1098,7 +1082,7 @@ The essential rules are:
 
 Example of valid borrowing:
 
-```
+```rs
 fn main() {
     let message = String::from("Rust");
 
@@ -1111,7 +1095,7 @@ fn main() {
 
 Example of exclusive mutable access:
 
-```
+```rs
 fn main() {
     let mut number = 10;
 
@@ -1131,7 +1115,7 @@ Modern Rust borrowing analysis uses the actual usage of references rather than o
 
 For example:
 
-```
+```rs
 fn main() {
     let mut value = String::from("Hello");
 
@@ -1164,7 +1148,7 @@ This is known as Non-Lexical Lifetimes.
 
 Slices provide a view into a sequence.
 
-```
+```rs
 fn calculate_sum(values: &[i32]) -> i32 {
     values.iter().sum()
 }
@@ -1182,7 +1166,7 @@ This function accepts a borrowed slice and can work with arrays or vectors.
 
 Other common slices:
 
-```
+```rs
 &str
 &[u8]
 &[i32]
@@ -1215,7 +1199,7 @@ They do not normally represent runtime timers or cause values to remain alive lo
 
 Consider:
 
-```
+```rs
 fn main() {
     let reference;
 
@@ -1238,7 +1222,7 @@ Rust rejects this.
 
 Lifetime annotations describe relationships between reference parameters and return values.
 
-```
+```rs
 fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {
     if a.len() > b.len() {
         a
@@ -1252,7 +1236,7 @@ The lifetime `'a` expresses that the returned reference cannot be valid beyond t
 
 Usage:
 
-```
+```rs
 fn main() {
     let first = String::from("Rust");
     let second = String::from("Programming");
@@ -1267,7 +1251,7 @@ fn main() {
 
 Common syntax:
 
-```
+```rs
 'a
 'b
 'static
@@ -1283,7 +1267,7 @@ Rust can infer certain lifetime relationships without explicit annotations.
 
 For example:
 
-```
+```rs
 fn display(message: &str) {
     println!("{message}");
 }
@@ -1297,7 +1281,7 @@ Lifetime elision follows defined compiler rules.
 
 A structure holding references needs lifetime parameters.
 
-```
+```rs
 struct User<'a> {
     name: &'a str,
 }
@@ -1317,7 +1301,7 @@ The `User` value cannot outlive the string it borrows.
 
 ### **8.6 Multiple lifetimes**
 
-```
+```rs
 struct Context<'a, 'b> {
     request: &'a str,
     response: &'b str,
@@ -1326,13 +1310,13 @@ struct Context<'a, 'b> {
 
 This expresses two independently borrowed fields with separate lifetime parameters.
 
-### **8.7 The&#x20;**`'static`**&#x20;lifetime**
+### **8.7 The** `'static` **lifetime**
 
 `'static` is often misunderstood.
 
 A string literal has a static lifetime:
 
-```
+```rs
 let message: &'static str = "Hello";
 ```
 
@@ -1346,7 +1330,7 @@ It does not mean that every such value must literally remain allocated for the e
 
 Advanced Rust uses lifetime constraints such as:
 
-```
+```rs
 for<'a> Fn(&'a str)
 ```
 
@@ -1366,7 +1350,7 @@ These features are central to designing reliable application architectures.
 
 A structure groups related fields into one logical data type.
 
-```
+```rs
 struct Transaction {
     id: u64,
     amount: u64,
@@ -1377,7 +1361,7 @@ struct Transaction {
 
 Create an instance:
 
-```
+```rs
 fn main() {
     let transaction = Transaction {
         id: 1001,
@@ -1392,7 +1376,7 @@ fn main() {
 
 ### **9.2 Mutable structures**
 
-```
+```rs
 struct Device {
     name: String,
     temperature: f64,
@@ -1414,7 +1398,7 @@ Rust allows modification through a mutable binding.
 
 Tuple structs are useful for creating distinct types with a compact representation.
 
-```
+```rs
 struct UserId(u64);
 struct TransactionId(u64);
 
@@ -1435,7 +1419,7 @@ This prevents accidentally passing a transaction identifier where a user identif
 
 Unit structs have no fields.
 
-```
+```rs
 struct AuthenticationService;
 ```
 
@@ -1445,7 +1429,7 @@ They are useful for stateless service markers, type-level abstractions, and cert
 
 Rust uses `impl` blocks to define methods associated with a type.
 
-```
+```rs
 struct Transaction {
     id: u64,
     amount: u64,
@@ -1473,7 +1457,7 @@ impl Transaction {
 
 Usage:
 
-```
+```rs
 fn main() {
     let mut transaction = Transaction::new(1001, 25000);
 
@@ -1497,7 +1481,7 @@ Important receiver forms:
 
 An associated function does not take `self`.
 
-```
+```rs
 impl Transaction {
     fn new(id: u64) -> Self {
         Self {
@@ -1510,7 +1494,7 @@ impl Transaction {
 
 Call it using:
 
-```
+```rs
 Transaction::new(1001);
 ```
 
@@ -1526,7 +1510,7 @@ An enum can represent one of several variants, with each variant carrying its ow
 
 ### **10.1 Basic enum**
 
-```
+```rs
 enum DeviceState {
     Idle,
     Initializing,
@@ -1538,7 +1522,7 @@ enum DeviceState {
 
 ### **10.2 Enums containing data**
 
-```
+```rs
 enum DeviceState {
     Idle,
     Connected(String),
@@ -1556,7 +1540,7 @@ This is especially useful for state machines, protocol handling, transaction wor
 
 ### **10.3 Matching enums**
 
-```
+```rs
 fn display_state(state: DeviceState) {
     match state {
 
@@ -1588,7 +1572,7 @@ This helps prevent missing-state logic.
 
 You can match borrowed values without moving their contents unnecessarily.
 
-```
+```rs
 enum Status {
     Success(u64),
     Failure(String),
@@ -1607,11 +1591,11 @@ fn display_status(status: &Status) {
 }
 ```
 
-### **10.5&#x20;**`if let`
+### **10.5**`if let`
 
 When only one pattern matters:
 
-```
+```rs
 let result = Some(100);
 
 if let Some(value) = result {
@@ -1619,11 +1603,11 @@ if let Some(value) = result {
 }
 ```
 
-### **10.6&#x20;**`let-else`
+### **10.6**`let-else`
 
 A useful pattern for early validation:
 
-```
+```rs
 fn process(value: Option<u64>) {
     let Some(value) = value else {
         println!("No value supplied");
@@ -1636,11 +1620,11 @@ fn process(value: Option<u64>) {
 
 The `else` branch must diverge, such as by returning, breaking, or panicking.
 
-### **10.7&#x20;**`matches!`
+### **10.7** `matches!`
 
 For concise pattern checking:
 
-```
+```rs
 enum State {
     Idle,
     Ready,
@@ -1652,13 +1636,13 @@ let state = State::Ready;
 assert!(matches!(state, State::Ready));
 ```
 
-### **10.8&#x20;**`Option<T>`
+### **10.8** `Option<T>`
 
 Rust uses `Option<T>` to represent an optional value.
 
 Conceptually:
 
-```
+```rs
 enum Option<T> {
     Some(T),
     None,
@@ -1667,7 +1651,7 @@ enum Option<T> {
 
 Example:
 
-```
+```rs
 let user_name: Option<String> = Some(String::from("Sudesh"));
 
 let missing_name: Option<String> = None;
@@ -1691,7 +1675,7 @@ Important methods:
 
 Example:
 
-```
+```rs
 fn find_user(id: u64) -> Option<String> {
     if id == 1 {
         Some(String::from("Sudesh"))
@@ -1711,13 +1695,13 @@ fn main() {
 }
 ```
 
-### **10.9&#x20;**`Result<T, E>`
+### **10.9** `Result<T, E>`
 
 `Result` represents success or failure.
 
 Conceptually:
 
-```
+```rs
 enum Result<T, E> {
     Ok(T),
     Err(E),
@@ -1726,7 +1710,7 @@ enum Result<T, E> {
 
 Example:
 
-```
+```rs
 use std::num::ParseIntError;
 
 fn parse_amount(input: &str) -> Result<u64, ParseIntError> {
@@ -1736,7 +1720,7 @@ fn parse_amount(input: &str) -> Result<u64, ParseIntError> {
 
 Usage:
 
-```
+```rs
 fn main() {
     match parse_amount("25000") {
         Ok(value) => println!("Amount: {value}"),
@@ -1748,7 +1732,7 @@ fn main() {
 
 ### **10.10 Result combinators**
 
-```
+```rs
 let amount = "25000".parse::<u64>();
 
 let result = amount
@@ -1783,7 +1767,7 @@ They play a role somewhat comparable to C++ templates and interfaces, but Rust u
 
 Generics allow functions, structures, enums, and traits to operate with multiple types.
 
-```
+```rs
 fn identity<T>(value: T) -> T {
     value
 }
@@ -1801,7 +1785,7 @@ fn main() {
 
 ### **11.2 Generic structures**
 
-```
+```rs
 struct Container<T> {
     value: T,
 }
@@ -1819,7 +1803,7 @@ The same structure works with different types.
 
 ### **11.3 Multiple generic parameters**
 
-```
+```rs
 struct Pair<T, U> {
     first: T,
     second: U,
@@ -1828,7 +1812,7 @@ struct Pair<T, U> {
 
 ### **11.4 Generic methods**
 
-```
+```rs
 struct Storage<T> {
     value: T,
 }
@@ -1850,7 +1834,7 @@ impl<T> Storage<T> {
 
 Traits define behavior that types can implement.
 
-```
+```rs
 use std::fmt::Display;
 
 fn display_value<T: Display>(value: T) {
@@ -1862,7 +1846,7 @@ The `Display` trait requires the type to support user-facing formatting.
 
 ### **11.6 Multiple trait bounds**
 
-```
+```rs
 use std::fmt::{Debug, Display};
 
 fn inspect<T: Debug + Display>(value: T) {
@@ -1875,7 +1859,7 @@ fn inspect<T: Debug + Display>(value: T) {
 
 For complex bounds, use `where`.
 
-```
+```rs
 fn process<T, U>(first: T, second: U)
 where
     T: Clone + Send,
@@ -1893,7 +1877,7 @@ This generally improves readability.
 
 A trait defines a set of behavior requirements.
 
-```
+```rs
 trait PaymentProcessor {
     fn process(&self, amount: u64) -> bool;
 
@@ -1905,7 +1889,7 @@ trait PaymentProcessor {
 
 A type implements the trait:
 
-```
+```rs
 struct BankProcessor;
 
 impl PaymentProcessor for BankProcessor {
@@ -1923,7 +1907,7 @@ impl PaymentProcessor for BankProcessor {
 
 Usage:
 
-```
+```rs
 fn main() {
     let processor = BankProcessor;
 
@@ -1936,7 +1920,7 @@ fn main() {
 
 A trait implementation connects behavior to a type.
 
-```
+```rs
 struct User {
     name: String,
 }
@@ -1948,7 +1932,7 @@ trait Identifiable {
 
 Implement:
 
-```
+```rs
 struct Transaction {
     transaction_id: u64,
 }
@@ -1994,7 +1978,7 @@ A type can implement multiple traits.
 
 Rust provides built-in derive support for numerous standard traits.
 
-```
+```rs
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct User {
     id: u64,
@@ -2010,7 +1994,7 @@ Third-party crates can also provide custom derive macros.
 
 Traits can define associated types.
 
-```
+```rs
 trait Sensor {
     type Reading;
 
@@ -2020,7 +2004,7 @@ trait Sensor {
 
 Implementation:
 
-```
+```rs
 struct TemperatureSensor;
 
 impl Sensor for TemperatureSensor {
@@ -2042,7 +2026,7 @@ There are two important forms of trait-based dispatch.
 
 **Static dispatch**
 
-```
+```rs
 fn execute<T: PaymentProcessor>(processor: &T) {
     processor.process(100);
 }
@@ -2054,7 +2038,7 @@ This commonly enables monomorphization and inlining.
 
 **Dynamic dispatch**
 
-```
+```rs
 fn execute(processor: &dyn PaymentProcessor) {
     processor.process(100);
 }
@@ -2066,13 +2050,13 @@ Trait objects are useful when different implementations need to be stored or pas
 
 Conceptually, a trait object consists of a data pointer and metadata used to dispatch trait methods.
 
-### **11.14&#x20;**`impl Trait`
+### **11.14**`impl Trait`
 
 Rust supports `impl Trait` in function parameters and return types.
 
 Parameter:
 
-```
+```rs
 fn display(value: impl std::fmt::Display) {
     println!("{value}");
 }
@@ -2080,7 +2064,7 @@ fn display(value: impl std::fmt::Display) {
 
 Return:
 
-```
+```rs
 fn create_iterator() -> impl Iterator<Item = u32> {
     0..10
 }
@@ -2108,11 +2092,11 @@ The Rust standard library provides a practical collection ecosystem.
 
 Most commonly used collections are in `std::collections`.
 
-## **12.1 Vector —&#x20;**`Vec<T>`
+## **12.1 Vector —** `Vec<T>`
 
 A vector is a growable, heap-backed array.
 
-```
+```rs
 fn main() {
     let mut values: Vec<i32> = Vec::new();
 
@@ -2128,13 +2112,13 @@ fn main() {
 
 Macro initialization:
 
-```
+```rs
 let values = vec![10, 20, 30, 40];
 ```
 
 Common methods:
 
-```
+```rs
 push()
 pop()
 len()
@@ -2161,7 +2145,7 @@ iter_mut()
 
 `String` is an owned, growable UTF-8 string.
 
-```
+```rs
 let mut message = String::from("Hello");
 
 message.push(' ');
@@ -2172,7 +2156,7 @@ println!("{message}");
 
 Important methods:
 
-```
+```rs
 new()
 with_capacity()
 push()
@@ -2188,7 +2172,7 @@ trim()
 to_lowercase()
 ```
 
-### **12.3 String and&#x20;**`&str`
+### **12.3 String and** `&str`
 
 | Type             | Meaning                       |
 | ---------------- | ----------------------------- |
@@ -2201,7 +2185,7 @@ to_lowercase()
 
 Example:
 
-```
+```rs
 fn greet(name: &str) -> String {
     format!("Hello, {name}")
 }
@@ -2217,7 +2201,7 @@ fn main() {
 
 **Important:** Rust strings are UTF-8. You cannot directly index them as if every displayed character occupied one byte.
 
-```
+```rs
 let text = "नमस्ते";
 
 println!("{}", text.len());
@@ -2227,7 +2211,7 @@ println!("{}", text.len());
 
 Use:
 
-```
+```rs
 text.chars()
 ```
 
@@ -2239,7 +2223,7 @@ For user-perceived grapheme clusters, a dedicated Unicode segmentation library i
 
 A hash table based key-value collection.
 
-```
+```rs
 use std::collections::HashMap;
 
 fn main() {
@@ -2256,7 +2240,7 @@ fn main() {
 
 Important methods:
 
-```
+```rs
 insert()
 get()
 get_mut()
@@ -2273,7 +2257,7 @@ len()
 
 The entry API is especially useful when updating counters.
 
-```
+```rs
 use std::collections::HashMap;
 
 fn main() {
@@ -2293,7 +2277,7 @@ fn main() {
 
 An ordered map.
 
-```
+```rs
 use std::collections::BTreeMap;
 
 fn main() {
@@ -2315,7 +2299,7 @@ Unlike `HashMap`, iteration follows key order.
 
 A set stores unique values.
 
-```
+```rs
 use std::collections::HashSet;
 
 fn main() {
@@ -2333,7 +2317,7 @@ fn main() {
 
 A double-ended queue.
 
-```
+```rs
 use std::collections::VecDeque;
 
 fn main() {
@@ -2354,7 +2338,7 @@ Useful for scheduling and queue-based workflows.
 
 A priority queue.
 
-```
+```rs
 use std::collections::BinaryHeap;
 
 fn main() {
@@ -2404,7 +2388,7 @@ Important features include:
 
 Closures are anonymous functions that can capture values from their environment.
 
-```
+```rs
 let add = |a, b| a + b;
 
 let result = add(10, 20);
@@ -2414,7 +2398,7 @@ println!("{result}");
 
 ### **13.2 Closures capturing variables**
 
-```
+```rs
 let multiplier = 10;
 
 let calculate = |value| value * multiplier;
@@ -2436,7 +2420,7 @@ Rust has three important closure traits:
 
 Example:
 
-```
+```rs
 fn execute<F>(operation: F)
 where
     F: Fn(i32) -> i32,
@@ -2453,7 +2437,7 @@ fn main() {
 
 Rust iterators provide a composable way to process sequences.
 
-```
+```rs
 let numbers = vec![1, 2, 3, 4, 5];
 
 let doubled: Vec<i32> = numbers
@@ -2489,7 +2473,7 @@ println!("{doubled:?}");
 
 ### **13.6 Filtering transaction data**
 
-```
+```rs
 #[derive(Debug)]
 struct Transaction {
     id: u64,
@@ -2516,7 +2500,7 @@ fn main() {
 
 Many iterator operations do not execute immediately.
 
-```
+```rs
 let numbers = [1, 2, 3, 4, 5];
 
 let result = numbers
@@ -2529,7 +2513,7 @@ At this stage, a pipeline has been constructed.
 
 Execution happens when an element is consumed:
 
-```
+```rs
 for value in result {
     println!("{value}");
 }
@@ -2547,7 +2531,7 @@ Instead, it uses explicit error values and types.
 
 A panic indicates an unrecoverable condition from the current execution path.
 
-```
+```rs
 panic!("Unexpected application state");
 ```
 
@@ -2560,17 +2544,17 @@ Panic is suitable for:
 
 It should not be the default mechanism for ordinary user-input or network errors.
 
-### **14.2&#x20;**`Result`
+### **14.2** `Result`
 
 Fallible operations return:
 
-```
+```rs
 Result<T, E>
 ```
 
 Example:
 
-```
+```rs
 use std::fs;
 
 fn read_config() -> Result<String, std::io::Error> {
@@ -2578,11 +2562,11 @@ fn read_config() -> Result<String, std::io::Error> {
 }
 ```
 
-### **14.3 The&#x20;**`?`**&#x20;operator**
+### **14.3 The** `?` **operator**
 
 `?` propagates errors to the caller.
 
-```
+```rs
 use std::fs;
 use std::io;
 
@@ -2619,7 +2603,7 @@ The `?` operator uses compatible error-conversion mechanisms, commonly the `From
 
 Example:
 
-```
+```rs
 use std::fs;
 use std::io;
 
@@ -2636,7 +2620,7 @@ Here the I/O error can be converted into the boxed error type.
 
 For a domain-specific application, define meaningful error types.
 
-```
+```rs
 use std::fmt;
 
 #[derive(Debug)]
@@ -2666,7 +2650,7 @@ impl std::error::Error for TransactionError {}
 
 Using a custom type makes error conditions part of the domain model.
 
-### **14.6 Error handling with&#x20;**`thiserror`
+### **14.6 Error handling with**`thiserror`
 
 In larger applications, manually implementing `Display` and `Error` can be repetitive.
 
@@ -2674,7 +2658,7 @@ The commonly used `thiserror` crate provides derive macros for structured errors
 
 Illustrative declaration:
 
-```
+```rs
 #[derive(Debug, thiserror::Error)]
 enum PaymentError {
     #[error("Invalid amount")]
@@ -2705,13 +2689,13 @@ A useful distinction:
 - Can classify failures for logs and monitoring.
 - Can decide whether to retry, reject, alert, or terminate an operation.
 
-### **14.8&#x20;**`anyhow`
+### **14.8**`anyhow`
 
 The `anyhow` crate is commonly used for application-level error handling.
 
 Example:
 
-```
+```rs
 fn process() -> anyhow::Result<()> {
     let value = "1000".parse::<u64>()?;
 
@@ -2730,11 +2714,11 @@ General distinction:
 | `thiserror`       | Ergonomic custom error definitions.              |
 | `anyhow`          | Application-level error aggregation and context. |
 
-### **14.9 Never use&#x20;**`unwrap()`**&#x20;indiscriminately**
+### **14.9 Never use** `unwrap()` **indiscriminately**
 
 Example:
 
-```
+```rs
 let value = "100".parse::<u64>().unwrap();
 ```
 
@@ -2769,7 +2753,7 @@ Produces an executable.
 
 Common entry file:
 
-```
+```bash
 src/main.rs
 ```
 
@@ -2789,7 +2773,7 @@ A package may include one or more binary crates and a library crate.
 
 Modules organize code within crates.
 
-```
+```rs
 mod transaction {
     pub struct Transaction {
         pub id: u64,
@@ -2819,7 +2803,7 @@ The `pub` keyword exposes an item.
 
 Visibility options include:
 
-```
+```rs
 pub
 pub(crate)
 pub(super)
@@ -2856,7 +2840,7 @@ src/
 
 Module declarations:
 
-```
+```rs
 mod models;
 mod services;
 mod database;
@@ -2864,17 +2848,17 @@ mod database;
 
 Import:
 
-```
+```rs
 use models::transaction::Transaction;
 ```
 
 Modern Rust projects can also use the `models.rs` plus `models/` directory organization instead of `mod.rs` where appropriate.
 
-### **15.5&#x20;**`use`
+### **15.5**`use`
 
 The `use` keyword brings names into scope.
 
-```
+```rs
 use std::collections::HashMap;
 use std::fs;
 use std::io;
@@ -2882,13 +2866,13 @@ use std::io;
 
 Aliases:
 
-```
+```rs
 use std::collections::HashMap as Map;
 ```
 
 Grouped imports:
 
-```
+```rs
 use std::{
     collections::HashMap,
     fs,
@@ -2898,7 +2882,7 @@ use std::{
 
 Re-exports:
 
-```
+```rs
 pub use models::Transaction;
 ```
 
@@ -2914,20 +2898,15 @@ Example:
 payment_platform/
 │
 ├── Cargo.toml
-│
 ├── crates/
 │   ├── payment_core/
 │   │   └── Cargo.toml
-│   │
 │   ├── payment_api/
 │   │   └── Cargo.toml
-│   │
 │   ├── payment_database/
 │   │   └── Cargo.toml
-│   │
 │   └── payment_protocol/
 │       └── Cargo.toml
-│
 └── apps/
     └── gateway/
         └── Cargo.toml
@@ -2935,7 +2914,7 @@ payment_platform/
 
 Workspace root:
 
-```
+```toml
 [workspace]
 resolver = "3"
 
@@ -2964,7 +2943,7 @@ A modern edition-2024 workspace can use the resolver setting shown above.
 
 Cargo features allow optional compilation behavior.
 
-```
+```toml
 [features]
 default = ["postgres"]
 postgres = []
@@ -2973,7 +2952,7 @@ redis = []
 
 Use:
 
-```
+```bash
 cargo build --features redis
 ```
 
@@ -2991,15 +2970,15 @@ It is available through the `std` crate.
 
 Rust's standard library is built around three major layers:
 
-`std`**&#x20;— Standard Library**
+`std`**— Standard Library**
 
 Operating-system integration · Collections · I/O · Networking · Threads · Filesystem
 
-`alloc`**&#x20;— Allocation Library**
+`alloc`**— Allocation Library**
 
 Dynamic allocation · String · Vec · Box · Reference-counted ownership
 
-`core`**&#x20;— Core Library**
+`core`**— Core Library**
 
 Primitive types · Slices · Traits · Iterators · Option · Result · Fundamental language facilities
 
@@ -3047,15 +3026,9 @@ This separation is particularly important for embedded Rust.
 | `std::thread`      | Thread management.                   |
 | `std::time`        | Time and duration.                   |
 
-The official standard-library reference: [Rust std documentation](https://doc.rust-lang.org/std/?utm_source=chatgpt.com).&#x20;
+The official standard-library reference: [Rust std documentation](https://doc.rust-lang.org/std/).
 
-[image](https://www.google.com/s2/favicons?domain=https://doc.rust-lang.org\&sz=32)
-
-Rust
-
-
-
-## **16.2 Input and output —&#x20;**`std::io`
+## **16.2 Input and output —**`std::io`
 
 Rust's I/O system uses traits to abstract input and output.
 
@@ -3068,7 +3041,7 @@ Important traits:
 
 Example:
 
-```
+```rs
 use std::io::{self, Write};
 
 fn main() -> io::Result<()> {
@@ -3104,11 +3077,11 @@ Provides buffered reading, including line-oriented functionality.
 
 Allows repositioning within seekable input.
 
-### **16.3 File operations —&#x20;**`std::fs`
+### **16.3 File operations —**`std::fs`
 
 Read a file:
 
-```
+```rs
 use std::fs;
 use std::io;
 
@@ -3123,7 +3096,7 @@ fn main() -> io::Result<()> {
 
 Write a file:
 
-```
+```rs
 use std::fs;
 use std::io;
 
@@ -3139,7 +3112,7 @@ fn main() -> io::Result<()> {
 
 Read binary data:
 
-```
+```rs
 let bytes = fs::read("firmware.bin")?;
 ```
 
@@ -3158,11 +3131,11 @@ Common filesystem operations:
 | `metadata()`       | Retrieve metadata.           |
 | `read_dir()`       | Iterate directory entries.   |
 
-### **16.4 Paths —&#x20;**`std::path`
+### **16.4 Paths —**`std::path`
 
 Use `Path` and `PathBuf` instead of manually concatenating filesystem path strings.
 
-```
+```rs
 use std::path::PathBuf;
 
 fn main() {
@@ -3178,9 +3151,9 @@ fn main() {
 
 This also helps handle platform-specific path conventions.
 
-## **16.5 Environment variables —&#x20;**`std::env`
+## **16.5 Environment variables —**`std::env`
 
-```
+```rs
 use std::env;
 
 fn main() {
@@ -3193,7 +3166,7 @@ fn main() {
 
 Other useful operations:
 
-```
+```rs
 env::args()
 env::args_os()
 env::current_dir()
@@ -3206,11 +3179,11 @@ Use `args_os()` where arguments may contain non-Unicode operating-system strings
 
 Avoid embedding passwords, private keys, or production secrets directly into the source code or committed configuration files.
 
-## **16.6 Process management —&#x20;**`std::process`
+## **16.6 Process management —**`std::process`
 
 Execute another program:
 
-```
+```rs
 use std::process::Command;
 
 fn main() -> std::io::Result<()> {
@@ -3236,7 +3209,7 @@ Important types:
 
 Prefer passing command arguments individually rather than building a shell command string from untrusted data.
 
-## **16.7 Time —&#x20;**`std::time`
+## **16.7 Time —**`std::time`
 
 Important types:
 
@@ -3248,7 +3221,7 @@ Important types:
 
 Example:
 
-```
+```rs
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -3265,11 +3238,11 @@ fn main() {
 
 Use `Instant` for performance and elapsed-time measurements. Use `SystemTime` for calendar-oriented system timestamps.
 
-## **16.8 Formatting —&#x20;**`std::fmt`
+## **16.8 Formatting —**`std::fmt`
 
 Rust uses formatting macros:
 
-```
+```rs
 println!("Hello");
 print!("Message");
 eprintln!("Error");
@@ -3278,7 +3251,7 @@ dbg!(some_expression);
 
 Formatting syntax:
 
-```
+```rs
 let amount = 25000;
 
 println!("{amount}");
@@ -3299,7 +3272,7 @@ Common formatting traits:
 
 Custom formatting is implemented through `std::fmt`.
 
-## **16.9 Networking —&#x20;**`std::net`
+## **16.9 Networking —**`std::net`
 
 Rust's standard library includes synchronous networking primitives.
 
@@ -3315,7 +3288,7 @@ Important types:
 
 Example TCP connection:
 
-```
+```rs
 use std::io::{Read, Write};
 use std::net::TcpStream;
 
@@ -3356,11 +3329,11 @@ TCP provides a byte stream, not an application message protocol.
 
 Rust uses ownership and borrowing, but it also provides several explicit memory-management abstractions.
 
-## **17.1&#x20;**`Box<T>`
+## **17.1** `Box<T>`
 
 `Box<T>` provides unique ownership of a value allocated on the heap.
 
-```
+```rs
 fn main() {
     let value = Box::new(100);
 
@@ -3378,7 +3351,7 @@ Applications:
 
 ### **Recursive structures**
 
-```
+```rs
 enum List {
     Node(i32, Box<List>),
     Empty,
@@ -3389,13 +3362,13 @@ Without indirection, a recursive structure would have an infinitely sized repres
 
 `Box` provides the indirection needed to make the type sized.
 
-## **17.2&#x20;**`Rc<T>`
+## **17.2** `Rc<T>`
 
 `Rc<T>` means Reference Counted.
 
 It allows multiple owners in a single-threaded context.
 
-```
+```rs
 use std::rc::Rc;
 
 fn main() {
@@ -3413,13 +3386,13 @@ The underlying value is deallocated when the final strong reference is dropped.
 
 `Rc<T>` is not thread-safe and is not suitable for sharing across independent threads.
 
-## **17.3&#x20;**`Arc<T>`
+## **17.3**`Arc<T>`
 
 `Arc<T>` means Atomically Reference Counted.
 
 It provides shared ownership across threads.
 
-```
+```rs
 use std::sync::Arc;
 use std::thread;
 
@@ -3448,7 +3421,7 @@ fn main() {
 
 For mutation, combine it with an appropriate synchronization mechanism.
 
-## **17.4&#x20;**`Cell<T>`**&#x20;and&#x20;**`RefCell<T>`
+## **17.4** `Cell<T>` **and** `RefCell<T>`
 
 Rust's borrowing rules can sometimes make mutation through an immutable outer reference difficult.
 
@@ -3458,7 +3431,7 @@ Interior mutability permits specific controlled forms of mutation.
 
 Uses value-based access and is suited to types that can be copied or moved in and out.
 
-```
+```rs
 use std::cell::Cell;
 
 fn main() {
@@ -3474,7 +3447,7 @@ fn main() {
 
 Uses runtime borrow checking.
 
-```
+```rs
 use std::cell::RefCell;
 
 fn main() {
@@ -3490,11 +3463,11 @@ If conflicting borrows occur, `RefCell` can panic at runtime.
 
 Neither `Cell` nor `RefCell` provides thread-safe synchronization.
 
-## **17.5&#x20;**`Mutex<T>`
+## **17.5** `Mutex<T>`
 
 A mutex provides synchronized exclusive access to shared data.
 
-```
+```rs
 use std::sync::{Arc, Mutex};
 use std::thread;
 
@@ -3526,14 +3499,14 @@ The mutex ensures only one successful guard provides access to the protected val
 - Consider poisoning and recovery behavior.
 - Prefer message passing when it produces a simpler architecture.
 
-## **17.6&#x20;**`RwLock<T>`
+## **17.6** `RwLock<T>`
 
 An `RwLock` allows:
 
 - Multiple concurrent readers.
 - One exclusive writer.
 
-```
+```rs
 use std::sync::RwLock;
 
 fn main() {
@@ -3566,13 +3539,13 @@ The scheduling policy and fairness guarantees depend on the implementation.
 | `RwLock<T>`  | Protected shared ownership        | Yes when requirements are met           | Multiple readers or one writer            |
 | `Cow<'a, T>` | Borrowed-or-owned                 | Depends on underlying type              | Clones when ownership is required         |
 
-## **17.8&#x20;**`Cow`
+## **17.8** `Cow`
 
 `Cow` means Clone on Write.
 
 It can represent either borrowed or owned data.
 
-```
+```rs
 use std::borrow::Cow;
 
 fn process(input: &str) -> Cow<'_, str> {
@@ -3606,7 +3579,7 @@ These concepts are related but not interchangeable.
 
 Rust provides native thread abstractions through `std::thread`.
 
-```
+```rs
 use std::thread;
 
 fn main() {
@@ -3620,7 +3593,7 @@ fn main() {
 
 ### **18.2 Moving data into threads**
 
-```
+```rs
 use std::thread;
 
 fn main() {
@@ -3644,7 +3617,7 @@ Sometimes borrowing is preferable to transferring ownership.
 
 Scoped threads allow threads to borrow data when the scope guarantees their completion before the borrowed data expires.
 
-```
+```rs
 use std::thread;
 
 fn main() {
@@ -3660,7 +3633,7 @@ fn main() {
 
 The scoped-thread API guarantees the spawned scoped threads finish before the scope ends.
 
-## **18.4&#x20;**`Send`**&#x20;and&#x20;**`Sync`
+## **18.4** `Send` **and** `Sync`
 
 These are fundamental concurrency marker traits.
 
@@ -3674,7 +3647,7 @@ A type is `Sync` when references to the type can safely be shared between thread
 
 A useful mental model:
 
-\\[ T: Sync \iff \\&T: Send \\]
+$$ T : \text{Sync} \iff \&T : \text{Send} $$
 
 Examples:
 
@@ -3708,7 +3681,7 @@ Consumer Thread
 
 Example using the standard library:
 
-```
+```rs
 use std::sync::mpsc;
 use std::thread;
 
@@ -3750,7 +3723,7 @@ Rust provides atomic types in `std::sync::atomic`.
 
 Example:
 
-```
+```rs
 use std::sync::atomic::{AtomicU64, Ordering};
 
 static COUNTER: AtomicU64 = AtomicU64::new(0);
@@ -3790,7 +3763,7 @@ A deadlock occurs when threads wait indefinitely for resources held by one anoth
 
 Example:
 
-```
+```rs
 Thread A:
   Acquires Lock 1
   Waits for Lock 2
@@ -3859,7 +3832,7 @@ Rust defines a `Future` abstraction.
 
 Conceptually:
 
-```
+```rs
 trait Future {
     type Output;
 
@@ -3885,7 +3858,7 @@ An executor must poll it.
 
 ### **19.3 Async function**
 
-```
+```rs
 async fn fetch_data() -> String {
     String::from("Data received")
 }
@@ -3897,7 +3870,7 @@ It does not immediately return the final `String`.
 
 ### **19.4 Await**
 
-```
+```rs
 async fn process() {
     let data = fetch_data().await;
 
@@ -3920,29 +3893,24 @@ Rust's language syntax provides futures, but a typical server application needs 
 - Wake tasks when operations become ready.
 - Handle asynchronous I/O.
 
-The ecosystem contains several runtimes, including Tokio and async-std. Tokio is particularly prominent in network-service development.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://tokio.rs\&sz=32)
-
-Tokio - An asynchronous Rust runtime+1
-
+The ecosystem contains several runtimes, including Tokio and async-std. Tokio is particularly prominent in network-service development.
 
 
 ## **19.6 Tokio**
 
-[File:Tokio logo.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/WCOl22KkUsKrGKDWta4b1VMU82quSFODCiW_mIUBE_YME4Y26yl7XzGczllwtB6bpoJ2I3dxFC9RfAIOtxtuIE4qbQIPhaFdKOtgxBOqfU5ZRfJeWqfSUX_X7Df0CikAsAXnusWbPivEqiI1vB6IpK7LjEIoe2f4kYzBDlaOr8o?purpose=inline)
+![File:Tokio logo.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/WCOl22KkUsKrGKDWta4b1VMU82quSFODCiW_mIUBE_YME4Y26yl7XzGczllwtB6bpoJ2I3dxFC9RfAIOtxtuIE4qbQIPhaFdKOtgxBOqfU5ZRfJeWqfSUX_X7Df0CikAsAXnusWbPivEqiI1vB6IpK7LjEIoe2f4kYzBDlaOr8o?purpose=inline)
 
 **Tokio — Asynchronous runtime**
 
 Task scheduling · Async networking · Timers · Channels · Synchronization · Runtime management
 
-[Official Tokio website](https://tokio.rs/?utm_source=chatgpt.com)
+[Official Tokio website](https://tokio.rs/)
 
 For your Rust networking stack, Tokio is particularly relevant.
 
 ### **19.7 Tokio dependencies**
 
-```
+```toml
 [dependencies]
 tokio = {
     version = "1",
@@ -3962,7 +3930,7 @@ Enable only the features your application needs.
 
 ### **19.8 Tokio runtime**
 
-```
+```rs
 #[tokio::main]
 async fn main() {
     println!("Tokio runtime started");
@@ -3975,7 +3943,7 @@ An explicit runtime can also be created using Tokio's runtime builder APIs.
 
 ### **19.9 Spawn tasks**
 
-```
+```rs
 #[tokio::main]
 async fn main() {
     let task = tokio::spawn(async {
@@ -3988,12 +3956,7 @@ async fn main() {
 
 `tokio::spawn` schedules a separate async task.
 
-A spawned task generally requires a `Send + 'static` future because it may move between worker threads and must not borrow data that disappears before it completes. Tokio documents these requirements in detail.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://tokio.rs\&sz=32)
-
-Tokio - An asynchronous Rust runtime
-
+A spawned task generally requires a `Send + 'static` future because it may move between worker threads and must not borrow data that disappears before it completes. Tokio documents these requirements in detail.
 
 
 ### **19.10 Async TCP server**
@@ -4002,7 +3965,7 @@ A minimal concurrent TCP echo server:
 
 `Cargo.toml`:
 
-```
+```toms
 [dependencies]
 tokio = {
     version = "1",
@@ -4012,7 +3975,7 @@ tokio = {
 
 `main.rs`:
 
-```
+```rs
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
@@ -4082,7 +4045,7 @@ Tokio provides asynchronous synchronization and channels.
 
 Example:
 
-```
+```rs
 #[tokio::main]
 async fn main() {
     let (sender, mut receiver) =
@@ -4129,13 +4092,7 @@ Use:
 - Timeouts.
 - Admission control.
 
-Tokio's channel guidance specifically discusses bounded queues and avoiding uncontrolled accumulation.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://tokio.rs\&sz=32)
-
-Tokio - An asynchronous Rust runtime
-
-
+Tokio's channel guidance specifically discusses bounded queues and avoiding uncontrolled accumulation.
 
 ### **19.13 Async versus threads**
 
@@ -4152,7 +4109,7 @@ Async programming does not automatically make CPU-intensive operations faster.
 
 CPU-bound work often needs dedicated worker threads or a parallel execution strategy.
 
-### **19.14&#x20;**`select!`**,&#x20;**`join!`**, and cancellation**
+### **19.14** `select!` **,** `join!` **, and cancellation**
 
 Important Tokio facilities:
 
@@ -4169,7 +4126,7 @@ Dropping a future usually cancels that future's local execution state, but it do
 
 A timed-out payment request, for example, may still have reached a downstream processor. Correct financial workflow design requires idempotency, status reconciliation, and explicit transaction-state management—not just an async timeout.
 
-### **19.15&#x20;**`Pin`
+### **19.15** `Pin`
 
 Pinning is an advanced concept that appears frequently in async Rust.
 
@@ -4189,7 +4146,7 @@ However, operating systems, embedded hardware, foreign libraries, and performanc
 
 Rust provides `unsafe` for these cases.
 
-## **20.1 What&#x20;**`unsafe`**&#x20;means**
+## **20.1 What** `unsafe` **means**
 
 `unsafe` does not disable the compiler or remove all Rust type checking.
 
@@ -4207,17 +4164,11 @@ Operations that can require unsafe contexts include:
 - Calling certain target-specific operations.
 - Using unsafe external declarations.
 
-The Rust Reference provides the formal rules.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://doc.rust-lang.org\&sz=32)
-
-The Rust Reference+1
-
-
+The Rust Reference provides the formal rules.
 
 ## **20.2 Unsafe blocks**
 
-```
+```rs
 unsafe {
     // Operations whose safety requirements
     // must be upheld by the programmer.
@@ -4230,7 +4181,7 @@ Use `unsafe` only where it is genuinely required.
 
 Rust provides:
 
-```
+```rs
 *const T
 *mut T
 ```
@@ -4239,7 +4190,7 @@ These resemble C pointers.
 
 Example:
 
-```
+```rs
 fn main() {
     let value = 100;
 
@@ -4264,7 +4215,7 @@ The programmer must ensure:
 
 ### **20.4 Creating pointers**
 
-```
+```rs
 let value = 100;
 
 let const_pointer: *const i32 = &value;
@@ -4272,7 +4223,7 @@ let const_pointer: *const i32 = &value;
 
 Mutable raw pointer:
 
-```
+```rs
 let mut value = 100;
 
 let mutable_pointer: *mut i32 = &mut value;
@@ -4282,7 +4233,7 @@ The existence of a raw pointer does not itself establish that dereferencing it i
 
 ### **20.5 Unsafe functions**
 
-```
+```rs
 unsafe fn read_hardware_register() -> u32 {
     // Hardware-specific implementation.
     0
@@ -4297,7 +4248,7 @@ An unsafe function should clearly document its safety requirements.
 
 A useful engineering convention:
 
-```
+```rs
 // SAFETY:
 // - The address comes from the device reference manual.
 // - The register is accessible in this execution mode.
@@ -4316,7 +4267,7 @@ Some traits express contracts that cannot be verified automatically.
 
 For example, a programmer implementing an unsafe trait must guarantee that the implementation upholds the trait's safety requirements.
 
-```
+```rs
 unsafe trait HardwareResource {
     // Contract is defined by the trait.
 }
@@ -4334,7 +4285,7 @@ The most common case is C interoperability.
 
 ### **C function**
 
-```
+```rs
 int add(int a, int b)
 {
     return a + b;
@@ -4345,7 +4296,7 @@ int add(int a, int b)
 
 In Rust 2024, foreign declaration blocks must be marked `unsafe extern`:
 
-```
+```rs
 unsafe extern "C" {
     fn add(a: i32, b: i32) -> i32;
 }
@@ -4359,12 +4310,7 @@ fn main() {
 }
 ```
 
-The correctness of the external function declaration must be guaranteed by the programmer. Incorrect signatures can cause undefined behavior.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://doc.rust-lang.org\&sz=32)
-
-The Rust Edition Guide+1
-
+The correctness of the external function declaration must be guaranteed by the programmer. Incorrect signatures can cause undefined behavior.
 
 
 ### **20.9 Calling conventions**
@@ -4385,7 +4331,7 @@ Important ABI concepts:
 
 Rust types commonly used for C interfaces:
 
-```
+```rs
 std::ffi::c_char
 std::ffi::c_int
 std::ffi::c_void
@@ -4393,7 +4339,7 @@ std::ffi::c_void
 
 For C-compatible structure layout:
 
-```
+```rs
 #[repr(C)]
 struct DeviceConfig {
     id: u32,
@@ -4413,7 +4359,7 @@ C strings and Rust strings have different representations.
 
 Rust's `CString` and `CStr` are used for interoperable null-terminated strings.
 
-```
+```rs
 use std::ffi::CString;
 
 fn main() {
@@ -4438,9 +4384,7 @@ Important distinction:
 | `CStr`          | Borrowed C string.                                    |
 | `*const c_char` | C character pointer.                                  |
 
-# **21. Embedded Rust and&#x20;**`no_std`
-
-[Getting Started with Rust on NXP LPC55S69-EVK | Erich Styger](https://images.openai.com/static-rsc-4/-hRfONkCTfrP9ToLqSRsBaKYlbNognoWkQTZofgHiz_ocCpaLyIjdPz3_yTi3XYMVdR48ECU-OS7OJSHXW9qKyfJ1QAqMaNb5ky4wCo-HLCc1EmTiVs7iMn_t2ykJrzVnHfqSAMoMhRYVAlpJ8v8lQshnD6O4sR_kPhq13t4zy8?purpose=inline)
+# **21. Embedded Rust and** `no_std`
 
 **Embedded Rust**
 
@@ -4462,27 +4406,21 @@ A conventional Rust application running with an operating system and standard li
 
 An application that operates directly on the processor and hardware without a conventional operating-system runtime.
 
-## **21.2&#x20;**`no_std`
+## **21.2** `no_std`
 
 A crate can indicate that it does not depend on the full standard library:
 
-```
+```rs
 #![no_std]
 ```
 
 Instead, it can use `core`.
 
-The embedded Rust documentation explains that `core` provides platform-independent facilities, while OS integration and the full standard-library runtime are unavailable in this environment.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://doc.rust-lang.org\&sz=32)
-
-The Embedded Rust Book+1
-
-
+The embedded Rust documentation explains that `core` provides platform-independent facilities, while OS integration and the full standard-library runtime are unavailable in this environment.
 
 Example:
 
-```
+```rs
 #![no_std]
 
 pub fn calculate(value: u32) -> u32 {
@@ -4490,7 +4428,7 @@ pub fn calculate(value: u32) -> u32 {
 }
 ```
 
-### **21.3&#x20;**`core`
+### **21.3**`core`
 
 `core` includes foundational facilities such as:
 
@@ -4505,11 +4443,11 @@ pub fn calculate(value: u32) -> u32 {
 - Core memory operations.
 - Fundamental traits.
 
-### **21.4&#x20;**`alloc`
+### **21.4** `alloc`
 
 The `alloc` crate enables dynamically allocated data structures when a suitable allocator is available.
 
-```
+```rs
 extern crate alloc;
 
 use alloc::string::String;
@@ -4544,7 +4482,7 @@ It provides facilities such as:
 
 ### **21.6 Embedded Rust project setup**
 
-```
+```bash
 cargo new embedded_device --lib
 cd embedded_device
 rustup target add thumbv7em-none-eabihf
@@ -4556,7 +4494,7 @@ Your actual target triple must match your MCU, architecture, and toolchain.
 
 A minimal conceptual crate:
 
-```
+```rs
 #![no_std]
 
 pub fn process_sensor_value(value: u16) -> u32 {
@@ -4580,45 +4518,38 @@ The correct strategy depends on product requirements.
 
 ### **21.8 Embedded Rust ecosystem**
 
-[Rust Embedded Working Group](https://images.openai.com/static-rsc-4/XIfybiZFQhr4Y2DI0qhAZ8tSbD_Wvp2sXBH3ineySc5aWTvEYDvAQJ5r8nzGNxzvdaIiWl-tAigvcSd7mU4bxrTD137L6ebIPlEZv5taTh_L5uRFaB5F0IGzsnZfxoFZJA5c7GZWAX5A9lh-MsnG6xJdxWVq6IKCynMuEn8gQrM?purpose=inline)
-
 **Embedded Rust Book**
 
 Covers bare-metal development, target configurations, peripherals, interrupts, and embedded architecture.
 
-[Read the Embedded Rust Book](https://docs.rust-embedded.org/book/?utm_source=chatgpt.com).
+[Read the Embedded Rust Book](https://docs.rust-embedded.org/book/).
 
-[緣起今生：英飛凌車規MCU全系支援Rust 語言開發](https://images.openai.com/static-rsc-4/sAaWcZ8r3IY8uoPKP2qSYZ5S6QC_SLtHrjo_IVNX2IqPaRzkLBcTa_QA1i96BGKK5ZiYfrX80GfdFSJYmRihqeNaogBKoeZoyUz_-Aa-utfjKPRySTpzcJi20tIhSyQXdg0fZWvseJJiI_2Bs_bfJ4uM73LBI0Jd98tpyAjNXEg?purpose=inline)
+![](./assets/embedded_rust.jpg)
 
 **embedded-hal**
 
 Hardware abstraction traits for interfaces such as GPIO, SPI, I²C, delays, and other peripherals.
 
-[embedded-hal project](https://github.com/rust-embedded/embedded-hal?utm_source=chatgpt.com).
-
-[GitHub - embassy-rs/embassy: Modern embedded framework, using Rust and async.](https://images.openai.com/static-rsc-4/sVmsMFv6V_ekSVQ1G_3UJhtFSIyqFMSaJ0Vt7-1bPD-rP73shwXIOEnbpEzob9GZjstqAX9EcHLOx7n_hVAyO0I-BD-I5lbh0QrVChPk2xKYUMNrRpmGUfQQKrvuEGAiBHMrVGVgWJ6SIkY-OugqpBOOd7Q7adkzwj2qS88EPBs?purpose=inline)
+[embedded-hal project](https://github.com/rust-embedded/embedded-hal).
 
 **Embassy**
 
 Asynchronous embedded development framework, including executors, time facilities, and hardware support.
 
-[Embassy project](https://embassy.dev/?utm_source=chatgpt.com).
-
-[Running Rust on Microcontrollers | mbedded.ninja](https://images.openai.com/static-rsc-4/f682nw8oRUItlUzVh52zHFY8djScywl9hH_Jf5TmhWAw0Y0MqJXj-uakJ-MTKTA_8PBBo2uUvkh4Et2Bo6FOrKMX9yaWXdjZ2kph7Wf6MgS0Z41deLjurQc9TQlq_clMKTdKs0H_yVqItLTUAwmGxgqYV_PZZehtKd7IZKRtC08?purpose=inline)
+[Embassy project](https://embassy.dev/).
 
 **RTIC**
 
 Real-time interrupt-driven concurrency framework, using Rust type-system abstractions to structure resource access and interrupt scheduling.
 
-[RTIC project](https://rtic.rs/?utm_source=chatgpt.com).
+[RTIC project](https://rtic.rs/).
 
-[GitHub - probe-rs/probe-rs: A debugging toolset and library for debugging embedded ARM and RISC-V targets on a separate host · GitHub](https://images.openai.com/static-rsc-4/G78xjfy9ecqIrz1kZ3Zbxir7ylkZtunpnoZfk1eVy_bhJbhfknAeDne8rCpo_52M5cEmlmOfdb_bEfoLs34doY1GXNnklMqTejufbiMd9cBjKbUcEIHI9FZABIlBa7E393JcKr4dVGn82-lSF3zjhigp_wc-HTTnK2P3Vk2VSno?purpose=inline)
 
 **probe-rs**
 
 Embedded debugging and flashing ecosystem supporting supported debug probes and target microcontrollers.
 
-[probe-rs project](https://probe.rs/?utm_source=chatgpt.com).
+[probe-rs project](https://probe.rs/).
 
 ## **21.9 Embedded Rust versus Embedded C**
 
@@ -4645,7 +4576,7 @@ Rust provides two major macro categories.
 
 Declared using `macro_rules!`.
 
-```
+```rs
 macro_rules! create_message {
     ($name:expr) => {
         format!("Hello, {}", $name)
@@ -4663,7 +4594,7 @@ Macros operate on token structures, allowing reusable code generation.
 
 ### **22.2 Repetition**
 
-```
+```rs
 macro_rules! create_array {
     ($($value:expr),*) => {
         [$( $value ),*]
@@ -4691,14 +4622,14 @@ They include:
 
 Examples in the ecosystem:
 
-```
+```rs
 #[derive(Serialize, Deserialize)]
 struct User {
     id: u64,
 }
 ```
 
-```
+```rs
 #[tokio::main]
 async fn main() {}
 ```
@@ -4721,7 +4652,7 @@ Testing should cover individual functions, module contracts, integration behavio
 
 Unit tests commonly reside in the same source file as the module being tested.
 
-```
+```rs
 fn add(a: i32, b: i32) -> i32 {
     a + b
 }
@@ -4744,7 +4675,7 @@ mod tests {
 
 Run:
 
-```
+```bash
 cargo test
 ```
 
@@ -4761,7 +4692,7 @@ cargo test
 
 Example:
 
-```
+```rs
 #[test]
 fn test_transaction() {
     let amount = 1000;
@@ -4773,7 +4704,7 @@ fn test_transaction() {
 
 ### **23.3 Testing errors**
 
-```
+```rs
 fn divide(a: i32, b: i32) -> Result<i32, &'static str> {
     if b == 0 {
         return Err("Division by zero");
@@ -4805,7 +4736,7 @@ mod tests {
 
 Integration tests are normally placed under:
 
-```
+```bash
 tests/
 ```
 
@@ -4828,7 +4759,7 @@ This is particularly helpful for libraries, reusable components, and clean modul
 
 Rust can execute examples embedded in documentation.
 
-````
+```rs
 /// Adds two numbers.
 ///
 /// # Examples
@@ -4839,7 +4770,7 @@ Rust can execute examples embedded in documentation.
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
-````
+```
 
 Run:
 
@@ -4857,7 +4788,7 @@ For repeatable benchmarking, popular ecosystem tools include:
 - Divan.
 - iai-callgrind.
 
-Criterion documentation: [Criterion.rs](https://bheisler.github.io/criterion.rs/book/?utm_source=chatgpt.com).
+Criterion documentation: [Criterion.rs](https://bheisler.github.io/criterion.rs/book/).
 
 A useful benchmark should:
 
@@ -4876,7 +4807,7 @@ The `proptest` crate is a common choice.
 
 Example concept:
 
-```
+```rs
 // Illustrative property:
 // For all u32 values that can be doubled without overflow,
 // dividing the doubled result by 2 should recover the input.
@@ -4891,7 +4822,7 @@ Useful properties include:
 - Data-structure invariants.
 - Protocol encoding and decoding.
 
-Documentation: [Proptest](https://docs.rs/proptest/latest/proptest/?utm_source=chatgpt.com).
+Documentation: [Proptest](https://docs.rs/proptest/latest/proptest/).
 
 ### **23.8 Fuzz testing**
 
@@ -4908,7 +4839,7 @@ Useful for:
 
 Rust projects commonly use `cargo-fuzz`, based on libFuzzer.
 
-Documentation: [Rust Fuzz Book](https://rust-fuzz.github.io/book/?utm_source=chatgpt.com).
+Documentation: [Rust Fuzz Book](https://rust-fuzz.github.io/book/).
 
 ### **23.9 Debugging**
 
@@ -4916,7 +4847,7 @@ Rust works with GDB and LLDB.
 
 Typical workflow:
 
-```
+```bash
 cargo build
 gdb target/debug/my_application
 ```
@@ -4958,7 +4889,7 @@ RUST_BACKTRACE=1 cargo run
 
 Useful commands:
 
-```
+```bash
 cargo fmt --all
 
 cargo clippy --all-targets --all-features -- -D warnings
@@ -4982,7 +4913,7 @@ Cargo defines common profiles.
 
 **Development**
 
-```
+```bash
 cargo build
 ```
 
@@ -4990,7 +4921,7 @@ Optimized for a convenient development and debugging experience.
 
 **Release**
 
-```
+```bash
 cargo build --release
 ```
 
@@ -4998,7 +4929,7 @@ Uses optimized compilation settings.
 
 Typical configuration:
 
-```
+```toms
 [profile.release]
 opt-level = 3
 lto = true
@@ -5025,7 +4956,7 @@ Avoid assuming that the most aggressive settings always produce the best result.
 
 Consider:
 
-```
+```rs
 let mut values = Vec::new();
 
 for i in 0..1000 {
@@ -5035,7 +4966,7 @@ for i in 0..1000 {
 
 If the expected capacity is known:
 
-```
+```rs
 let mut values = Vec::with_capacity(1000);
 
 for i in 0..1000 {
@@ -5051,7 +4982,7 @@ Use allocation strategies based on actual workload measurements.
 
 Avoid:
 
-```
+```rs
 fn process(input: String) {
     println!("{input}");
 }
@@ -5063,7 +4994,7 @@ process(value.clone());
 
 When ownership is unnecessary:
 
-```
+```rs
 fn process(input: &str) {
     println!("{input}");
 }
@@ -5151,7 +5082,7 @@ Other useful tools:
 - LLVM tools.
 - Hardware performance counters.
 
-Flamegraph tooling: [flamegraph-rs](https://github.com/flamegraph-rs/flamegraph?utm_source=chatgpt.com).
+Flamegraph tooling: [flamegraph-rs](https://github.com/flamegraph-rs/flamegraph).
 
 Optimization process:
 
@@ -5215,7 +5146,7 @@ Validate:
 
 Example:
 
-```
+```rs
 fn validate_amount(amount: u64) -> Result<(), &'static str> {
     if amount == 0 {
         return Err("Amount must be greater than zero");
@@ -5304,7 +5235,7 @@ Rust ecosystem options include:
 - Platform TLS integrations.
 - Hyper/HTTP ecosystem TLS connectors.
 
-rustls documentation: [rustls](https://docs.rs/rustls/latest/rustls/?utm_source=chatgpt.com).
+rustls documentation: [rustls](https://docs.rs/rustls/latest/rustls/).
 
 Understand:
 
@@ -5333,7 +5264,7 @@ Common ecosystem tools:
 
 Example:
 
-```
+```rs
 use tracing::{info, warn};
 
 fn process_transaction(id: u64, amount: u64) {
@@ -5396,7 +5327,7 @@ A repository abstracts data persistence.
 
 Conceptual trait:
 
-```
+```rs
 trait TransactionRepository {
     fn find_by_id(
         &self,
@@ -5420,7 +5351,7 @@ Dependency injection makes service dependencies explicit.
 
 Instead of creating a database connection inside every business function, pass the required abstraction into the application component.
 
-```
+```rs
 struct PaymentService<R> {
     repository: R,
 }
@@ -5439,7 +5370,7 @@ This improves:
 
 Enums are excellent for representing system states.
 
-```
+```rs
 enum TransactionState {
     Created,
     Authorized,
@@ -5451,7 +5382,7 @@ enum TransactionState {
 
 You can define explicit transitions:
 
-```
+```rs
 impl TransactionState {
     fn can_transition_to(&self, next: &Self) -> bool {
         matches!(
@@ -5472,7 +5403,7 @@ A real financial transaction model will need more detailed rules, including reve
 
 The builder pattern helps construct complex values.
 
-```
+```rs
 struct ServerConfig {
     host: String,
     port: u16,
@@ -5516,7 +5447,7 @@ impl ServerConfigBuilder {
 
 Usage:
 
-```
+```rs
 let config = ServerConfigBuilder::new()
     .port(8443)
     .max_connections(500)
@@ -5529,7 +5460,7 @@ A production builder should validate its configuration and return an appropriate
 
 Newtypes create stronger domain types.
 
-```
+```rs
 struct UserId(u64);
 struct MerchantId(u64);
 struct TransactionId(u64);
@@ -5552,7 +5483,7 @@ Typestate encodes object states in types.
 
 A conceptual example:
 
-```
+```rs
 struct Disconnected;
 struct Connected;
 
@@ -5642,7 +5573,7 @@ Main concepts:
 - State management.
 - Error responses.
 
-[Axum documentation](https://docs.rs/axum/latest/axum/?utm_source=chatgpt.com).
+[Axum documentation](https://docs.rs/axum/latest/axum/).
 
 [actix_web - Rust](https://images.openai.com/static-rsc-4/YKUo_Frg0LVFc1eGvNOp4Nlk7cWJsUJAPBDLXJR6b6dr2lwovxUU8LKfo2ATMSAtMzFnpj5AILFFrWbjiWE9ksAkojeH0t-xeSuyOA7SSb18I17OVZTDLowshf-1cKmdBIGmO_0kYuVfeaT_pHys42BOoQEvv-sV8un7poiUBpI?purpose=inline)
 
@@ -5658,7 +5589,7 @@ Main concepts:
 - Middleware.
 - Application state.
 
-[Actix documentation](https://actix.rs/?utm_source=chatgpt.com).
+[Actix documentation](https://actix.rs/).
 
 [hyper — server-side Rust // Lib.rs](https://images.openai.com/static-rsc-4/sDVVcrU8VTNU5bTV4KP4IIPbzZYngtomH_E3PztpRaJoisJD5L_MJxZEvjVrd7Sap_a9B8cErarcepz7uYYALlzR_91kyFg6LJtN6aGwRYZ4_LXvkCM07oEi355_FUBhH9BCix8XyyNpSCahX4tvlIhqxuUdlaa9do33zl6-pFY?purpose=inline)
 
@@ -5668,7 +5599,7 @@ Lower-level HTTP implementation used in the Rust networking ecosystem.
 
 Useful for understanding HTTP clients, servers, protocol operations, and custom network infrastructure.
 
-[Hyper](https://hyper.rs/?utm_source=chatgpt.com).
+[Hyper](https://hyper.rs/).
 
 [Press | Tower Git Client](https://images.openai.com/static-rsc-4/DlfjA8SSgyzGegM98uX6rbRCqfJSZod867kptbTX9yRLkKxV9KU-p35TRzQhFqhlrzpAL8dMYeZ1emWjaIv9PlfkeVZSasc8aaKKD5qB4b5b6g1Hc3syzN1v7vMwApxgrwpQb8bLNmXcP5fikPXaqlZwGjT3mXakfnModeR8i_M?purpose=inline)
 
@@ -5685,7 +5616,7 @@ Important concepts:
 - Rate limiting.
 - Load balancing.
 
-[Tower documentation](https://docs.rs/tower/latest/tower/?utm_source=chatgpt.com).
+[Tower documentation](https://docs.rs/tower/latest/tower/).
 
 ### **Common web concepts**
 
@@ -5704,13 +5635,11 @@ Important concepts:
 
 ## **27.2 Serialization and deserialization**
 
-[Rust 데이터 직렬화: Serde 라이브러리 사용법 | Engineering Blog by Dale Seo](https://images.openai.com/static-rsc-4/qd6UexMU20VrSaQkh3gA4YFJU1QiT43tCJ62yq_AqVqYeeP7MWzpRX6-5dPH1sO5wXdOe4ywDxH8_dRcLBVQ5D3bSEQTwqfjziQzhSQYUc_G-CXpNOXPewLRm16J1qoZ1YefXrHCvwjDEcb8XG5iuXMaq1WPr6gUGfPXPkhJgFU?purpose=inline)
-
 **Serde**
 
 The most important serialization framework to learn in the Rust ecosystem.
 
-[Serde documentation](https://serde.rs/?utm_source=chatgpt.com).
+[Serde documentation](https://serde.rs/).
 
 Serialization converts application data into a representation suitable for storage or transmission.
 
@@ -5727,13 +5656,13 @@ Common formats:
 
 Example:
 
-```
+```toml
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
 
-```
+```rs
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -5786,11 +5715,11 @@ Important considerations:
 
 Documentation:
 
-- [SQLx](https://github.com/launchbadge/sqlx?utm_source=chatgpt.com)
-- [Diesel](https://diesel.rs/?utm_source=chatgpt.com)
-- [SeaORM](https://www.sea-ql.org/SeaORM/?utm_source=chatgpt.com)
-- [Redis Rust client](https://docs.rs/redis/latest/redis/?utm_source=chatgpt.com)
-- [Rusqlite](https://github.com/rusqlite/rusqlite?utm_source=chatgpt.com)
+- [SQLx](https://github.com/launchbadge/sqlx)
+- [Diesel](https://diesel.rs/)
+- [SeaORM](https://www.sea-ql.org/SeaORM/)
+- [Redis Rust client](https://docs.rs/redis/latest/redis/)
+- [Rusqlite](https://github.com/rusqlite/rusqlite)
 
 Distinguish:
 
@@ -5825,10 +5754,10 @@ For PostgreSQL-backed payment services, understand transactions, isolation, prep
 
 Documentation:
 
-- [Reqwest](https://docs.rs/reqwest/latest/reqwest/?utm_source=chatgpt.com)
-- [Tonic](https://docs.rs/tonic/latest/tonic/?utm_source=chatgpt.com)
-- [Prost](https://docs.rs/prost/latest/prost/?utm_source=chatgpt.com)
-- [Bytes](https://docs.rs/bytes/latest/bytes/?utm_source=chatgpt.com)
+- [Reqwest](https://docs.rs/reqwest/latest/reqwest/)
+- [Tonic](https://docs.rs/tonic/latest/tonic/)
+- [Prost](https://docs.rs/prost/latest/prost/)
+- [Bytes](https://docs.rs/bytes/latest/bytes/)
 
 ## **27.5 CLI and configuration libraries**
 
@@ -6072,7 +6001,7 @@ Rust applications can be compiled within a multi-stage Docker build.
 
 Conceptual example:
 
-```
+```docker
 FROM rust:1.100 AS builder
 
 WORKDIR /app
@@ -6211,7 +6140,7 @@ Your experience with C will help you learn Rust, but the most useful approach is
 
 **C:**
 
-```
+```c
 #include <stdlib.h>
 
 int *create_value(void)
@@ -6232,7 +6161,7 @@ The caller must check for `NULL`, read the value, and eventually free the alloca
 
 **Rust:**
 
-```
+```rs
 fn create_value() -> Box<i32> {
     Box::new(100)
 }
@@ -6254,7 +6183,7 @@ For fallible allocation, Rust's common collection and allocation APIs do not all
 
 **C:**
 
-```
+```c
 void increment(int *value)
 {
     if (value != NULL) {
@@ -6265,7 +6194,7 @@ void increment(int *value)
 
 **Rust:**
 
-```
+```rs
 fn increment(value: &mut i32) {
     *value += 1;
 }
@@ -6279,7 +6208,7 @@ An optional reference can be represented explicitly with `Option<&mut i32>`.
 
 C:
 
-```
+```c
 typedef struct {
     unsigned int id;
     unsigned int amount;
@@ -6288,7 +6217,7 @@ typedef struct {
 
 Rust:
 
-```
+```rs
 struct Transaction {
     id: u32,
     amount: u32,
@@ -6562,7 +6491,7 @@ Suggested functionality:
 
 ## **32.3 Essential Cargo commands**
 
-```
+```bash
 # Project setup
 cargo new project
 cargo new library --lib
@@ -6630,55 +6559,55 @@ Start here
 
 Comprehensive introduction to syntax, ownership, borrowing, structures, traits, modules, collections, error handling, and concurrency.
 
-[Official Rust Book](https://doc.rust-lang.org/book/?utm_source=chatgpt.com).
+[Official Rust Book](https://doc.rust-lang.org/book/).
 
 **2. Rust Standard Library**
 
 Authoritative API reference for `std`, collections, memory, I/O, networking, threads, and synchronization.
 
-[Standard library reference](https://doc.rust-lang.org/std/?utm_source=chatgpt.com).
+[Standard library reference](https://doc.rust-lang.org/std/).
 
 **3. Rust Reference**
 
 Formal language specification and detailed technical semantics.
 
-[Rust Reference](https://doc.rust-lang.org/reference/?utm_source=chatgpt.com).
+[Rust Reference](https://doc.rust-lang.org/reference/).
 
 **4. Rustonomicon**
 
 Advanced treatment of unsafe Rust, memory models, aliasing, FFI, and low-level programming.
 
-[The Rustonomicon](https://doc.rust-lang.org/nomicon/?utm_source=chatgpt.com).
+[The Rustonomicon](https://doc.rust-lang.org/nomicon/).
 
 **5. Rust Async Book**
 
 Futures, asynchronous functions, executors, and asynchronous programming patterns.
 
-[Asynchronous Programming in Rust](https://rust-lang.github.io/async-book/?utm_source=chatgpt.com).
+[Asynchronous Programming in Rust](https://rust-lang.github.io/async-book/).
 
 **6. The Cargo Book**
 
 Packages, dependency resolution, workspaces, build scripts, features, and publishing.
 
-[The Cargo Book](https://doc.rust-lang.org/cargo/?utm_source=chatgpt.com).
+[The Cargo Book](https://doc.rust-lang.org/cargo/).
 
 **7. Embedded Rust Book**
 
 Bare-metal Rust, `no_std`, hardware interfaces, and firmware development.
 
-[Embedded Rust Book](https://docs.rust-embedded.org/book/?utm_source=chatgpt.com).
+[Embedded Rust Book](https://docs.rust-embedded.org/book/).
 
 **8. Rust Edition Guide**
 
 Language edition differences and migration guidance.
 
-[Edition Guide](https://doc.rust-lang.org/edition-guide/?utm_source=chatgpt.com).
+[Edition Guide](https://doc.rust-lang.org/edition-guide/).
 
 **9. Tokio Tutorial**
 
 Async runtimes, networking, concurrency, task management, and channels.
 
-[Tokio Tutorial](https://tokio.rs/tokio/tutorial?utm_source=chatgpt.com).
+[Tokio Tutorial](https://tokio.rs/tokio/tutorial).
 
 # **34. Final conceptual summary**
 
