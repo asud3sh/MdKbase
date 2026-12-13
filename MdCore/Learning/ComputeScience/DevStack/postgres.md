@@ -123,9 +123,9 @@ As of **November, 2026**, the latest official release announcement available in 
 
 Useful official references:
 
-- [PostgreSQL documentation](https://www.postgresql.org/docs/?utm_source=chatgpt.com)
-- [Release notes](https://www.postgresql.org/docs/current/release.html?utm_source=chatgpt.com)
-- [Versioning policy](https://www.postgresql.org/support/versioning/?utm_source=chatgpt.com)
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Release notes](https://www.postgresql.org/docs/current/release.html)
+- [Versioning policy](https://www.postgresql.org/support/versioning/)
 
 # **3. Database fundamentals**
 
@@ -1175,7 +1175,7 @@ UUID versions have different generation characteristics.
 
 Be deliberate about index locality, predictability, and identifier exposure.
 
-PostgreSQL 18 also includes native UUIDv7 generation support; verify the precise function available in your target major version before depending on it. [PostgreSQL UUID documentation](https://www.postgresql.org/docs/18/datatype-uuid.html?utm_source=chatgpt.com).
+PostgreSQL 18 also includes native UUIDv7 generation support; verify the precise function available in your target major version before depending on it. [PostgreSQL UUID documentation](https://www.postgresql.org/docs/18/datatype-uuid.html).
 
 ## **8.6 Binary data**
 
@@ -5295,13 +5295,13 @@ After PostgreSQL, we move to **Part 05 — Redis**, covering its data structures
 
 ## **Primary technical references**
 
-- [PostgreSQL 18 documentation](https://www.postgresql.org/docs/18/?utm_source=chatgpt.com)
-- [PostgreSQL 19 documentation and release-candidate reference](https://www.postgresql.org/docs/19/?utm_source=chatgpt.com)
-- [Data definition](https://www.postgresql.org/docs/18/ddl.html?utm_source=chatgpt.com)
-- [Data manipulation](https://www.postgresql.org/docs/18/dml.html?utm_source=chatgpt.com)
-- [Concurrency control](https://www.postgresql.org/docs/18/mvcc.html?utm_source=chatgpt.com)
-- [Indexes](https://www.postgresql.org/docs/18/indexes.html?utm_source=chatgpt.com)
-- [Performance tips](https://www.postgresql.org/docs/18/performance-tips.html?utm_source=chatgpt.com)
+- [PostgreSQL 18 documentation](https://www.postgresql.org/docs/18/)
+- [PostgreSQL 19 documentation and release-candidate reference](https://www.postgresql.org/docs/19/)
+- [Data definition](https://www.postgresql.org/docs/18/ddl.html)
+- [Data manipulation](https://www.postgresql.org/docs/18/dml.html)
+- [Concurrency control](https://www.postgresql.org/docs/18/mvcc.html)
+- [Indexes](https://www.postgresql.org/docs/18/indexes.html)
+- [Performance tips](https://www.postgresql.org/docs/18/performance-tips.html)
 
 **Key learning objective:** Become capable of designing, querying, optimizing, securing, and operating PostgreSQL databases—not merely connecting to them through an ORM.
 
@@ -6296,7 +6296,7 @@ Recovery target: 10:18
 
 A restore can recover to the requested historical point, assuming the base backup and required WAL are complete.
 
-Official reference: [Continuous Archiving and PITR](https://www.postgresql.org/docs/18/continuous-archiving.html?utm_source=chatgpt.com).
+Official reference: [Continuous Archiving and PITR](https://www.postgresql.org/docs/18/continuous-archiving.html).
 
 
 ## **36.10 Timeline management**
@@ -6760,7 +6760,7 @@ Consider:
 - Replication lag must be monitored.
 - Failover and subscriber resynchronization require operational procedures.
 
-The PostgreSQL logical replication documentation describes these architectural boundaries. [Logical Replication documentation](https://www.postgresql.org/docs/18/logical-replication.html?utm_source=chatgpt.com).
+The PostgreSQL logical replication documentation describes these architectural boundaries. [Logical Replication documentation](https://www.postgresql.org/docs/18/logical-replication.html).
 
 ## **38.6 Physical versus logical replication**
 
@@ -6850,9 +6850,9 @@ Preventing split brain requires:
 
 Documentation:
 
-- [Patroni](https://patroni.readthedocs.io/?utm_source=chatgpt.com)
-- [repmgr](https://www.repmgr.org/?utm_source=chatgpt.com)
-- [pg_auto_failover](https://pg-auto-failover.readthedocs.io/?utm_source=chatgpt.com)
+- [Patroni](https://patroni.readthedocs.io/)
+- [repmgr](https://www.repmgr.org/)
+- [pg_auto_failover](https://pg-auto-failover.readthedocs.io/)
 
 ## **39.4 Read replicas and consistency**
 
@@ -6978,7 +6978,7 @@ Important role attributes:
 | `INHERIT`          | Controls default privilege inheritance behavior.       |
 | `CONNECTION LIMIT` | Sets a role-level connection limit.                    |
 
-Official reference: [Role Attributes](https://www.postgresql.org/docs/18/role-attributes.html?utm_source=chatgpt.com).
+Official reference: [Role Attributes](https://www.postgresql.org/docs/18/role-attributes.html).
 
 **Best practice:** Application roles should not normally be superusers, database owners, or roles with unnecessary schema-alteration permissions.
 
@@ -7474,7 +7474,7 @@ An established option is `pgaudit`.
 
 It provides configurable session and object audit logging.
 
-Documentation: [pgAudit](https://github.com/pgaudit/pgaudit?utm_source=chatgpt.com).
+Documentation: [pgAudit](https://github.com/pgaudit/pgaudit).
 
 Example configuration concept:
 
@@ -8100,7 +8100,7 @@ A dedicated service such as PgBouncer manages connections between application cl
 
 Lightweight PostgreSQL connection pooler designed to reduce direct connection pressure on PostgreSQL servers.
 
-[Official documentation](https://www.pgbouncer.org/?utm_source=chatgpt.com).
+[Official documentation](https://www.pgbouncer.org/).
 
 PgBouncer supports three major pooling modes.
 
@@ -8694,7 +8694,7 @@ Extension availability depends on the installation, operating system, managed da
 
 Adds spatial data types, spatial indexes, and spatial operations.
 
-[PostGIS documentation](https://postgis.net/documentation/?utm_source=chatgpt.com).
+[PostGIS documentation](https://postgis.net/documentation/).
 
 PostGIS is relevant to:
 
@@ -8767,7 +8767,7 @@ USING GIST(location);
 
 Stores numerical embeddings and supports nearest-neighbor search.
 
-[pgvector documentation](https://github.com/pgvector/pgvector?utm_source=chatgpt.com).
+[pgvector documentation](https://github.com/pgvector/pgvector).
 
 A vector is a multidimensional numerical representation of an object.
 
@@ -8829,7 +8829,7 @@ For actual semantic-search deployments, vector dimensions, distance metric, inde
 
 Extends PostgreSQL capabilities for time-series and analytical workloads.
 
-[Timescale documentation](https://docs.timescale.com/?utm_source=chatgpt.com).
+[Timescale documentation](https://docs.timescale.com/).
 
 Applications:
 
@@ -9049,7 +9049,7 @@ PostgreSQL commonly serves as the primary relational storage system for these ap
 
 For new Python development, Psycopg 3 is an important driver to understand.
 
-Documentation: [Psycopg 3 documentation](https://www.psycopg.org/psycopg3/docs/?utm_source=chatgpt.com).
+Documentation: [Psycopg 3 documentation](https://www.psycopg.org/psycopg3/docs/).
 
 ## **49.2 Psycopg example**
 
@@ -9169,7 +9169,7 @@ from sqlalchemy import create_engine, textengine = create_engine(    "postgresql
 
 For production, use a securely constructed DSN rather than embedding credentials in source code.
 
-Documentation: [SQLAlchemy](https://docs.sqlalchemy.org/?utm_source=chatgpt.com).
+Documentation: [SQLAlchemy](https://docs.sqlalchemy.org/).
 
 ## **49.9 Python and PostgreSQL best practices**
 
@@ -9206,7 +9206,7 @@ For a Tokio-based backend, SQLx and tokio-postgres are particularly relevant.
 
 Async-capable SQL toolkit with support for PostgreSQL, SQLite, and MySQL, together with query and migration functionality.
 
-[SQLx repository and documentation](https://github.com/launchbadge/sqlx?utm_source=chatgpt.com).
+[SQLx repository and documentation](https://github.com/launchbadge/sqlx).
 
 Install dependencies:
 
@@ -9354,7 +9354,7 @@ In financial workflows, explicitly model business failures and ensure the correc
 
 Strongly typed SQL query builder and ORM ecosystem for Rust.
 
-[Diesel documentation](https://diesel.rs/?utm_source=chatgpt.com).
+[Diesel documentation](https://diesel.rs/).
 
 Diesel is worth learning for:
 
@@ -10204,55 +10204,55 @@ Primary reference
 
 The authoritative reference for SQL, administration, architecture, configuration, and internals.
 
-[PostgreSQL 18 documentation](https://www.postgresql.org/docs/18/?utm_source=chatgpt.com).
+[PostgreSQL 18 documentation](https://www.postgresql.org/docs/18/).
 
 **2. PostgreSQL Internals**
 
 Study physical storage, pages, tuple layouts, TOAST, indexes, and WAL.
 
-[Database physical storage](https://www.postgresql.org/docs/18/storage.html?utm_source=chatgpt.com).
+[Database physical storage](https://www.postgresql.org/docs/18/storage.html).
 
 **3. Concurrency Control**
 
 MVCC, transaction isolation, locks, and concurrent transaction behavior.
 
-[Concurrency control](https://www.postgresql.org/docs/18/mvcc.html?utm_source=chatgpt.com).
+[Concurrency control](https://www.postgresql.org/docs/18/mvcc.html).
 
 **4. Query Optimization**
 
 Execution plans, optimizer behavior, indexing, and performance analysis.
 
-[Performance tips](https://www.postgresql.org/docs/18/performance-tips.html?utm_source=chatgpt.com).
+[Performance tips](https://www.postgresql.org/docs/18/performance-tips.html).
 
 **5. Backup and Recovery**
 
 Logical backups, physical backups, WAL archiving, PITR, and recovery procedures.
 
-[Backup and Restore](https://www.postgresql.org/docs/18/backup.html?utm_source=chatgpt.com).
+[Backup and Restore](https://www.postgresql.org/docs/18/backup.html).
 
 **6. High Availability**
 
 Streaming replication, synchronous replication, standby servers, and failover.
 
-[High Availability and Replication](https://www.postgresql.org/docs/18/high-availability.html?utm_source=chatgpt.com).
+[High Availability and Replication](https://www.postgresql.org/docs/18/high-availability.html).
 
 **7. Security**
 
 Authentication, roles, database privileges, and row-level security.
 
-[Client authentication](https://www.postgresql.org/docs/18/client-authentication.html?utm_source=chatgpt.com) · [Role management](https://www.postgresql.org/docs/18/user-manag.html?utm_source=chatgpt.com).
+[Client authentication](https://www.postgresql.org/docs/18/client-authentication.html) · [Role management](https://www.postgresql.org/docs/18/user-manag.html).
 
 **8. PostgreSQL Wiki**
 
 Additional technical discussions, community material, and development information.
 
-[PostgreSQL Wiki](https://wiki.postgresql.org/?utm_source=chatgpt.com).
+[PostgreSQL Wiki](https://wiki.postgresql.org/).
 
 **9. SQL Standard**
 
 Learn the SQL language and the relationship between SQL standard behavior and PostgreSQL-specific extensions.
 
-[ISO/IEC 9075 SQL standard catalogue](https://www.iso.org/standard/76583.html?utm_source=chatgpt.com).
+[ISO/IEC 9075 SQL standard catalogue](https://www.iso.org/standard/76583.html).
 
 # **58. Final conceptual summary**
 

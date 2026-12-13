@@ -2804,17 +2804,17 @@ You should be able to explain the following without relying on notes.
 
 These are the most useful primary resources for further study:
 
-1. [Redis data types](https://redis.io/docs/latest/data-types/?utm_source=chatgpt.com) — strings, hashes, lists, sets, sorted sets, streams, and specialized structures.
-2. [Redis commands](https://redis.io/docs/latest/commands/?utm_source=chatgpt.com) — full command reference and complexity.
-3. [Redis transactions](https://redis.io/docs/latest/develop/using-commands/transactions/?utm_source=chatgpt.com) — `MULTI`, `EXEC`, `WATCH`, and transaction semantics.
-4. [Redis Lua scripting](https://redis.io/docs/latest/develop/programmability/eval-intro/?utm_source=chatgpt.com) — server-side scripting and atomic execution.
-5. [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/?utm_source=chatgpt.com) — producers, consumers, groups, pending entries, and retention.
-6. [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/?utm_source=chatgpt.com) — RDB, AOF, and recovery.
-7. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/?utm_source=chatgpt.com) — primary-replica replication and synchronization.
-8. [Redis Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/?utm_source=chatgpt.com) — high availability and failover.
-9. [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/?utm_source=chatgpt.com) — hash slots, redirections, and resharding.
-10. [Redis security](https://redis.io/docs/latest/operate/oss_and_stack/management/security/?utm_source=chatgpt.com) — ACLs, authentication, and TLS.
-11. [Redis eviction](https://redis.io/docs/latest/develop/reference/eviction/?utm_source=chatgpt.com) — memory limits and eviction behavior.
-12. [Redis Python client](https://redis.io/docs/latest/develop/clients/redis-py/?utm_source=chatgpt.com) — Python client integration.
-13. [Rust Redis crate](https://docs.rs/redis/latest/redis/?utm_source=chatgpt.com) — Rust client API and asynchronous integration.
-14. [Redis licensing](https://redis.io/legal/licenses/?utm_source=chatgpt.com) — licensing by version and distribution.
+1. [Redis data types](https://redis.io/docs/latest/data-types/) — strings, hashes, lists, sets, sorted sets, streams, and specialized structures.
+2. [Redis commands](https://redis.io/docs/latest/commands/) — full command reference and complexity.
+3. [Redis transactions](https://redis.io/docs/latest/develop/using-commands/transactions/) — `MULTI`, `EXEC`, `WATCH`, and transaction semantics.
+4. [Redis Lua scripting](https://redis.io/docs/latest/develop/programmability/eval-intro/) — server-side scripting and atomic execution.
+5. [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) — producers, consumers, groups, pending entries, and retention.
+6. [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) — RDB, AOF, and recovery.
+7. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) — primary-replica replication and synchronization.
+8. [Redis Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) — high availability and failover.
+9. [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) — hash slots, redirections, and resharding.
+10. [Redis security](https://redis.io/docs/latest/operate/oss_and_stack/management/security/) — ACLs, authentication, and TLS.
+11. [Redis eviction](https://redis.io/docs/latest/develop/reference/eviction/) — memory limits and eviction behavior.
+12. [Redis Python client](https://redis.io/docs/latest/develop/clients/redis-py/) — Python client integration.
+13. [Rust Redis crate](https://docs.rs/redis/latest/redis/) — Rust client API and asynchronous integration.
+14. [Redis licensing](https://redis.io/legal/licenses/) — licensing by version and distribution.

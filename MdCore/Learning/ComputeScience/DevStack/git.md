@@ -52,9 +52,9 @@ Git 2.56 is also covered in the GitHub engineering update, and Git security upda
 
 Official resources:
 
-- [Git official downloads](https://git-scm.com/downloads/?utm_source=chatgpt.com)
-- [Git reference documentation](https://git-scm.com/docs/git?utm_source=chatgpt.com)
-- [Pro Git book](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects?utm_source=chatgpt.com)
+- [Git official downloads](https://git-scm.com/downloads/)
+- [Git reference documentation](https://git-scm.com/docs/git)
+- [Pro Git book](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)
 
 ## **9.2. Understanding version control**
 
@@ -3073,8 +3073,8 @@ Therefore, important controls must also exist on the server or in CI:
 
 Tools such as Husky and pre-commit simplify managing shared project hooks.
 
-- [Husky](https://typicode.github.io/husky/?utm_source=chatgpt.com)
-- [pre-commit framework](https://pre-commit.com/?utm_source=chatgpt.com)
+- [Husky](https://typicode.github.io/husky/)
+- [pre-commit framework](https://pre-commit.com/)
 
 For a team, version the hook configuration and ensure that developers can install the same checks consistently.
 
@@ -4108,22 +4108,22 @@ You should be able to explain and demonstrate these concepts without relying on 
 
 | Resource                                                                                                                                                                                                                       | Focus                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
-| [Pro Git book](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects?utm_source=chatgpt.com)                                                                                                                                | Complete Git learning resource |
-| [Git command reference](https://git-scm.com/docs/git?utm_source=chatgpt.com)                                                                                                                                                   | Official command documentation |
-| [Git internals: objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects?utm_source=chatgpt.com)                                                                                                                      | Blob, tree, commit, tag        |
-| [Git internals: packfiles](https://git-scm.com/book/en/v2/Git-Internals-Packfiles?utm_source=chatgpt.com)                                                                                                                      | Object compression and storage |
-| [Git branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell.html?utm_source=chatgpt.com)                                                                                                  | Branch architecture            |
-| [Git rebase documentation](https://git-scm.com/docs/git-rebase?utm_source=chatgpt.com)                                                                                                                                         | Rebase behavior and recovery   |
-| [Git reset documentation](https://git-scm.com/docs/git-reset?utm_source=chatgpt.com)                                                                                                                                           | Reset modes                    |
-| [Git revert documentation](https://git-scm.com/docs/git-revert?utm_source=chatgpt.com)                                                                                                                                         | Reversing commits              |
-| [Git revision syntax](https://git-scm.com/docs/gitrevisions?utm_source=chatgpt.com)                                                                                                                                            | Commit references and ranges   |
-| [Git hooks documentation](https://git-scm.com/docs/githooks?utm_source=chatgpt.com)                                                                                                                                            | Hook events and behavior       |
-| [Git worktree documentation](https://git-scm.com/docs/git-worktree?utm_source=chatgpt.com)                                                                                                                                     | Multiple working trees         |
-| [Git hash-function transition](https://git-scm.com/docs/hash-function-transition?utm_source=chatgpt.com)                                                                                                                       | SHA-1 and SHA-256              |
+| [Pro Git book](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)                                                                                                                                | Complete Git learning resource |
+| [Git command reference](https://git-scm.com/docs/git)                                                                                                                                                   | Official command documentation |
+| [Git internals: objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)                                                                                                                      | Blob, tree, commit, tag        |
+| [Git internals: packfiles](https://git-scm.com/book/en/v2/Git-Internals-Packfiles)                                                                                                                      | Object compression and storage |
+| [Git branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell.html)                                                                                                  | Branch architecture            |
+| [Git rebase documentation](https://git-scm.com/docs/git-rebase)                                                                                                                                         | Rebase behavior and recovery   |
+| [Git reset documentation](https://git-scm.com/docs/git-reset)                                                                                                                                           | Reset modes                    |
+| [Git revert documentation](https://git-scm.com/docs/git-revert)                                                                                                                                         | Reversing commits              |
+| [Git revision syntax](https://git-scm.com/docs/gitrevisions)                                                                                                                                            | Commit references and ranges   |
+| [Git hooks documentation](https://git-scm.com/docs/githooks)                                                                                                                                            | Hook events and behavior       |
+| [Git worktree documentation](https://git-scm.com/docs/git-worktree)                                                                                                                                     | Multiple working trees         |
+| [Git hash-function transition](https://git-scm.com/docs/hash-function-transition)                                                                                                                       | SHA-1 and SHA-256              |
 | [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches?ref=the-thinking-lens.com\&utm_source=chatgpt.com) | Review and merge protections   |
-| [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets?utm_source=chatgpt.com)                                            | Repository governance controls |
-| [Git Large File Storage](https://git-lfs.com/?utm_source=chatgpt.com)                                                                                                                                                          | Large asset management         |
-| [Conventional Commits](https://conventionalcommits.org/?utm_source=chatgpt.com)                                                                                                                                                | Commit message conventions     |
+| [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)                                            | Repository governance controls |
+| [Git Large File Storage](https://git-lfs.com/)                                                                                                                                                          | Large asset management         |
+| [Conventional Commits](https://conventionalcommits.org/)                                                                                                                                                | Commit message conventions     |
 
 ## **Completion checkpoint**
 

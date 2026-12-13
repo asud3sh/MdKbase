@@ -3519,13 +3519,13 @@ The most useful surrounding technologies to understand are:
 
 A standardized collection of interfaces for Arm Cortex-M processors. Covers core access, startup conventions, peripheral support structures, DSP, and other components.
 
-Documentation: [CMSIS documentation](https://arm-software.github.io/CMSIS_6/latest/?utm_source=chatgpt.com).
+Documentation: [CMSIS documentation](https://arm-software.github.io/CMSIS_6/latest/).
 
 **FreeRTOS**
 
 Real-time kernel supporting tasks, scheduling, queues, notifications, mutexes, semaphores, timers, and memory management.
 
-Documentation: [FreeRTOS](https://www.freertos.org/?utm_source=chatgpt.com).
+Documentation: [FreeRTOS](https://www.freertos.org/).
 
 
 **Zephyr RTOS**
@@ -3534,19 +3534,19 @@ Open-source RTOS with a broad device-driver model, device tree, build configurat
 
 Its generic device-driver APIs support interfaces such as UART, SPI, and I²C.
 
-Documentation: [Zephyr documentation](https://docs.zephyrproject.org/latest/?utm_source=chatgpt.com).
+Documentation: [Zephyr documentation](https://docs.zephyrproject.org/latest/).
 
 **PlatformIO**
 
 Embedded development ecosystem for configuring projects, managing platforms and libraries, building firmware, uploading, and debugging.
 
-Documentation: [PlatformIO](https://docs.platformio.org/?utm_source=chatgpt.com).
+Documentation: [PlatformIO](https://docs.platformio.org/).
 
 **GNU Arm toolchain**
 
 C/C++ cross-compilers, assembler, linker, debugger, and binary inspection tools for supported Arm targets.
 
-Documentation: [Arm GNU toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads?utm_source=chatgpt.com).
+Documentation: [Arm GNU toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads).
 
 Additional tools worth knowing:
 
@@ -3842,9 +3842,9 @@ Testing should focus on behavior and edge cases rather than merely executing cod
 
 References:
 
-- [Unity](https://github.com/ThrowTheSwitch/Unity?utm_source=chatgpt.com)
-- [Ceedling](https://www.throwtheswitch.org/ceedling?utm_source=chatgpt.com)
-- [CMocka](https://cmocka.org/?utm_source=chatgpt.com)
+- [Unity](https://github.com/ThrowTheSwitch/Unity)
+- [Ceedling](https://www.throwtheswitch.org/ceedling)
+- [CMocka](https://cmocka.org/)
 
 ### **29.3 Static analysis**
 
@@ -4226,15 +4226,15 @@ These are useful references for progressing from language fundamentals to profes
 
 | Resource                                                                                                           | Why it matters                                               |
 | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| [C language reference](https://en.cppreference.com/w/c/language?utm_source=chatgpt.com)                            | Language syntax, types, memory, expressions, and semantics.  |
-| [C standard library reference](https://en.cppreference.com/w/c/header?utm_source=chatgpt.com)                      | Standard headers and library functions.                      |
-| [ISO C / WG14](https://open-std.org/jtc1/sc22/wg14/?utm_source=chatgpt.com)                                        | Official standards committee, drafts, and technical reports. |
-| [GCC C status](https://gcc.gnu.org/projects/c-status.html?utm_source=chatgpt.com)                                  | Compiler support for C standards.                            |
-| [Clang C status](https://clang.llvm.org/c_status.html?utm_source=chatgpt.com)                                      | Clang standards compatibility.                               |
-| [SEI CERT C](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/?utm_source=chatgpt.com) | Secure coding principles.                                    |
-| [Arm CMSIS](https://arm-software.github.io/CMSIS_6/latest/?utm_source=chatgpt.com)                                 | Arm Cortex-M development.                                    |
-| [FreeRTOS documentation](https://www.freertos.org/Documentation/?utm_source=chatgpt.com)                           | Embedded concurrency and RTOS development.                   |
-| [Zephyr documentation](https://docs.zephyrproject.org/latest/?utm_source=chatgpt.com)                              | Modern embedded operating systems.                           |
+| [C language reference](https://en.cppreference.com/w/c/language)                            | Language syntax, types, memory, expressions, and semantics.  |
+| [C standard library reference](https://en.cppreference.com/w/c/header)                      | Standard headers and library functions.                      |
+| [ISO C / WG14](https://open-std.org/jtc1/sc22/wg14/)                                        | Official standards committee, drafts, and technical reports. |
+| [GCC C status](https://gcc.gnu.org/projects/c-status.html)                                  | Compiler support for C standards.                            |
+| [Clang C status](https://clang.llvm.org/c_status.html)                                      | Clang standards compatibility.                               |
+| [SEI CERT C](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/) | Secure coding principles.                                    |
+| [Arm CMSIS](https://arm-software.github.io/CMSIS_6/latest/)                                 | Arm Cortex-M development.                                    |
+| [FreeRTOS documentation](https://www.freertos.org/Documentation/)                           | Embedded concurrency and RTOS development.                   |
+| [Zephyr documentation](https://docs.zephyrproject.org/latest/)                              | Modern embedded operating systems.                           |
 
 **Small correction to the pointer examples above:** `int *const p2 = 0;` is a valid initialization of a constant pointer to a null pointer. The distinction is that it cannot subsequently be reassigned. Use these three declarations to recall the difference:
 

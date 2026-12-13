@@ -225,9 +225,9 @@ OpenAPI, generated clients, schema types
 
 Useful official resources:
 
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/?utm_source=chatgpt.com)
-- [TypeScript official blog](https://devblogs.microsoft.com/typescript/?utm_source=chatgpt.com)
-- [TypeScript Playground](https://www.typescriptlang.org/play/?utm_source=chatgpt.com)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/)
+- [TypeScript official blog](https://devblogs.microsoft.com/typescript/)
+- [TypeScript Playground](https://www.typescriptlang.org/play/)
 
 # **8.3. Setting up a TypeScript development environment**
 
@@ -5116,22 +5116,22 @@ Create CI checks for:
 
 | Resource                                                                                                                     | Focus                                           |
 | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/?utm_source=chatgpt.com)                                  | Main language guide                             |
-| [TypeScript official blog](https://devblogs.microsoft.com/typescript/?utm_source=chatgpt.com)                                | Release announcements and language developments |
-| [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html?utm_source=chatgpt.com)                  | Core types                                      |
-| [Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing?utm_source=chatgpt.com)                                 | Type guards and discriminated unions            |
-| [More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html?utm_source=chatgpt.com)                    | Function signatures and overloads               |
-| [Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html?utm_source=chatgpt.com)                              | Generic programming                             |
-| [Creating Types from Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html?utm_source=chatgpt.com)     | Advanced type manipulation                      |
-| [Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types?utm_source=chatgpt.com)                           | Built-in type transformations                   |
-| [Classes](https://www.typescriptlang.org/docs/handbook/2/classes.html?utm_source=chatgpt.com)                                | Object-oriented features                        |
-| [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html?utm_source=chatgpt.com)                                | ESM and module organization                     |
-| [Strict compiler option](https://www.typescriptlang.org/tsconfig/strict.html?utm_source=chatgpt.com)                         | Strict type checking                            |
-| [Module resolution](https://www.typescriptlang.org/tsconfig/moduleResolution?utm_source=chatgpt.com)                         | Bundler and Node module resolution              |
-| [Declaration files](https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html?utm_source=chatgpt.com) | Publishing typed libraries                      |
-| [Angular version compatibility](https://angular.dev/reference/versions?utm_source=chatgpt.com)                               | Angular and TypeScript compatibility            |
-| [Angular template type checking](https://angular.dev/tools/cli/template-typecheck?utm_source=chatgpt.com)                    | Strict Angular templates                        |
-| [TypeScript Playground](https://www.typescriptlang.org/play/?utm_source=chatgpt.com)                                         | Experiment with code                            |
+| [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/)                                  | Main language guide                             |
+| [TypeScript official blog](https://devblogs.microsoft.com/typescript/)                                | Release announcements and language developments |
+| [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)                  | Core types                                      |
+| [Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing)                                 | Type guards and discriminated unions            |
+| [More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html)                    | Function signatures and overloads               |
+| [Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)                              | Generic programming                             |
+| [Creating Types from Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html)     | Advanced type manipulation                      |
+| [Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types)                           | Built-in type transformations                   |
+| [Classes](https://www.typescriptlang.org/docs/handbook/2/classes.html)                                | Object-oriented features                        |
+| [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html)                                | ESM and module organization                     |
+| [Strict compiler option](https://www.typescriptlang.org/tsconfig/strict.html)                         | Strict type checking                            |
+| [Module resolution](https://www.typescriptlang.org/tsconfig/moduleResolution)                         | Bundler and Node module resolution              |
+| [Declaration files](https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html) | Publishing typed libraries                      |
+| [Angular version compatibility](https://angular.dev/reference/versions)                               | Angular and TypeScript compatibility            |
+| [Angular template type checking](https://angular.dev/tools/cli/template-typecheck)                    | Strict Angular templates                        |
+| [TypeScript Playground](https://www.typescriptlang.org/play/)                                         | Experiment with code                            |
 
 ## **Part 08 — Completion checkpoint**
 

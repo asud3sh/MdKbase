@@ -3423,27 +3423,27 @@ Check answers
 
 Prefer official documentation and primary technical references.
 
-1. Linux Kernel Documentation — [Official kernel documentation](https://docs.kernel.org/?utm_source=chatgpt.com). Kernel architecture, memory, filesystems, networking, drivers, and security.
+1. Linux Kernel Documentation — [Official kernel documentation](https://docs.kernel.org/). Kernel architecture, memory, filesystems, networking, drivers, and security.
 
-2. The Linux Kernel Archives — [Kernel releases and source](https://www.kernel.org/?utm_source=chatgpt.com). Stable, mainline, and long-term kernel releases.
-
-
-3. Linux man-pages project — [Linux system call and library documentation](https://www.kernel.org/doc/man-pages/?utm_source=chatgpt.com).
-
-4. systemd — [systemd manual pages](https://www.freedesktop.org/software/systemd/man/latest/?utm_source=chatgpt.com). Service management, units, execution controls, and logging.
+2. The Linux Kernel Archives — [Kernel releases and source](https://www.kernel.org/). Stable, mainline, and long-term kernel releases.
 
 
-5. GNU Bash — [Bash reference manual](https://www.gnu.org/software/bash/manual/?utm_source=chatgpt.com).
+3. Linux man-pages project — [Linux system call and library documentation](https://www.kernel.org/doc/man-pages/).
 
-6. GNU Coreutils — [Core utilities manual](https://www.gnu.org/software/coreutils/manual/?utm_source=chatgpt.com).
+4. systemd — [systemd manual pages](https://www.freedesktop.org/software/systemd/man/latest/). Service management, units, execution controls, and logging.
 
-7. Linux Security Modules — [Kernel security framework documentation](https://docs.kernel.org/admin-guide/LSM/?utm_source=chatgpt.com).
 
-8. The Yocto Project — [Embedded Linux build documentation](https://docs.yoctoproject.org/?utm_source=chatgpt.com).
+5. GNU Bash — [Bash reference manual](https://www.gnu.org/software/bash/manual/).
 
-9. Buildroot — [Buildroot documentation](https://buildroot.org/docs.html?utm_source=chatgpt.com).
+6. GNU Coreutils — [Core utilities manual](https://www.gnu.org/software/coreutils/manual/).
 
-10. Docker — [Container documentation](https://docs.docker.com/?utm_source=chatgpt.com).
+7. Linux Security Modules — [Kernel security framework documentation](https://docs.kernel.org/admin-guide/LSM/).
+
+8. The Yocto Project — [Embedded Linux build documentation](https://docs.yoctoproject.org/).
+
+9. Buildroot — [Buildroot documentation](https://buildroot.org/docs.html).
+
+10. Docker — [Container documentation](https://docs.docker.com/).
 
 ### **Suggested books**
 

@@ -40,7 +40,7 @@ Examples include:
 
 The W3C's **CSS Snapshot 2026**, published as a Group Note on June 22, 2026, summarizes the specifications considered stable enough to represent CSS as of 2026. It is important to distinguish specification stability from actual browser support: a standardized feature still needs compatibility testing against the browsers your application supports.;
 
-**Primary references:** [W3C CSS Snapshot 2026](https://www.w3.org/TR/css/?utm_source=chatgpt.com) · [CSS Working Group — Current Work](https://www.w3.org/Style/CSS/current-work.en?utm_source=chatgpt.com)
+**Primary references:** [W3C CSS Snapshot 2026](https://www.w3.org/TR/css/) · [CSS Working Group — Current Work](https://www.w3.org/Style/CSS/current-work.en)
 
 ### **7.1.2. How CSS participates in browser rendering**
 
@@ -4227,16 +4227,16 @@ Typical checks include:
 - Potential errors.
 - Design-system constraints.
 
-Official resource: [Stylelint](https://stylelint.io/?utm_source=chatgpt.com)
+Official resource: [Stylelint](https://stylelint.io/)
 
 ### **7.25.6. Browser compatibility testing**
 
 Useful resources:
 
-- [MDN CSS reference](https://developer.mozilla.org/en-US/docs/Web/CSS?utm_source=chatgpt.com)
-- [Can I use](https://caniuse.com/?utm_source=chatgpt.com)
-- [web.dev Learn CSS](https://web.dev/learn/css/?utm_source=chatgpt.com)
-- [W3C CSS Working Group](https://www.w3.org/Style/CSS/?utm_source=chatgpt.com)
+- [MDN CSS reference](https://developer.mozilla.org/en-US/docs/Web/CSS)
+- [Can I use](https://caniuse.com/)
+- [web.dev Learn CSS](https://web.dev/learn/css/)
+- [W3C CSS Working Group](https://www.w3.org/Style/CSS/)
 
 Test the features your application actually depends on rather than assuming that a feature in a specification is available in every target browser.
 
@@ -4490,18 +4490,18 @@ Take a small application stylesheet and refactor it to use:
 
 | Resource                                                                                                                                           | Focus                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| [W3C CSS Snapshot 2026](https://www.w3.org/TR/css/?utm_source=chatgpt.com)                                                                         | Current CSS specification profile      |
-| [W3C CSS Working Group — Current Work](https://www.w3.org/Style/CSS/current-work.en?utm_source=chatgpt.com)                                        | Specification status and upcoming work |
-| [MDN — Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity?utm_source=chatgpt.com)                            | Selector specificity                   |
-| [MDN — CSS Cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction?utm_source=chatgpt.com)                           | Cascade and declaration precedence     |
-| [MDN — Position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position?utm_source=chatgpt.com)                            | Positioning                            |
-| [MDN — Stacking Context](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context?utm_source=chatgpt.com)        | Layering and stacking contexts         |
-| [MDN — Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid?utm_source=chatgpt.com)                                | Advanced Grid layout                   |
-| [MDN — CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting?utm_source=chatgpt.com)                                        | Native CSS nesting                     |
-| [MDN — Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries?utm_source=chatgpt.com)            | Component-responsive styling           |
-| [MDN — Reduced Motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion?utm_source=chatgpt.com) | Motion preferences                     |
-| [MDN — Relative Colors](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors?utm_source=chatgpt.com)               | Modern color features                  |
-| [web.dev — Learn CSS](https://web.dev/learn/css/?utm_source=chatgpt.com)                                                                           | Guided CSS learning                    |
-| [CSS-Tricks](https://css-tricks.com/?utm_source=chatgpt.com)                                                                                       | Practical CSS techniques               |
-| [Stylelint](https://stylelint.io/?utm_source=chatgpt.com)                                                                                          | CSS linting                            |
-| [Can I use](https://caniuse.com/?utm_source=chatgpt.com)                                                                                           | Browser support lookup                 |
+| [W3C CSS Snapshot 2026](https://www.w3.org/TR/css/)                                                                         | Current CSS specification profile      |
+| [W3C CSS Working Group — Current Work](https://www.w3.org/Style/CSS/current-work.en)                                        | Specification status and upcoming work |
+| [MDN — Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)                            | Selector specificity                   |
+| [MDN — CSS Cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction)                           | Cascade and declaration precedence     |
+| [MDN — Position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position)                            | Positioning                            |
+| [MDN — Stacking Context](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context)        | Layering and stacking contexts         |
+| [MDN — Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid)                                | Advanced Grid layout                   |
+| [MDN — CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting)                                        | Native CSS nesting                     |
+| [MDN — Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)            | Component-responsive styling           |
+| [MDN — Reduced Motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion) | Motion preferences                     |
+| [MDN — Relative Colors](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors)               | Modern color features                  |
+| [web.dev — Learn CSS](https://web.dev/learn/css/)                                                                           | Guided CSS learning                    |
+| [CSS-Tricks](https://css-tricks.com/)                                                                                       | Practical CSS techniques               |
+| [Stylelint](https://stylelint.io/)                                                                                          | CSS linting                            |
+| [Can I use](https://caniuse.com/)                                                                                           | Browser support lookup                 |

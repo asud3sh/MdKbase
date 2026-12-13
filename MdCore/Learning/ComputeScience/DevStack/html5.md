@@ -82,8 +82,8 @@ For modern development, understand:
 
 Useful references:
 
-- [WHATWG HTML Living Standard](https://html.spec.whatwg.org/multipage/index.html?utm_source=chatgpt.com)
-- [MDN HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements?utm_source=chatgpt.com)
+- [WHATWG HTML Living Standard](https://html.spec.whatwg.org/multipage/index.html)
+- [MDN HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)
 
 ## **2. Document structure**
 
@@ -3061,8 +3061,8 @@ Well-formed and conforming HTML is easier to maintain, test, and render consiste
 
 Useful validators:
 
-- [W3C Markup Validation Service](https://validator.w3.org/?utm_source=chatgpt.com)
-- [Nu HTML Checker](https://validator.w3.org/nu/?utm_source=chatgpt.com)
+- [W3C Markup Validation Service](https://validator.w3.org/)
+- [Nu HTML Checker](https://validator.w3.org/nu/)
 
 They help detect:
 
@@ -3761,14 +3761,14 @@ You should be able to explain and implement the following concepts.
 
 | Resource                                                                                                                                                            | What to study                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [WHATWG HTML Living Standard](https://html.spec.whatwg.org/multipage/index.html?utm_source=chatgpt.com)                                                             | Authoring requirements, parsing, elements, forms, APIs |
-| [MDN HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements?utm_source=chatgpt.com)                                          | Complete HTML element reference                        |
-| [MDN document structuring](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents?utm_source=chatgpt.com)    | Semantic document architecture                         |
-| [MDN HTML forms](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms?utm_source=chatgpt.com)                         | Form controls, semantics, usability                    |
-| [MDN constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation?utm_source=chatgpt.com)                                  | Native form validation                                 |
-| [W3C WCAG 2.2](https://www.w3.org/TR/wcag/?utm_source=chatgpt.com)                                                                                                  | Accessibility requirements                             |
-| [MDN script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script?utm_source=chatgpt.com)                                            | Script loading and execution                           |
-| [MDN dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog?utm_source=chatgpt.com)                                            | Native dialogs and popovers                            |
-| [MDN iframe element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe?utm_source=chatgpt.com)                                            | Embedded documents and sandboxing                      |
+| [WHATWG HTML Living Standard](https://html.spec.whatwg.org/multipage/index.html)                                                             | Authoring requirements, parsing, elements, forms, APIs |
+| [MDN HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)                                          | Complete HTML element reference                        |
+| [MDN document structuring](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)    | Semantic document architecture                         |
+| [MDN HTML forms](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms)                         | Form controls, semantics, usability                    |
+| [MDN constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation)                                  | Native form validation                                 |
+| [W3C WCAG 2.2](https://www.w3.org/TR/wcag/)                                                                                                  | Accessibility requirements                             |
+| [MDN script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script)                                            | Script loading and execution                           |
+| [MDN dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)                                            | Native dialogs and popovers                            |
+| [MDN iframe element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)                                            | Embedded documents and sandboxing                      |
 | [OWASP HTML5 Security Cheat Sheet](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/HTML5_Security_Cheat_Sheet.md?plain=1\&utm_source=chatgpt.com) | Browser-side security practices                        |
-| [web.dev Learn HTML](https://web.dev/learn/html/?utm_source=chatgpt.com)                                                                                            | Guided practical HTML learning                         |
+| [web.dev Learn HTML](https://web.dev/learn/html/)                                                                                            | Guided practical HTML learning                         |
