@@ -5,3 +5,5 @@
 - [Data Science](./DataScience/README.md)
 - [Embedded Systems](./EmbeddedSystems/README.md)
 - [FinTech](./Fintech/README.md)
+- [Networking](./Networking/README.md)
+- [Security](./Security/README.md)
