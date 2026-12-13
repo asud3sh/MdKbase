@@ -1,6 +1,6 @@
-# **Python — General-purpose programming, data science, automation, and AI/ML**
+# **Python**
 
-Coverage:
+Covers:
 
 1. Python's history, philosophy, versions, implementations, and execution model.
 2. CPython internals, bytecode, interpreter, reference counting, and garbage collection.
@@ -24,8 +24,6 @@ Coverage:
 20. Scikit-learn, PyTorch, OpenCV, and scientific computing.
 21. Testing, profiling, optimization, security, and production best practices.
 22. Practical backend, automation, data-processing, and AI/ML projects.
-
-The Python chapter will also distinguish the language itself from its scientific, data engineering, backend, and machine-learning ecosystems.
 
 ## **1. Introduction: What is Python?**
 
@@ -72,7 +70,7 @@ Python emphasizes readability and simplicity without restricting the programmer 
 
 Its philosophy is often summarized through the *Zen of Python*, accessible through:
 
-```
+```py
 import this
 ```
 
@@ -115,13 +113,7 @@ Python programs can run on different implementations with different execution an
 
 Python 3 is the modern language family. Python 2 reached end of life in January 2020 and should not be used for new development.
 
-As of November 19, 2026, **Python 3.15.2 is the latest stable release**, released on October 25, 2026. Python 3.16 is in the pre-release development cycle.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://www.python.org\&sz=32)
-
-Python.org+2
-
-
+As of November, 2026, **Python 3.15.2 is the latest stable release**, released on October 25, 2026.
 
 ### **2.1 Important Python generations**
 
@@ -141,12 +133,7 @@ Python.org+2
 | Python 3.14 | Improved free-threading support, deferred annotation evaluation changes, template string foundations.                    |
 | Python 3.15 | Lazy imports, `frozendict`, sentinel support, UTF-8 default encoding, additional interpreter and profiling improvements. |
 
-Python 3.15's newer features are documented in the official release notes.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.python.org\&sz=32)
-
-Python 3.15.2 documentation+1
-
+Python 3.15's newer features are documented in the official release notes.
 
 
 ### **2.2 Recommended version strategy**
@@ -163,9 +150,9 @@ For your stack, Python 3.13 or 3.14 may be sensible compatibility targets for pr
 
 Official references:
 
-- [Python downloads](https://www.python.org/downloads/?utm_source=chatgpt.com)
-- [Python documentation](https://docs.python.org/3/?utm_source=chatgpt.com)
-- [What's new in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html?utm_source=chatgpt.com)
+- [Python downloads](https://www.python.org/downloads/)
+- [Python documentation](https://docs.python.org/3/)
+- [What's new in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html)
 
 # **3. Python execution architecture**
 
@@ -199,8 +186,9 @@ This describes a typical CPython execution model. Other implementations can use 
 
 Consider:
 
-```
-def add(a, b):    return a + bprint(add(10, 20))
+```py
+def add(a, b):
+    return a + bprint(add(10, 20))
 ```
 
 CPython performs several operations:
@@ -218,8 +206,11 @@ Python bytecode is an intermediate instruction representation used by CPython.
 
 Inspect it through the standard library:
 
-```
-import disdef add(a, b):    return a + bdis.dis(add)
+```py
+import dis
+
+def add(a, b):
+    return a + bdis.dis(add)
 ```
 
 This displays the function's disassembled bytecode.
@@ -248,7 +239,7 @@ In CPython, this involves:
 
 The interpreter also performs adaptive optimization in modern CPython versions.
 
-### **3.5&#x20;**`__pycache__`**&#x20;and&#x20;**`.pyc`**&#x20;files**
+### **3.5** `__pycache__` **and** `.pyc` **files**
 
 When Python imports a source module, it may create cached bytecode files.
 
@@ -295,7 +286,7 @@ A variable does not normally represent a fixed memory slot containing a declared
 
 ## **4.1 Names and object binding**
 
-```
+```py
 value = 100
 ```
 
@@ -312,8 +303,9 @@ The name refers to an object.
 
 Another name can refer to the same object:
 
-```
-first = [10, 20, 30]second = first
+```py
+first = [10, 20, 30]
+second = first
 ```
 
 Conceptually:
@@ -330,8 +322,11 @@ second --------+
 
 Changes to the shared mutable list can be observed through both names.
 
-```
-first = [10, 20, 30]second = firstsecond.append(40)print(first)
+```py
+first = [10, 20, 30]
+second = first
+second.append(40)
+print(first)
 ```
 
 Output:
@@ -360,8 +355,11 @@ These are three different concepts.
 
 Example:
 
-```
-first = [10, 20]second = [10, 20]print(first == second)print(first is second)
+```py
+first = [10, 20]
+second = [10, 20]
+print(first == second)
+print(first is second)
 ```
 
 Output:
@@ -375,10 +373,13 @@ False
 
 `is` checks whether both references identify the same object.
 
-### **4.3&#x20;**`id()`**,&#x20;**`type()`**, and&#x20;**`isinstance()`
+### **4.3** `id()` **,** `type()` **, and** `isinstance()`
 
-```
-value = 100print(id(value))print(type(value))print(isinstance(value, int))
+```py
+value = 100
+print(id(value))
+print(type(value))
+print(isinstance(value, int))
 ```
 
 Important functions:
@@ -402,8 +403,10 @@ Use `isinstance()` for most type-aware validation instead of checking exact type
 
 Python allows a name to be rebound to objects of different types.
 
-```
-value = 100value = "Python"value = [1, 2, 3]
+```py
+value = 100
+value = "Python"
+value = [1, 2, 3]
 ```
 
 This is valid because the name is not permanently associated with one declared type.
@@ -412,15 +415,16 @@ However, Python is not typeless.
 
 Each object has a concrete runtime type.
 
-```
-value = 100print(type(value))
+```py
+value = 100
+print(type(value))
 ```
 
 ## **4.5 Strong typing**
 
 Python generally does not silently coerce unrelated values into compatible types.
 
-```
+```py
 result = "10" + 5
 ```
 
@@ -428,15 +432,13 @@ This raises `TypeError`.
 
 Explicit conversion:
 
-```
+```py
 result = int("10") + 5
 ```
 
 This distinction is important: dynamic typing means types are determined at runtime, not that all operations accept all types.
 
 # **5. Mutability and immutability**
-
-Essential concept
 
 Mutability determines whether an object's value or state can change after creation.
 
@@ -456,8 +458,9 @@ Common immutable types:
 
 Example:
 
-```
-name = "Python"name = name + " Programming"
+```py
+name = "Python"
+name = name + " Programming"
 ```
 
 The original string is not modified. A new string is produced and the name is rebound.
@@ -474,8 +477,9 @@ Common mutable types:
 
 Example:
 
-```
-numbers = [1, 2, 3]numbers.append(4)
+```py
+numbers = [1, 2, 3]
+numbers.append(4)
 ```
 
 The existing list object is modified.
@@ -484,8 +488,16 @@ The existing list object is modified.
 
 Consider:
 
-```
-def update_user(user):    user["active"] = Trueaccount = {    "name": "Sudesh",    "active": False,}update_user(account)print(account)
+```py
+def update_user(user):
+    user["active"] = True
+    account = {
+        "name": "Sudesh",
+        "active": False,
+    }
+
+update_user(account)
+print(account)
 ```
 
 The function modifies the same dictionary object.
@@ -498,8 +510,13 @@ Python is commonly described as using *call by object sharing* or *call by assig
 
 The function receives a new local name referring to the passed object.
 
-```
-def change_value(value):    value = 100number = 10change_value(number)print(number)
+```python
+def change_value(value):
+    value = 100
+
+number = 10
+change_value(number)
+print(number)
 ```
 
 Output:
@@ -512,8 +529,13 @@ Rebinding the local name does not rebind the caller's name.
 
 But:
 
-```
-def change_list(values):    values.append(100)numbers = [10, 20]change_list(numbers)print(numbers)
+```python
+def change_list(values):
+    values.append(100)
+
+numbers = [10, 20]
+change_list(numbers)
+print(numbers)
 ```
 
 Output:
@@ -528,8 +550,10 @@ The shared mutable object was modified.
 
 This is a classic Python mistake:
 
-```
-def add_item(item, items=[]):    items.append(item)    return items
+```python
+def add_item(item, items=[]):
+    items.append(item)
+    return items
 ```
 
 The default list is created once when the function is defined, not on every call.
@@ -538,8 +562,12 @@ Therefore, later calls share the same list.
 
 Correct approach:
 
-```
-def add_item(item, items=None):    if items is None:        items = []    items.append(item)    return items
+```python
+def add_item(item, items=None):
+    if items is None:
+        items = []
+        items.append(item)
+    return items
 ```
 
 This distinction is essential for reliable API functions and reusable libraries.
@@ -548,13 +576,13 @@ This distinction is essential for reliable API functions and reusable libraries.
 
 Consider nested mutable structures:
 
-```
-original = {    "name": "Sudesh",    "skills": ["C", "Rust", "Python"],}
+```python
+original = {"name": "Sudesh", "skills": ["C", "Rust", "Python"],}
 ```
 
 A shallow copy creates a new outer object but retains references to nested objects.
 
-```
+```python
 shallow = original.copy()
 ```
 
@@ -562,7 +590,7 @@ Changing a nested list may affect both.
 
 A deep copy recursively copies supported nested objects:
 
-```
+```python
 import copydeep = copy.deepcopy(original)
 ```
 
@@ -585,7 +613,7 @@ Python provides a rich set of built-in data types.
 
 Python integers are arbitrary precision, limited by available memory rather than a fixed machine integer width at the language level.
 
-```
+```python
 amount = 999999999999999999999999999999
 ```
 
@@ -595,7 +623,7 @@ This makes Python useful for high-level numerical and financial logic, but expli
 
 Python's ordinary `float` typically maps to the platform C double-precision floating-point type.
 
-```
+```python
 value = 0.1 + 0.2print(value)
 ```
 
@@ -607,29 +635,38 @@ Output:
 
 Use decimal arithmetic when the application's financial or numerical requirements call for decimal representation.
 
-```
-from decimal import Decimalamount = Decimal("10.25")tax = Decimal("0.15")total = amount + tax
+```python
+from decimal import Decimal
+
+amount = Decimal("10.25")
+tax = Decimal("0.15")
+total = amount + tax
 ```
 
 Construct `Decimal` from strings or suitable integer values rather than casually passing binary floating-point values.
 
 ### **Complex**
 
-```
-value = 3 + 4jprint(value.real)print(value.imag)print(abs(value))
+```python
+value = 3 + 4j
+
+print(value.real)
+print(value.imag)
+print(abs(value))
 ```
 
 Complex numbers are used in scientific computing, signal processing, and numerical analysis.
 
 ### **Boolean**
 
-```
-active = Trueauthenticated = False
+```python
+active = True
+authenticated = False
 ```
 
 Python treats `bool` as a subclass of `int`.
 
-```
+```python
 print(isinstance(True, int))
 ```
 
@@ -637,13 +674,19 @@ This is `True`, although applications should use Boolean values semantically rat
 
 ## **6.2 Type conversion**
 
-```
-int("100")float("10.5")str(100)bool(1)list("abc")tuple([1, 2, 3])set([1, 2, 2, 3])
+```python
+int("100")
+float("10.5")
+str(100)
+bool(1)
+list("abc")
+tuple([1, 2, 3])
+set([1, 2, 2, 3])
 ```
 
 Conversions may raise exceptions:
 
-```
+```python
 int("hello")
 ```
 
@@ -655,14 +698,15 @@ For external data, conversion should be handled through validation and explicit 
 
 `None` represents the absence of a value.
 
-```
+```python
 result = None
 ```
 
 Check using identity:
 
-```
-if result is None:    print("No result")
+```python
+if result is None:
+    print("No result")
 ```
 
 Prefer `is None` over equality comparisons for this purpose.
@@ -671,14 +715,15 @@ Prefer `is None` over equality comparisons for this purpose.
 
 `bytes` is an immutable sequence of byte values.
 
-```
+```python
 payload = b"HELLO"
 ```
 
 `bytearray` is mutable.
 
-```
-payload = bytearray(b"HELLO")payload[0] = 65
+```python
+payload = bytearray(b"HELLO")
+payload[0] = 65
 ```
 
 These types are very important when working with:
@@ -693,8 +738,12 @@ These types are very important when working with:
 
 ### **6.5 Encoding and decoding**
 
-```
-text = "नमस्ते"encoded = text.encode("utf-8")decoded = encoded.decode("utf-8")print(encoded)print(decoded)
+```python
+text = "नमस्ते"
+encoded = text.encode("utf-8")
+decoded = encoded.decode("utf-8")
+print(encoded)
+print(decoded)
 ```
 
 Understand the distinction:
@@ -714,27 +763,34 @@ Python strings are immutable sequences of Unicode code points.
 
 ## **7.1 String creation**
 
-```
-name = "Python"single = 'Programming'multiline = """Python is a general-purposeprogramming language."""
+```python
+name = "Python"
+single = 'Programming'
+multiline = """Python is a general-purposeprogramming language."""
 ```
 
 ### **7.2 String formatting**
 
 **f-strings**
 
-```
-name = "Sudesh"language = "Python"message = f"{name} uses {language}"
+```python
+name = "Sudesh"
+language = "Python"
+message = f"{name} uses {language}"
 ```
 
 Numeric formatting:
 
-```
-amount = 12345.6789print(f"{amount:.2f}")print(f"{amount:,.2f}")print(f"{amount:012.2f}")
+```python
+amount = 12345.6789
+print(f"{amount:.2f}")
+print(f"{amount:,.2f}")
+print(f"{amount:012.2f}")
 ```
 
 Other formatting techniques:
 
-```
+```python
 "Hello {}".format(name)"%s" % name
 ```
 
@@ -768,14 +824,21 @@ Modern code generally prefers f-strings for ordinary formatted strings.
 
 ### **7.4 String operations**
 
-```
-message = "  payment processing  "cleaned = message.strip()upper = cleaned.upper()parts = upper.split()result = "-".join(parts)print(result)
+```python
+message = " payment processing  "
+cleaned = message.strip()
+upper = cleaned.upper()
+parts = upper.split()
+result = "-".join(parts)print(result)
 ```
 
 ### **7.5 String indexing**
 
-```
-text = "Python"print(text[0])print(text[-1])print(text[0:3])
+```python
+text = "Python"
+print(text[0])
+print(text[-1])
+print(text[0:3])
 ```
 
 Slicing syntax:
@@ -799,8 +862,10 @@ For example, an accented character can be represented using:
 
 Use `unicodedata.normalize()` when your application requires normalization.
 
-```
-import unicodedatatext = "é"normalized = unicodedata.normalize("NFC", text)
+```python
+import unicodedata
+text = "é"
+normalized = unicodedata.normalize("NFC", text)
 ```
 
 Unicode normalization is important when handling usernames, names, international text, and comparisons across systems.
@@ -809,14 +874,26 @@ Unicode normalization is important when handling usernames, names, international
 
 The `re` module provides regular expressions.
 
-```
-import retext = "Transaction ID: 100123"match = re.search(r"Transaction ID: (\d+)", text)if match:    print(match.group(1))
+```python
+import re
+
+text = "Transaction ID: 100123"
+match = re.search(r"Transaction ID: (\d+)", text)
+if match:
+    print(match.group(1))
 ```
 
 Useful functions:
 
-```
-re.search()re.match()re.fullmatch()re.findall()re.finditer()re.sub()re.split()re.compile()
+```python
+re.search()
+re.match()
+re.fullmatch()
+re.findall()
+re.finditer()
+re.sub()
+re.split()
+re.compile()
 ```
 
 For validation, prefer simple direct operations when possible. Avoid overly complex regular expressions, especially for security-sensitive input processing.
@@ -850,25 +927,31 @@ a + ba - ba * ba / ba // ba % ba ** b
 ### **8.3 Logical operators**
 
 ```
-andornot
+and
+or
+not
 ```
 
 ### **8.4 Membership**
 
 ```
-innot in
+in
+not in
 ```
 
 Example:
 
-```
-allowed = ["ADMIN", "USER"]if "ADMIN" in allowed:    print("Allowed")
+```python
+allowed = ["ADMIN", "USER"]
+if "ADMIN" in allowed:
+    print("Allowed")
 ```
 
 ### **8.5 Identity**
 
 ```
-isis not
+is
+is not
 ```
 
 These test object identity, not ordinary equality.
@@ -876,13 +959,19 @@ These test object identity, not ordinary equality.
 ### **8.6 Bitwise operations**
 
 ```
-&|^~<<>>
+&
+|
+^
+~
+<<
+>>
 ```
 
 Example:
 
-```
-flags = 0b1010print(flags & 0b0010)
+```python
+flags = 0b1010
+print(flags & 0b0010)
 ```
 
 Bitwise operations are useful when implementing hardware-oriented code, protocol flags, compact state representations, and low-level algorithms.
@@ -891,8 +980,9 @@ Bitwise operations are useful when implementing hardware-oriented code, protocol
 
 Python supports the assignment expression operator `:=`.
 
-```
-if (length := len("Python")) > 5:    print(length)
+```python
+if (length := len("Python")) > 5:
+    print(length)
 ```
 
 Use this where it improves clarity. Avoid deeply nested expressions that obscure state changes.
@@ -903,8 +993,14 @@ Python provides familiar control-flow structures, with some additional features 
 
 ## **9.1 Conditional statements**
 
-```
-age = 25if age >= 18:    print("Adult")elif age >= 13:    print("Teenager")else:    print("Child")
+```python
+age = 25
+if age >= 18:
+    print("Adult")
+elif age >= 13:
+    print("Teenager")
+else:
+    print("Child")
 ```
 
 Indentation is syntactically meaningful in Python.
@@ -918,21 +1014,31 @@ Python conditions accept values that are evaluated for truth.
 Falsy values include:
 
 ```
-FalseNone00.0""[]{}set()()
+False
+None
+00.0
+""
+[]
+{}
+set()
+()
 ```
 
 Most other objects are truthy by default.
 
 Example:
 
-```
-transactions = []if not transactions:    print("No transactions")
+```python
+transactions = []
+if not transactions:
+    print("No transactions")
 ```
 
 For explicit state checks, use:
 
-```
-if authenticated is True:    ...
+```python
+if authenticated is True:
+    ...
 ```
 
 For general conditions, use the natural truth value.
@@ -941,66 +1047,83 @@ For general conditions, use the natural truth value.
 
 For loop:
 
-```
-for number in range(5):    print(number)
+```python
+for number in range(5):
+    print(number)
 ```
 
 While loop:
 
-```
-count = 0while count < 5:    print(count)    count += 1
+```python
+count = 0
+while count < 5:
+    print(count)
+    count += 1
 ```
 
-### **9.4&#x20;**`range()`
+### **9.4** `range()`
 
-```
-range(10)range(2, 10)range(2, 10, 2)
+```python
+range(10)
+range(2, 10)
+range(2, 10, 2)
 ```
 
 The stop value is exclusive.
 
 `range` is a compact, lazy sequence object rather than a list of pre-generated integers.
 
-### **9.5&#x20;**`enumerate()`
+### **9.5** `enumerate()`
 
 Obtain an index and element together:
 
-```
-languages = ["C", "Rust", "Python"]for index, language in enumerate(languages):    print(index, language)
+```python
+languages = ["C", "Rust", "Python"]
+for index, language in enumerate(languages):
+    print(index, language)
 ```
 
-### **9.6&#x20;**`zip()`
+### **9.6** `zip()`
 
 Iterate multiple sequences together:
 
-```
-names = ["Alice", "Bob"]scores = [90, 85]for name, score in zip(names, scores):    print(name, score)
+```python
+names = ["Alice", "Bob"]
+scores = [90, 85]
+for name, score in zip(names, scores):
+    print(name, score)
 ```
 
 By default, `zip()` stops when the shortest iterable is exhausted.
 
 For strict length checking, use:
 
-```
+```python
 zip(names, scores, strict=True)
 ```
 
 ### **9.7 Loop control**
 
-```
-breakcontinuepass
+```python
+break
+continue
+pass
 ```
 
 - `break`: terminate the loop.
 - `continue`: skip the current iteration.
 - `pass`: do nothing; placeholder statement.
 
-### **9.8 Loop&#x20;**`else`
+### **9.8 Loop**`else`
 
 Python has an `else` clause for loops.
 
-```
-for number in range(5):    if number == 10:        breakelse:    print("No match found")
+```python
+for number in range(5):
+    if number == 10:
+        break
+    else:
+        print("No match found")
 ```
 
 The `else` block executes if the loop finishes normally without `break`.
@@ -1011,22 +1134,52 @@ This is often useful for search algorithms.
 
 Introduced in Python 3.10.
 
-```
-def process_status(status):    match status:        case "SUCCESS":            return "Completed"        case "PENDING":            return "Waiting"        case "FAILED":            return "Rejected"        case _:            return "Unknown"
+```python
+def process_status(status):
+    match status:
+        case "SUCCESS":
+            return "Completed"
+        case "PENDING":
+            return "Waiting"
+        case "FAILED":
+            return "Rejected"
+        case _:
+            return "Unknown"
 ```
 
 Pattern matching supports much more than string switches.
 
 ### **Matching structured values**
 
-```
-def process_transaction(transaction):    match transaction:        case {            "status": "SUCCESS",            "amount": amount        }:            print(f"Successful payment: {amount}")        case {            "status": "FAILED",            "reason": reason        }:            print(f"Failure: {reason}")        case _:            print("Unrecognized transaction")
+```python
+def process_transaction(transaction):
+    match transaction:
+        case {"status": "SUCCESS","amount": amount}:
+            print(f"Successful payment: {amount}")
+        case {"status": "FAILED","reason": reason}:
+            print(f"Failure: {reason}")       
+        case _:
+            print("Unrecognized transaction")
 ```
 
 ### **Class patterns**
 
-```
-from dataclasses import dataclass@dataclassclass Transaction:    amount: int    status: strdef process(transaction):    match transaction:        case Transaction(amount=amount, status="SUCCESS"):            print(amount)        case Transaction(status="FAILED"):            print("Failed")        case _:            print("Unknown")
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Transaction:
+    amount: int
+    status: str
+    
+    def process(transaction):
+        match transaction:
+            case Transaction(amount=amount, status="SUCCESS"):
+                print(amount)
+            case Transaction(status="FAILED"):
+                print("Failed")
+            case _:
+                print("Unknown")
 ```
 
 Pattern matching is especially useful for state machines, message handling, parsers, and domain models.
@@ -1046,13 +1199,14 @@ They can be:
 
 ## **10.1 Function definition**
 
-```
-def add(a, b):    return a + b
+```python
+def add(a, b):
+    return a + b
 ```
 
 Call:
 
-```
+```python
 result = add(10, 20)
 ```
 
@@ -1060,8 +1214,11 @@ result = add(10, 20)
 
 A Python function returns `None` when it reaches the end without a return statement.
 
-```
-def display():    print("Hello")result = display()print(result)
+```python
+def display():
+    print("Hello")
+    result = display()
+    print(result)
 ```
 
 ### **10.3 Parameters and arguments**
@@ -1079,42 +1236,62 @@ Python supports several parameter categories.
 
 Example:
 
-```
-def create_transaction(    transaction_id,    amount,    /,    currency="USD",    *,    idempotency_key=None):    return {        "id": transaction_id,        "amount": amount,        "currency": currency,        "idempotency_key": idempotency_key,    }
+```python
+def create_transaction(
+    transaction_id, amount, /, currency="USD", *, idempotency_key=None
+):
+    return {
+        "id": transaction_id,
+        "amount": amount,
+        "currency": currency,
+        "idempotency_key": idempotency_key,
+    }
+
 ```
 
 Usage:
 
-```
-transaction = create_transaction(    1001,    25000,    currency="USD",    idempotency_key="abc123",)
+```python
+transaction = create_transaction(
+    1001,
+    25000,
+    currency="USD",
+    idempotency_key="abc123",
+)
 ```
 
-### **10.4&#x20;**`*args`
+### **10.4**`*args`
 
-```
-def total(*values):    return sum(values)print(total(10, 20, 30))
+```python
+def total(*values):
+    return sum(values)print(total(10, 20, 30))
 ```
 
 Inside the function, `values` is a tuple.
 
-### **10.5&#x20;**`**kwargs`
+### **10.5**`**kwargs`
 
-```
-def configure(**options):    for key, value in options.items():        print(key, value)configure(    host="localhost",    port=8080,    debug=True,)
+```python
+def configure(**options):
+    for key, value in options.items():
+        print(key, value)
+configure(host="localhost", port=8080, debug=True,)
 ```
 
 Inside the function, `options` is a dictionary.
 
 ### **10.6 Unpacking**
 
-```
-numbers = [10, 20, 30]print(*numbers)
+```python
+numbers = [10, 20, 30]
+print(*numbers)
 ```
 
 Dictionary unpacking:
 
-```
-defaults = {    "host": "localhost",    "port": 8080,}configuration = {    **defaults,    "port": 8443,}
+```python
+defaults = {"host": "localhost","port": 8080,}
+configuration = {**defaults,"port": 8443,}
 ```
 
 ## **10.7 Scope and namespaces**
@@ -1130,8 +1307,16 @@ Python primarily uses the LEGB name-resolution rule.
 
 Example:
 
-```
-value = "global"def outer():    value = "enclosing"    def inner():        value = "local"        print(value)    inner()outer()
+```python
+value = "global"
+def outer():
+    value = "enclosing"
+    def inner():
+        value = "local"
+        print(value)
+        
+inner()
+outer()
 ```
 
 Output:
@@ -1142,16 +1327,26 @@ local
 
 ### `global`
 
-```
-counter = 0def increment():    global counter    counter += 1
+```python
+counter = 0
+
+def increment():
+    global counter
+    counter += 1
 ```
 
 This changes the module-level binding.
 
 ### `nonlocal`
 
-```
-def outer():    count = 0    def inner():        nonlocal count        count += 1    inner()    return count
+```python
+def outer():
+    count = 0
+    def inner():
+        nonlocal count
+        count += 1
+    inner()
+    return count
 ```
 
 This rebinds a variable in an enclosing function scope.
@@ -1164,8 +1359,9 @@ Avoid excessive global mutable state in larger applications.
 
 A lambda is a small anonymous function.
 
-```
-square = lambda value: value ** 2print(square(5))
+```python
+square = lambda value: value ** 2
+print(square(5))
 ```
 
 Lambdas are best suited to short expressions.
@@ -1176,38 +1372,57 @@ For complex logic, use a regular `def`.
 
 A higher-order function accepts another function or returns one.
 
-```
-def apply(operation, value):    return operation(value)def double(number):    return number * 2result = apply(double, 10)print(result)
+```python
+def apply(operation, value):
+   return operation(value)
+   
+def double(number):
+    return number * 2
+    
+result = apply(double, 10)
+print(result)
 ```
 
 ## **11.3 Closures**
 
 A closure retains access to variables from its enclosing lexical scope.
 
-```
-def create_multiplier(factor):    def multiply(value):        return value * factor    return multiplydouble = create_multiplier(2)triple = create_multiplier(3)print(double(10))print(triple(10))
+```python
+def create_multiplier(factor):
+    def multiply(value):
+        return value * factor
+    return multiply
+
+double = create_multiplier(2)
+triple = create_multiplier(3)
+print(double(10))
+print(triple(10))
 ```
 
 Closures are useful for callbacks, configuration, functional composition, and decorators.
 
-## **11.4&#x20;**`map()`**,&#x20;**`filter()`**, and&#x20;**`reduce()`
+## **11.4**`map()`**,**`filter()`**, and**`reduce()`
 
 `map()`:
 
-```
-numbers = [1, 2, 3]result = list(map(lambda x: x * 2, numbers))
+```python
+numbers = [1, 2, 3]
+result = list(map(lambda x: x * 2, numbers))
 ```
 
 `filter()`:
 
-```
-numbers = [1, 2, 3, 4, 5]result = list(filter(lambda x: x % 2 == 0, numbers))
+```python
+numbers = [1, 2, 3, 4, 5]
+result = list(filter(lambda x: x % 2 == 0, numbers))
 ```
 
 `reduce()`:
 
-```
-from functools import reducenumbers = [1, 2, 3, 4]result = reduce(lambda a, b: a + b, numbers)
+```python
+from functools import reduce
+numbers = [1, 2, 3, 4]
+result = reduce(lambda a, b: a + b, numbers)
 ```
 
 For many applications, list comprehensions and built-in functions such as `sum()` are more readable.
@@ -1218,8 +1433,30 @@ Decorators wrap functions or classes to add behavior.
 
 Example:
 
-```
-from functools import wrapsimport timedef measure_time(function):    @wraps(function)    def wrapper(*args, **kwargs):        start = time.perf_counter()        try:            return function(*args, **kwargs)        finally:            elapsed = time.perf_counter() - start            print(f"Execution time: {elapsed:.6f}s")    return wrapper@measure_timedef calculate():    return sum(range(1_000_000))calculate()
+```python
+from functools import wraps
+import time
+
+
+def measure_time(function):
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return function(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"Execution time: {elapsed:.6f}s")
+
+    return wrapper
+
+
+@measure_time
+def calculate():
+    return sum(range(1_000_000))
+
+
+calculate()
 ```
 
 The decorator:
@@ -1267,8 +1504,12 @@ An **iterable** is an object from which an iterator can be obtained.
 
 An **iterator** maintains iteration state and produces elements one at a time.
 
-```
-numbers = [10, 20, 30]iterator = iter(numbers)print(next(iterator))print(next(iterator))print(next(iterator))
+```python
+numbers = [10, 20, 30]
+iterator = iter(numbers)
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))
 ```
 
 After exhaustion, `next()` raises `StopIteration`.
@@ -1277,22 +1518,41 @@ After exhaustion, `next()` raises `StopIteration`.
 
 An iterator implements:
 
-```
+```python
 __iter__()__next__()
 ```
 
 Example:
 
-```
-class Counter:    def __init__(self, limit):        self.limit = limit        self.current = 0    def __iter__(self):        return self    def __next__(self):        if self.current >= self.limit:            raise StopIteration        value = self.current        self.current += 1        return valuefor value in Counter(5):    print(value)
+```python
+class Counter:
+    def __init__(self, limit):
+        self.limit = limit
+        self.current = 0
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.current >= self.limit:
+            raise StopIteration
+        value = self.current
+        self.current += 1
+        return value
+
+for value in Counter(5):
+    print(value)
 ```
 
 ## **12.3 Generators**
 
 Generators provide a convenient way to create iterators.
 
-```
-def generate_numbers(limit):    for number in range(limit):        yield numberfor value in generate_numbers(5):    print(value)
+```python
+def generate_numbers(limit):
+    for number in range(limit):
+        yield number
+
+for value in generate_numbers(5):
+    print(value)
 ```
 
 The `yield` statement produces a value and suspends the generator's execution state.
@@ -1301,7 +1561,7 @@ When iteration resumes, execution continues from the suspension point.
 
 ### **12.4 Generator expressions**
 
-```
+```python
 numbers = (x * 2 for x in range(10))
 ```
 
@@ -1309,24 +1569,26 @@ A generator expression is lazy.
 
 Compare:
 
-```
+```python
 values = [x * 2 for x in range(1_000_000)]
 ```
 
 with:
 
-```
+```python
 values = (x * 2 for x in range(1_000_000))
 ```
 
 The list comprehension materializes the results. The generator expression computes values as they are consumed.
 
-### **12.5&#x20;**`yield from`
+### **12.5**`yield from`
 
 Delegates iteration to another iterable or generator.
 
-```
-def combined():    yield from range(3)    yield from ["A", "B", "C"]
+```python
+def combined():
+    yield from range(3)
+    yield from ["A", "B", "C"]
 ```
 
 ### **12.6 Generator state**
@@ -1395,40 +1657,41 @@ Comprehensions are a concise and expressive part of Python.
 
 ## **13.1 List comprehension**
 
-```
-numbers = [1, 2, 3, 4, 5]squares = [number ** 2 for number in numbers]
+```python
+numbers = [1, 2, 3, 4, 5]
+squares = [number ** 2 for number in numbers]
 ```
 
 With filtering:
 
-```
-even_squares = [    number ** 2    for number in numbers    if number % 2 == 0]
+```python
+even_squares = [number ** 2 for number in numbers if number % 2 == 0]
 ```
 
 ## **13.2 Nested comprehension**
 
-```
-matrix = [    [row * column for column in range(3)]    for row in range(3)]
+```python
+matrix = [[row * column for column in range(3)] for row in range(3)]
 ```
 
 A nested comprehension should remain understandable. For complex nested processing, explicit loops or helper functions may be clearer.
 
 ## **13.3 Dictionary comprehension**
 
-```
-squares = {    number: number ** 2    for number in range(5)}
+```python
+squares = {number: number ** 2 for number in range(5)}
 ```
 
 ## **13.4 Set comprehension**
 
-```
-unique_lengths = {    len(word)    for word in ["Rust", "Python", "C", "Django"]}
+```python
+unique_lengths = { len(word) for word in ["Rust", "Python", "C", "Django"]}
 ```
 
 ## **13.5 Generator comprehension**
 
-```
-total = sum(    number ** 2    for number in range(100))
+```python
+total = sum(number ** 2 for number in range(100))
 ```
 
 The generator expression avoids materializing the complete intermediate sequence.
@@ -1443,8 +1706,17 @@ Use classes when they help model state, behavior, resources, and system boundari
 
 ## **14.1 Classes and objects**
 
-```
-class User:    def __init__(self, name, email):        self.name = name        self.email = email    def display(self):        print(self.name)user = User(    "Sudesh",    "user@example.com",)user.display()
+```python
+class User:
+    def __init__(self, name, email):
+        self.name = name
+        self.email = email
+    
+    def display(self):
+        print(self.name)
+
+user = User("Sudesh", "user@example.com",)
+user.display()
 ```
 
 Important elements:
@@ -1462,8 +1734,12 @@ Technically, object creation involves `__new__()` followed by initialization thr
 
 ## **14.2 Instance attributes and class attributes**
 
-```
-class Device:    manufacturer = "Generic"    def __init__(self, serial_number):        self.serial_number = serial_number
+```python 
+class Device:
+    manufacturer = "Generic"
+    
+    def __init__(self, serial_number):
+        self.serial_number = serial_number
 ```
 
 `manufacturer` is a class attribute.
@@ -1472,14 +1748,23 @@ class Device:    manufacturer = "Generic"    def __init__(self, serial_number): 
 
 ### **14.3 Instance methods**
 
-```
-class Device:    def __init__(self, status):        self.status = status    def activate(self):        self.status = "ACTIVE"
+```python
+class Device:
+    def __init__(self, status):
+        self.status = status
+    def activate(self):
+        self.status = "ACTIVE"
 ```
 
 ### **14.4 Class methods**
 
-```
-class Transaction:    currency = "USD"    @classmethod    def get_currency(cls):        return cls.currency
+```python
+class Transaction:
+    currency = "USD"
+    
+    @classmethod
+    def get_currency(cls):
+        return cls.currency
 ```
 
 `cls` refers to the class.
@@ -1488,8 +1773,11 @@ Class methods can be useful for alternate constructors and operations on class-l
 
 ### **14.5 Static methods**
 
-```
-class Validator:    @staticmethod    def valid_amount(amount):        return amount > 0
+```python
+class Validator:
+    @staticmethod
+    def valid_amount(amount):
+        return amount > 0
 ```
 
 A static method does not receive an instance or class automatically.
@@ -1500,8 +1788,10 @@ It is simply a function grouped within the class namespace.
 
 Python uses naming conventions and descriptors rather than strict private access modifiers.
 
-```
-class Account:    def __init__(self, balance):        self._balance = balance
+```python
+class Account:
+    def __init__(self, balance):
+        self._balance = balance
 ```
 
 A single underscore generally indicates an internal implementation detail.
@@ -1514,30 +1804,57 @@ They do not create cryptographically secure or absolute privacy.
 
 Properties allow method-based behavior to be accessed using attribute syntax.
 
-```
-class Account:    def __init__(self, balance):        self._balance = balance    @property    def balance(self):        return self._balance    @balance.setter    def balance(self, value):        if value < 0:            raise ValueError("Balance cannot be negative")        self._balance = value
+```python
+class Account:
+    def __init__(self, balance):
+        self._balance = balance
+        
+    @property
+    def balance(self):
+        return self._balance    
+    
+    @balance.setter
+    def balance(self, value):
+        if value < 0:
+            raise ValueError("Balance cannot be negative")
+        self._balance = value
 ```
 
 Usage:
 
-```
-account = Account(1000)print(account.balance)account.balance = 2000
+```python
+account = Account(1000)
+print(account.balance)
+account.balance = 2000
 ```
 
 Properties are useful for maintaining invariants while preserving a convenient interface.
 
 ## **14.8 Inheritance**
 
-```
-class Animal:    def speak(self):        print("Sound")class Dog(Animal):    def speak(self):        print("Bark")
+```python
+class Animal:
+    def speak(self):
+        print("Sound")
+        
+class Dog(Animal):
+    def speak(self):
+        print("Bark")
 ```
 
 Python supports single and multiple inheritance.
 
-## **14.9&#x20;**`super()`
+## **14.9**`super()`
 
-```
-class Base:    def __init__(self, name):        self.name = nameclass User(Base):    def __init__(self, name, role):        super().__init__(name)        self.role = role
+```python
+class Base:
+    def __init__(self, name):
+        self.name = name
+
+class User(Base):
+    def __init__(self, name, role):
+        super().__init__(name)
+        self.role = role
 ```
 
 `super()` follows Python's method resolution order (MRO).
@@ -1550,7 +1867,7 @@ Python uses C3 linearization for method resolution.
 
 Inspect it:
 
-```
+```python
 print(User.__mro__)
 ```
 
@@ -1568,8 +1885,16 @@ Understanding this becomes important in:
 
 Composition builds a type using contained components.
 
-```
-class Logger:    def log(self, message):        print(message)class PaymentService:    def __init__(self, logger):        self.logger = logger    def process(self):        self.logger.log("Processing payment")
+```python
+class Logger:
+    def log(self, message):
+        print(message)
+
+class PaymentService:
+    def __init__(self, logger):
+        self.logger = logger
+    def process(self):
+        self.logger.log("Processing payment")
 ```
 
 Composition often gives more flexible architecture than deep inheritance trees.
@@ -1586,14 +1911,48 @@ This is accomplished through special methods, commonly called *dunder methods* b
 
 Examples:
 
-```
-__init____new____repr____str____len____iter____next____getitem____setitem____contains____eq____lt____add____enter____exit____call__
+```python
+__init__
+__new__
+__repr__
+__str__
+__len__
+__iter__
+__next__
+__getitem__
+__setitem__
+__contains__
+__eq__
+__lt__
+__add__
+__enter__
+__exit__
+__call__
 ```
 
 ## **15.1 String representation**
 
-```
-class Transaction:    def __init__(self, transaction_id, amount):        self.transaction_id = transaction_id        self.amount = amount    def __repr__(self):        return (            f"Transaction("            f"id={self.transaction_id}, "            f"amount={self.amount}"            f")"        )    def __str__(self):        return f"Transaction {self.transaction_id}"transaction = Transaction(1001, 25000)print(str(transaction))print(repr(transaction))
+```python
+class Transaction:
+    def __init__(self, transaction_id, amount):
+        self.transaction_id = transaction_id
+        self.amount = amount
+
+    def __repr__(self):
+        return (
+            f"Transaction("
+            f"id={self.transaction_id}, "
+            f"amount={self.amount}"
+            f")"
+        )
+
+    def __str__(self):
+        return f"Transaction {self.transaction_id}"
+
+
+transaction = Transaction(1001, 25000)
+print(str(transaction))
+print(repr(transaction))
 ```
 
 `__repr__()`
@@ -1678,7 +2037,7 @@ class Resource:    def __enter__(self):        print("Acquire resource")        
 
 Returning `False` means exceptions are not suppressed.
 
-### **15.7&#x20;**`contextlib`
+### **15.7**`contextlib`
 
 The standard library also provides convenient context-manager utilities.
 
@@ -1760,7 +2119,7 @@ Python's standard library is one of its strongest features. It provides a substa
 
 The standard library is not the same as the Python language syntax. It consists of modules and packages distributed with the Python implementation.
 
-Official reference: [Python Standard Library documentation](https://docs.python.org/3/library/?utm_source=chatgpt.com).
+Official reference: [Python Standard Library documentation](https://docs.python.org/3/library/).
 
 ## **16.1 Built-in functions**
 
@@ -1914,7 +2273,7 @@ Frequently used built-ins:
 
 The precise contents of the standard library evolve between releases. Some features may depend on platform availability.
 
-## **16.3&#x20;**`collections`**&#x20;in depth**
+## **16.3**`collections`**in depth**
 
 The `collections` module provides specialized container types.
 
@@ -1942,7 +2301,7 @@ Example with `defaultdict`:
 from collections import defaultdicttransactions = defaultdict(list)transactions["merchant-1"].append(1001)transactions["merchant-1"].append(1002)
 ```
 
-## **16.4&#x20;**`functools`
+## **16.4**`functools`
 
 Important components:
 
@@ -1968,7 +2327,7 @@ Memoization is useful when a function repeatedly computes results from identical
 
 Do not cache operations whose result depends on hidden mutable state or time without accounting for invalidation.
 
-## **16.5&#x20;**`itertools`
+## **16.5**`itertools`
 
 The iterator toolbox is particularly useful in data processing and scientific computing.
 
@@ -1978,7 +2337,7 @@ Example:
 from itertools import combinationsitems = ["C", "Rust", "Python"]for pair in combinations(items, 2):    print(pair)
 ```
 
-## **16.6&#x20;**`dataclasses`
+## **16.6**`dataclasses`
 
 Dataclasses automate the creation of common class methods.
 
@@ -2004,7 +2363,7 @@ Important options:
 
 A frozen dataclass prevents ordinary attribute reassignment, but does not automatically make all objects reachable through its fields deeply immutable.
 
-## **16.7&#x20;**`enum`
+## **16.7**`enum`
 
 ```
 from enum import Enum, autoclass Status(Enum):    PENDING = auto()    SUCCESS = auto()    FAILED = auto()
@@ -2019,7 +2378,7 @@ Other variants include:
 
 Use enums to express finite, meaningful states instead of unexplained strings or integers.
 
-## **16.8&#x20;**`decimal`**&#x20;and&#x20;**`fractions`
+## **16.8**`decimal`**and**`fractions`
 
 For decimal calculations:
 
@@ -2039,7 +2398,7 @@ Output:
 1/2
 ```
 
-## **16.9&#x20;**`datetime`**&#x20;and&#x20;**`zoneinfo`
+## **16.9**`datetime`**and**`zoneinfo`
 
 ```
 from datetime import datetime, timezonenow = datetime.now(timezone.utc)print(now)
@@ -2065,7 +2424,7 @@ A naive datetime does not contain enough timezone information to unambiguously r
 
 For payment systems and cross-regional APIs, UTC timestamps with explicit timezone semantics are generally the safest interchange convention.
 
-## **16.10&#x20;**`logging`
+## **16.10**`logging`
 
 Professional Python applications should use the logging system instead of widespread `print()` statements.
 
@@ -2095,7 +2454,7 @@ Logging levels:
 
 For production systems, configure logging centrally and avoid logging sensitive authentication or payment information.
 
-## **16.11&#x20;**`subprocess`
+## **16.11**`subprocess`
 
 Use `subprocess` for launching external programs.
 
@@ -2113,7 +2472,7 @@ when the input is untrusted.
 
 Prefer argument lists and `shell=False`.
 
-## **16.12&#x20;**`pathlib`
+## **16.12**`pathlib`
 
 Modern filesystem code should generally prefer `pathlib` for path manipulation.
 
@@ -2123,7 +2482,7 @@ from pathlib import Pathroot = Path("data")file_path = root / "transactions" / "
 
 Use explicit encoding when reading or writing text files.
 
-## **16.13&#x20;**`json`
+## **16.13**`json`
 
 ```
 import jsontransaction = {    "id": 1001,    "amount": 25000,    "status": "SUCCESS",}payload = json.dumps(transaction)restored = json.loads(payload)
@@ -2143,7 +2502,7 @@ Use `json.loads()` and `json.load()` carefully:
 - Avoid unsafe polymorphic object construction.
 - Handle malformed documents.
 
-## **16.14&#x20;**`struct`
+## **16.14**`struct`
 
 `struct` is particularly useful when implementing binary protocols.
 
@@ -2357,9 +2716,9 @@ In advanced codebases, prefer precise structures or model types over broad `obje
 
 Documentation:
 
-- [mypy](https://mypy.readthedocs.io/?utm_source=chatgpt.com)
-- [Pyright](https://github.com/microsoft/pyright?utm_source=chatgpt.com)
-- [Ruff](https://docs.astral.sh/ruff/?utm_source=chatgpt.com)
+- [mypy](https://mypy.readthedocs.io/)
+- [Pyright](https://github.com/microsoft/pyright)
+- [Ruff](https://docs.astral.sh/ruff/)
 
 ### **17.15 Type annotation best practices**
 
@@ -2531,7 +2890,7 @@ import mathfrom math import sqrtimport math as mathematics
 
 Prefer imports that make dependencies understandable and prevent confusing name collisions.
 
-## **19.3&#x20;**`__name__`
+## **19.3**`__name__`
 
 The module variable `__name__` indicates how the module is being executed or imported.
 
@@ -2581,7 +2940,7 @@ from .payment import PaymentService
 
 Use package-aware imports consistently, particularly in larger applications.
 
-## **19.6&#x20;**`sys.path`
+## **19.6**`sys.path`
 
 Python searches a list of locations when resolving imports.
 
@@ -2666,7 +3025,7 @@ Python packaging is the process of organizing and distributing Python software a
 
 A professional Python environment should be reproducible and isolated from unrelated projects.
 
-## **20.1&#x20;**`pip`
+## **20.1**`pip`
 
 `pip` is the conventional Python package installer.
 
@@ -2706,7 +3065,7 @@ Install from a requirements file:
 python -m pip install -r requirements.txt
 ```
 
-### **Why use&#x20;**`python -m pip`**?**
+### **Why use**`python -m pip`**?**
 
 It explicitly invokes pip through the selected Python interpreter.
 
@@ -2760,7 +3119,7 @@ Project C
 
 Each project can maintain a separate environment.
 
-## **20.3&#x20;**`requirements.txt`
+## **20.3**`requirements.txt`
 
 A basic dependency list:
 
@@ -2783,7 +3142,7 @@ These version ranges are illustrative; choose versions supported by the project'
 
 For reproducible installations, use a fully resolved lockfile or a requirements file that includes concrete versions and, where appropriate, hashes.
 
-## **20.4&#x20;**`pyproject.toml`
+## **20.4**`pyproject.toml`
 
 Modern Python projects generally use `pyproject.toml` as their primary configuration file.
 
@@ -2848,7 +3207,7 @@ Its functionality includes:
 - Script execution.
 - Tool installation.
 
-Documentation: [uv documentation](https://docs.astral.sh/uv/?utm_source=chatgpt.com).
+Documentation: [uv documentation](https://docs.astral.sh/uv/).
 
 Example:
 
@@ -2965,7 +3324,7 @@ Consequences:
 
 [Benchmarking and Profiling in Python | by Miah Md Shahjahan | Medium](https://images.openai.com/static-rsc-4/rbgROr3ldPg7TXLLMLGZ62UHO17NiN5qk_pek2MVrvnjS0J9ndUd0Mm6J9H_2jaVKjD0EbLDwRaqwP-oavYzvhd5qEzbItcPdRfWHq8S1BNsKtZBK4rQgFfpiG0ob-E1UinvOAHScewVhygmsKoHFTvPHr_7cz047-7qEQmzUGU?purpose=inline)
 
-[medium.com](https://medium.com/%40hasanshahjahan/benchmarking-and-profiling-in-python-dd4db60e3149?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40hasanshahjahan/benchmarking-and-profiling-in-python-dd4db60e3149)
 
 ### **21.3 GIL and I/O-bound work**
 
@@ -2999,12 +3358,7 @@ This is an important modern development.
 
 CPython introduced an optional free-threaded build in Python 3.13 through PEP 703.
 
-Python 3.14 subsequently improved it, and Python 3.15 provides further support, including a stable ABI variant for compatible free-threaded native extensions. The conventional GIL-enabled build remains the normal default.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.python.org\&sz=32)
-
-Python 3.15.2 documentation+2
-
+Python 3.14 subsequently improved it, and Python 3.15 provides further support, including a stable ABI variant for compatible free-threaded native extensions. The conventional GIL-enabled build remains the normal default.
 
 
 Free-threading allows Python threads to execute Python code in parallel across multiple CPU cores, subject to the implementation's synchronization mechanisms and the application's extension compatibility.
@@ -3219,7 +3573,7 @@ import asyncioasync def task(number):    await asyncio.sleep(1)    return f"Task
 
 The tasks can overlap their waiting periods.
 
-### **24.4&#x20;**`create_task()`
+### **24.4**`create_task()`
 
 ```
 import asyncioasync def worker():    await asyncio.sleep(1)    print("Worker completed")async def main():    task = asyncio.create_task(worker())    print("Main continues")    await taskasyncio.run(main())
@@ -3255,7 +3609,7 @@ Python's event loop is generally cooperatively scheduled.
 
 A coroutine must yield control, typically through an `await` that actually suspends, for other tasks on the same loop to progress.
 
-### **24.6&#x20;**`asyncio`**&#x20;facilities**
+### **24.6**`asyncio`**facilities**
 
 | Facility                | Purpose                                                 |
 | ----------------------- | ------------------------------------------------------- |
@@ -3379,13 +3733,7 @@ This is distinct from:
 - Separate operating-system processes.
 - Asyncio tasks.
 
-It is particularly relevant to understanding the continued evolution of CPython's concurrency model and C-extension support.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.python.org\&sz=32)
-
-Python 3.15.2 documentation+1
-
-
+It is particularly relevant to understanding the continued evolution of CPython's concurrency model and C-extension support.
 
 Do not assume all packages or application state can be shared across subinterpreters. Verify extension compatibility and data-transfer requirements.
 
@@ -3511,7 +3859,7 @@ Relevant concepts:
 - Authentication.
 - Session persistence.
 
-Paho documentation: [Paho MQTT Python documentation](https://eclipse.dev/paho/files/paho.mqtt.python/html/?utm_source=chatgpt.com).
+Paho documentation: [Paho MQTT Python documentation](https://eclipse.dev/paho/files/paho.mqtt.python/html/).
 
 A Python publisher might look like:
 
@@ -3546,13 +3894,11 @@ This explains why Python can be effective for numerical computing even though or
 
 ## **27.1 NumPy**
 
-[A Simple Way to Speed Up Your Python Code — Stay Up to Date](https://images.openai.com/static-rsc-4/-Ao0Vrzbxty_5KV3cacJmfJyH-gte7SXELvBSpIOGixmFtYyLaCerBXwFNkcH_TyY5rk2GzCL8vQnnnGE5HQnyapjriOfgqoJ3N-VOyyPkhq1TLjy81dIvC6Qf_oRa0ZBGo8y8vvngQ-CMgcSuyNUpkwuuLYApRRmpKIvWzQELw?purpose=inline)
-
 **NumPy — Numerical Python**
 
 Arrays, vectorized arithmetic, linear algebra, broadcasting, indexing, and numerical computation.
 
-[NumPy documentation](https://numpy.org/doc/stable/?utm_source=chatgpt.com).
+[NumPy documentation](https://numpy.org/doc/stable/).
 
 NumPy is built around the `ndarray` object.
 
@@ -3636,13 +3982,11 @@ rng = np.random.default_rng(42)values = rng.normal(size=1000)
 
 ## **27.2 SciPy**
 
-[SciPy Certification Training for Data Science & Research](https://images.openai.com/static-rsc-4/92SNI9BplwZKv_S9hpaQyoe7hLtaPnT_QUlCEy00Zn8og-wF1XFuTNr0I5aL6GhD3xnjVL1aZxrXtC9HPkwgklHUW1FuGvXA34m0Wmrh7lHSagfL9HCNgEBmW35J83OuAyCAHLxQMIh9IoNnJOnU2K_2V6V5-7crLxXhY9NTjHU?purpose=inline)
-
 **SciPy — Scientific Computing**
 
 Provides specialized algorithms built on the numerical Python ecosystem.
 
-[SciPy documentation](https://docs.scipy.org/doc/scipy/?utm_source=chatgpt.com).
+[SciPy documentation](https://docs.scipy.org/doc/scipy/).
 
 Major SciPy subpackages:
 
@@ -3677,13 +4021,11 @@ Applications:
 
 ## **27.3 Pandas**
 
-[Tutorial de Pandas en Español](https://images.openai.com/static-rsc-4/OsbPWRqmu2-4PGk0-TeBYBjjku8v-JMItPPTTh3Jv7RZ1fBAV_hxU-mJBtnqYsCx5YHiPA3B9GlFUkRGBu9yrqbvvHgvYtKjZz6vlYxkY6jcLIvjqMcYbHJkTIahObn7__DV4BqJWKClk4u4qeWMPWMFgS3ferG_eCIfGIH3yCg?purpose=inline)
-
 **Pandas — Data Analysis**
 
 High-level data structures and tools for data manipulation, cleaning, joining, aggregation, and time-series processing.
 
-[Pandas documentation](https://pandas.pydata.org/docs/?utm_source=chatgpt.com).
+[Pandas documentation](https://pandas.pydata.org/docs/).
 
 The two fundamental structures are:
 
@@ -3767,13 +4109,11 @@ For very large datasets, understand memory management, chunking, alternative exe
 
 ## **27.4 Matplotlib**
 
-[Matplotlib教程 - App de Para desarrolladores | MWM](https://images.openai.com/static-rsc-4/VmUpMMDEo4urzEO2Jd3dbr71DZo5cNjXSW9Fe3Vb8cr79LPr0nEeZff_Eo93v0L32eZZI-SI3PNhE-Q07JQWc9o0HIYFJ3CHOORAhK6xAKx8w3PrEET5ZstyDd2u3djroszHkEuUuDcTPQ7-KX_3qgiUJYrKYmK6JjYWw0yB15U?purpose=inline)
-
 **Matplotlib — Data Visualization**
 
 Flexible plotting system for scientific and analytical visualization.
 
-[Matplotlib documentation](https://matplotlib.org/stable/?utm_source=chatgpt.com).
+[Matplotlib documentation](https://matplotlib.org/stable/).
 
 Example:
 
@@ -3813,13 +4153,11 @@ For professional analysis, make charts interpretable, label units, show relevant
 
 ## **27.5 Scikit-learn**
 
-[Launch of the scikit-learn initiative, a reference software library for machine learning | Inria](https://images.openai.com/static-rsc-4/QzkhCRUnJlSBd9raLL-fYKVE5XBK9eKevJJK7sjehMQBeXhL74VI2LJ1BGcqALFZhBkcGInICjZAdg4iiJ23Ka_Xqzjz25NbiOVTe3qyWRQsjmr8yPbOTzgc5flR-aPnpZDucGQdPd18z7W9yD9GIIxYuUvjp1bS3F-TD1TEzN0?purpose=inline)
-
 **scikit-learn — Traditional Machine Learning**
 
 A consistent API for supervised learning, unsupervised learning, preprocessing, model selection, and evaluation.
 
-[Scikit-learn documentation](https://scikit-learn.org/stable/?utm_source=chatgpt.com).
+[Scikit-learn documentation](https://scikit-learn.org/stable/).
 
 Main learning areas:
 
@@ -3861,7 +4199,7 @@ Important principles:
 
 Tensor computation, automatic differentiation, neural networks, and accelerated training on supported hardware.
 
-[PyTorch documentation](https://pytorch.org/docs/stable/?utm_source=chatgpt.com).
+[PyTorch documentation](https://pytorch.org/docs/stable/).
 
 Core components:
 
@@ -3911,7 +4249,7 @@ Important theoretical topics:
 
 Image processing, video processing, feature extraction, object detection integration, and computer vision algorithms.
 
-[OpenCV documentation](https://docs.opencv.org/?utm_source=chatgpt.com).
+[OpenCV documentation](https://docs.opencv.org/).
 
 Common functionality:
 
@@ -3955,7 +4293,7 @@ A native C extension can:
 - Perform computation.
 - Release the GIL where the extension and execution context support doing so.
 
-The official interface documentation is [Python/C API Reference](https://docs.python.org/3/c-api/?utm_source=chatgpt.com).
+The official interface documentation is [Python/C API Reference](https://docs.python.org/3/c-api/).
 
 ### **Why use C extensions?**
 
@@ -3993,7 +4331,7 @@ Common tools:
 
 Rust bindings for Python.
 
-[PyO3 documentation](https://pyo3.rs/?utm_source=chatgpt.com).
+[PyO3 documentation](https://pyo3.rs/).
 
 [Maturin — Rust utility // Lib.rs](https://images.openai.com/static-rsc-4/0UTI0RiINdxl1EOu4Fimw7FvZ0-Ksj069Y3MFQiZC6UH-lcT4WwMkbPbXcptwDsCSYQMTMCSoH8NNlU-9ZcPlz4delkYgj6NJXdSK4fRnDbEvKf2J0dfku6JwQp5sBmClgF-LK7p6cSDMKHg-QIO1Ttx6595khbE0dA_Px2FBEU?purpose=inline)
 
@@ -4001,7 +4339,7 @@ Rust bindings for Python.
 
 Build and publish Python packages containing native Rust extensions.
 
-[Maturin documentation](https://www.maturin.rs/?utm_source=chatgpt.com).
+[Maturin documentation](https://www.maturin.rs/).
 
 ### **Example architecture**
 
@@ -4250,7 +4588,7 @@ Even after removing external references, the two objects may continue referencin
 
 CPython has a cyclic garbage collector to identify and collect supported unreachable cycles.
 
-### **30.5&#x20;**`gc`**&#x20;module**
+### **30.5**`gc`**module**
 
 ```
 import gcprint(gc.isenabled())gc.collect()
@@ -4492,7 +4830,7 @@ Professional software engineering
 
 Testing is an important part of Python's ecosystem.
 
-## **32.1&#x20;**`unittest`
+## **32.1**`unittest`
 
 Included in the standard library.
 
@@ -4522,7 +4860,7 @@ import unittestdef add(a, b):    return a + bclass TestCalculator(unittest.TestC
 
 Popular third-party testing framework.
 
-[pytest documentation](https://docs.pytest.org/?utm_source=chatgpt.com).
+[pytest documentation](https://docs.pytest.org/).
 
 Example:
 
@@ -4594,7 +4932,7 @@ from hypothesis import givenfrom hypothesis import strategies as st@given(st.int
 
 It generates many input values to test general invariants.
 
-Documentation: [Hypothesis](https://hypothesis.readthedocs.io/?utm_source=chatgpt.com).
+Documentation: [Hypothesis](https://hypothesis.readthedocs.io/).
 
 ### **32.8 Code coverage**
 
@@ -4764,13 +5102,7 @@ Notable developments include:
 | Interpreter optimizations | Improves execution performance and implementation capabilities.                              |
 | Profiling improvements    | Expands performance-investigation facilities.                                                |
 
-These changes are documented in the official release notes and Python Insider announcement.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.python.org\&sz=32)
-
-Python 3.15.2 documentation+2
-
-
+These changes are documented in the official release notes and Python Insider announcement.
 
 ### **34.2 Lazy imports**
 
@@ -4788,7 +5120,7 @@ Ordinary function-local imports are also useful for deferring optional dependenc
 
 A key best practice is to avoid complicating dependency semantics for a negligible startup improvement. Profile startup first.
 
-### **34.3&#x20;**`frozendict`
+### **34.3**`frozendict`
 
 Immutable mappings are useful when configuration or lookup data must not be modified after construction.
 
@@ -4814,12 +5146,7 @@ Important developments:
 - Free-threading-aware stable ABI.
 - Better multi-interpreter support.
 
-The new `abi3t` stable ABI is particularly relevant to developers producing native extension packages for free-threaded builds.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.python.org\&sz=32)
-
-Python 3.15.2 documentation+1
-
+The new `abi3t` stable ABI is particularly relevant to developers producing native extension packages for free-threaded builds.
 
 
 ### **34.5 Practical adoption strategy**
@@ -5322,77 +5649,77 @@ Start here
 
 Core language syntax, functions, data structures, modules, exceptions, classes, and standard library introduction.
 
-[Python Tutorial](https://docs.python.org/3/tutorial/?utm_source=chatgpt.com).
+[Python Tutorial](https://docs.python.org/3/tutorial/).
 
 **2. Python Language Reference**
 
 Formal syntax, expressions, statements, execution model, and language semantics.
 
-[Language Reference](https://docs.python.org/3/reference/?utm_source=chatgpt.com).
+[Language Reference](https://docs.python.org/3/reference/).
 
 **3. Python Standard Library**
 
 Detailed documentation for built-ins and standard modules.
 
-[Standard Library](https://docs.python.org/3/library/?utm_source=chatgpt.com).
+[Standard Library](https://docs.python.org/3/library/).
 
 **4. Python C API**
 
 Runtime internals, extensions, object APIs, memory management, and native integration.
 
-[Python/C API Reference](https://docs.python.org/3/c-api/?utm_source=chatgpt.com).
+[Python/C API Reference](https://docs.python.org/3/c-api/).
 
 **5. Python PEP Index**
 
 Language proposals, accepted enhancements, and design history.
 
-[Python Enhancement Proposals](https://peps.python.org/?utm_source=chatgpt.com).
+[Python Enhancement Proposals](https://peps.python.org/).
 
 **6. Python Typing Documentation**
 
 Type annotations, generics, protocols, and static typing.
 
-[Python typing documentation](https://typing.python.org/?utm_source=chatgpt.com).
+[Python typing documentation](https://typing.python.org/).
 
 **7. Python Packaging User Guide**
 
 Project packaging, installation, distribution, virtual environments, and dependency workflows.
 
-[Python Packaging User Guide](https://packaging.python.org/?utm_source=chatgpt.com).
+[Python Packaging User Guide](https://packaging.python.org/).
 
 **8. Python Asyncio Documentation**
 
 Event loops, coroutines, tasks, synchronization, networking, and subprocesses.
 
-[Asyncio reference](https://docs.python.org/3/library/asyncio.html?utm_source=chatgpt.com).
+[Asyncio reference](https://docs.python.org/3/library/asyncio.html).
 
 **9. Free-threaded Python**
 
 Modern concurrency and CPython's optional GIL-free execution.
 
-[Free-threading guide](https://docs.python.org/3/howto/free-threading-python.html?utm_source=chatgpt.com).
+[Free-threading guide](https://docs.python.org/3/howto/free-threading-python.html).
 
 **10. Python Design and Style**
 
 PEP 8, PEP 257, and Python coding conventions.
 
-[PEP 8](https://peps.python.org/pep-0008/?utm_source=chatgpt.com) · [PEP 257](https://peps.python.org/pep-0257/?utm_source=chatgpt.com).
+[PEP 8](https://peps.python.org/pep-0008/) · [PEP 257](https://peps.python.org/pep-0257/).
 
 Additional ecosystem documentation:
 
 | Technology            | Documentation                                                           |
 | --------------------- | ----------------------------------------------------------------------- |
-| Django                | [Django](https://docs.djangoproject.com/?utm_source=chatgpt.com)        |
-| Django REST Framework | [DRF](https://www.django-rest-framework.org/?utm_source=chatgpt.com)    |
-| Flask                 | [Flask](https://flask.palletsprojects.com/?utm_source=chatgpt.com)      |
-| NumPy                 | [NumPy](https://numpy.org/doc/?utm_source=chatgpt.com)                  |
-| SciPy                 | [SciPy](https://docs.scipy.org/doc/scipy/?utm_source=chatgpt.com)       |
-| Pandas                | [Pandas](https://pandas.pydata.org/docs/?utm_source=chatgpt.com)        |
-| Matplotlib            | [Matplotlib](https://matplotlib.org/stable/?utm_source=chatgpt.com)     |
-| scikit-learn          | [scikit-learn](https://scikit-learn.org/stable/?utm_source=chatgpt.com) |
-| PyTorch               | [PyTorch](https://pytorch.org/docs/stable/?utm_source=chatgpt.com)      |
-| OpenCV                | [OpenCV](https://docs.opencv.org/?utm_source=chatgpt.com)               |
-| ROS2                  | [ROS2](https://docs.ros.org/?utm_source=chatgpt.com)                    |
+| Django                | [Django](https://docs.djangoproject.com/)        |
+| Django REST Framework | [DRF](https://www.django-rest-framework.org/)    |
+| Flask                 | [Flask](https://flask.palletsprojects.com/)      |
+| NumPy                 | [NumPy](https://numpy.org/doc/)                  |
+| SciPy                 | [SciPy](https://docs.scipy.org/doc/scipy/)       |
+| Pandas                | [Pandas](https://pandas.pydata.org/docs/)        |
+| Matplotlib            | [Matplotlib](https://matplotlib.org/stable/)     |
+| scikit-learn          | [scikit-learn](https://scikit-learn.org/stable/) |
+| PyTorch               | [PyTorch](https://pytorch.org/docs/stable/)      |
+| OpenCV                | [OpenCV](https://docs.opencv.org/)               |
+| ROS2                  | [ROS2](https://docs.ros.org/)                    |
 
 # **40. Final conceptual summary**
 
