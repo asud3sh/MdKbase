@@ -1,1 +1,1 @@
-- [*](./MdCore/core.md)
+[*](./MdCore/core.md)
