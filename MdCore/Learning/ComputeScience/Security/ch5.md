@@ -1837,34 +1837,34 @@ Progressive implementation laboratories
 
 ### **Identity and authentication**
 
-- [NIST SP 800-63-4 — Digital Identity Guidelines](https://pages.nist.gov/800-63-4/?utm_source=chatgpt.com)
-- [FIDO Alliance Specifications](https://fidoalliance.org/specifications/?utm_source=chatgpt.com)
-- [W3C Web Authentication](https://www.w3.org/TR/webauthn-3/?utm_source=chatgpt.com)
-- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446?utm_source=chatgpt.com)
+- [NIST SP 800-63-4 — Digital Identity Guidelines](https://pages.nist.gov/800-63-4/)
+- [FIDO Alliance Specifications](https://fidoalliance.org/specifications/)
+- [W3C Web Authentication](https://www.w3.org/TR/webauthn-3/)
+- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
 
 ### **Federation and tokens**
 
-- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html?utm_source=chatgpt.com)
-- [RFC 6749 — OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749?utm_source=chatgpt.com)
-- [RFC 7636 — PKCE](https://www.rfc-editor.org/rfc/rfc7636?utm_source=chatgpt.com)
-- [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519?utm_source=chatgpt.com)
-- [RFC 8725 — JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725?utm_source=chatgpt.com)
-- [OASIS SAML Specifications](https://www.oasis-open.org/standard/saml/?utm_source=chatgpt.com)
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
+- [RFC 6749 — OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749)
+- [RFC 7636 — PKCE](https://www.rfc-editor.org/rfc/rfc7636)
+- [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 8725 — JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725)
+- [OASIS SAML Specifications](https://www.oasis-open.org/standard/saml/)
 
 ### **Authorization and identity architecture**
 
-- [NIST SP 800-162 — ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final?utm_source=chatgpt.com)
-- [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final?utm_source=chatgpt.com)
-- [Open Policy Agent Documentation](https://www.openpolicyagent.org/docs/?utm_source=chatgpt.com)
-- [OpenFGA Documentation](https://openfga.dev/docs?utm_source=chatgpt.com)
-- [Cedar Policy Language](https://www.cedarpolicy.com/?utm_source=chatgpt.com)
-- [SPIFFE and SPIRE Documentation](https://spiffe.io/docs/?utm_source=chatgpt.com)
+- [NIST SP 800-162 — ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final)
+- [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
+- [Open Policy Agent Documentation](https://www.openpolicyagent.org/docs/)
+- [OpenFGA Documentation](https://openfga.dev/docs)
+- [Cedar Policy Language](https://www.cedarpolicy.com/)
+- [SPIFFE and SPIRE Documentation](https://spiffe.io/docs/)
 
 ### **Application security**
 
-- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/?utm_source=chatgpt.com)
-- [OWASP API Security](https://owasp.org/API-Security/?utm_source=chatgpt.com)
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/?utm_source=chatgpt.com)
+- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP API Security](https://owasp.org/API-Security/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 
 # **Chapter 05 — Completion and Progress**
 

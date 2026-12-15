@@ -257,7 +257,7 @@ A small bandwidth can create artificial peaks. A large bandwidth can hide meanin
 
 [The Evolution of a ggplot (Ep. 1) - Cédric Scherer](https://images.openai.com/static-rsc-4/ZclQqWxOGXMMZ5Jat3nJ_xeI7fTJkgAIzgOHap_CiiRxDoD2HgXPio4clcqrxpXMatQp9KPhEVsGv_6T11OnCCkEz2QwLokj0wgYnhTAqyCvBghL4vVBvB4RLhPKZVb6fHqOOjgjtspVaJPS4vgaV8gxVun0lYwttz1hKe_neGY?purpose=inline)
 
-[cedricscherer.com](https://www.cedricscherer.com/2019/05/17/the-evolution-of-a-ggplot-ep.-1/?utm_source=chatgpt.com)
+[cedricscherer.com](https://www.cedricscherer.com/2019/05/17/the-evolution-of-a-ggplot-ep.-1/)
 
 A box plot summarizes:
 
@@ -1087,7 +1087,7 @@ A typical system contains:
 
 Operational metrics, monitoring, logs, and time-series dashboards.
 
-[Official website](https://grafana.com/?utm_source=chatgpt.com)
+[Official website](https://grafana.com/)
 
 [Supersetとは？機能や特徴・製品の概要まとめ](https://images.openai.com/static-rsc-4/8x74t_H7jYKDDJUlrY61GSnhj_mAaVngpUxm-OLtW2PqaWSSdtg8UqknOQULwioOg-KAXvHu1NxmR4E89MWgP3_OXUX_w7M96IeKL3YvQZEhUBK4BcpMm8RDJZYT9qSBpkRnLuRloHDn_0l8zK6PZZfWc-LRUgTovPJuLI_5W5E?purpose=inline)
 
@@ -1095,7 +1095,7 @@ Operational metrics, monitoring, logs, and time-series dashboards.
 
 SQL-oriented dashboards and analytical exploration.
 
-[Official website](https://superset.apache.org/?utm_source=chatgpt.com)
+[Official website](https://superset.apache.org/)
 
 [Metabase Logo PNG Vector, Icon Free Download](https://images.openai.com/static-rsc-4/2RDZEffCy6ysoP9DPt6q1aKD3jmJlCiI4kb_cOg2IUHD-ITja4NSgERzD9TN_RMt4XANNrfAtegJY0rQMnIJlbYrzcSKet3yuzHPcBJPmH1qoTM7GGBb2EJYDpNbeanHbaZw1iFTFZuLjuK3BKydu1_ajHyXoDu5VS79ILfassI?purpose=inline)
 
@@ -1103,7 +1103,7 @@ SQL-oriented dashboards and analytical exploration.
 
 Accessible analytics, query building, and dashboard sharing.
 
-[Official website](https://www.metabase.com/?utm_source=chatgpt.com)
+[Official website](https://www.metabase.com/)
 
 [Streamlit Logo PNG Vectors Free Download](https://images.openai.com/static-rsc-4/92l-8O8zUnJWP9_iCD4eaTRd7AxgMAGlCatP2fC9XrPxHh5CweR4iEh9dshlL1Gtv5lAKg308t0Z5hUpeM_UMSTDTjumGiZoxlpgHU85nwvbF3pvmPMrdfykpdQ--v41EJQCVzmJn0kKilN-cjSRy9CPkXRvWjwrHn0j7Pk0G-c?purpose=inline)
 
@@ -1111,7 +1111,7 @@ Accessible analytics, query building, and dashboard sharing.
 
 Interactive Python applications for data science and machine learning.
 
-[Official website](https://streamlit.io/?utm_source=chatgpt.com)
+[Official website](https://streamlit.io/)
 
 [🌟 Introducing Dash 🌟. Create Reactive Web Apps in pure Python | by Plotly | Plotly | Medium](https://images.openai.com/static-rsc-4/X-txRYo-E_bJeZyx0fy4LNK9dM45gLFVZ1II90glrXIXj_Y5OGvupg6tZdmolxnQSS1VDshsGT4vrvOR_a3tmmcMXK7oUi5NNqG_mMeZV6sUnuPLWM7Qk3h_dzbVbfN2jZ2hZX49OKyLm6qzrR45KbTRlT-ThwWJDVqSAThLc_c?purpose=inline)
 
@@ -1119,7 +1119,7 @@ Interactive Python applications for data science and machine learning.
 
 Interactive analytical applications using Python and web technologies.
 
-[Official website](https://dash.plotly.com/?utm_source=chatgpt.com)
+[Official website](https://dash.plotly.com/)
 
 ### **E. Dashboard performance**
 

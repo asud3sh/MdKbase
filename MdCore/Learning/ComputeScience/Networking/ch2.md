@@ -384,7 +384,7 @@ The maximum absolute value is \\(A\\).
 
 [Virtual Labs](https://images.openai.com/static-rsc-4/wkDYBRzN1KDntccVAjpG_hREubdBYbXn7gjZbkcteQRwce95VKb0A-fz_IoP5vFESiE_i9Ld3zJKYOczpZ_Rz3lg6x2CXBC-jNpPURxc9i2ljxV9eajFNEvdEZtabOzsB5O-oxAOoNPxvUUtQ0ydoUInQAyxiFN1ZFEDgD2Yr1c?purpose=inline)
 
-[aec-iitkgp.vlabs.ac.in](https://aec-iitkgp.vlabs.ac.in/exp/oscilloscope/theory.html?utm_source=chatgpt.com)
+[aec-iitkgp.vlabs.ac.in](https://aec-iitkgp.vlabs.ac.in/exp/oscilloscope/theory.html)
 
 Important amplitude measurements:
 
@@ -471,7 +471,7 @@ Two signals may have identical frequency and amplitude but different phases.
 
 [Phase-shifted Sine Wave | EWskills](https://images.openai.com/static-rsc-4/6BDgCNy8d6ASAsTNs19U71VboEdAChH8lz2t0VB1OxViR5fxG0BjNXiJUKHqb8fjpV_Ef8Jmn9wvqGeQthQejqvUdMSJnOPRd39_XZsZIY9xKWeiM-XDh9rdvv35Lu7-mKBZLDkL4DutS4XaS6NftOslE9rOjRu92Brdw3pPadQ?purpose=inline)
 
-[ewskills.com](https://www.ewskills.com/task/phase-shifted-sine-wave/209/solution?utm_source=chatgpt.com)
+[ewskills.com](https://www.ewskills.com/task/phase-shifted-sine-wave/209/solution)
 
 Phase differences matter in:
 
@@ -548,7 +548,7 @@ The electromagnetic spectrum contains waves across a wide range of frequencies.
 
 [Spectrum Management Free Notes | ApnaTestPrep](https://images.openai.com/static-rsc-4/DtIwLyBh_n4sEoAmSPvGmfaqEehegiH8YBnNqHHGELREk0Vmeljvwy1bS1ZJuBm7bDNjvLtmAnbyTCW70r4fxA3DiLxJupk1muMVulfhs_EMjePtABuXsf9qeykp3Al2vOtV7TYr_RQZpl6NsUcQKs2BV1Z2gy05RFpFvS_ysKk?purpose=inline)
 
-[apnatestprep.com](https://www.apnatestprep.com/notes/telecom/basic-telecommunications-concepts/spectrum-management?utm_source=chatgpt.com)
+[apnatestprep.com](https://www.apnatestprep.com/notes/telecom/basic-telecommunications-concepts/spectrum-management)
 
 Important regions:
 
@@ -652,7 +652,7 @@ Examples:
 
 [Cavi LAN, come sceglierli? Categorie e prestazioni](https://images.openai.com/static-rsc-4/846BxV-M-X6fTP-Km4sRYUiuQSSuwazAIQWMRMCyO0WrTuT3MNLyMSAfyXnR8wvvPajpcP0MbC2j0O-FaMstr-MjcUasfszk5wt9mRBedIUNzyn6VhOdMYMZptilA2mj2zL86axDQWQg9re8lPRKjsZcthH7J4DgtDCv7M_NFqo?purpose=inline)
 
-[impiantinews.it](https://www.impiantinews.it/sicurezza/tecnica/cavi-lan-come-sceglierli-categorie-e-prestazioni/?utm_source=chatgpt.com)
+[impiantinews.it](https://www.impiantinews.it/sicurezza/tecnica/cavi-lan-come-sceglierli-categorie-e-prestazioni/)
 
 Twisted-pair cable contains insulated copper conductors arranged in twisted pairs.
 
@@ -685,7 +685,7 @@ Important considerations:
 
 [Coaxial Cable Guide | Amphenol RF](https://images.openai.com/static-rsc-4/kXJAkT7qoulM5yM64cx4UAqi2RNiyb2AE4xEALRG86h1APluYej-rqegt5HQScjODv9Y6Ksl7OnDJVhn2hNFPqMviNjs9AWutxY_E38lwKexbGLyFNSzfuLJFSoQ-5bKIMa1ss5-Whyk4QAgOyuEN5cROxYwQ9hge3Ebw8XaKhk?purpose=inline)
 
-[amphenolrf.com](https://www.amphenolrf.com/en-us/engineering-center/engineering-resources/coaxial-cable-guide/?utm_source=chatgpt.com)
+[amphenolrf.com](https://www.amphenolrf.com/en-us/engineering-center/engineering-resources/coaxial-cable-guide/)
 
 A coaxial cable typically contains:
 
@@ -705,7 +705,7 @@ Applications include:
 
 [Fiber Optic Cable in Computer Network: 10 Powerful Benefits 2025](https://images.openai.com/static-rsc-4/6uueTLpe1iV7A7AUJYVuqD0WMVpxahS44s0TWAtjy4s50SHdh4cnjMROYBrvH5xT3A5YUx5z1dopBjyDe6i6K4wH8nUuo2Xxtuu2mybGpXVYbLXDrOVuR8rB6j4n-y-D7HxeHn5_8e5quPM24uB8g9N7RCWNApKS51Z3xUOXFVw?purpose=inline)
 
-[accutechcom.com](https://accutechcom.com/fiber-optic-cable-in-computer-network/?utm_source=chatgpt.com)
+[accutechcom.com](https://accutechcom.com/fiber-optic-cable-in-computer-network/)
 
 Optical fiber transmits information using light.
 
@@ -887,7 +887,7 @@ A sampling frequency of 44.1 kHz is commonly used in digital audio.
 
 [The Nyquist–Shannon Theorem in the Frequency Domain - Technical Articles](https://images.openai.com/static-rsc-4/-fIHTqvV7b5MpkAhfCiJcMoD33zoYj6lOVR1_G7SEE-MZAgfxhvouy3VcM8XJw5_ymYO-f4mfmSXMO0YawyJdMfd-_KrlGv6wWsa1LNrI_SbTuePBTLx7FvjBpuIc-n6cg9wkSMcZCqoYLxUAlyvSkAdceDBt4aBcFdTzMkpYm0?purpose=inline)
 
-[allaboutcircuits.com](https://www.allaboutcircuits.com/technical-articles/understanding-sampled-systems-the-nyquistshannon-theorem-in-the-frequency-domain/?utm_source=chatgpt.com)
+[allaboutcircuits.com](https://www.allaboutcircuits.com/technical-articles/understanding-sampled-systems-the-nyquistshannon-theorem-in-the-frequency-domain/)
 
 ## **8.3 Aliasing**
 
@@ -1177,7 +1177,7 @@ A complex waveform can contain many frequency components.
 
 [Fourier Dönüşümü:Alanlar Arasındaki Dönüşüm | by Yusagunes | Medium](https://images.openai.com/static-rsc-4/EzPZk-4ZhYnnSF-2AxWqxbkyEXp0vTpwUTBsRXtzSL7M1KmwHU3UC2RTgei86hKyAr4Kpe2XnU_vzzVYC9aEENVhurG6468gtfySOCKA6Yin_3JgdYTpedoX9mk34v86QTpGBngyb4TC9LEKNFLsGIZ2QS6ZT8gSS8h4VKYo1q0?purpose=inline)
 
-[medium.com](https://medium.com/%40yusagunes36/fourier-d%C3%B6n%C3%BC%C5%9F%C3%BCm%C3%BC-alanlar-aras%C4%B1ndaki-d%C3%B6n%C3%BC%C5%9F%C3%BCm-cb10448da3b9?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40yusagunes36/fourier-d%C3%B6n%C3%BC%C5%9F%C3%BCm%C3%BC-alanlar-aras%C4%B1ndaki-d%C3%B6n%C3%BC%C5%9F%C3%BCm-cb10448da3b9)
 
 ## **11.3 Fourier series**
 
@@ -1657,7 +1657,7 @@ Each ideal symbol represents 8 bits before accounting for coding and other overh
 
 [调制技术回顾（通俗易懂）-CSDN博客](https://images.openai.com/static-rsc-4/-FU9WibLdWa-4OB4eVyRlITyo0zxdfTPAEM9Cmr956l6fBWKzuQCIQhJlzhsjLrvaxoFXEJ0Qx047iNt5sjABHMBFRx1wulm3JMd2D2y6RnvIxS4TkN_YZS5mylF_uBv1aWGnD_4DZy8YKEcfdFqPZH8jM7TF8qTvIYdXj9xiGo?purpose=inline)
 
-[blog.csdn.net](https://blog.csdn.net/weixin_47065524/article/details/138247341?utm_source=chatgpt.com)
+[blog.csdn.net](https://blog.csdn.net/weixin_47065524/article/details/138247341)
 
 Higher-order QAM can improve spectral efficiency but requires better signal quality and receiver accuracy.
 

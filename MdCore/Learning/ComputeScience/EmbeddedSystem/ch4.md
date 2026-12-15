@@ -655,7 +655,7 @@ XNOR outputs 1 when the inputs are equal.
 
 [What Is a Logic Gate? Types, Truth Tables, Symbols and Applications - Aetrix](https://images.openai.com/static-rsc-4/FGg1P30mUavqJgflmqqwylbbpXTcOL-gUvjJpJLnWsscE2iSfoVxTYkPzAgStwxWVqRuWaeVXkhIfM-nFcIJt1-qxViEmd3sKmNhA4uoNlb9NEnIXjRENeOdvOcQVtVhq1wqbAcmvOf5hy3gl3Ebqg6hLVx6qZyDLO3rSqd8HUQ?purpose=inline)
 
-[aetrixelec.com](https://www.aetrixelec.com/postdetail/what-is-a-logic-gate-types-truth-tables-symbols-and-applications?utm_source=chatgpt.com)
+[aetrixelec.com](https://www.aetrixelec.com/postdetail/what-is-a-logic-gate-types-truth-tables-symbols-and-applications)
 
 | Gate | Function                 | Common application             |
 | ---- | ------------------------ | ------------------------------ |
@@ -3161,12 +3161,12 @@ Using Verilog or VHDL:
 
 ### **Important documentation sources**
 
-- [Arm Developer Documentation](https://developer.arm.com/documentation?utm_source=chatgpt.com)
-- [RISC-V Documentation](https://docs.riscv.org/?utm_source=chatgpt.com)
-- [Nand2Tetris — From Logic Gates to a Computer](https://www.nand2tetris.org/?utm_source=chatgpt.com)
-- [Intel Architecture Resources](https://www.intel.com/content/www/us/en/developer/topic-technology/architecture/overview.html?utm_source=chatgpt.com)
-- [AMD Adaptive SoCs and FPGAs](https://www.amd.com/en/products/adaptive-socs-and-fpgas.html?utm_source=chatgpt.com)
-- [ASIC World — Digital Design Resources](https://www.asic-world.com/?utm_source=chatgpt.com)
+- [Arm Developer Documentation](https://developer.arm.com/documentation)
+- [RISC-V Documentation](https://docs.riscv.org/)
+- [Nand2Tetris — From Logic Gates to a Computer](https://www.nand2tetris.org/)
+- [Intel Architecture Resources](https://www.intel.com/content/www/us/en/developer/topic-technology/architecture/overview.html)
+- [AMD Adaptive SoCs and FPGAs](https://www.amd.com/en/products/adaptive-socs-and-fpgas.html)
+- [ASIC World — Digital Design Resources](https://www.asic-world.com/)
 
 # **31. Chapter knowledge checkpoints**
 

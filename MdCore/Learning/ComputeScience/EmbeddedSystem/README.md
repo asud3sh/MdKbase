@@ -10,7 +10,7 @@ Volume II
 
 [GNN Embedded Solutions | Embedded Hardware, PCB & Firmware Engineering](https://images.openai.com/static-rsc-4/s7JwskrZ07GkXpdQbDHz_FmxjfCmDKBImhMwW7_NpXGrs0qnjMW3FkuOAig8dweU1Aigz_KL9zQWuENdGvZUOf0XdHOkS89HQzbCk8DruLJjCY3TWvbL_PHQUSLBfN4KyoG4dL9DaxDycnMtah7bN_0h6QZ3_f5ybABJyoh-P8g?purpose=inline)
 
-[gnnembedded.com](https://gnnembedded.com/?utm_source=chatgpt.com)
+[gnnembedded.com](https://gnnembedded.com/)
 
 Planned chapters
 

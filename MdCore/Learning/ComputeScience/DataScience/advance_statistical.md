@@ -1425,7 +1425,7 @@ The inference engine handles posterior estimation.
 
 Bayesian statistical modeling using Python, with MCMC and variational inference.
 
-[Official documentation](https://www.pymc.io/?utm_source=chatgpt.com)
+[Official documentation](https://www.pymc.io/)
 
 [Bayesian generalized linear models via Stan — stan_glm • rstanarm](https://images.openai.com/static-rsc-4/iji03odja4E8iEPoFEqY5qjCNEMPiHuADg5NxqCbIAoYEIYTd-ckcfk4bWD-oryVcWtqxUXuVKREciLpQ7-fh7gpx464FKlrd29bNa564TZQFv8nUtIVhyhzTuBxmF6UeneUxEs5aMBfIW1azs6h_JpGWq_gs-Hk8BWCSJOpmDs?purpose=inline)
 
@@ -1433,7 +1433,7 @@ Bayesian statistical modeling using Python, with MCMC and variational inference.
 
 A probabilistic programming language with advanced Hamiltonian Monte Carlo and related inference methods.
 
-[Official website](https://mc-stan.org/?utm_source=chatgpt.com)
+[Official website](https://mc-stan.org/)
 
 [Tensorflow 标志图标](https://images.openai.com/static-rsc-4/D7nfNPPTaOaZnGYsS7Jne-WAJZXCsAfxQt5ysqLlxpYe7Jsy88BpDH1tKGhLtUH5uGqxIkMOvz33pal9rF2agzcYGz4MzOW7eUhCijxYgZhRms3qdrVtd4MXS-tLxzmGrVoloRzOgvUlt0QkwegdAyXDJWPZEe8NI9lxPgSj9so?purpose=inline)
 
@@ -1441,7 +1441,7 @@ A probabilistic programming language with advanced Hamiltonian Monte Carlo and r
 
 Probability distributions, probabilistic layers, inference, and statistical computation.
 
-[Official documentation](https://www.tensorflow.org/probability?utm_source=chatgpt.com)
+[Official documentation](https://www.tensorflow.org/probability)
 
 [GitHub - pyro-ppl/numpyro: Probabilistic programming with NumPy powered by JAX for autograd and JIT compilation to GPU/TPU/CPU. · GitHub](https://images.openai.com/static-rsc-4/LA-Q-0fOAPrGi5yn3-kh8-ZS3UVzVps7U9CZpNS-GzW6KB4JY5wnlMGBNaNcLcgetabI9v_OhbdWKXqgoyOIzKej7OpZfQoJmwTvFnS6LWF_LPBU2QfJp61rZCoqBNJfOZ4XryZ1-2iD6sphpTrTrFYG0S7p04jYm8tgaOYBCdM?purpose=inline)
 
@@ -1449,13 +1449,13 @@ Probability distributions, probabilistic layers, inference, and statistical comp
 
 Probabilistic programming built around JAX and scalable numerical computation.
 
-[Official documentation](https://num.pyro.ai/?utm_source=chatgpt.com)
+[Official documentation](https://num.pyro.ai/)
 
 **Pyro**
 
 Combines probabilistic modeling with deep-learning-based computation.
 
-[Official website](https://pyro.ai/?utm_source=chatgpt.com)
+[Official website](https://pyro.ai/)
 
 ### **C. Bayesian deep learning**
 

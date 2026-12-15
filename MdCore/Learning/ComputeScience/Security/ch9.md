@@ -82,7 +82,7 @@ These characteristics create security implications.
 
 [Cloud Identity & Security Guide - Wasil Zafar](https://images.openai.com/static-rsc-4/To0JuuGzUShWaJ8x2dXmqPpfueXZHH5rzZrp9VIfyUUwBkv9mpiopieTydzeoEcC-PwbC_uF93EmDhN6RxQ_d8h03cu93qB66e2BQkju47-O5pn2S1TfVgEZdj5FKVS0NKb4qAacrWatTjIElCwZ0kjL9Ve9IC44eUJtp4HuUY4?purpose=inline)
 
-[wasilzafar.com](https://www.wasilzafar.com/pages/series/cloud-computing/cloud-identity-security-guide.html?utm_source=chatgpt.com)
+[wasilzafar.com](https://www.wasilzafar.com/pages/series/cloud-computing/cloud-identity-security-guide.html)
 
 **Infrastructure as a Service (IaaS)**
 
@@ -448,7 +448,7 @@ Credentials should:
 
 [Designing Secure AWS Architectures as a Beginner | by Naveen G | Dec, 2025 | Medium](https://images.openai.com/static-rsc-4/9WrCxQXdR5J784UoKIjTY-Q7FCyIfpkrLKSYgY7G9hKKjDwmCGjcZZjOAU0-ii4ZY6M9W4yioHD_Ljs0c-xXPQ0bNTvAWtxXHELEvbKcI1GTcmWqb8_34ClakCQ7LBOYmLbH46f_HMQh6JanddSpW0-Ie04uqZqDJV-UrYP4bhU?purpose=inline)
 
-[medium.com](https://medium.com/%40naveen_15/designing-secure-aws-architectures-as-a-beginner-6cd9a7c618f3?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40naveen_15/designing-secure-aws-architectures-as-a-beginner-6cd9a7c618f3)
 
 AWS security is based on several interconnected services and infrastructure controls.
 
@@ -596,7 +596,7 @@ The exact capabilities and integrations depend on service configuration and regi
 
 [Google Cloud のセキュリティの概要 | Google Cloud 公式ブログ](https://images.openai.com/static-rsc-4/Qo8GC1UZONHAxd43kis9FxPTMdZMuqBRKlk95ngnKo9o-993aRqRm2KjFcgz_E-u5AHj3--exjxHZHsD5wIMgpWW0p79KjKAYml3NVjMfGjsVf17ZukCkstZfXWvIUz6IxHHEQxjoCk6xPdS9x1yiSc42cz6JDqLT_Q7z51oefc?purpose=inline)
 
-[cloud.google.com](https://cloud.google.com/blog/ja/topics/developers-practitioners/google-cloud-security-overview?utm_source=chatgpt.com)
+[cloud.google.com](https://cloud.google.com/blog/ja/topics/developers-practitioners/google-cloud-security-overview)
 
 ### **9.6.1 Google Cloud resource hierarchy**
 
@@ -866,7 +866,7 @@ Containers package applications and their dependencies into portable execution e
 
 [Part 21: Virtualization & Containers | Computer Architecture & OS Mastery - Wasil Zafar](https://images.openai.com/static-rsc-4/cMTKJqMpmmVzh-x8UeLYPXkuOa0JNRCGwLipRpgBN0yxE2oCLrZyVn0FxV09vbU4OE_pjKrWgNTs-tH2GQ2J9SDNGoBb2UP_xLFufkywXc8ILw6wJqvA6e4BhEpksYZe17EATJhkaaARrt7DQDaaJQ3e6H7-787O63NqOeodpPo?purpose=inline)
 
-[wasilzafar.com](https://www.wasilzafar.com/pages/series/computer-architecture/comp-arch-virtualization.html?utm_source=chatgpt.com)
+[wasilzafar.com](https://www.wasilzafar.com/pages/series/computer-architecture/comp-arch-virtualization.html)
 
 Containers rely on operating-system facilities such as:
 
@@ -1105,7 +1105,7 @@ Tools include Falco and other runtime security platforms.
 
 [Medium](https://images.openai.com/static-rsc-4/2vDFHqyK4Ad75qM6I0kvMzisyI8KXCe4CDNovVnj7h7ApF4WO5TFPnuIl19pZQdgtU9Ov4Lft6WFBmPw5P4WIKIoAr96je-FqmzhU0VBEJVQcofJwR9XP_0M3LDrRNiAuBIPZ2-stdAm_H46XxRLyIrAi4y0B_tMvgSs4tCe5f0?purpose=inline)
 
-[medium.com](https://medium.com/%40vijaykumarbangaru45/medium-article-day-3-8989319f5f83?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40vijaykumarbangaru45/medium-article-day-3-8989319f5f83)
 
 Kubernetes is a container orchestration platform that manages workloads, networking, storage, scheduling, and cluster state.
 
@@ -2470,51 +2470,51 @@ Use read-only cloud permissions wherever possible.
 
 ### **Cloud security frameworks**
 
-- [NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing](https://csrc.nist.gov/pubs/sp/800/144/final?utm_source=chatgpt.com)
-- [NIST SP 800-146 — Cloud Computing Synopsis and Recommendations](https://csrc.nist.gov/pubs/sp/800/146/final?utm_source=chatgpt.com)
-- [NIST SP 800-210 — General Access Control Guidance for Cloud Systems](https://csrc.nist.gov/pubs/sp/800/210/final?utm_source=chatgpt.com)
-- [Cloud Security Alliance](https://cloudsecurityalliance.org/?utm_source=chatgpt.com)
-- [ISO/IEC 27017 — Cloud Security Controls](https://www.iso.org/standard/27017?utm_source=chatgpt.com)
-- [ISO/IEC 27018 — Protection of PII in Public Clouds](https://www.iso.org/standard/27018?utm_source=chatgpt.com)
+- [NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing](https://csrc.nist.gov/pubs/sp/800/144/final)
+- [NIST SP 800-146 — Cloud Computing Synopsis and Recommendations](https://csrc.nist.gov/pubs/sp/800/146/final)
+- [NIST SP 800-210 — General Access Control Guidance for Cloud Systems](https://csrc.nist.gov/pubs/sp/800/210/final)
+- [Cloud Security Alliance](https://cloudsecurityalliance.org/)
+- [ISO/IEC 27017 — Cloud Security Controls](https://www.iso.org/standard/27017)
+- [ISO/IEC 27018 — Protection of PII in Public Clouds](https://www.iso.org/standard/27018)
 
 ### **AWS**
 
-- [AWS Security Documentation](https://docs.aws.amazon.com/security/?utm_source=chatgpt.com)
-- [AWS IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/?utm_source=chatgpt.com)
-- [Amazon VPC Documentation](https://docs.aws.amazon.com/vpc/latest/userguide/?utm_source=chatgpt.com)
-- [AWS KMS Documentation](https://docs.aws.amazon.com/kms/latest/developerguide/?utm_source=chatgpt.com)
-- [Amazon EKS Security Documentation](https://docs.aws.amazon.com/eks/latest/userguide/?utm_source=chatgpt.com)
+- [AWS Security Documentation](https://docs.aws.amazon.com/security/)
+- [AWS IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/)
+- [Amazon VPC Documentation](https://docs.aws.amazon.com/vpc/latest/userguide/)
+- [AWS KMS Documentation](https://docs.aws.amazon.com/kms/latest/developerguide/)
+- [Amazon EKS Security Documentation](https://docs.aws.amazon.com/eks/latest/userguide/)
 
 ### **Google Cloud**
 
-- [Google Cloud Security](https://cloud.google.com/security?utm_source=chatgpt.com)
-- [Google Cloud IAM Documentation](https://cloud.google.com/iam/docs?utm_source=chatgpt.com)
-- [Google Cloud VPC Documentation](https://cloud.google.com/vpc/docs?utm_source=chatgpt.com)
-- [Google Cloud KMS Documentation](https://cloud.google.com/kms/docs?utm_source=chatgpt.com)
-- [Google Kubernetes Engine Documentation](https://cloud.google.com/kubernetes-engine/docs?utm_source=chatgpt.com)
+- [Google Cloud Security](https://cloud.google.com/security)
+- [Google Cloud IAM Documentation](https://cloud.google.com/iam/docs)
+- [Google Cloud VPC Documentation](https://cloud.google.com/vpc/docs)
+- [Google Cloud KMS Documentation](https://cloud.google.com/kms/docs)
+- [Google Kubernetes Engine Documentation](https://cloud.google.com/kubernetes-engine/docs)
 
 ### **Containers and Kubernetes**
 
-- [Open Container Initiative](https://opencontainers.org/?utm_source=chatgpt.com)
-- [Docker Engine Security](https://docs.docker.com/engine/security/?utm_source=chatgpt.com)
-- [Kubernetes Security Concepts](https://kubernetes.io/docs/concepts/security/?utm_source=chatgpt.com)
-- [Kubernetes Cluster Security](https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/?utm_source=chatgpt.com)
-- [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/?utm_source=chatgpt.com)
-- [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/?utm_source=chatgpt.com)
-- [Kubernetes RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/?utm_source=chatgpt.com)
-- [Open Policy Agent](https://github.com/open-policy-agent/opa?utm_source=chatgpt.com)
-- [Kyverno](https://kyverno.io/?utm_source=chatgpt.com)
+- [Open Container Initiative](https://opencontainers.org/)
+- [Docker Engine Security](https://docs.docker.com/engine/security/)
+- [Kubernetes Security Concepts](https://kubernetes.io/docs/concepts/security/)
+- [Kubernetes Cluster Security](https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/)
+- [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
+- [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- [Kubernetes RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+- [Open Policy Agent](https://github.com/open-policy-agent/opa)
+- [Kyverno](https://kyverno.io/)
 
 ### **Supply-chain and workload security**
 
-- [SLSA Framework](https://slsa.dev/?utm_source=chatgpt.com)
-- [Sigstore](https://sigstore.dev/?utm_source=chatgpt.com)
-- [SPIFFE](https://spiffe.io/?utm_source=chatgpt.com)
-- [SPIRE](https://spiffe.io/docs/latest/spire-about/?utm_source=chatgpt.com)
-- [Falco Runtime Security](https://falco.org/?utm_source=chatgpt.com)
-- [Trivy](https://trivy.dev/?utm_source=chatgpt.com)
-- [Syft SBOM Generator](https://github.com/anchore/syft?utm_source=chatgpt.com)
-- [OWASP Kubernetes Top Ten](https://owasp.org/www-project-kubernetes-top-ten/?utm_source=chatgpt.com)
+- [SLSA Framework](https://slsa.dev/)
+- [Sigstore](https://sigstore.dev/)
+- [SPIFFE](https://spiffe.io/)
+- [SPIRE](https://spiffe.io/docs/latest/spire-about/)
+- [Falco Runtime Security](https://falco.org/)
+- [Trivy](https://trivy.dev/)
+- [Syft SBOM Generator](https://github.com/anchore/syft)
+- [OWASP Kubernetes Top Ten](https://owasp.org/www-project-kubernetes-top-ten/)
 
 # **Chapter 09 — Completion and Progress**
 

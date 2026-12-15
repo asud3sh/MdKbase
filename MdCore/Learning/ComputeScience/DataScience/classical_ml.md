@@ -647,7 +647,7 @@ Important algorithms:
 
 Efficient gradient-boosted trees with regularization and scalable training.
 
-[Official website](https://xgboost.ai/?utm_source=chatgpt.com)
+[Official website](https://xgboost.ai/)
 
 [How to run a LightGBM model (and any Sklearn model) in PySpark — Databricks | by Alexis Carrillo | Medium](https://images.openai.com/static-rsc-4/pQSoMoTOY-_2FV8croOLuoiyfuMZpIb5CTqN5SuWNyQi8xDOugU7ZruIWtgQAS7KzIp82z3zu-UUk3gtmM7bsBFtsEDAx3FEur4WBqRHe1K6YsFML0YSWA02TarwcB64Ao7tXw22AUPeap7JDP0c6Hf4QK3ZNVFORkHANVTznl4?purpose=inline)
 
@@ -655,7 +655,7 @@ Efficient gradient-boosted trees with regularization and scalable training.
 
 Efficient gradient boosting, particularly for larger datasets and high-dimensional features.
 
-[Official documentation](https://lightgbm.readthedocs.io/?utm_source=chatgpt.com)
+[Official documentation](https://lightgbm.readthedocs.io/)
 
 [CatBoost Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/MoEnMu6JlR4Ir00hCxN8jHsMbcJFQNRq3BV1k_WcIOL6NkpVzR0tG1BydBzvW9bGlMZVR4eqKHUA8KiUrhZpNmweKLXKjiFc-PwF5I0AM0OSeDyEYj8bwYX6YywKVflTe_B0RvXvs0YJCLHzgmUUxHjGUGOWKSYV87X293bf1gg?purpose=inline)
 
@@ -663,7 +663,7 @@ Efficient gradient boosting, particularly for larger datasets and high-dimension
 
 Gradient boosting with specialized handling of categorical features.
 
-[Official website](https://catboost.ai/?utm_source=chatgpt.com)
+[Official website](https://catboost.ai/)
 
 ### **G. Ensemble learning strategies**
 

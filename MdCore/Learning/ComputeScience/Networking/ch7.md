@@ -1516,13 +1516,13 @@ It is useful for:
 - Data-center experimentation.
 - Network protocol research.
 
-Official project: [FRRouting](https://frrouting.org/?utm_source=chatgpt.com).
+Official project: [FRRouting](https://frrouting.org/).
 
 ## **18.2 BIRD**
 
 BIRD Internet Routing Daemon is another routing implementation, widely used in environments requiring flexible routing policy and BGP functionality.
 
-Official project: [BIRD documentation and project](https://bird.network.cz/?utm_source=chatgpt.com).
+Official project: [BIRD documentation and project](https://bird.network.cz/).
 
 ## **18.3 Routing automation architecture**
 

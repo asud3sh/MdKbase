@@ -167,7 +167,7 @@ A functional Ethernet link consists of several components.
 
 [What Is an SFP Module? Types, Uses, and How to Choose the Right One](https://images.openai.com/static-rsc-4/xIfpZKevp-w2GzP7Ux31GOmfZdk94fp1DBqA-0i1mWVpiTxrKZpJp9ZGZ1SoO1irp1_p3EPRANuvWeNn3YjjKSXoPOQAb0JapOSYp3eBw4NY5PhlcG4lfGrfhz72__oHRMQNOK0--0TnvsknNs3G0PWTA6WmBYlexNTEnxbyt-s?purpose=inline)
 
-[focc-fiber.com](https://www.focc-fiber.com/info/what-is-an-sfp-module-types-uses-and-how-to-103501066.html?utm_source=chatgpt.com)
+[focc-fiber.com](https://www.focc-fiber.com/info/what-is-an-sfp-module-types-uses-and-how-to-103501066.html)
 
 ## **3.1 Network Interface Card**
 
@@ -448,7 +448,7 @@ More precisely, when the octet is written in conventional most-significant-bit-f
 
 [Anycast Routing on Modern Networks: An Introduction](https://images.openai.com/static-rsc-4/sglgf7HhQxCttMdLq2yaUicSEGL5WgRhg-Ex_ncyxrbLH6OhoCcUf4F6RvmqqNiJT9ZJPIdxQGBaYEfH7sPcmvVd87TLGdWjaXFMt078bWPdkX8uI1vY3t-lPs3SJFiRpOLxEapQD6SBKZw4r_Aajkyh7MUaJSD1FCYt5vXYGbQ?purpose=inline)
 
-[subspace.com](https://subspace.com/resources/anycast-routing-introduction?utm_source=chatgpt.com)
+[subspace.com](https://subspace.com/resources/anycast-routing-introduction)
 
 One sender communicates with one intended recipient.
 
@@ -456,7 +456,7 @@ One sender communicates with one intended recipient.
 
 [What is Multicast Communication? - Sierra Hardware Design's Blog](https://images.openai.com/static-rsc-4/K-cxEbrVGcEYFloVf7YrgyTVfCj9BStDksti-rNeeQKSr8QGjBcFON6O5VWtGV5lyDWLNxD47_5MwZlsUTbN3NTEa9-uTgQZSeI24ww09NE-OYBTP1n5lMxNMxsae252Q78br_sNymxyip5-qu0r3vJr5ogGpeHiz_HEn7FhF2Y?purpose=inline)
 
-[sierrahardwaredesign.com](https://sierrahardwaredesign.com/basic-networking/what-is-multicast-communication/?utm_source=chatgpt.com)
+[sierrahardwaredesign.com](https://sierrahardwaredesign.com/basic-networking/what-is-multicast-communication/)
 
 One sender communicates with a selected group of recipients.
 
@@ -464,7 +464,7 @@ One sender communicates with a selected group of recipients.
 
 [Week 5 - Intro to Network Technology](https://images.openai.com/static-rsc-4/0LdXVpXeprU285WcM_Y1DLxJqHR8deybzzgvVz-G03_1xlpXT_NX9iW3ir_zCAi1EohAFM_XpyWsZmyafMch9Gb3VZuCFPPMefsMIC-s1WeXWRZkQ2_VMKD3o-5PHW2kPl-qf8PlBNb-4squYeQRXzCJX9OfLLNa7udjAVi7O4w?purpose=inline)
 
-[edshare.gcu.ac.uk](https://edshare.gcu.ac.uk/2145/2/index.html?utm_source=chatgpt.com)
+[edshare.gcu.ac.uk](https://edshare.gcu.ac.uk/2145/2/index.html)
 
 One sender communicates with all devices in the relevant broadcast domain.
 
@@ -948,7 +948,7 @@ VLANs allow logical separation.
 
 [Designing Security Into the SOHO Network: Architecture Over Afterthought | CloudTechEngine](https://images.openai.com/static-rsc-4/xkZdBN46qrMgqRTqy9mCg1FJIIJP5p8FUgdPMYD5Vs0slUSiETK09FJ2bSseoz1ZzMZ2Rss37g_q0BypkvS2I6vHQGglRYFyDLifEqUq5cfSsqEnp-CcabxM-z93ryHR8dEAop8ki2gmxrN2gwkW_shBg5IAZkQLtcNVIX_D9kA?purpose=inline)
 
-[cloudtechengine.com](https://www.cloudtechengine.com/blog/soho-network-security?utm_source=chatgpt.com)
+[cloudtechengine.com](https://www.cloudtechengine.com/blog/soho-network-security)
 
 Conceptually:
 

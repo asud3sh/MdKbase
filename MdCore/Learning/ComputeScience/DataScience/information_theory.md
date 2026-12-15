@@ -40,7 +40,7 @@ Other important contributors include:
 
 [Happy Birthday, Claude Shannon | COMSOL Blog](https://images.openai.com/static-rsc-4/7bkv_tQl-iMIQanUyzR43cmCPf9eCAVwVDGVAfhOiIIKNFQTooQl4jozLzDS4bpus-7oaSr-kQAXXQRJ4Cmh_fS91BckHCf4F_If_3KMrAcPzy6kVltWqVKWdZUCCQQfMYH_jkNY0TjVM6ooLa80i_GL9IsD8WoXZIt76NSDRAU?purpose=inline)
 
-[comsol.com](https://www.comsol.com/blogs/happy-birthday-claude-shannon?utm_source=chatgpt.com)
+[comsol.com](https://www.comsol.com/blogs/happy-birthday-claude-shannon)
 
 A classical communication system contains:
 
@@ -504,7 +504,7 @@ A feature producing greater uncertainty reduction has higher information gain.
 
 [Understanding Decision Trees for Classification in Python - KDnuggets](https://images.openai.com/static-rsc-4/nX8tokllgiFekk24vKyU8uCvm6ZXGz4WmcOn9sSqHPnMFYI9r7T9-A8YpBFlxdzAHJSAGDKAodYC4pSg4LBJzERnwh_g8RCQRc8_Yo7xr_GcTbzPXr3g00L5VGciT30P-bUkb4big7mMSIExmzPFfpjZIJcaEBZi9tP2NBiv2jA?purpose=inline)
 
-[kdnuggets.com](https://www.kdnuggets.com/2019/08/understanding-decision-trees-classification-python.html?utm_source=chatgpt.com)
+[kdnuggets.com](https://www.kdnuggets.com/2019/08/understanding-decision-trees-classification-python.html)
 
 A decision-tree algorithm generally:
 

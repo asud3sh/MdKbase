@@ -1035,12 +1035,12 @@ Document how the method developed from its historical predecessors.
 
 ### **Suggested research resources**
 
-- [Bank for International Settlements](https://www.bis.org/?utm_source=chatgpt.com) — central banking and payment-system research.
-- [Nepal Rastra Bank](https://www.nrb.org.np/?utm_source=chatgpt.com) — Nepal's monetary and regulatory framework.
-- [Nepal Clearing House Limited](https://www.nchl.com.np/?utm_source=chatgpt.com) — Nepalese payment infrastructure.
-- [EMVCo](https://www.emvco.com/?utm_source=chatgpt.com) — payment technology specifications.
-- [ISO 20022](https://www.iso20022.org/?utm_source=chatgpt.com) — financial messaging.
-- [PCI Security Standards Council](https://www.pcisecuritystandards.org/?utm_source=chatgpt.com) — payment security standards.
+- [Bank for International Settlements](https://www.bis.org/) — central banking and payment-system research.
+- [Nepal Rastra Bank](https://www.nrb.org.np/) — Nepal's monetary and regulatory framework.
+- [Nepal Clearing House Limited](https://www.nchl.com.np/) — Nepalese payment infrastructure.
+- [EMVCo](https://www.emvco.com/) — payment technology specifications.
+- [ISO 20022](https://www.iso20022.org/) — financial messaging.
+- [PCI Security Standards Council](https://www.pcisecuritystandards.org/) — payment security standards.
 
 ## **2.19 — Chapter 02 Knowledge Checklist**
 

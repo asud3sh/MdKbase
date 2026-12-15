@@ -266,12 +266,12 @@ Modern cybersecurity depends on specialized technologies and professional functi
 
 Useful references:
 
-- [CISA](https://www.cisa.gov/?utm_source=chatgpt.com)
-- [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com)
-- [OWASP](https://owasp.org/?utm_source=chatgpt.com)
-- [NIST Cybersecurity](https://www.nist.gov/cybersecurity?utm_source=chatgpt.com)
-- [ENISA](https://www.enisa.europa.eu/?utm_source=chatgpt.com)
-- [FIRST](https://www.first.org/?utm_source=chatgpt.com)
+- [CISA](https://www.cisa.gov/)
+- [MITRE ATT&CK](https://attack.mitre.org/)
+- [OWASP](https://owasp.org/)
+- [NIST Cybersecurity](https://www.nist.gov/cybersecurity)
+- [ENISA](https://www.enisa.europa.eu/)
+- [FIRST](https://www.first.org/)
 
 ## **2.14 Cybersecurity Landscape in Nepal**
 

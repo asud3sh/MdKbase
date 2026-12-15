@@ -110,7 +110,7 @@ Modern general-purpose operating systems separate privileged kernel execution fr
 
 [Kernel Development Series Phase 0: Orientation & Big Picture - Wasil Zafar](https://images.openai.com/static-rsc-4/KUV37s8WjVx7K1bBTmwltzd8nYGGaNP7VOMlLsEjNy4WNbHrkxJvVJr76ZmmP8G2_l509t3yzvDtJ4TUAXib2X1BqPXH2ypqea8IwwmNHFDQ0LI1nj37pFgkTptPBqI09H9IRTLpoo_LomB9OBjl08Iw-Ocgni1UwjxfURvhLGM?purpose=inline)
 
-[wasilzafar.com](https://www.wasilzafar.com/pages/series/kernel-development/kernel-dev-phase-00-orientation.html?utm_source=chatgpt.com)
+[wasilzafar.com](https://www.wasilzafar.com/pages/series/kernel-development/kernel-dev-phase-00-orientation.html)
 
 ```
              User Applications
@@ -1099,7 +1099,7 @@ Windows uses a layered security architecture involving the kernel, security refe
 
 [Dissecting COM objects. One of the things I always had… | by Jasem Al-Sadi | Medium](https://images.openai.com/static-rsc-4/PkQM8TpGayZRKklgI74sfXBNF_PcytbZ_cfgBHVA-I0kMmmpblUN0zqxPp7jdOnuxw4F6lLtb02BTGHYIVOPc1vPUCUBSQKYXfathE-Hfkuzy7a3HR1LaQDIE2NYe30NUMgSwpdi6NTn_djpK-e54-ktXiwVIUWiU5G5RPnseew?purpose=inline)
 
-[medium.com](https://medium.com/%40jasemalsadi/dissecting-com-objects-9b1ea3f18964?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40jasemalsadi/dissecting-com-objects-9b1ea3f18964)
 
 ```
               User Applications
@@ -2167,42 +2167,42 @@ Reset
 
 ### **Operating-system security guidance**
 
-- [NIST SP 800-123 — Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final?utm_source=chatgpt.com)
-- [NIST SP 800-53 Rev. 5 — Security and Privacy Controls](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final?utm_source=chatgpt.com)
-- [NIST SP 800-190 — Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final?utm_source=chatgpt.com)
-- [NIST SP 800-193 — Platform Firmware Resiliency Guidelines](https://csrc.nist.gov/pubs/sp/800/193/final?utm_source=chatgpt.com)
-- [NIST SP 800-147 — BIOS Protection Guidelines](https://csrc.nist.gov/pubs/sp/800/147/final?utm_source=chatgpt.com)
-- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks?utm_source=chatgpt.com)
-- [DISA Security Technical Implementation Guides](https://public.cyber.mil/stigs/?utm_source=chatgpt.com)
+- [NIST SP 800-123 — Guide to General Server Security](https://csrc.nist.gov/pubs/sp/800/123/final)
+- [NIST SP 800-53 Rev. 5 — Security and Privacy Controls](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
+- [NIST SP 800-190 — Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final)
+- [NIST SP 800-193 — Platform Firmware Resiliency Guidelines](https://csrc.nist.gov/pubs/sp/800/193/final)
+- [NIST SP 800-147 — BIOS Protection Guidelines](https://csrc.nist.gov/pubs/sp/800/147/final)
+- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
+- [DISA Security Technical Implementation Guides](https://public.cyber.mil/stigs/)
 
 ### **Linux kernel and security documentation**
 
-- [Linux Kernel Documentation](https://www.kernel.org/doc/html/latest/?utm_source=chatgpt.com)
-- [Linux Kernel Security Documentation](https://docs.kernel.org/security/?utm_source=chatgpt.com)
-- [Linux Security Modules Documentation](https://www.kernel.org/doc/html/latest/admin-guide/LSM/index.html?utm_source=chatgpt.com)
-- [Linux Seccomp Filter Documentation](https://docs.kernel.org/userspace-api/seccomp_filter.html?utm_source=chatgpt.com)
-- [Linux Control Groups v2](https://docs.kernel.org/admin-guide/cgroup-v2.html?utm_source=chatgpt.com)
-- [systemd Documentation](https://www.freedesktop.org/software/systemd/man/latest/?utm_source=chatgpt.com)
-- [SELinux Project](https://selinuxproject.org/?utm_source=chatgpt.com)
-- [AppArmor Project](https://apparmor.net/?utm_source=chatgpt.com)
-- [Linux Audit Resources](https://linux-audit.com/?utm_source=chatgpt.com)
+- [Linux Kernel Documentation](https://www.kernel.org/doc/html/latest/)
+- [Linux Kernel Security Documentation](https://docs.kernel.org/security/)
+- [Linux Security Modules Documentation](https://www.kernel.org/doc/html/latest/admin-guide/LSM/index.html)
+- [Linux Seccomp Filter Documentation](https://docs.kernel.org/userspace-api/seccomp_filter.html)
+- [Linux Control Groups v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [systemd Documentation](https://www.freedesktop.org/software/systemd/man/latest/)
+- [SELinux Project](https://selinuxproject.org/)
+- [AppArmor Project](https://apparmor.net/)
+- [Linux Audit Resources](https://linux-audit.com/)
 
 ### **Windows security documentation**
 
-- [Microsoft Windows Security Documentation](https://learn.microsoft.com/en-us/windows/security/?utm_source=chatgpt.com)
-- [Windows Identity Protection](https://learn.microsoft.com/en-us/windows/security/identity-protection/?utm_source=chatgpt.com)
-- [Windows System Security](https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/?utm_source=chatgpt.com)
-- [BitLocker Documentation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/?utm_source=chatgpt.com)
-- [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/?utm_source=chatgpt.com)
+- [Microsoft Windows Security Documentation](https://learn.microsoft.com/en-us/windows/security/)
+- [Windows Identity Protection](https://learn.microsoft.com/en-us/windows/security/identity-protection/)
+- [Windows System Security](https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/)
+- [BitLocker Documentation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/)
+- [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/)
 
 ### **Container, virtualization, and embedded security**
 
-- [Docker Engine Security](https://docs.docker.com/engine/security/?utm_source=chatgpt.com)
-- [Kubernetes Security Concepts](https://kubernetes.io/docs/concepts/security/?utm_source=chatgpt.com)
-- [QEMU Security Documentation](https://www.qemu.org/docs/master/system/security.html?utm_source=chatgpt.com)
-- [Trusted Computing Group — TPM Specifications](https://trustedcomputinggroup.org/?utm_source=chatgpt.com)
-- [Android Security Documentation](https://source.android.com/docs/security?utm_source=chatgpt.com)
-- [Trusted Firmware Project](https://www.trustedfirmware.org/?utm_source=chatgpt.com)
+- [Docker Engine Security](https://docs.docker.com/engine/security/)
+- [Kubernetes Security Concepts](https://kubernetes.io/docs/concepts/security/)
+- [QEMU Security Documentation](https://www.qemu.org/docs/master/system/security.html)
+- [Trusted Computing Group — TPM Specifications](https://trustedcomputinggroup.org/)
+- [Android Security Documentation](https://source.android.com/docs/security)
+- [Trusted Firmware Project](https://www.trustedfirmware.org/)
 
 # **Chapter 08 — Completion and Progress**
 

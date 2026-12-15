@@ -87,7 +87,7 @@ The card scheme provides the network rules and connectivity between the issuing 
 
 [Payment schemes | Verestro Developer Zone](https://images.openai.com/static-rsc-4/lhP7w3rlUlnnAtYpWfi2cQSal8mo3eECbuZw7M1kKXSyxOWTRHyVTNQNFu_SEL-lTa3D_xiOhEf6sR0P4OoRUzMzB80k_vyZ-jg-tReTlYSimLLdZjEMyYOa4tuWVP4NC61bYzWuBFbw2o0zkCgkqpuQ8e5FFJJh4oG4l3D3oV4?purpose=inline)
 
-[developer.verestro.com](https://developer.verestro.com/books/knowledge-center/page/payment-schemes?utm_source=chatgpt.com)
+[developer.verestro.com](https://developer.verestro.com/books/knowledge-center/page/payment-schemes)
 
 ### **6.2.1 Four-party architecture**
 
@@ -281,7 +281,7 @@ A card scheme is a network arrangement that enables issuing and acquiring partic
 
 Global card network providing payment network services and associated products.
 
-Official website: [visa.com](https://www.visa.com/?utm_source=chatgpt.com)
+Official website: [visa.com](https://www.visa.com/)
 
 [What Is the Law of Proximity & Why Does it Matter in UX Design?](https://images.openai.com/static-rsc-4/XF0x6m4fv7yuknTWfOjeHTvF39bHOI6hQB4DdkzAzSVMOOzv4B5hesG02ti1auPuBwJwm_QZY6xhMUVyd_LGbg5-sUCr-U9rQj2RcsbR0rbDsWzpadNBc4HCqoTu1NX1uQCMvZtBP_ZM6lNZTIjOCdJG0H4eqH8or8xQJ5MMcAs?purpose=inline)
 
@@ -289,7 +289,7 @@ Official website: [visa.com](https://www.visa.com/?utm_source=chatgpt.com)
 
 Payment network supporting card-based transactions and related payment services.
 
-Official website: [mastercard.com](https://www.mastercard.com/?utm_source=chatgpt.com)
+Official website: [mastercard.com](https://www.mastercard.com/)
 
 [Ping Source Global Inc](https://images.openai.com/static-rsc-4/-16X6N9yTa-478O1qfPdVtZ4D7ArVMJEJLLnlqiXDNpzEydI-fMuSt3v4Y_AYoEdyORLq_1Hs8WH05SqrrBs34bk3XCkT5kVgnWMrSzcS6I3U0UTR9zkRL7M3OymTU5HpbD3ALTKdufKthq6xXHOVBZpMVJ--S_jLD5m3PiceeU?purpose=inline)
 
@@ -297,7 +297,7 @@ Official website: [mastercard.com](https://www.mastercard.com/?utm_source=chatgp
 
 Operates a payment network and financial services business, including arrangements that can combine issuing and network functions.
 
-Official website: [americanexpress.com](https://www.americanexpress.com/?utm_source=chatgpt.com)
+Official website: [americanexpress.com](https://www.americanexpress.com/)
 
 [Grand-Hôtel du Cap-Ferrat, A Four Seasons Hotel (Saint-Jean-Cap-Ferrat) | Destination Côte d’Azur France – Le Site officiel](https://images.openai.com/static-rsc-4/uMdjxK5z8FznPddqy9J9673mBzOsoid0mREcE_Xq6gmZ3kSlJ16Pn8lFi__MNbHAzeKAInG4uxzn1UmGRo_kvVp6fiEq6l5mu0W3TDJbusx0vq65Smu7vp7Q51w3rTjCWY0MLvcoxlX1VsgT8qxiyWIUzUH9l3fCeuHG4QssOs8?purpose=inline)
 
@@ -305,7 +305,7 @@ Official website: [americanexpress.com](https://www.americanexpress.com/?utm_sou
 
 International payment card network with significant presence in China and international markets.
 
-Official website: [unionpayintl.com](https://www.unionpayintl.com/?utm_source=chatgpt.com)
+Official website: [unionpayintl.com](https://www.unionpayintl.com/)
 
 ### **6.4.2 Domestic card networks**
 

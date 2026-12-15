@@ -273,7 +273,7 @@ STL is useful because it can accommodate changing trends and seasonal patterns.
 
 [さくっとトレンド抽出: Pythonのstatsmodelで時系列分析入門 - Gunosyデータ分析ブログ](https://images.openai.com/static-rsc-4/yhPY2LU73tCj5-fbeMcrmHZY1XLQZFEt17m6jHBE34vX_1WPj7xrF-DSZZRV1iEgveoRjSTXUrdw3e6Y4PZR3b6_Efr7T4Whm8r6dJ1WSn_Mrty90fK5n4LZoYSWSNth4ownqCZS024b4F6ovMP_eONQ4LIwCTn3dSKWBOTV4Ro?purpose=inline)
 
-[data.gunosy.io](https://data.gunosy.io/entry/statsmodel_trend?utm_source=chatgpt.com)
+[data.gunosy.io](https://data.gunosy.io/entry/statsmodel_trend)
 
 ### **3.7 When decomposition is useful**
 
@@ -985,7 +985,7 @@ Different architectures make different trade-offs involving computational cost, 
 
 [RNN vs LSTM vs GRU vs Transformers: Sequence Modeling Architectures | Aparna Rajawat posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/45MPiPsIVU0uU0O5Fq8tjaCx1VWc1FEcxgtd4lKt1GJI3P8QUJxLO0LdD-eUcZn8i1jcbupCfQ09TZNqUuawgN6CP-3i-SwawgKEOe2zVxYSJp9kbs-VdTgs6txFILoY_lnhNZltDKGush6YLtru9Ok7PNwr_Kpb3M2LHUIM7tM?purpose=inline)
 
-[linkedin.com](https://www.linkedin.com/posts/aparna-rajawat-1aaa354a_rnn-vs-lstm-vs-gru-vs-transformers-sequence-activity-7415265654800408576-t0kO?utm_source=chatgpt.com)
+[linkedin.com](https://www.linkedin.com/posts/aparna-rajawat-1aaa354a_rnn-vs-lstm-vs-gru-vs-transformers-sequence-activity-7415265654800408576-t0kO)
 
 ### **13.8 Deep learning limitations**
 

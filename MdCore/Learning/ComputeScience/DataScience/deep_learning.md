@@ -1514,7 +1514,7 @@ The following ecosystem covers the main tools used to build, train, evaluate, op
 
 Neural-network development, automatic differentiation, GPU training, research, and production deployment.
 
-[Official website](https://pytorch.org/?utm_source=chatgpt.com)
+[Official website](https://pytorch.org/)
 
 [AI Hosting for Every Budget | H100, A100, RTX Servers](https://images.openai.com/static-rsc-4/b4oZKxTpYsOYKcPT6wJ5v4Lh1VyXEsBc2sELEoBJ8wIBvLCydfhrESgnKYPcAOb1jIogXwNv1erQVUS0y0w7PDtu65izXFWDoLYmbCHa5IBpOmW8g-qPlNebAacWyeh6eGbH2N7kw1Pf9DaSCw74M4TsXMEKXTdy6INvr-xsvUs?purpose=inline)
 
@@ -1522,7 +1522,7 @@ Neural-network development, automatic differentiation, GPU training, research, a
 
 Deep-learning training, deployment, distributed computation, and model serving.
 
-[Official website](https://www.tensorflow.org/?utm_source=chatgpt.com)
+[Official website](https://www.tensorflow.org/)
 
 [See Keras Community Day - An Introduction to KerasCV at Google Developer Groups GDG Coast Lebanon](https://images.openai.com/static-rsc-4/P3YqQSK78AMF5xskIt3K_2bsWXkOY6P7b-Q8EtF7aQynWOj8LH70ji1HaYMbjlThSk1krH1kDiJyluKE2Y2MeF3sR9iXM7rQqG1_VgLWzbic_KhAMxJPu8Ay5t9dlAk9AgjxIoraBDwtx_gv2pYRls1HJhSFhLJtmtx4-_WaE5Q?purpose=inline)
 
@@ -1530,7 +1530,7 @@ Deep-learning training, deployment, distributed computation, and model serving.
 
 High-level neural-network development with accessible model construction and training interfaces.
 
-[Official website](https://keras.io/?utm_source=chatgpt.com)
+[Official website](https://keras.io/)
 
 [PaddlePaddle (@PaddlePaddle) on X](https://images.openai.com/static-rsc-4/ho73LHpkzJChzI7M6MRFkfurfJqNM7xIwTHuem9BVS-1gxS-IZyFCQKEopf0qljCWwna8vQgg2bFgQEUKKEZ8kUWxsWffHfgIYdWpq5GRPgmZlNvCGYwMvqbdDFI32K0NCad_wrdkSug5Mglar5-IFE2H5LaAENi_w-ewA_JveE?purpose=inline)
 
@@ -1538,7 +1538,7 @@ High-level neural-network development with accessible model construction and tra
 
 Deep learning and industrial AI development.
 
-[Official website](https://www.paddlepaddle.org.cn/?utm_source=chatgpt.com)
+[Official website](https://www.paddlepaddle.org.cn/)
 
 ## **3. Specialized libraries**
 

@@ -199,7 +199,7 @@ It defines seven layers.
 
 [OSI model explained: The 7 OSI Layers (Layer-by-Layer) With Real-World Examples](https://images.openai.com/static-rsc-4/06Zl5vjMDEKWTMaQ-D38YwOqpKvCbyaO9hXXiv6B4UAekKd8hTjkJUIBLkPUNCaO1Qtijlzd-zsuMi_1ktPwq8MioeAmbqRD8e9ozCIF-gR3fiW7qBIDeF2WVPTzA8mfomeXILBb7aEOfiI3IFOh3EU-CQBl5kLSbWK8JZWwkOE?purpose=inline)
 
-[netalith.com](https://netalith.com/blogs/networking-fundamentals/osi-model-explained-layer-by-layer-real-world-examples?utm_source=chatgpt.com)
+[netalith.com](https://netalith.com/blogs/networking-fundamentals/osi-model-explained-layer-by-layer-real-world-examples)
 
 ## **3.1 Overview of the seven layers**
 
@@ -1408,7 +1408,7 @@ It is particularly valuable when studying encapsulation and decapsulation.
 
 [Wireshark - Ethernet and ARP](https://images.openai.com/static-rsc-4/INHfP9ZLxmf-dKs1Mcwiv8CgGOSb8gICE3HarRSbygKsECdysVYQ7OM1HmgNxRRlWR8VVNT9vnr1MCEJxwLzNjo3oeTbQnPuA8-SDzLBR_6uN-S-3j02Wl76n02M-Ig50mgKdFAw4lUIvCPNuNABMBMPLPVf_6whhQhIIPrfyWU?purpose=inline)
 
-[imada.sdu.dk](https://imada.sdu.dk/~jamik/dm557-19/wireshark/wireshark-arp.html?utm_source=chatgpt.com)
+[imada.sdu.dk](https://imada.sdu.dk/~jamik/dm557-19/wireshark/wireshark-arp.html)
 
 ## **14.1 Capturing packets**
 

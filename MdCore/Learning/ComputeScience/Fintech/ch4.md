@@ -124,7 +124,7 @@ Cash remains important even in highly digital economies.
 
 [Debit | Visa](https://images.openai.com/static-rsc-4/4HE9ekE7T2L-Mhf2qgbKFxB4fbtmYfnSgmZ9nJpyNmov0Qw3uRmPPpGhiRXZnOcoRuUdB7PybxzAD1uW9-2XfGYPDa3Ctm-rJbbOxYcU4o4vfhMU50nYukD8_rCBTyERP250MFbAud4tO--qUH5IhSo4z0Af1_b9Y8EvL112w1g?purpose=inline)
 
-[visa.be](https://www.visa.be/nl_BE/run-uw-bedrijf/tools-voor-het-kleinbedrijf/betalingstechnologie/debit.html?utm_source=chatgpt.com)
+[visa.be](https://www.visa.be/nl_BE/run-uw-bedrijf/tools-voor-het-kleinbedrijf/betalingstechnologie/debit.html)
 
 A debit card is a payment instrument generally linked to a customer's deposit account.
 
@@ -185,7 +185,7 @@ A debit-card authorization may reduce the available balance before final clearin
 
 [Desde hoy subiría costo de créditos de consumo y tarjetas, ¿cuál es el punto de quiebre? | TU-DINERO | GESTIÓN](https://images.openai.com/static-rsc-4/aGhZ4t4urH6XNg2ZVZfWJPD5X1e4wfcPRhfpoAgpTHwXbW8fi3qusg7COAp55Ro2_4PcGmN3huhEkh9vmh28VRbBLgtaEWL3lPRXljZEW-VnCCAxDPvEDeH-fBoWvLz1YlaAU2ViE2qT_l20y4qoB77RPRxmEvay50JFXh6nbbE?purpose=inline)
 
-[gestion.pe](https://gestion.pe/tu-dinero/desde-hoy-subiria-costo-de-creditos-de-consumo-y-tarjetas-cual-es-el-punto-de-quiebre-noticia/?utm_source=chatgpt.com)
+[gestion.pe](https://gestion.pe/tu-dinero/desde-hoy-subiria-costo-de-creditos-de-consumo-y-tarjetas-cual-es-el-punto-de-quiebre-noticia/)
 
 A credit card allows a cardholder to make purchases using a credit facility provided by the issuer.
 

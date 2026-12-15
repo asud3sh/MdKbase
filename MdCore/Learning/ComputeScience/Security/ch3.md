@@ -892,14 +892,14 @@ Use local virtual machines, isolated containers, and authorized test environment
 
 ## **3.17 Reference Documentation**
 
-- [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final?utm_source=chatgpt.com)
-- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework?utm_source=chatgpt.com)
-- [NIST Privacy Framework](https://www.nist.gov/privacy-framework?utm_source=chatgpt.com)
-- [ISO/IEC 27001](https://www.iso.org/standard/27001?utm_source=chatgpt.com)
-- [CIS Critical Security Controls](https://www.cisecurity.org/controls?utm_source=chatgpt.com)
-- [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com)
-- [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/?utm_source=chatgpt.com)
-- [TLA+ Resources](https://lamport.azurewebsites.net/tla/tla.html?utm_source=chatgpt.com)
+- [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
+- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
+- [NIST Privacy Framework](https://www.nist.gov/privacy-framework)
+- [ISO/IEC 27001](https://www.iso.org/standard/27001)
+- [CIS Critical Security Controls](https://www.cisecurity.org/controls)
+- [MITRE ATT&CK](https://attack.mitre.org/)
+- [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)
+- [TLA+ Resources](https://lamport.azurewebsites.net/tla/tla.html)
 
 # **Chapter 03 — Completion and Progress**
 

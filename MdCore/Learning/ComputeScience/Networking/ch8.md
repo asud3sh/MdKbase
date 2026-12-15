@@ -2984,7 +2984,7 @@ This exercise demonstrates why reliable transport protocols require more than si
 | RFC 8446  | TLS 1.3                                    |
 | RFC 6347  | Datagram Transport Layer Security 1.2      |
 
-Official RFC publications are available through [RFC Editor](https://www.rfc-editor.org/?utm_source=chatgpt.com).
+Official RFC publications are available through [RFC Editor](https://www.rfc-editor.org/).
 
 # **Chapter 08 — Completion**
 

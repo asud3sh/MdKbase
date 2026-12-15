@@ -2892,14 +2892,14 @@ The following ecosystem components are particularly important.
 
 Useful starting resources:
 
-- [The Rust Programming Language](https://doc.rust-lang.org/book/?utm_source=chatgpt.com)
-- [The Rust Reference](https://doc.rust-lang.org/reference/?utm_source=chatgpt.com)
-- [The Embedded Rust Book](https://docs.rust-embedded.org/book/?utm_source=chatgpt.com)
-- [embedded-hal repository](https://github.com/rust-embedded/embedded-hal?utm_source=chatgpt.com)
-- [probe-rs documentation](https://probe.rs/?utm_source=chatgpt.com)
-- [heapless documentation](https://docs.rs/heapless/?utm_source=chatgpt.com)
-- [Embassy embedded framework](https://embassy.dev/?utm_source=chatgpt.com)
-- [RTIC documentation](https://rtic.rs/?utm_source=chatgpt.com)
+- [The Rust Programming Language](https://doc.rust-lang.org/book/)
+- [The Rust Reference](https://doc.rust-lang.org/reference/)
+- [The Embedded Rust Book](https://docs.rust-embedded.org/book/)
+- [embedded-hal repository](https://github.com/rust-embedded/embedded-hal)
+- [probe-rs documentation](https://probe.rs/)
+- [heapless documentation](https://docs.rs/heapless/)
+- [Embassy embedded framework](https://embassy.dev/)
+- [RTIC documentation](https://rtic.rs/)
 
 # **22. C and Rust: Choosing the Right Engineering Approach**
 

@@ -1347,7 +1347,7 @@ A simplified ViT pipeline:
 
 [What Is a Vision Transformer? Patches Over Pixels](https://images.openai.com/static-rsc-4/ZghypkmAO5Qrjrn_yd7E_wjCmItF6szCAB813dDpPDQKqe3nyjmiBtK9EBBJ1jNg4mO7Z2Qxc7Qgc5Koy0mPhNUloBGr54Jua3qYms0pS14qcXB2nAERkgSep4KCfNIFKb3jybEAY7yu9XUct1qHxNnlduR6kgzarsHThis0l4o?purpose=inline)
 
-[bestaiweb.ai](https://www.bestaiweb.ai/what-is-a-vision-transformer-and-how-image-patches-replaced-convolutions-in-computer-vision/?utm_source=chatgpt.com)
+[bestaiweb.ai](https://www.bestaiweb.ai/what-is-a-vision-transformer-and-how-image-patches-replaced-convolutions-in-computer-vision/)
 
 ### **D. Important vision architecture families**
 
@@ -1683,7 +1683,7 @@ Techniques include:
 
 [19. Explainable AI (XAI) and Grad-CAM — Neural Networks and Deep Learning - DATA621](https://images.openai.com/static-rsc-4/NkIEuy8m_dHTybhu5xFp7afNRLuBapEDDXxi-GNTCkijELFbWb58PfR6wccp7OcF-oKVrLAreF1j1-UMxE9Q0aeKTKQSLdFqCmu2CNwXgNHQUVdbOL6sAefrKLRijGpn8ZHGM6t7bCQVCldRIb1gATYZF3GQbksgy03eJT5bB-0?purpose=inline)
 
-[cfteach.github.io](https://cfteach.github.io/NNDL_DATA621/Introduction_to_grad_cam.html?utm_source=chatgpt.com)
+[cfteach.github.io](https://cfteach.github.io/NNDL_DATA621/Introduction_to_grad_cam.html)
 
 Explanations should be treated as diagnostic evidence rather than definitive proof that a model used the expected reasoning process.
 
@@ -1983,14 +1983,14 @@ The following tools cover classical image processing, deep-learning vision, 3D r
 
 Official resources:
 
-- [OpenCV](https://opencv.org/?utm_source=chatgpt.com)
-- [Torchvision](https://pytorch.org/vision/stable/index.html?utm_source=chatgpt.com)
-- [Transformers](https://huggingface.co/docs/transformers?utm_source=chatgpt.com)
-- [Ultralytics](https://docs.ultralytics.com/?utm_source=chatgpt.com)
-- [MONAI](https://docs.monai.io/?utm_source=chatgpt.com)
-- [Open3D](https://www.open3d.org/?utm_source=chatgpt.com)
-- [CVAT](https://cvat.ai/?utm_source=chatgpt.com)
-- [ROS 2](https://docs.ros.org/?utm_source=chatgpt.com)
+- [OpenCV](https://opencv.org/)
+- [Torchvision](https://pytorch.org/vision/stable/index.html)
+- [Transformers](https://huggingface.co/docs/transformers)
+- [Ultralytics](https://docs.ultralytics.com/)
+- [MONAI](https://docs.monai.io/)
+- [Open3D](https://www.open3d.org/)
+- [CVAT](https://cvat.ai/)
+- [ROS 2](https://docs.ros.org/)
 
 # **Applied Computer Vision Engineering Projects**
 

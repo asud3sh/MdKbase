@@ -234,7 +234,7 @@ In a two-variable linear program, this region is a polygon.
 
 [Linear Programming | Brilliant Math & Science Wiki](https://images.openai.com/static-rsc-4/HqBG1IwJWw65q4C7VJAAzJ98chFo8bD0EBBOMs9AF-ZOcNZcj6w9ncVY3l3K7bwtpuMc_nH4qfx7j3Vz0Dd3ONM1AgvfCbCnIzZ-gDKB8Nd2DiqRvu6SVeiy1UadDZlcR3DqHQPKEMRXJIku9xOWzplBk1W5JvogNOVI1NlNZao?purpose=inline)
 
-[brilliant.org](https://brilliant.org/wiki/linear-programming/?utm_source=chatgpt.com)
+[brilliant.org](https://brilliant.org/wiki/linear-programming/)
 
 For a feasible and bounded linear program, an optimal solution exists at an extreme point (vertex) of the feasible polyhedron.
 
@@ -934,7 +934,7 @@ The set of Pareto-optimal solutions forms the Pareto frontier.
 
 [Bohrium | AI for Science with Global Scientists](https://images.openai.com/static-rsc-4/sq4uV5hPX8A0-mvn0YgpNoGnFCTQ9b4THFiyeFYb6oSt5JFDu8sFCUs-EYsMd2vjgT3Fpqg_sCBMZuqoSOdcXKi1uQNbTpWuVSzuVW5XKHpEgJr5o5I6wI642huVjDQRA25Yya-4px02yYRv3ecGmJJ5-thLLyEBvy_TuxO6VIU?purpose=inline)
 
-[bohrium.com](https://www.bohrium.com/en/notebooks/98192345231?utm_source=chatgpt.com)
+[bohrium.com](https://www.bohrium.com/en/notebooks/98192345231)
 
 ### **12.4 Weighted-sum method**
 

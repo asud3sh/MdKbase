@@ -565,7 +565,7 @@ The circuit takes approximately five seconds to reach near its final charging vo
 
 [Understanding Iron Core Inductors - Principles, Design, Applications](https://images.openai.com/static-rsc-4/N1w7dib2lSyZVWFSOSx6wGj4Vb8q-D9VxAZPf57OWSkaH985x3REEjUZbhUytgFlbB6hzJTgqvffhneASNG29Hvl_vxRSZFxkbYL9_Ws5hp7h_MMZL80p5Pc83daYS7OdV8WggN9rS4DaY1vP4EwBXX0lL7-ZIQOvb4P2TA6-TQ?purpose=inline)
 
-[velatron.com](https://velatron.com/understanding-iron-core-inductors/?utm_source=chatgpt.com)
+[velatron.com](https://velatron.com/understanding-iron-core-inductors/)
 
 An inductor stores energy in a magnetic field.
 
@@ -706,7 +706,7 @@ An ADC converts an analog voltage into a digital number.
 
 [Analog to Digital Converter ADC - Block Diagram & Working](https://images.openai.com/static-rsc-4/gkj8FLQa-X7sxVa1q0GBHz-3pWNZg0iQYZh05nh5SMNdBwfMI_EyRMNXHmLFtWbOhJgTEDl8aPNyE6abqQX1pwqKihoVkyKUpRoAOE1xgi8W8ufwBqh9eSb2qDiX1UvuCjHUvpY4r8NDftiqQo6WCBMKC2vTyaErJ9fibQAA5VI?purpose=inline)
 
-[hackatronic.com](https://www.hackatronic.com/analog-to-digital-converter-adc-block-diagram-working-types-applications/?utm_source=chatgpt.com)
+[hackatronic.com](https://www.hackatronic.com/analog-to-digital-converter-adc-block-diagram-working-types-applications/)
 
 The basic conversion process involves:
 
@@ -782,7 +782,7 @@ PWM controls average power by rapidly switching a digital output between HIGH an
 
 [PWM Signals in Battery Charging Systems](https://images.openai.com/static-rsc-4/95F15Ve4ID8UY_juQFDp-0G2nYCj7kCAbTPpkAtKqk_W1jaSWv33MDBvEkSNydrwv55h7ypd5N-ZGJ7SCfTgvrtk3fHhh7FIc_kOlFV1ty56jFjTs5yjGMfv2y1283T9-6M3Sk4B0dC9LA7zmkKG47F0hNQKWi0nCZFZUuMQXeU?purpose=inline)
 
-[feyree.com](https://www.feyree.com/blogs/news/pwm-signals-battery-charging-systems?utm_source=chatgpt.com)
+[feyree.com](https://www.feyree.com/blogs/news/pwm-signals-battery-charging-systems)
 
 Duty cycle:
 
@@ -823,7 +823,7 @@ PWM frequency, load characteristics, filtering, and switching losses must also b
 
 [A Beginner’s Guide to the 10 Most Basic Electronics Components](https://images.openai.com/static-rsc-4/6uXeWff2wKiKFUWJLoOj1OfNj_N_-FUrYMFqUSWPkbVelyMiNQQnwXDguWULTnN1zIfTMBCwx0_a_C7Tvw1rZtE-of8nuWfQIJQhGIw87FFMUsKwC50dyGD2-jbstUDwmSAnpxhqPysHW7UTNsK3gswnVbEoM1G-XnFs0sIelNs?purpose=inline)
 
-[jlcpcb.com](https://jlcpcb.com/blog/ten-most-basic-electronics-components?utm_source=chatgpt.com)
+[jlcpcb.com](https://jlcpcb.com/blog/ten-most-basic-electronics-components)
 
 A diode is a semiconductor device that primarily permits current to flow in one direction.
 
@@ -888,7 +888,7 @@ A nearby standard value such as 330 Ω may be selected, followed by verification
 
 [BC549C transistor NPN 30V, 100mA; 500mW; TO92 | UralTone](https://images.openai.com/static-rsc-4/e6QwsgYzXo1mt6muLH-0v4a9BCEcUyJOhza23BomyFsJvAVOItKRyEcaNbQxV9A9MKPy5rqZqUuwj88lC8vDHVbF2run2jHn4jdsDwVCAgV84OrHUybBeyHhBFQ1LGx-Q3ECiiagf-4-3lunEtxstpIDuCkm_Jyn8-3Zk19p4mI?purpose=inline)
 
-[en.uraltone.com](https://en.uraltone.com/bc549b-1.html?utm_source=chatgpt.com)
+[en.uraltone.com](https://en.uraltone.com/bc549b-1.html)
 
 A BJT is a semiconductor device with three terminals:
 
@@ -930,7 +930,7 @@ The GPIO should not drive a demanding load directly. A suitable transistor drive
 
 [IRF540N / IRF560N / IRF730 / IRF840 / IRFZ44N / IRF9640 / IRFZ44N IRF 540N IRF540 Power MOSFET P-/N-Channel TO-220 | Shopee Malaysia](https://images.openai.com/static-rsc-4/70N-hCTcc7A-fJ5Nu2DkaquqY1FDOpp728FnBXRFY6c2OzMyn28zLC99jn0KI2wizdI8AVilEO0udGqod5J4v-hpHfRCflqiOsJlL69Ec83SmkqAKcYIkUBHAlsMZdoy-cKA2ek14uaeVQhUkzQk0jrIg4tTNFrIcke53GgbvU8?purpose=inline)
 
-[shopee.com.my](https://shopee.com.my/IRF540N-IRF560N-IRF730-IRF840-IRFZ44N-IRF9640-IRFZ44N-IRF-540N-IRF540-Power-MOSFET-P-N-Channel-TO-220-i.55645224.2310240594?utm_source=chatgpt.com)
+[shopee.com.my](https://shopee.com.my/IRF540N-IRF560N-IRF730-IRF840-IRFZ44N-IRF9640-IRFZ44N-IRF-540N-IRF540-Power-MOSFET-P-N-Channel-TO-220-i.55645224.2310240594)
 
 A MOSFET is a voltage-controlled semiconductor device.
 
@@ -1442,7 +1442,7 @@ Embedded engineers need to understand not only circuit theory but also how to ob
 
 [How to Use a Multimeter - SparkFun Learn](https://images.openai.com/static-rsc-4/NUJxElLfLg_fyx2XPpHTGkGB3FhD5w3mXIjVVnjcQEu30J1Pqq9-Q5DYCefOsPc43qdlzqYMOh4S6HwcvruZnKuo4BVzykqw0BDMpqYf_BopClitccLBn1LxQmukWcYVGJp7XDgpC4GLpd9lhbHaQgax_SpyR8qqU8rZYo1GFdM?purpose=inline)
 
-[learn.sparkfun.com](https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage?utm_source=chatgpt.com)
+[learn.sparkfun.com](https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage)
 
 A digital multimeter (DMM) commonly measures:
 
@@ -1502,7 +1502,7 @@ In-circuit resistance readings may be affected by parallel paths and connected c
 
 [PCB Testing 101: Important Methods and Metrics | Blog | Altium Designer](https://images.openai.com/static-rsc-4/fzqdy0kYfEhcyHRGklVna1eaeRGQgxw_xWzXvp3JChEtVAqQaPGSO7MRTgzwzHa4EELg1Y3E9lKKJq6BmV0JZyquVp0Dh6r1w0m0TKDLK1-EqR-pM9Ify9i6nUO7nU6x2Sd3rgByLXHesrYYdI12dVCO5edSJhkX_x72Y1AbPkI?purpose=inline)
 
-[resources.altium.com](https://resources.altium.com/p/pcb-testing-101-important-methods-and-metrics?utm_source=chatgpt.com)
+[resources.altium.com](https://resources.altium.com/p/pcb-testing-101-important-methods-and-metrics)
 
 An oscilloscope displays electrical voltage as a function of time.
 

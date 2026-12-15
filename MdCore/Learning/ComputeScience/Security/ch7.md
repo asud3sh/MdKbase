@@ -2240,45 +2240,45 @@ Foundational to advanced laboratory progression
 
 ### **Network security and architecture**
 
-- [NIST SP 800-41 Rev. 1 — Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final?utm_source=chatgpt.com)
-- [NIST SP 800-77 Rev. 1 — Guide to IPsec VPNs](https://csrc.nist.gov/pubs/sp/800/77/r1/final?utm_source=chatgpt.com)
-- [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final?utm_source=chatgpt.com)
-- [NIST SP 800-94 — Guide to Intrusion Detection and Prevention Systems](https://csrc.nist.gov/pubs/sp/800/94/final?utm_source=chatgpt.com)
-- [CIS Critical Security Controls](https://www.cisecurity.org/controls?utm_source=chatgpt.com)
-- [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com)
+- [NIST SP 800-41 Rev. 1 — Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final)
+- [NIST SP 800-77 Rev. 1 — Guide to IPsec VPNs](https://csrc.nist.gov/pubs/sp/800/77/r1/final)
+- [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
+- [NIST SP 800-94 — Guide to Intrusion Detection and Prevention Systems](https://csrc.nist.gov/pubs/sp/800/94/final)
+- [CIS Critical Security Controls](https://www.cisecurity.org/controls)
+- [MITRE ATT&CK](https://attack.mitre.org/)
 
 ### **Internet protocols and standards**
 
-- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446?utm_source=chatgpt.com)
-- [RFC 9000 — QUIC](https://www.rfc-editor.org/rfc/rfc9000?utm_source=chatgpt.com)
-- [RFC 9114 — HTTP/3](https://www.rfc-editor.org/rfc/rfc9114?utm_source=chatgpt.com)
-- [RFC 4301 — IPsec Security Architecture](https://www.rfc-editor.org/rfc/rfc4301?utm_source=chatgpt.com)
-- [RFC 7296 — IKEv2](https://www.rfc-editor.org/rfc/rfc7296?utm_source=chatgpt.com)
-- [RFC 4033 — DNSSEC Introduction and Requirements](https://www.rfc-editor.org/rfc/rfc4033?utm_source=chatgpt.com)
-- [RFC 7858 — DNS over TLS](https://www.rfc-editor.org/rfc/rfc7858?utm_source=chatgpt.com)
-- [RFC 8484 — DNS over HTTPS](https://www.rfc-editor.org/rfc/rfc8484?utm_source=chatgpt.com)
-- [RFC 8445 — ICE](https://www.rfc-editor.org/rfc/rfc8445?utm_source=chatgpt.com)
-- [RFC 2865 — RADIUS](https://www.rfc-editor.org/rfc/rfc2865?utm_source=chatgpt.com)
-- [RFC 6614 — RADIUS over TLS](https://www.rfc-editor.org/rfc/rfc6614?utm_source=chatgpt.com)
+- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+- [RFC 9000 — QUIC](https://www.rfc-editor.org/rfc/rfc9000)
+- [RFC 9114 — HTTP/3](https://www.rfc-editor.org/rfc/rfc9114)
+- [RFC 4301 — IPsec Security Architecture](https://www.rfc-editor.org/rfc/rfc4301)
+- [RFC 7296 — IKEv2](https://www.rfc-editor.org/rfc/rfc7296)
+- [RFC 4033 — DNSSEC Introduction and Requirements](https://www.rfc-editor.org/rfc/rfc4033)
+- [RFC 7858 — DNS over TLS](https://www.rfc-editor.org/rfc/rfc7858)
+- [RFC 8484 — DNS over HTTPS](https://www.rfc-editor.org/rfc/rfc8484)
+- [RFC 8445 — ICE](https://www.rfc-editor.org/rfc/rfc8445)
+- [RFC 2865 — RADIUS](https://www.rfc-editor.org/rfc/rfc2865)
+- [RFC 6614 — RADIUS over TLS](https://www.rfc-editor.org/rfc/rfc6614)
 
 ### **Network access and wireless security**
 
-- [IEEE 802.1 — LAN/MAN Standards](https://www.ieee802.org/1/?utm_source=chatgpt.com)
-- [IEEE 802.11 — Wireless LAN Standards](https://www.ieee802.org/11/?utm_source=chatgpt.com)
-- [Wi-Fi Alliance](https://www.wi-fi.org/?utm_source=chatgpt.com)
-- [IANA EAP Method Registry](https://www.iana.org/assignments/eap-numbers/eap-numbers.xhtml?utm_source=chatgpt.com)
+- [IEEE 802.1 — LAN/MAN Standards](https://www.ieee802.org/1/)
+- [IEEE 802.11 — Wireless LAN Standards](https://www.ieee802.org/11/)
+- [Wi-Fi Alliance](https://www.wi-fi.org/)
+- [IANA EAP Method Registry](https://www.iana.org/assignments/eap-numbers/eap-numbers.xhtml)
 
 ### **Tools and implementation**
 
-- [Nmap Reference Guide](https://nmap.org/book/?utm_source=chatgpt.com)
-- [Wireshark Documentation](https://www.wireshark.org/docs/?utm_source=chatgpt.com)
-- [Suricata Documentation](https://docs.suricata.io/?utm_source=chatgpt.com)
-- [Zeek Documentation](https://docs.zeek.org/?utm_source=chatgpt.com)
-- [nftables Documentation](https://wiki.nftables.org/?utm_source=chatgpt.com)
-- [WireGuard Documentation](https://www.wireguard.com/?utm_source=chatgpt.com)
-- [OpenSSL Documentation](https://www.openssl.org/docs/?utm_source=chatgpt.com)
-- [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/?utm_source=chatgpt.com)
-- [Rustls Documentation](https://docs.rs/rustls/latest/rustls/?utm_source=chatgpt.com)
+- [Nmap Reference Guide](https://nmap.org/book/)
+- [Wireshark Documentation](https://www.wireshark.org/docs/)
+- [Suricata Documentation](https://docs.suricata.io/)
+- [Zeek Documentation](https://docs.zeek.org/)
+- [nftables Documentation](https://wiki.nftables.org/)
+- [WireGuard Documentation](https://www.wireguard.com/)
+- [OpenSSL Documentation](https://www.openssl.org/docs/)
+- [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- [Rustls Documentation](https://docs.rs/rustls/latest/rustls/)
 
 # **Chapter 07 — Completion and Progress**
 

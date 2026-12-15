@@ -10645,7 +10645,7 @@ The traffic jam is a collective phenomenon.
 
 [Uber and Lyft Haven't Solved the American Traffic Crisis—Yet | WIRED](https://images.openai.com/static-rsc-4/A4ZLphP1OjF2tk6sMUYIL88oBd8Pq6ZSsTAYNnEKLNQhkX_Sm_JV-6nvVc1IsMFrp8IKdxUNJhDvK6ApAVf-qrttswdVWpne98TbR5I4MkKwbF4tDj2NkO6nhRDq6EKl16UoqJd7Suk1-B2Au4oGjDUdqDQdKcl5zlFxmXk8poA?purpose=inline)
 
-[wired.com](https://www.wired.com/story/uber-and-lyft-havent-revolutionized-cities/?utm_source=chatgpt.com)
+[wired.com](https://www.wired.com/story/uber-and-lyft-havent-revolutionized-cities/)
 
 Other examples include:
 
@@ -10724,7 +10724,7 @@ GST encourages researchers to identify these common structural patterns without 
 
 [Introduction to System Concepts in System Analysis and Design](https://images.openai.com/static-rsc-4/IVqBYYFngAruLloNrtGUT5q5FMMsV0MtvTCIS1wwYJNK3ok7tpB2kCt8h4w3awlfgFciV8S_e8q49k_HpiRBfJG5TIDycktxTtW_-l3MGQ-U-6LSn4iJD0gs1KWCqMhxksrne023eqaPmKgRjn4krZMsZTRvt_qBDF-H8mPaOgs?purpose=inline)
 
-[saralcode.com](https://www.saralcode.com/system-analysis-and-design/introduction-to-system-concepts-in-system-analysis-and-design?utm_source=chatgpt.com)
+[saralcode.com](https://www.saralcode.com/system-analysis-and-design/introduction-to-system-concepts-in-system-analysis-and-design)
 
 A general system can be represented as:
 
@@ -10810,7 +10810,7 @@ Examples:
 
 [Block Diagrams Explained: How to Create One with Examples (2026 Guide)](https://images.openai.com/static-rsc-4/NKQkNFwsAPEwvXmSEFoJW1HUu-yha3c4AypTmbIUaKLA1R2BspyxoSt2__v8bGVa2eY-WWd7BhguBRJZ6KUoQQykIw_m-DVBNXLlvas7zfn0wezhHfI-74DCFgEWcCqWT6YXMWejF4HQtm91DbbCp_uQN-08FLcyYRLI22eOPsY?purpose=inline)
 
-[conceptviz.app](https://conceptviz.app/blog/how-to-create-block-diagram-guide?utm_source=chatgpt.com)
+[conceptviz.app](https://conceptviz.app/blog/how-to-create-block-diagram-guide)
 
 A simplified feedback system contains:
 
@@ -10939,7 +10939,7 @@ Consider a payment service experiencing elevated latency.
 
 [Retry Storms: Prevention and Mitigation - by sdr](https://images.openai.com/static-rsc-4/eWXGVapRGF4pN21fe-UTzdJG6v9LFWcaHeP6KLdvMf7X188WZ4ItOe38f29K9OUNWXLmSxCjc8sTBI1zlgPXRNg1Oj-8KT6oKR_lfN3z3oRBHvmCxtIIeCDoIz8JiADoj_OingJq4xn94nP7CLtUmHEIND8MZfhSr7yEoxCej4k?purpose=inline)
 
-[systemdr.systemdrd.com](https://systemdr.systemdrd.com/p/retry-storms-prevention-and-mitigation?utm_source=chatgpt.com)
+[systemdr.systemdrd.com](https://systemdr.systemdrd.com/p/retry-storms-prevention-and-mitigation)
 
 A possible sequence is:
 
@@ -11123,7 +11123,7 @@ An edge might represent a transaction, communication link, dependency, ownership
 
 [Decoupling Revisited – Everything Studies](https://images.openai.com/static-rsc-4/ZV5aOBmSuFKpmWRxda_TUXQR3_KrrnHwyP51_X-IeVz3BNnySAiIct31eV0hOCpEa23JljKGWzrIx5q9LTXUoxZ79QNtpZ6AyXum2EZ9_XLN0_JyBuAkoZTBgVOAQzEO7QaycVkyvX0BLMScz7ftlENlhzZ8n2_IE9UHkLQ_emo?purpose=inline)
 
-[everythingstudies.com](https://everythingstudies.com/2018/05/25/decoupling-revisited/?utm_source=chatgpt.com)
+[everythingstudies.com](https://everythingstudies.com/2018/05/25/decoupling-revisited/)
 
 #### **Fundamental network structures**
 
@@ -11209,7 +11209,7 @@ Consider a simplified payment network:
 
 [gpn-20201231](https://images.openai.com/static-rsc-4/rL5GhuSE9wZMCJ-yRZepZKIXegtL6oNHabzWpc0BOYoQE6UIIMZLfyj3W--OCqAC8F1NQatbshXHo7g3aqRv5vXFZ85jKkNI8JWqcq3kEKB2s_UbX3DBP2BzQ-_9lzj1pVH4iLs-mO_PuarK0KlH1RY_PghGKnAj_EOeDZeDK9E?purpose=inline)
 
-[sec.gov](https://www.sec.gov/Archives/edgar/data/1123360/000112336021000009/gpn-20201231.htm?utm_source=chatgpt.com)
+[sec.gov](https://www.sec.gov/Archives/edgar/data/1123360/000112336021000009/gpn-20201231.htm)
 
 Possible nodes:
 
@@ -11623,7 +11623,7 @@ Consider a home energy management system containing:
 
 [Optimal Scheduling of Energy Storage and Shiftable Loads in Grid-Connected Residential Buildings with Photovoltaic Micro-Installations | MDPI](https://images.openai.com/static-rsc-4/XjPzS2ohowiDdDA2bbu65WRn3vLeSB8rDGRz8S1abjCbu2-8AW3L4LV_Xn71ibnu67qUyRe90x5qShwdyoMRkQ5zKwwhJJK5pOkr-P4CiSnV46H3Mjd1bLiSHp0hO_jn2aETIa0vX0MYF57p-iEOYtzGfonYgRVUPwIKHmmxa68?purpose=inline)
 
-[mdpi.com](https://www.mdpi.com/1996-1073/17/21/5264?utm_source=chatgpt.com)
+[mdpi.com](https://www.mdpi.com/1996-1073/17/21/5264)
 
 A reductionist investigation may examine each subsystem independently:
 
@@ -13005,7 +13005,7 @@ The fundamental communication problem is to transmit information reliably despit
 
 [Figure 14 - from A Survey on FEC Codes for 100G and Beyond](https://images.openai.com/static-rsc-4/7C-4gjQ4CH_tkya8fwneb9WsapPvqjEVmuxwqe1C-BOybLgmHLufKJGovGTbkCWfkIhFMCeRAEbPorG3tLXE3YlXKEoywC7HU1CIkdIcGpOD-0Di3PhFQ7ELVoCwxEku6qzAKuA7t3bx_EKrJxoHX6prHP5WngxkC_eCBFhOmNA?purpose=inline)
 
-[academia.edu](https://www.academia.edu/figures/4869357/figure-14-swizzle-interleave-its-design-is-inspired-by-ldpc?utm_source=chatgpt.com)
+[academia.edu](https://www.academia.edu/figures/4869357/figure-14-swizzle-interleave-its-design-is-inspired-by-ldpc)
 
 A simplified communication system includes:
 
@@ -14255,7 +14255,7 @@ The model may systematically fail to capture the phenomenon.
 
 [What is Underfitting? How to Detect and Overcome High Bias in ML Models | DataCamp](https://images.openai.com/static-rsc-4/ALabzYcR-6IrvBXnvJyv9WaFbSbNc0EUQXC3bmBHfZFlDGuqOiSjcNgUwbIRpjoHGqFQeiK1U8byDj8FaTGeaIko35N7hHWWZx3rKbtHBmWCtigtTX47jzmEH2RVI-cPqrQgVv25sOxAL3vEEoEsoDoRoJn222DI62VMCHLCQPc?purpose=inline)
 
-[datacamp.com](https://www.datacamp.com/tutorial/what-is-underfitting?utm_source=chatgpt.com)
+[datacamp.com](https://www.datacamp.com/tutorial/what-is-underfitting)
 
 Consequences include:
 
@@ -14288,7 +14288,7 @@ These details may include:
 
 [Principles and Techniques of Data Science - 13  Sklearn and Feature Engineering](https://images.openai.com/static-rsc-4/CnixHLQ4YyEnNLYtycnjYqf4v1ysoExCX7ivbAXEluY7bZevImCLWi82_JYl76HDzJZzX8q0QfHPZo61LdV3dpNm9D5Yd1mp_x_m5ES_IJQ3TnrA7RwoEnhFH4k1fVCvv-rFzlKVbn9dknc2idtPKnOa58heeuRoqk9CildXUGM?purpose=inline)
 
-[ds100.org](https://ds100.org/course-notes-su23/feature_engineering/feature_engineering.html?utm_source=chatgpt.com)
+[ds100.org](https://ds100.org/course-notes-su23/feature_engineering/feature_engineering.html)
 
 An overfitted model may perform extremely well on training observations while performing poorly on unseen observations.
 

@@ -810,7 +810,7 @@ A traditional enterprise network uses three logical layers.
 
 [3-Layer Enterprise Switching Architecture: Core vs Access – network-switch.com](https://images.openai.com/static-rsc-4/uzuwRS-Ie2tW6cstKr9L5llhDYze1bIncMNaGvikILk5e1cv_xhKOnJTiz7xQmVc3LSyFa8boz83MU3iIiLkCP3H34df_2ryiT-vDbBi595c__E4hvCcleSXBlRZY9CpvUgmqM1kGAZmNJTUSPlHSCBtV_txCmQeL9WuifrsB78?purpose=inline)
 
-[network-switch.com](https://network-switch.com/pt/blogs/switches/enterprise-switching-architecture?utm_source=chatgpt.com)
+[network-switch.com](https://network-switch.com/pt/blogs/switches/enterprise-switching-architecture)
 
 ### **Access layer**
 
@@ -1546,7 +1546,7 @@ Networking engineering is an ongoing lifecycle, not a one-time installation acti
 
 [HPE Aruba Networking Services | HPE](https://images.openai.com/static-rsc-4/yjPK65GjJjm5_zNwci8arA-HTGNmDA6nL5dMQrN9OxzD1XJsnZZmG-OC-sfAU8uYmC5h-dPCVQz2Wld7HTg5BWllPkVDyctmc0PiEg-3laQg0YzQvLIcrz96UcLHRxn5gp-lDeOgH-WDb8g6AvK2-sVYKHFR1M6P_U7EKcNihUc?purpose=inline)
 
-[hpe.com](https://www.hpe.com/us/en/networking/hpe-aruba-networking-services.html?utm_source=chatgpt.com)
+[hpe.com](https://www.hpe.com/us/en/networking/hpe-aruba-networking-services.html)
 
 ## **14.1 Requirements gathering**
 

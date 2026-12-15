@@ -2466,13 +2466,13 @@ Use this checklist when reviewing an embedded firmware architecture.
 
 The following are useful primary resources for deepening the subject:
 
-1. [Arm CMSIS documentation](https://arm-software.github.io/CMSIS_6/latest/?utm_source=chatgpt.com) — Cortex-M software interfaces and supporting components.
-2. [The Embedded Rust Book](https://docs.rust-embedded.org/book/?utm_source=chatgpt.com) — Embedded Rust architecture and development.
-3. [embedded-hal documentation](https://docs.rs/embedded-hal/latest/embedded_hal/?utm_source=chatgpt.com) — Portable hardware abstraction interfaces in Rust.
-4. [embedded-hal-async documentation](https://docs.rs/embedded-hal-async/latest/embedded_hal_async/?utm_source=chatgpt.com) — Asynchronous embedded hardware interfaces.
-5. [Linux device tree documentation](https://www.kernel.org/doc/html/latest/devicetree/?utm_source=chatgpt.com) — Device-tree concepts and hardware descriptions.
-6. [Linux driver API documentation](https://www.kernel.org/doc/html/latest/driver-api/?utm_source=chatgpt.com) — Driver architecture and operating-system integration.
-7. [FreeRTOS documentation](https://www.freertos.org/Documentation/RTOS_book.html?utm_source=chatgpt.com) — RTOS integration and peripheral-driver considerations.
+1. [Arm CMSIS documentation](https://arm-software.github.io/CMSIS_6/latest/) — Cortex-M software interfaces and supporting components.
+2. [The Embedded Rust Book](https://docs.rust-embedded.org/book/) — Embedded Rust architecture and development.
+3. [embedded-hal documentation](https://docs.rs/embedded-hal/latest/embedded_hal/) — Portable hardware abstraction interfaces in Rust.
+4. [embedded-hal-async documentation](https://docs.rs/embedded-hal-async/latest/embedded_hal_async/) — Asynchronous embedded hardware interfaces.
+5. [Linux device tree documentation](https://www.kernel.org/doc/html/latest/devicetree/) — Device-tree concepts and hardware descriptions.
+6. [Linux driver API documentation](https://www.kernel.org/doc/html/latest/driver-api/) — Driver architecture and operating-system integration.
+7. [FreeRTOS documentation](https://www.freertos.org/Documentation/RTOS_book.html) — RTOS integration and peripheral-driver considerations.
 
 # **24. Chapter Summary**
 

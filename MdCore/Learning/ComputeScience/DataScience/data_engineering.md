@@ -342,7 +342,7 @@ Hadoop helped establish large-scale distributed data processing.
 
 Unified engine for distributed batch processing, SQL, streaming, and machine learning workloads.
 
-[Official project website](https://spark.apache.org/?utm_source=chatgpt.com)
+[Official project website](https://spark.apache.org/)
 
 Important capabilities:
 
@@ -408,7 +408,7 @@ They provide scheduling, parallelism, fault recovery, and data management capabi
 
 Designed for stateful stream processing, event-time computation, and low-latency data processing.
 
-[Official project website](https://flink.apache.org/?utm_source=chatgpt.com)
+[Official project website](https://flink.apache.org/)
 
 Important concepts:
 
@@ -428,7 +428,7 @@ Important concepts:
 
 Extends familiar Python data structures and computation patterns to parallel and distributed execution.
 
-[Official project website](https://www.dask.org/?utm_source=chatgpt.com)
+[Official project website](https://www.dask.org/)
 
 Useful for:
 
@@ -445,7 +445,7 @@ Useful for:
 
 Supports distributed Python applications, reinforcement learning, hyperparameter tuning, and scalable AI workloads.
 
-[Official project website](https://www.ray.io/?utm_source=chatgpt.com)
+[Official project website](https://www.ray.io/)
 
 ### **E. Choosing a framework**
 
@@ -585,7 +585,7 @@ They reduce direct coupling between producers and consumers.
 
 Distributed event storage and streaming, partitions, consumer groups, replay, and event-driven integration.
 
-[Official website](https://kafka.apache.org/?utm_source=chatgpt.com)
+[Official website](https://kafka.apache.org/)
 
 [Kurs RabbitMQ | Cztery Tygodnie](https://images.openai.com/static-rsc-4/H_oeDRxHtftZzJbX6HD2c86xJ0HgoIAFw2JVfRoo17gGJ_ZKBJ0Y6sYjdRadkvnUSMLlhqBEDjTAkKE3DLZaq5aoTKOT1Au1eGCktflnXyrMHxV695Klr1GDVUGeoH04TqucmQyJrpuEOURf4Alj33XLqi33JZ8B7_XcB4276oY?purpose=inline)
 
@@ -593,7 +593,7 @@ Distributed event storage and streaming, partitions, consumer groups, replay, an
 
 Message routing, exchanges, queues, acknowledgements, and flexible messaging patterns.
 
-[Official website](https://www.rabbitmq.com/?utm_source=chatgpt.com)
+[Official website](https://www.rabbitmq.com/)
 
 [Apache Pulsar Logo PNG, SVG, AI Vector – Free Download](https://images.openai.com/static-rsc-4/1yc-rcrVDqrbHpR4Sob1GcHeR0fRL0Xk5N4VeTCa1xrKf8txicPgz3_Sm4I_Zixq_SpXD3bsjI5ZcTC7apaBEFkfzi2AK1TkmIttOT_u4oTRwTeEcTeHT_LTtPbwZ9ADJQRumuXAVFeCTYXkWltCqINuEnspLfMDrk-_YN6VhZc?purpose=inline)
 
@@ -601,7 +601,7 @@ Message routing, exchanges, queues, acknowledgements, and flexible messaging pat
 
 Multi-tenant messaging, persistent streams, and distributed storage architecture.
 
-[Official website](https://pulsar.apache.org/?utm_source=chatgpt.com)
+[Official website](https://pulsar.apache.org/)
 
 [Cedalo - Eclipse Mosquitto MQTT Broker](https://images.openai.com/static-rsc-4/zrgOg0gKB9L-SxmNogRtTKhtLjb6p1cOVwRtbvsQTmZlLK35b3aUwTQ-6gk6R9C8rgfO_RD5_YZpo-hBcAd9tEAYWDLRlqRjpBVcVsVjwMYK9y_0GjMZ8Cfti2SgSYCHHvAeXveOCoOS-e3LqStuPh-zZdRVdinLs-juHhT0SF4?purpose=inline)
 
@@ -609,7 +609,7 @@ Multi-tenant messaging, persistent streams, and distributed storage architecture
 
 Lightweight MQTT messaging, particularly useful for IoT and embedded devices.
 
-[Official website](https://mosquitto.org/?utm_source=chatgpt.com)
+[Official website](https://mosquitto.org/)
 
 ### **C. Kafka architecture concepts**
 
@@ -693,7 +693,7 @@ Common components:
 
 Distributed SQL queries across heterogeneous data sources.
 
-[Official website](https://trino.io/?utm_source=chatgpt.com)
+[Official website](https://trino.io/)
 
 [GitHub - duckdb/duckdb: DuckDB is an analytical in-process SQL database management system · GitHub](https://images.openai.com/static-rsc-4/a5tFqfRVaD-BZTPHhsz43jrPrZ3swcFh_N-1ymH9DSFaH_tcrR0eEcP3ct4gRPb5ornmJ0s6Hc1tcyGiTKOUNd_imHrs9IvkqprPZURWWOM2bom-JLJRGFwGClJ2g0kEJ6RDrk1bXaT1MU_0sdyLfEm6ak0M98Kds89V4xHDS70?purpose=inline)
 
@@ -701,7 +701,7 @@ Distributed SQL queries across heterogeneous data sources.
 
 In-process analytical database optimized for analytical SQL and columnar workloads.
 
-[Official website](https://duckdb.org/?utm_source=chatgpt.com)
+[Official website](https://duckdb.org/)
 
 [Search: clickhouse Logo PNG Vectors Free Download](https://images.openai.com/static-rsc-4/38JH3qULa1TSRr_ZsjBXkR74-waK3pg9GESvuJZuVBjQ2DBqGoyfC7MhkIvH_aE4Fjf8CyUnIOyhP6blOrZmNpbA-44ZD2zhOteb-8Jaek1Em0xHYJVr5DrtXtTvYBRUiwT5aFgqbvU-Chcc93GVss28hbdf_bZqGquIvCfAuf4?purpose=inline)
 
@@ -709,7 +709,7 @@ In-process analytical database optimized for analytical SQL and columnar workloa
 
 High-performance analytical database designed for large-scale query workloads.
 
-[Official website](https://clickhouse.com/?utm_source=chatgpt.com)
+[Official website](https://clickhouse.com/)
 
 ### **D. Columnar storage**
 
@@ -936,7 +936,7 @@ Publish analytical dataset
 
 DAG-based scheduling, monitoring, and execution of workflows.
 
-[Official website](https://airflow.apache.org/?utm_source=chatgpt.com)
+[Official website](https://airflow.apache.org/)
 
 [Dagster Brand Kit | Logos, Guidelines & Usage](https://images.openai.com/static-rsc-4/NjBIdNJxjEWX3Udv-AO0XJgSV_PzKudK5efq7BKxFc4SNipkDJxTyJTrrRdKUO6o1N88ywEGG_qPGGIXSh-OH7N9HF5W_-hC9bA4dTs6sKj-wnxn3PSX0NiRXap6kBWdBkenqM63e8Is_JC-WN4YWjRYop7K_-wm0z1Jc7K0KcQ?purpose=inline)
 
@@ -944,7 +944,7 @@ DAG-based scheduling, monitoring, and execution of workflows.
 
 Asset-oriented orchestration, lineage, and data pipeline development.
 
-[Official website](https://dagster.io/?utm_source=chatgpt.com)
+[Official website](https://dagster.io/)
 
 [Brand Assets | Prefect](https://images.openai.com/static-rsc-4/HWfhrwTNfrc9HRI6BHYutZQ_-yDGMiIljLgyfEylWqw6Gg92HXqg2tNavYVKce3i9z1ZUFur4mmns0VqM1tXqcbEi-_6Wy0AKkWNJJpR5blTuxU4KoB25wYLKhNorT0kemtnkjyDsy8vGscThecQS16BG_LiTh32ZclUGI7A2fY?purpose=inline)
 
@@ -952,7 +952,7 @@ Asset-oriented orchestration, lineage, and data pipeline development.
 
 Python-oriented workflow orchestration and execution monitoring.
 
-[Official website](https://www.prefect.io/?utm_source=chatgpt.com)
+[Official website](https://www.prefect.io/)
 
 ### **C. Orchestration versus execution**
 
@@ -1027,25 +1027,25 @@ Abstracts much of the infrastructure management and commonly uses event-driven o
 
 **Amazon Web Services**
 
-[AWS](https://aws.amazon.com/?utm_source=chatgpt.com)
+[AWS](https://aws.amazon.com/)
 
 [Google Cloud lancia la "nuvola" XL per caricare petabyte di dati | Wired Italia](https://images.openai.com/static-rsc-4/Facx1VMQFsNTE8TZvvgyPqlX8ThJR7SW8eHgk7Wof5YARrbakOihKY-aziNnMEfb4v_2mVxtLZGhgrk2cAJ91PfHcbDMegie475QARBROZYj1ETP9U4QmKLc6rcRUHflxmRt2O2AYywCcCg_5W75q1HOw9wO6t1GKEM86GqlgrU?purpose=inline)
 
 **Google Cloud**
 
-[Google Cloud](https://cloud.google.com/?utm_source=chatgpt.com)
+[Google Cloud](https://cloud.google.com/)
 
 [Quickstart | v0.24.2 | NannyML Cloud](https://images.openai.com/static-rsc-4/8zeWNOvd8mXIrCixNVvyhzXIwtLbecgZbUW7oSz-LXpKA-1VbwxeXcxPJv2TL7Z7OhYAajyWnQErWy7ZuhvfIqS_u5ZG208km2kptoCilFz45Gzcbdc7EykhvFE8d_GFule4nZdjhed2tv47fdfR2htkd4qgvSA6sL8g0ApJEg0?purpose=inline)
 
 **Microsoft Azure**
 
-[Azure](https://azure.microsoft.com/?utm_source=chatgpt.com)
+[Azure](https://azure.microsoft.com/)
 
 [Yubi Leverages Oracle Cloud Infrastructure for Enhanced Growth and Profitability](https://images.openai.com/static-rsc-4/bOYO3dtrCfISRZUjj7jUKOyqopxg6MMkb6pFM5nL6AU12fr40xiC3OmRmrREY2UHSU6maUih_TtFXw_5BnPE4ai2HSAkfGeuejq8YY1oy9pEw-qfT0kBTyooQ1QHhLc0Fb-ZJSWW8k8mImOhvkRl_mM-6QnrNSNIkLqqZOjosHI?purpose=inline)
 
 **Oracle Cloud Infrastructure**
 
-[OCI](https://www.oracle.com/cloud/?utm_source=chatgpt.com)
+[OCI](https://www.oracle.com/cloud/)
 
 ### **C. Common cloud data services**
 

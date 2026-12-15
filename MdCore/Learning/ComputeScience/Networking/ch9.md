@@ -3854,10 +3854,10 @@ The goal is to distinguish failures by layer and avoid treating all network erro
 
 Additional official references:
 
-- [RFC Editor — Internet Standards](https://www.rfc-editor.org/?utm_source=chatgpt.com)
-- [IANA DNS Parameters](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml?utm_source=chatgpt.com)
-- [IANA Service Name and Port Registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?utm_source=chatgpt.com)
-- [Wireshark Documentation](https://www.wireshark.org/docs/?utm_source=chatgpt.com)
+- [RFC Editor — Internet Standards](https://www.rfc-editor.org/)
+- [IANA DNS Parameters](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml)
+- [IANA Service Name and Port Registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml)
+- [Wireshark Documentation](https://www.wireshark.org/docs/)
 
 # **Chapter 09 — Completion**
 

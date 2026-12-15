@@ -942,7 +942,7 @@ A typical DHCP allocation process uses four main stages.
 
 [Fondamenti di DHCP e DNS per gli amministratori di reti WiFi | Technical Guides — Italiano | Purple](https://images.openai.com/static-rsc-4/HFGmqmSFIc8gXKw-GBrlVPIsFTZjhP3XlC6G7yxhPo8lO8k6pNZuJAeY-mqHOjqZWeyEESXF2jeiD8A69CD_8nJRDYbw0lRoffCvGWYUGoXLUwh76FJgN349TJeCZ7eASngxS7EihZScdKFGKnIV13aWTnkKES4kS1y84G6zPXE?purpose=inline)
 
-[purple.ai](https://www.purple.ai/it-it/guides/dhcp-dns-wifi-fundamentals?utm_source=chatgpt.com)
+[purple.ai](https://www.purple.ai/it-it/guides/dhcp-dns-wifi-fundamentals)
 
 ```
 Client                         DHCP Server

@@ -2,7 +2,7 @@
   - [CoreCSE](./ComputeScience/CoreCSE/README.md)
   - [DevStack](./ComputeScience/DevStack/README.md)
   - [Data Science](./ComputeScience/DataScience/README.md)
-  - [Embedded Systems](./ComputeScience/EmbeddedSystems/README.md)
+  - [Embedded Systems](./ComputeScience/EmbeddedSystem/README.md)
   - [FinTech](./ComputeScience/Fintech/README.md)
 - [Music](./Music/README.md)
   - [classical](./Music/classical.md)

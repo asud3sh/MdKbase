@@ -2124,44 +2124,44 @@ All exercises should be performed using controlled test keys, synthetic data, an
 
 ### **Cryptographic standards**
 
-- [FIPS 197 — Advanced Encryption Standard](https://csrc.nist.gov/pubs/fips/197/final?utm_source=chatgpt.com)
-- [FIPS 180-4 — Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final?utm_source=chatgpt.com)
-- [FIPS 202 — SHA-3 Standard](https://csrc.nist.gov/pubs/fips/202/final?utm_source=chatgpt.com)
-- [FIPS 140-3 — Security Requirements for Cryptographic Modules](https://csrc.nist.gov/pubs/fips/140-3/final?utm_source=chatgpt.com)
-- [NIST SP 800-57 Part 1 — Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final?utm_source=chatgpt.com)
-- [NIST SP 800-131A — Cryptographic Algorithm Transition](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final?utm_source=chatgpt.com)
-- [NIST Post-Quantum Cryptography Project](https://csrc.nist.gov/projects/post-quantum-cryptography?utm_source=chatgpt.com)
+- [FIPS 197 — Advanced Encryption Standard](https://csrc.nist.gov/pubs/fips/197/final)
+- [FIPS 180-4 — Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
+- [FIPS 202 — SHA-3 Standard](https://csrc.nist.gov/pubs/fips/202/final)
+- [FIPS 140-3 — Security Requirements for Cryptographic Modules](https://csrc.nist.gov/pubs/fips/140-3/final)
+- [NIST SP 800-57 Part 1 — Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final)
+- [NIST SP 800-131A — Cryptographic Algorithm Transition](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final)
+- [NIST Post-Quantum Cryptography Project](https://csrc.nist.gov/projects/post-quantum-cryptography)
 
 ### **Public-key infrastructure and protocols**
 
-- [RFC 5280 — X.509 PKI Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280?utm_source=chatgpt.com)
-- [RFC 6960 — OCSP](https://www.rfc-editor.org/rfc/rfc6960?utm_source=chatgpt.com)
-- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446?utm_source=chatgpt.com)
-- [RFC 5869 — HKDF](https://www.rfc-editor.org/rfc/rfc5869?utm_source=chatgpt.com)
-- [RFC 7748 — Elliptic Curves for Security](https://www.rfc-editor.org/rfc/rfc7748?utm_source=chatgpt.com)
-- [RFC 8032 — EdDSA](https://www.rfc-editor.org/rfc/rfc8032?utm_source=chatgpt.com)
-- [RFC 9180 — HPKE](https://www.rfc-editor.org/rfc/rfc9180?utm_source=chatgpt.com)
+- [RFC 5280 — X.509 PKI Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280)
+- [RFC 6960 — OCSP](https://www.rfc-editor.org/rfc/rfc6960)
+- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+- [RFC 5869 — HKDF](https://www.rfc-editor.org/rfc/rfc5869)
+- [RFC 7748 — Elliptic Curves for Security](https://www.rfc-editor.org/rfc/rfc7748)
+- [RFC 8032 — EdDSA](https://www.rfc-editor.org/rfc/rfc8032)
+- [RFC 9180 — HPKE](https://www.rfc-editor.org/rfc/rfc9180)
 
 ### **Post-quantum cryptography**
 
-- [FIPS 203 — ML-KEM](https://csrc.nist.gov/pubs/fips/203/final?utm_source=chatgpt.com)
-- [FIPS 204 — ML-DSA](https://csrc.nist.gov/pubs/fips/204/final?utm_source=chatgpt.com)
-- [FIPS 205 — SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final?utm_source=chatgpt.com)
+- [FIPS 203 — ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+- [FIPS 204 — ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
+- [FIPS 205 — SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
 
 ### **Implementation and testing**
 
-- [Python Cryptography Documentation](https://cryptography.io/en/latest/?utm_source=chatgpt.com)
-- [Rustls Documentation](https://docs.rs/rustls/latest/rustls/?utm_source=chatgpt.com)
-- [RustCrypto Projects](https://github.com/RustCrypto?utm_source=chatgpt.com)
-- [Project Wycheproof](https://github.com/C2SP/wycheproof?utm_source=chatgpt.com)
-- [OpenSSL Documentation](https://www.openssl.org/docs/?utm_source=chatgpt.com)
-- [PKCS#11 Standardization](https://www.oasis-open.org/committees/pkcs11/?utm_source=chatgpt.com)
+- [Python Cryptography Documentation](https://cryptography.io/en/latest/)
+- [Rustls Documentation](https://docs.rs/rustls/latest/rustls/)
+- [RustCrypto Projects](https://github.com/RustCrypto)
+- [Project Wycheproof](https://github.com/C2SP/wycheproof)
+- [OpenSSL Documentation](https://www.openssl.org/docs/)
+- [PKCS#11 Standardization](https://www.oasis-open.org/committees/pkcs11/)
 
 ### **Payment security**
 
-- [PCI Security Standards Council](https://www.pcisecuritystandards.org/?utm_source=chatgpt.com)
-- [Accredited Standards Committee X9](https://www.x9.org/?utm_source=chatgpt.com)
-- [EMVCo](https://www.emvco.com/?utm_source=chatgpt.com)
+- [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
+- [Accredited Standards Committee X9](https://www.x9.org/)
+- [EMVCo](https://www.emvco.com/)
 
 # **Chapter 06 — Completion and Progress**
 

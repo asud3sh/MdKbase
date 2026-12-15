@@ -492,7 +492,7 @@ Temperature measurement is one of the most common embedded sensing applications.
 
 [temperature-sensor-guide-ntc-ptc-rtd-thermocouple](https://images.openai.com/static-rsc-4/dSZSrDyUih2DuvcVgwSQFGfLtejEX4DVTFaLJ0_YWoZ_m4t8BzzIB6ecQUmaMPL4PxrIXYQCibeX8le2l0nST-2vcsuhGgx7HDYmSS0iG2FjU4b2LtOMyiSq7F6kWb-diANTjDhiIP0iPo19VThTP-2zhdZpqGuqkRvgMCeehTI?purpose=inline)
 
-[focusensing.com](https://www.focusensing.com/temperature-sensor-guide-ntc-vs-ptc-vs-rtd-vs-thermocouple_n164?utm_source=chatgpt.com)
+[focusensing.com](https://www.focusensing.com/temperature-sensor-guide-ntc-vs-ptc-vs-rtd-vs-thermocouple_n164)
 
 A thermistor is a resistor whose resistance varies significantly with temperature.
 
@@ -550,7 +550,7 @@ The microcontroller measures the divider voltage and calculates resistance befor
 
 [High Quality Thermal Resistance PT100 Platinum Temperature Sensor Platinum Resistance Temperature Transmitter PT1000 Temperature Probe - 2026 Temperature Sensor, PT100 Temperature Sensor price | Made-in-china.com](https://images.openai.com/static-rsc-4/Z0GHWuyz5CXPDkNMmRgXM6DsX27axUBerYs1AN9Qzrpo4q6rjGQevPl2szTFIiEJ1to9AKI0IQ1IG8B-owgY0P-gE9hYzJqgKNDPlKtYlmKOUkbDExm1OG0g7WVK3FQh2UDPpLVH4OWd-jsegpkOW500EnMqkmVmaAbaC8ndXjM?purpose=inline)
 
-[rapild.en.made-in-china.com](https://rapild.en.made-in-china.com/product/DxIrJRvTJsWB/China-High-Quality-Thermal-Resistance-PT100-Platinum-Temperature-Sensor-Platinum-Resistance-Temperature-Transmitter-PT1000-Temperature-Probe.html?utm_source=chatgpt.com)
+[rapild.en.made-in-china.com](https://rapild.en.made-in-china.com/product/DxIrJRvTJsWB/China-High-Quality-Thermal-Resistance-PT100-Platinum-Temperature-Sensor-Platinum-Resistance-Temperature-Transmitter-PT1000-Temperature-Probe.html)
 
 Resistance temperature detectors use the predictable resistance-temperature relationship of a material, commonly platinum.
 
@@ -578,7 +578,7 @@ A four-wire arrangement can compensate for lead resistance more effectively.
 
 [Industrial Wireless Thermocouple High Temperature Sensor Monitoring System](https://images.openai.com/static-rsc-4/HZ0g2mFw7akD1HMiivFiVYT8S89Is0za0xlAMTdIBZLqSR3Lhxerj1XNZy3m_6LAuUw_QwrJ9iXwF_RTvDhEeCgy5M0z3tDg2JPwxeTjLeVX1lLTS6qn-FY1QyIQAre1W0uoe2a0uF3_EdvmTuDE5UBI6xvAgW7r_MAG3mUukiM?purpose=inline)
 
-[store.ncd.io](https://store.ncd.io/product/industrial-wireless-thermocouple-high-temperature-sensor/?utm_source=chatgpt.com)
+[store.ncd.io](https://store.ncd.io/product/industrial-wireless-thermocouple-high-temperature-sensor/)
 
 A thermocouple uses the Seebeck effect: a temperature difference between dissimilar conductors produces a thermoelectric voltage.
 
@@ -622,7 +622,7 @@ Potential limitations:
 
 [Pressure transmitter for industrial applications | TDK Electronics - TDK Europe](https://images.openai.com/static-rsc-4/6TmOO3WTLoIfo2lzHp2ZkK0YvrKO2Noc_qHtIc_XiK8p4ufq0hxVmueCgzLDmZywNRL5ga0gdUsWyMYkDIUSB4nZDDC0tvKXGxnUlSyLJ2rOUOByB2PYRasbhIBBCkf6yZ1D3ponJTwK9-rJyQaVPG5R0P57D-ozGhmORfPP8XA?purpose=inline)
 
-[tdk-electronics.tdk.com](https://www.tdk-electronics.tdk.com/en/220809?utm_source=chatgpt.com)
+[tdk-electronics.tdk.com](https://www.tdk-electronics.tdk.com/en/220809)
 
 Pressure sensors measure force exerted per unit area.
 
@@ -697,7 +697,7 @@ A strain-induced resistance change unbalances the bridge and produces a measurab
 
 [How do strain gauges work? - DEWETRON](https://images.openai.com/static-rsc-4/qSpJMrQs-zJahOZ9JzLg7vpIVFARangb9Hw_TrajnPeoLQDUfMYH5qWumNDep14jfhgBkkIyONmbjkBsy7iE0iReyW1t78qOEeDa80Be8P66FhEz2gZPzh0xOuCIkQ4h_1IXORV4AhJczUU17MBv32DX_8OZW0vVy5nOOtH1Cpc?purpose=inline)
 
-[dewetron.com](https://www.dewetron.com/news/strain-gauges/?utm_source=chatgpt.com)
+[dewetron.com](https://www.dewetron.com/news/strain-gauges/)
 
 A strain gauge measures mechanical deformation.
 
@@ -729,7 +729,7 @@ Applications include:
 
 [LDR Photo Resistors Light 5mm GL5516](https://images.openai.com/static-rsc-4/aiKScwcm1fzzD658svRhQMXOrlB5wXto5WDLEPzl58zq7rGikrBNuOaXU-CK4wTVOtvUUO3VwpVJNFfQNMf9XdIp0XIVOe6hoO1_rKk0Hlku_jsGNcHP2vUrulSgO9N8JWO64MHRgHymMQshnU0fmK4K1g0yPGTi3Ie7Mx326RQ?purpose=inline)
 
-[twinschip.com](https://www.twinschip.com/LDR-Photo-Resistors-Light-5mm-GL5516?utm_source=chatgpt.com)
+[twinschip.com](https://www.twinschip.com/LDR-Photo-Resistors-Light-5mm-GL5516)
 
 A light-dependent resistor changes resistance according to incident light intensity.
 
@@ -814,7 +814,7 @@ Applications include:
 
 [Adafruit Industries ADXL335 5V Ready Triple-Axis Accelerometer - Micro Center](https://images.openai.com/static-rsc-4/3cZShMYCQaoCONfQj8_Ghkz-dqCaBLLTdFrOVVPKwBakjKP2Auszr0Emn_9_5WKtsMpHM9CzTEdbf6HJ5ARJ0y9w0zFReusgzfU1bzaq5qG8PGTUUgKWkA-wmUi3eVt49yYnaA-FqpEp-6-qvv3sa2wOLnBNCgYh3Flp_iLJG1k?purpose=inline)
 
-[microcenter.com](https://www.microcenter.com/product/613688/adafruit-industries-adxl335-5v-ready-triple-axis-accelerometer?utm_source=chatgpt.com)
+[microcenter.com](https://www.microcenter.com/product/613688/adafruit-industries-adxl335-5v-ready-triple-axis-accelerometer)
 
 An accelerometer measures specific force along one or more axes.
 
@@ -1230,7 +1230,7 @@ Signal conditioning transforms the sensor signal into a form appropriate for pro
 
 [Opamp Bias Current, Offset Current and Offset Voltage](https://images.openai.com/static-rsc-4/lasZjCW-9RqUNXbiAgEifysDssmSjFtgxNR4pfNnPmTbQuIdG0WFSdK7KkcodVhQpHjkzZPE4I9G15QaX7TzxML2p-hJi8odkJD2625UtiXxlcNfBqAqyrIVuSzr4ZMgELJogH8xFeLg7lErlolfanQcsx_m3ftdTBOqa52dve0?purpose=inline)
 
-[lentarkstore.com](https://www.lentarkstore.com/post/opamp-bias-current-offset-current-and-offset-voltage?utm_source=chatgpt.com)
+[lentarkstore.com](https://www.lentarkstore.com/post/opamp-bias-current-offset-current-and-offset-voltage)
 
 An operational amplifier is a high-gain differential amplifier.
 
@@ -1730,7 +1730,7 @@ A typical actuator control architecture:
 
 [DC Toy Motor  – MAJESTRONICZ](https://images.openai.com/static-rsc-4/gz1u7P5U-teCQ5RfRHPP0hxvKSorN294f2feOhKyjiEtLuj-QsiKddPHBIKYew-omU3FGzZAjsRSA4yf6elz35A-ycWMUZ9DPkCkaGpQfzFEVoKxXy4esjua-5oLrD5FvrBbPulfbKfRJyN4pwiA_cJalcujn_TTQmhYhPo9gT0?purpose=inline)
 
-[majestronicz.in](https://majestronicz.in/products/dc-toy-motor?utm_source=chatgpt.com)
+[majestronicz.in](https://majestronicz.in/products/dc-toy-motor)
 
 A brushed DC motor converts electrical energy into rotational motion.
 
@@ -1800,7 +1800,7 @@ Practical H-bridges often use integrated driver ICs with built-in dead time, cur
 
 [Nema 17 Stepper Motor - StepperOnline UK](https://images.openai.com/static-rsc-4/ZyiymhjQ0WD0b2cecMDwEd472c3EKCbuGSaBOc1c4bcih9bt3cD8q-hL7yzdggXMxi8gCCyQkFysyJgR3MOSd5-F0luYm12Pi4VMQ8xlsv1fkR0Tj4HCgk2UUAfqhQH52VslecVKootp-aKp4d-ho1JughPvznbHem1JuNx3C4Q?purpose=inline)
 
-[stepperonline.co.uk](https://www.stepperonline.co.uk/nema-17-stepper-motor.html?utm_source=chatgpt.com)
+[stepperonline.co.uk](https://www.stepperonline.co.uk/nema-17-stepper-motor.html)
 
 A stepper motor moves in discrete angular increments.
 
@@ -1839,7 +1839,7 @@ A motor may lose steps if the demanded torque exceeds its available torque under
 
 [CYS-S8218 40kg High Torque Digital Servo ET9600  – EMERGING TECHNOLOGIES](https://images.openai.com/static-rsc-4/bKCeDu-WId2OGRDX0AZDqyOxfJJA8XejhUFYHhKuqyIZ8OBB5s0R4Ta5Z3ksT6o3AXJn166ZncHrj-CsvPhJ7Pt1Nhu9PhFOCmZRHgNTwTDPV9-coUzx8xd_kSTuB23eWej3UC_otf0AzYlY4tclvpftNMmwPhMmBSQXOkxfe94?purpose=inline)
 
-[etstore.in](https://www.etstore.in/products/e9600?utm_source=chatgpt.com)
+[etstore.in](https://www.etstore.in/products/e9600)
 
 A servo system combines a motor, feedback mechanism, and control electronics.
 
@@ -1858,7 +1858,7 @@ Applications:
 
 [Solenoids | Push-Pull & DC Solenoids for Makers SG - Kuriosity](https://images.openai.com/static-rsc-4/QgHpFQ50ThDY45u0Du4T2FjQ62GuXml6pHoojW6oKYQhKuC81tD5NeU_suPB4wSOUwP4kX6U9iy3SUZVixHA0cXSPsUjqsbsshlU87bpWYLJpo4SNKmxM6oNnvXwCXTmNkZLqCVsLSGe7g_sNNbgP954OkM0U__ip8yaGE5-YEk?purpose=inline)
 
-[kuriosity.sg](https://kuriosity.sg/collections/solenoid?utm_source=chatgpt.com)
+[kuriosity.sg](https://kuriosity.sg/collections/solenoid)
 
 A solenoid converts electromagnetic energy into linear movement.
 
@@ -1875,7 +1875,7 @@ A solenoid is an inductive load and normally requires a suitable switching drive
 
 [700-HC22A1-3-4 | Allen Bradley Non-Latching Relay, 120 V ac Coil, 10 A Switching Current, DPDT | RS](https://images.openai.com/static-rsc-4/gMBnlGkpeSkCf7goDtwIj3FtyggegsSQzzSogTu_lpftnl0Bhh5Hje48Dnt-kUBVoKfVb5jEcQQHi0-_GmHoRy2ObYqOOHG7iLhoRiqjDF-bIcHCOr1IdvOMJrXungw00X2KTrUR2GmEHrIwykPBEgaqVCG5JjRPGjf6zlJZovE?purpose=inline)
 
-[uk.rs-online.com](https://uk.rs-online.com/web/p/power-relays/2209228?utm_source=chatgpt.com)
+[uk.rs-online.com](https://uk.rs-online.com/web/p/power-relays/2209228)
 
 A relay is an electrically controlled switch.
 
@@ -2072,7 +2072,7 @@ Calibration does not automatically mean adjustment. It may simply document the m
 
 [Wound measurement methods compared](https://images.openai.com/static-rsc-4/wKSgVDcwXaqsLhmNbVINqJKKSfGjsJfCK_5Waj_LxYYOFRvs_bXy2G0SYwAW04gDqdcZr0r4ksUg1l7TACwVrLbpbboD3u1APC5_TBX3wn0zeoWclsmXJy0rh7AzA7OEIt9w0Mfh0ruCUJXD--k5NzmPwH_RvwXEAeQo32-0_u4?purpose=inline)
 
-[imito.io](https://imito.io/en/blog/news/area-measurement-methods-accuracy-and-precision?utm_source=chatgpt.com)
+[imito.io](https://imito.io/en/blog/news/area-measurement-methods-accuracy-and-precision)
 
 Consider four measurement patterns:
 

@@ -731,7 +731,7 @@ A data pipeline is a sequence of operations that moves and transforms data from 
 
 [An Overview of Data Pipeline Architecture](https://images.openai.com/static-rsc-4/AuC7TAXGkS8qvkKuZbFIM68a7tME72O1N0IvBQQnsjOOjUihmvaAzzuHMWeUbGwXcKXcHOEg2R8MAxv4jbS7EmydeAFKY--D_Fy_IwL2tSN83i10DIRMrxhI9lDGJ5notysWnceEyH2ALZvVPOartzuHIJwTbhtdDEmDZYCIPt0?purpose=inline)
 
-[dzone.com](https://dzone.com/articles/an-overview-of-key-components-of-a-data-pipeline?utm_source=chatgpt.com)
+[dzone.com](https://dzone.com/articles/an-overview-of-key-components-of-a-data-pipeline)
 
 A typical pipeline contains:
 
@@ -1777,7 +1777,7 @@ Important technologies:
 
 [FigLab — AI-Powered Scientific Visualization](https://images.openai.com/static-rsc-4/nDBdaklqQuExr2GCXRPf6jzwZDtKhp8ykgZ6oH02ptOkr5Y0Q-vuN0hcOKIlxwc-fFk2rs-UMc6uUFFQ8EzTIxGPskuqbHKUXgmeu7sJ9m9rGIUpM7r-QKpFUgo2zQ8JJr8ppgBXxZdMA4R8M9Bh3dSuRQtuQE01Tb0mym3vIVs?purpose=inline)
 
-[figlab.ai](https://figlab.ai/?utm_source=chatgpt.com)
+[figlab.ai](https://figlab.ai/)
 
 A common layered approach:
 

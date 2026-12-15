@@ -2044,15 +2044,15 @@ The following ecosystem covers traditional NLP, neural NLP, language-model devel
 
 Official resources:
 
-- [spaCy](https://spacy.io/?utm_source=chatgpt.com)
-- [NLTK](https://www.nltk.org/?utm_source=chatgpt.com)
-- [Hugging Face Transformers](https://huggingface.co/docs/transformers?utm_source=chatgpt.com)
-- [PyTorch](https://pytorch.org/?utm_source=chatgpt.com)
-- [Sentence Transformers](https://www.sbert.net/?utm_source=chatgpt.com)
-- [FAISS](https://faiss.ai/?utm_source=chatgpt.com)
-- [vLLM](https://docs.vllm.ai/?utm_source=chatgpt.com)
-- [LlamaIndex](https://docs.llamaindex.ai/?utm_source=chatgpt.com)
-- [DSPy](https://dspy.ai/?utm_source=chatgpt.com)
+- [spaCy](https://spacy.io/)
+- [NLTK](https://www.nltk.org/)
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers)
+- [PyTorch](https://pytorch.org/)
+- [Sentence Transformers](https://www.sbert.net/)
+- [FAISS](https://faiss.ai/)
+- [vLLM](https://docs.vllm.ai/)
+- [LlamaIndex](https://docs.llamaindex.ai/)
+- [DSPy](https://dspy.ai/)
 
 # **Applied NLP Engineering Projects**
 

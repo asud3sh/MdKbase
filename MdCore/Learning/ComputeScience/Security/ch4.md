@@ -633,12 +633,12 @@ EPSS estimates exploitation probability, while CISA's Known Exploited Vulnerabil
 
 Useful references:
 
-- [CVE](https://www.cve.org/?utm_source=chatgpt.com)
-- [CWE](https://cwe.mitre.org/?utm_source=chatgpt.com)
-- [CVSS](https://www.first.org/cvss/?utm_source=chatgpt.com)
-- [EPSS](https://www.first.org/epss/?utm_source=chatgpt.com)
-- [NVD](https://nvd.nist.gov/?utm_source=chatgpt.com)
-- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?utm_source=chatgpt.com)
+- [CVE](https://www.cve.org/)
+- [CWE](https://cwe.mitre.org/)
+- [CVSS](https://www.first.org/cvss/)
+- [EPSS](https://www.first.org/epss/)
+- [NVD](https://nvd.nist.gov/)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 
 ## **4.16 Risk Treatment Strategies**
 
@@ -808,14 +808,14 @@ For each component, document assets, trust boundaries, threat scenarios, existin
 
 ## **4.24 Reference Documentation**
 
-- [NIST SP 800-30 — Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final?utm_source=chatgpt.com)
-- [NIST — Guide to Data-Centric System Threat Modeling](https://csrc.nist.gov/pubs/sp/800/154/ipd?utm_source=chatgpt.com)
-- [OWASP Threat Modeling](https://owasp.org/www-community/Threat_Modeling?utm_source=chatgpt.com)
-- [Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool?utm_source=chatgpt.com)
-- [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com)
-- [FIRST CVSS](https://www.first.org/cvss/?utm_source=chatgpt.com)
-- [CISA Secure by Design](https://www.cisa.gov/resources-tools/resources/secure-by-design?utm_source=chatgpt.com)
-- [FAIR Institute](https://www.fairinstitute.org/?utm_source=chatgpt.com)
+- [NIST SP 800-30 — Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final)
+- [NIST — Guide to Data-Centric System Threat Modeling](https://csrc.nist.gov/pubs/sp/800/154/ipd)
+- [OWASP Threat Modeling](https://owasp.org/www-community/Threat_Modeling)
+- [Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool)
+- [MITRE ATT&CK](https://attack.mitre.org/)
+- [FIRST CVSS](https://www.first.org/cvss/)
+- [CISA Secure by Design](https://www.cisa.gov/resources-tools/resources/secure-by-design)
+- [FAIR Institute](https://www.fairinstitute.org/)
 
 # **Chapter 04 — Completion and Progress**
 
