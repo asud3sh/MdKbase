@@ -7,3 +7,4 @@
 - [FinTech](./Fintech/README.md)
 - [Networking](./Networking/README.md)
 - [Security](./Security/README.md)
+- [AI-Security](./AgenticSec/README.md)

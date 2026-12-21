@@ -6,6 +6,7 @@
   - [FinTech](./ComputeScience/Fintech/README.md)
   - [Networking](./ComputeScience/Networking/README.md)
   - [Security](./ComputeScience/Security/README.md)
+  - [AI-Security](./ComputeScience/AgenticSec/README.md)
 - [Music](./Music/README.md)
   - [classical](./Music/classical.md)
   - [electronic](./Music/electronic.md)
