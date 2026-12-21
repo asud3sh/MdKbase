@@ -16,17 +16,17 @@ The objective is to build a reference that explains:
 
 The material will prioritize theory, mathematics, conceptual understanding, architecture, research methodology, and engineering trade-offs. Code will be included only when it materially improves understanding.
 
-# **Master curriculum**
+# **Exploration**
 
 | No. | Chapter                                                 | Principal subject                                            |
 | --- | ------------------------------------------------------- | ------------------------------------------------------------ |
 | 01  | [Philosophical and Intellectual Foundations](./philosophical_roots.md)              | Knowledge, evidence, uncertainty, scientific reasoning       |
 | 02  | [History and Evolution of Data Science](./history.md)                   | From ancient measurement to modern AI                        |
-| 03  | [Mathematical Foundations ](./mathematical.md)                               | Algebra, calculus, linear algebra, discrete mathematics      |
+| 03  | [Mathematical Foundations](./mathematical.md)                               | Algebra, calculus, linear algebra, discrete mathematics      |
 | 04  | [Probability Theory](./probability.md)                                      | Random variables, distributions, stochastic processes        |
 | 05  | [Statistics and Statistical Inference](./statistics.md)                    | Estimation, testing, regression, experimental design         |
 | 06  | [Information Theory and Uncertainty](./information_theory.md)                      | Entropy, information, compression, mutual information        |
-| 07  | [Scientific Method and Research Design ](./scientific_methods.md)                  | Hypotheses, measurement, sampling, reproducibility           |
+| 07  | [Scientific Method and Research Design](./scientific_methods.md)                  | Hypotheses, measurement, sampling, reproducibility           |
 | 08  | [Data Acquisition, Modeling, and Management](./data_acquisition.md)              | Collection, quality, schemas, provenance, governance         |
 | 09  | [Data Engineering and Computational Infrastructure](./data_engineering.md)       | ETL, distributed systems, streaming, warehouses, lakehouses  |
 | 10  | [Exploratory Data Analysis and Visualization](./data_exploration.md)             | Distributions, analytical exploration, visual reasoning      |
@@ -42,5 +42,5 @@ The material will prioritize theory, mathematics, conceptual understanding, arch
 | 20  | [Specialized Data Science Branches](./specialized_ds.md)                       | Finance, healthcare, energy, environment, robotics           |
 | 21  | [Generative AI and Foundation Models](./generative_ai.md)                     | Generative modeling, diffusion, RAG, agents                  |
 | 22  | [MLOps and Production Data Science](./mlops_production.md)                       | Deployment, monitoring, drift, lifecycle management          |
-| 23  | [Responsible, Secure, and Governed Data Science ](./responsible_ds.md)         | Privacy, fairness, robustness, explainability                |
-| 24  | [Frontiers and Integrated Intelligent Systems](./frontier_systems.md)            | Scientific discovery, autonomous research, future directions |   
+| 23  | [Responsible, Secure, and Governed Data Science](./responsible_ds.md)         | Privacy, fairness, robustness, explainability                |
+| 24  | [Frontiers and Integrated Intelligent Systems](./frontier_systems.md)            | Scientific discovery, autonomous research, future directions |

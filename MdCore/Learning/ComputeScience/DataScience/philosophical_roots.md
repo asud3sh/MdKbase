@@ -222,10 +222,10 @@ $[ K(P) \Rightarrow B(P) \land T(P) \land J(P) ]$
 
 Where:
 
-- \\(K(P)\\): knowledge of proposition \\(P\\).
-- \\(B(P)\\): belief in proposition \\(P\\).
-- \\(T(P)\\): proposition \\(P\\) is true.
-- \\(J(P)\\): proposition \\(P\\) is justified.
+-: knowledge of proposition (P).
+- (B(P)): belief in proposition (P).
+- (T(P)): proposition (P) is true.
+- (J(P)): proposition (P) is justified.
 
 This formulation is historically important, but it is not a complete or universally accepted definition. In 1963, philosopher Edmund Gettier published counterexamples demonstrating that justified true belief may still fail to constitute knowledge.
 
@@ -336,7 +336,7 @@ Study A has more observations, but Study B may provide stronger evidence.
 
 This introduces a critical principle:
 
-\\[ \boxed{\text{Evidence quality is not determined by data volume alone.}} \\]
+$\boxed{\text{Evidence quality is not determined by data volume alone.}}$
 
 The quality of evidence depends on the entire process through which it was produced.
 
@@ -508,15 +508,15 @@ It may be:
 
 For example, a simple linear regression model represents a relationship as:
 
-\\[ y = \beta_0 + \beta_1x + \epsilon \\]
+$ y = \beta_0 + \beta_1x + \epsilon $
 
 Where:
 
-- \\(y\\) is the dependent variable.
-- \\(x\\) is an explanatory variable.
-- \\(\beta_0\\) is the intercept.
-- \\(\beta_1\\) is the estimated coefficient.
-- \\(\epsilon\\) represents unexplained variation.
+- $(y)$ is the dependent variable.
+- $(x)$ is an explanatory variable.
+- $(\beta_0)$ is the intercept.
+- $(\beta_1)$ is the estimated coefficient.
+- $(\epsilon)$ represents unexplained variation.
 
 The model is not reality.
 
@@ -565,11 +565,11 @@ Instead, it should consider a forecast distribution or prediction interval.
 
 A point estimate:
 
-\\[ \hat{y}=12.0 \text{ kWh} \\]
+$ \hat{y}=12.0 \text{ kWh} $
 
 is less informative than a probabilistic statement:
 
-\\[ P(9 \leq Y \leq 15)=0.90 \\]
+$ P(9 \leq Y \leq 15)=0.90 $
 
 This states that the model assigns 90% probability to consumption falling within the specified interval, under its probabilistic assumptions and calibration.
 
@@ -686,9 +686,6 @@ They protect against several common analytical mistakes:
 
 Try answering these questions before moving to the next section.
 
-**Self-assessment**
-
-0 / 4 answered
 
 **1. A model detects an unusual transaction. What does this establish?**
 
@@ -740,25 +737,14 @@ It is the disciplined process of transforming observations into justified conclu
 
 A useful conceptual expression is:
 
-\\[ \text{Reliable Knowledge} = f(\text{Evidence},\text{Method},\text{Assumptions},\text{Validation}) \\]
+$\text{Reliable Knowledge} = f(\text{Evidence},\text{Method},\text{Assumptions},\text{Validation})$
 
 This is not a mathematical law, but a useful way to remember that trustworthy conclusions depend on more than computational accuracy.
 
 **A data scientist's responsibility is not merely to produce an answer. It is to establish what the answer means, why it should be trusted, where it may fail, and what decisions it can reasonably support.**
 
-**Next: Chapter 01.2 — Rationalism, Empiricism, and the Origins of Scientific Reasoning**
-
-We will examine how human reasoning, observation, mathematics, and experimentation developed into the foundations of modern science—and how those philosophical traditions continue to influence statistical inference and machine learning.
-
-# **Volume I — Data Science**
-
-## **Chapter 01 — Philosophical and Intellectual Foundations**
-
 # **01.2 — Rationalism, Empiricism, and the Origins of Scientific Reasoning**
 
-[第13章 科学革命は知識の探求を深めた｜Puuuii | 伝える技術と心理学で戦うデータエンジニア](https://images.openai.com/static-rsc-4/--UA9s3MCcPeP3d5H7IUJUXUgHkLUBeOaZa7omd8Yy5ZT6tYNhSUxrK8qu-ujSDFSHA3OeSY-7fswugEylXJ1Wnu4eCGyOjCrY7VGDhtNksLoPZuIVhQTOI7UBuRBJlBwaSsovJl_rcKOsPFvVB-1Wka9vbt1uETQx3rDu2pe8w?purpose=inline)
-
-[note.com](https://note.com/puuuii/n/ne16abcc2b8a4)
 
 ## **1.2.1 Introduction: Two fundamental approaches to knowledge**
 
@@ -789,13 +775,11 @@ Mathematical reasoning without empirical validation can produce elegant but unre
 
 Modern science combines both.
 
-\\[ \boxed{\text{Scientific Knowledge} = \text{Reasoning} + \text{Observation} + \text{Validation}} \\]
+$\boxed{\text{Scientific Knowledge} = \text{Reasoning} + \text{Observation} + \text{Validation}}$
 
 This combination forms the intellectual foundation of contemporary data science.
 
 ## **1.2.2 Rationalism: knowledge through reason**
-
-[René Descartes: Rules And Principles For Leading an Intellectually Fulfilling Life | by Thomas Oppong | Mind Cafe | Medium](https://images.openai.com/static-rsc-4/oF2JZu8ltaIog5DRjj7CD18yiweS9NlPPsy3eQd7L8VxTorwqXqGZRr1KoMeOHqo2JhUydjtFUQvBdKb16wbauq9yC5G1nCVddpgJPQAW_q1G0tJO-LOH7l8HlGVX5dmuKBzU77ikL4-yllcDBr__yhPUVCC_-FaMn0Bj6-ARDw?purpose=inline)
 
 **Rationalism** is the philosophical position that reason plays a fundamental role in acquiring knowledge.
 
@@ -825,9 +809,9 @@ A physical circle drawn on paper is never mathematically perfect. It contains im
 
 Yet the mathematical concept of a circle can be defined precisely:
 
-\\[ (x-a)^2+(y-b)^2=r^2 \\]
+$(x-a)^2+(y-b)^2=r^2$
 
-This equation describes an ideal circle with center \\((a,b)\\) and radius \\(r\\).
+This equation describes an ideal circle with center $(a,b)$ and radius $r$.
 
 The physical drawing approximates the mathematical object.
 
@@ -887,7 +871,6 @@ The reasoning process must be internally consistent before we evaluate whether i
 
 ### **C. Leibniz: formal logic and symbolic reasoning**
 
-[Rationalism 101: A Historical Overview | TheCollector](https://images.openai.com/static-rsc-4/bHEa2wyc-cwOUI-ixGum245NbSuNsEm-HI1FLiFjyP-vD5YRuHxv-V7Eu56TBeTr-rIUpzM0r9Fvlsx12vO-5Awi8Gf3UZpNaNPcvY5kXjL_j84HzhIy7ca8_Sk9VrpE8qVspLtmMnhx-4VbhQMRhVIG6hMTa4pr2NOs062oKQ8?purpose=inline)
 
 Leibniz envisioned a formal system in which reasoning could be represented symbolically.
 
@@ -907,7 +890,7 @@ A computer does not need to understand an argument in the human philosophical se
 
 For example:
 
-\\[ (A \land B) \Rightarrow C \\]
+$[ (A \land B) \Rightarrow C ]$
 
 This is a logical proposition expressing that if both \\(A\\) and \\(B\\) are true, then \\(C\\) follows.
 
@@ -918,7 +901,7 @@ Formal logic underlies:
 - Constraint solvers.
 - Rule-based systems.
 - Type systems.
-- Knowledge representation.
+- Knowledge representation.o
 - Automated theorem proving.
 
 In machine learning, formal mathematical reasoning is used to establish properties of algorithms, optimization procedures, and statistical estimators.

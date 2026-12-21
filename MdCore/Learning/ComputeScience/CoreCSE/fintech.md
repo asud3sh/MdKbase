@@ -1,403 +1,1631 @@
 
-# 20 · FINTECH & PAYMENTS
 
-## 20.1 Ecosystem
+# 20 · FINTECH & PAYMENTS — CONTINUED
 
-### Ecosystem Fundamentals
+## 20.8 Payment Platform Architecture
 
-**The Five Players:**
+### Architecture Fundamentals
 
-| Player | Role | Moves | Revenue |
-|--------|------|-------|---------|
-| **Issuer** | Bank/fintech that gave you the card; authorizes transactions, manages credit risk | Credit | Interchange fees, interest, FX spreads |
-| **Acquirer** | Bank/payment company enabling merchant to accept cards; provides merchant accounts, processes auth, deposits funds | Funds | Processing & settlement fees, risk tools |
-| **Card Network** | Visa/Mastercard/Amex; connects issuers and acquirers, defines rules, carries authorization messages | Trust | Scheme fees, cross-border charges, dispute assessments |
-| **Payment Gateway** | Secure portal routing data to acquirer; encrypts, checks fraud, ensures PCI/3DS compliance | Data | Platform & per-transaction fees |
-| **Payment Aggregator** | Handles everything under one umbrella for smaller merchants; acts as Merchant of Record | Access | Higher transaction margins |
+A payment platform is a collection of coordinated systems responsible for accepting, validating, routing, authorizing, recording, clearing, and settling financial transactions.
 
-**Flow of a card transaction:**
-1. Cardholder presents card at merchant
-2. Merchant POS sends to acquirer (via gateway/processor)
-3. Acquirer sends to card network
-4. Network routes to issuer
-5. Issuer approves/declines
-6. Response returns via same path
-7. Settlement happens later (T+1 or T+2)
+A typical architecture:
 
-**Recall:** *Issuer moves credit, Acquirer moves funds, Network moves trust, Gateway moves data.*
-
-**SOTA:** Aggregators like Stripe, Paddle, PayU blurring lines; embedded finance collapsing the stack.
-
-### Card Networks
-
-**Three-Party:** Amex (issuer + network + acquirer combined).
-**Four-Party:** Visa/Mastercard (issuer, acquirer, network, cardholder/merchant).
-
-**Interchange fees:** Paid by acquirer to issuer. Varies by card type, merchant category, CP vs CNP, region.
-
-**Scheme fees:** Paid to network.
-
-**Assessment fees:** Cross-border, dispute.
-
-**Recall:** *Network doesn't lend or store money — it moves trust and data.*
-
-### Mastercard Certification
-
-**Why it matters:** Every switch, POS, and acquiring system must be certified before live traffic.
-
-**Requirements:**
-- ISO 8583 understanding
-- EMV cryptograms
-- MACing (Message Authentication Code)
-- Clearing/settlement procedures
-- MIP (Mastercard Interface Processor) connectivity
-
-**Process:** Test cases → simulator → live certification.
-
-**Recall:** *Certify before live traffic.*
-
----
-
-## 20.2 Standards & Protocols
-
-### ISO 8583
-
-**Definition:** Near-universal messaging format for card payments.
-
-**Structure:**
-- **MTI (Message Type Indicator):** 4 digits
-  - Position 1: Version (0 = 1987, 2 = 1993, 3 = 2003)
-  - Position 2: Message class (1 = auth, 2 = financial, 4 = reversal, 8 = network)
-  - Position 3: Function (0 = request, 1 = response, 2 = advice)
-  - Position 4: Origin (0 = acquirer, 1 = acquirer repeat, 2 = issuer, 4 = other)
-- **Bitmaps:** Primary (fields 1–64), secondary (65–128), tertiary (129–192)
-- **Data elements:** Actual fields
-
-**Common MTIs:**
-| MTI | Meaning |
-|-----|---------|
-| 0100 | Authorization request |
-| 0110 | Authorization response |
-| 0200 | Financial request |
-| 0210 | Financial response |
-| 0400 | Reversal request |
-| 0410 | Reversal response |
-| 0800 | Network management request |
-| 0810 | Network management response |
-
-**Key data elements:**
-| Field | Name | Description |
-|-------|------|-------------|
-| 2 | PAN | Primary Account Number |
-| 3 | Processing code | Transaction type |
-| 4 | Amount | Transaction amount |
-| 7 | Transmission date/time | MMDDhhmmss |
-| 11 | STAN | System Trace Audit Number |
-| 12 | Local time | hhmmss |
-| 13 | Local date | MMDD |
-| 22 | POS entry mode | 05=ICC, 07=contactless, 02=magstripe |
-| 32 | Acquiring institution ID | |
-| 37 | RRN | Retrieval Reference Number |
-| 39 | Response code | 00=approved |
-| 41 | Terminal ID | |
-| 42 | Merchant ID | |
-| 49 | Currency code | ISO 4217 |
-| 52 | PIN block | Encrypted PIN |
-
-**Response codes:**
-| Code | Meaning |
-|------|---------|
-| 00 | Approved |
-| 01 | Refer to card issuer |
-| 05 | Do Not Honor |
-| 12 | Invalid transaction |
-| 13 | Invalid amount |
-| 14 | Invalid card number |
-| 41 | Lost card |
-| 43 | Stolen card |
-| 51 | Insufficient Funds |
-| 54 | Expired Card |
-| 55 | Incorrect PIN |
-| 57 | Transaction not permitted |
-| 61 | Exceeds withdrawal limit |
-| 65 | Exceeds withdrawal frequency |
-| 91 | Issuer unavailable |
-
-**Recall:** *MTI + Bitmaps + Data Elements.*
-
-### ISO 20022
-
-**Definition:** XML-based messaging standard; richer data than ISO 8583.
-
-**Messages:**
-- **pacs.008:** Customer credit transfer
-- **pacs.002:** Payment status report
-- **camt.053:** Bank statement
-- **camt.054:** Debit/credit notification
-
-**Migration:** SWIFT MT → ISO 20022; domestic schemes adopting.
-
-**Benefits:** Structured data, richer remittance info, easier compliance.
-
-**Recall:** *Large-value settlement path; XML-based, richer data.*
-
-### Key Data Elements
-
-**Bit 2 (PAN):** Primary Account Number; 12–19 digits.
-
-**Bit 3 (Processing code):** 6 digits; transaction type + account type.
-
-**Bit 4 (Amount):** Transaction amount; 12 digits.
-
-**Service Entry Mode:**
-| Code | Meaning |
-|------|---------|
-| 02 | Magnetic stripe |
-| 05 | ICC (EMV chip) |
-| 07 | Contactless EMV |
-| 80 | Fallback |
-| 81 | E-commerce |
-
-**Recall:** *Bit 2 (PAN), Bit 3 (processing code), Bit 4 (amount).*
-
-### Response Codes
-
-**00:** Approved.
-**05:** Do Not Honor.
-**51:** Insufficient Funds.
-**54:** Expired Card.
-**55:** Incorrect PIN.
-
-**Recall:** *00 Approved, 05 Do Not Honor, 51 Insufficient Funds, 54 Expired, 55 Incorrect PIN.*
-
-### Dual vs Single Message
-
-**Dual message:** Credit cards, signature debit (Visa, Mastercard).
-- Authorization (x1xx) → real-time
-- Clearing (x2xx) → batch files
-- Settlement later
-
-**Single message (SMS):** PIN debit, ATM (Maestro, Pulse).
-- Transaction (x2xx) only
-- All real-time
-
-**Recall:** *Dual = auth then clear; Single = one shot.*
-
----
-
-## 20.3 Card Technology
-
-### EMV Chip
-
-**Definition:** Global standard for secure card payments (1996).
-
-**How it works:**
-1. Card inserted into POS → terminal communicates with chip
-2. Authentication method used:
-   - **SDA (Static Data Authentication):** Digital signature verifies data unchanged; vulnerable to cloning
-   - **DDA (Dynamic Data Authentication):** Unique cryptographic value per transaction; harder to clone
-   - **CDA (Combined Data Authentication):** DDA + transaction data signing; most secure
-3. Cardholder verification (PIN or signature)
-4. Chip generates **single-use, unique cryptogram** sent to issuer
-5. Issuer verifies cryptogram → approve/decline
-
-**Why it matters:** Magnetic stripe data is static, unencrypted, skimmable. EMV data is dynamic, unique per transaction, encrypted.
-
-**AID:** Application Identifier; identifies payment application.
-
-**CVM:** Cardholder Verification Method; PIN, signature, no CVM.
-
-**Recall:** *EMV = dynamic cryptogram per transaction, not static stripe data.*
-
-**SOTA:** Contactless EMV (NFC), mobile wallets (Apple Pay, Google Pay) use tokenized EMV with device-specific cryptograms.
-
-### POS & Acceptance
-
-**Terminal types:**
-- **Countertop:** Fixed; retail
-- **Mobile:** Portable; restaurant
-- **Integrated:** Built into POS system
-- **SoftPOS:** Smartphone/tablet as terminal (NFC)
-- **Virtual terminal:** Online; manual entry
-
-**Acceptance flow:**
-```
-POS → Acquirer → Network → Issuer → (back)
+```text
+                 CARDHOLDER
+                     |
+                     v
+              POS / SoftPOS / Web
+                     |
+                     v
+              PAYMENT GATEWAY
+                     |
+                     v
+             ACQUIRING PROCESSOR
+                     |
+                     v
+                PAYMENT SWITCH
+                     |
+           +---------+---------+
+           |                   |
+           v                   v
+      CARD NETWORK        ALTERNATE RAIL
+           |
+           v
+     ISSUER PROCESSOR
+           |
+           v
+       ISSUER BANK
+           |
+           v
+    AUTHORIZATION DECISION
+           |
+           v
+       RESPONSE PATH
 ```
 
-**Card Present (CP) vs Card Not Present (CNP):**
-- **CP:** Lower fraud risk, lower interchange
-- **CNP:** Higher fraud risk, higher interchange, 3DS authentication required
+Supporting services operate alongside the transaction path:
 
-**Recall:** *CP = chip/PIN/contactless; CNP = e-commerce, 3DS.*
+- Merchant management
+- Terminal management
+- Card and token management
+- Fraud and risk management
+- HSM and cryptographic services
+- Transaction ledger
+- Clearing and settlement
+- Reconciliation
+- Dispute and chargeback management
+- Monitoring and reporting
 
-### Tokenization
+**Important distinction:** The authorization path is not the same as the settlement path. A transaction can be authorized successfully but fail to clear, settle, or reconcile correctly.
 
-**Definition:** Replace PAN with surrogate value (token).
+### Logical Architecture Layers
 
-**Process:**
-1. PSP tokenizes card details during checkout
-2. Token stored instead of PAN
-3. Detokenization at network level during authorization
+| Layer | Responsibilities |
+|---|---|
+| Channel | POS, ATM, SoftPOS, mobile, web |
+| Acceptance | Terminal integration, card reading, QR, NFC |
+| Gateway | API exposure, request validation, authentication |
+| Processing | ISO 8583 parsing, transaction normalization |
+| Routing | Acquirer, network, issuer, rail selection |
+| Decisioning | Authorization, limits, fraud and account checks |
+| Cryptography | PIN translation, MAC, key operations, token services |
+| Ledger | Financial records and accounting entries |
+| Settlement | Clearing files, net positions, fund movement |
+| Operations | Reconciliation, disputes, monitoring, reporting |
 
-**Benefits:** Reduced PCI scope, secure storage, mobile wallets.
+### Microservices vs Modular Monolith
 
-**Network tokenization:** Visa Token Service, Mastercard Digital Enablement Service.
+**Modular monolith:**
+- One deployable application.
+- Internally separated modules.
+- Simpler transactions and deployment.
+- Often appropriate for early-stage payment systems.
 
-**Recall:** *PAN → surrogate token.*
+**Microservices:**
+- Independently deployable services.
+- Separate scaling and ownership.
+- More complex distributed transactions.
+- Requires strong observability and reliability engineering.
 
----
+A possible service decomposition:
 
-## 20.4 Processing & Routing
+```text
+                  API GATEWAY
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      Merchant      Payment      Terminal
+      Service       Service      Management
+                       |
+            +----------+----------+
+            |          |          |
+            v          v          v
+         Routing    Risk       Crypto
+         Service    Service    Service
+            |          |          |
+            +----------+----------+
+                       |
+                       v
+                  PROCESSING
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+            Ledger          Connectors
+              |                 |
+              v                 v
+          Settlement       Networks/Rails
+```
 
-### Payment Switches
+**Design principle:** Do not split services merely because business capabilities can be given separate names. Split when independent deployment, scaling, ownership, or security boundaries justify the operational complexity.
 
-**Definition:** Real-time routing system; "traffic controller" of payment transactions.
-
-**What a switch does:**
-- Transaction routing
-- Message formatting and translation
-- Connectivity with networks and issuers
-- High-speed, real-time processing
-
-**What a switch does NOT do:**
-- Decide approvals/declines
-- Hold balances or accounts
-- Define card rules or limits
-
-**Core components:**
-| Component | Function |
-|-----------|----------|
-| Inbound Interface | Accepts payment requests from gateway/POS/mobile |
-| Rules Engine | Evaluates card type, currency, country, amount, processor performance |
-| Connector Modules | Manages integrations with each processor/network |
-| Message Translator | Re-formats fields between different systems |
-| Security Layer | Encryption, tokenization, PCI DSS compliance, key management |
-| Monitoring | Real-time dashboards, approval rates, latency, decline codes |
-
-**Routing logic factors:**
-- Payment method, card network, BIN, issuer, acquirer
-- Merchant, country, currency, transaction type/amount
-- Terminal/channel, provider availability, configured rules
-
-**Least-cost routing:** Routes payments through local partners to be treated as domestic, lowering interchange fees and speeding settlement. Smart routing can raise approval rates from 85–95% global average to higher.
-
-**Recall:** *Switch = routing layer; gateway = connection layer; processor = technical processing layer.*
-
-**SOTA:** Intelligent routing with real-time performance data, automatic failover when processors timeout, AI-driven cost optimization.
-
-### Issuer Decisioning
-
-**Issuer Processors:** Provide connectivity with networks, card management, and payment processing. Remove the need for issuers to build card capabilities or connect to networks directly.
-
-**Decisioning checks:**
-
-| Category | Question | Example Checks |
-|----------|----------|----------------|
-| **Card Payment** | Is request legitimate? | Card expiry match, CVV match, PIN match, cryptographic match, 3DS, fraud decisioning |
-| **Card** | Is card usable? | Card existence, block, expiration, state, token state, controls |
-| **Account** | Is account usable? | Block, controls, balance check |
-| **Product** | Does product allow use? | Product-level controls |
-| **Other** | Additional checks | SKU checks, velocity limits |
-
-**Risk checks:** Velocity, geolocation, device fingerprinting, ML scoring, rules.
-
-**Recall:** *Issuer decisioning = card + account + product + payment legitimacy.*
-
----
-
-## 20.5 Rails & Settlement
-
-### Real-Time Rails
-
-**SEPA Instant (EU):** 10-second hard limit; bank-centric; pan-regional consistency.
-**FedNow (US):** Domestic resilience; multiple rails; different settlement models.
-**RTP (US):** Real-time payments network.
-**Pix (Brazil):** Highly centralised; alias directory; QR-first; mass adoption.
-**UPI (India):** Clear separation of rail and overlays; push + pull; mandates and QR above rail; open participation.
-
-**EU Instant Payments Regulation (IPR):** Payer PSP, payee PSP, and clearing/settlement mechanism have combined 9 seconds to credit payee's account — inside the 10-second hard limit.
-
-**Cross-border gap:** Domestic instant schemes are "fast islands" with no native bridges. Swift connects 11,000+ institutions across 200+ countries; ISO 20022 migration harmonized messaging — but real-time settlement across that reach is still missing.
-
-**Trust deficit:** Less than half of consumers feel real-time payments are safer than credit cards. EBA reports fraud risk for instant transfers up to 10× higher than standard transactions due to shortened settlement cycles and irrevocability.
-
-**Recall:** *Domestic = solved speed; cross-border = unsolved trust + settlement.*
-
-### Cross-Border
-
-**Swift:** Global messaging network; 11,000+ institutions; 200+ countries. ISO 20022 migration. gpi transparency.
-
-**Alternatives:**
-- **Visa B2B Connect:** 190+ countries; 160 currencies
-- **Mastercard Move:** 180+ countries; 150+ currencies
-- **RippleNet:** Fintech multi-currency network
-- **Stablecoin rails:** 24/7 settlement; capital efficiency
-- **CIPS:** China's RMB cross-border system
-
-**Selection framework:**
-1. Speed sensitivity — instant vs multi-day
-2. Corridor and currency — single country vs many markets
-3. Capital efficiency — prefunded accounts vs on-demand liquidity
-4. Compliance burden — own licenses vs partner
-
-**Recall:** *No single system replaces Swift — most businesses route across multiple rails by corridor.*
+**Recall:** *Channels accept; processors interpret; switches route; issuers decide; ledgers record; settlement moves funds.*
 
 ---
 
-## 20.6 Security & Compliance
+## 20.9 Merchant Acquiring and Merchant Lifecycle
 
-### Security & Compliance
+### Merchant Acquiring
 
-**PCI DSS:** Payment Card Industry Data Security Standard; mandatory for any entity storing, processing, or transmitting card data.
+Merchant acquiring enables businesses to accept electronic payments and receive settlement funds.
 
-**3D Secure (3DS):** Additional authentication layer for CNP transactions. 3DS2 uses risk-based authentication and biometrics.
+The acquirer generally manages:
 
-**Tokenization:** Replaces PAN with surrogate value.
+- Merchant onboarding and underwriting.
+- Merchant identification and account setup.
+- Terminal and channel provisioning.
+- Transaction processing.
+- Clearing and settlement.
+- Chargebacks and disputes.
+- Merchant risk monitoring.
+- Pricing, fees, and statements.
 
-**Encryption:** PIN blocks, key management (HSM, KMS), TLS for transmission.
+### Merchant Lifecycle
 
-**Fraud prevention:**
-- Velocity checks
-- Geolocation
-- Device fingerprinting
-- Machine learning scoring
-- Rules engine
+```text
+Merchant Application
+        |
+        v
+Business Verification
+        |
+        v
+KYC / KYB / AML Screening
+        |
+        v
+Risk Assessment
+        |
+        v
+Merchant Approval
+        |
+        v
+Merchant ID Assignment
+        |
+        v
+Terminal / Channel Setup
+        |
+        v
+Transaction Processing
+        |
+        v
+Settlement and Reporting
+        |
+        v
+Ongoing Monitoring
+```
 
-**Recall:** *PCI DSS + 3DS + tokenization = card data protection triad.*
+**KYC:** Know Your Customer — identity verification of individuals.
+
+**KYB:** Know Your Business — verification of business entities and ownership.
+
+**AML:** Anti-Money Laundering — controls for detecting and preventing illicit financial activity.
+
+**MCC:** Merchant Category Code — identifies the merchant's business category.
+
+**MID:** Merchant Identifier — identifies a merchant within a payment environment.
+
+**TID:** Terminal Identifier — identifies an individual terminal or acceptance device.
+
+### Merchant Risk Classification
+
+Risk assessment can consider:
+
+| Factor | Example |
+|---|---|
+| Business category | Travel, retail, gaming |
+| Geography | Domestic or cross-border |
+| Transaction profile | Average amount, volume, frequency |
+| Channel | Card-present or e-commerce |
+| Chargeback history | Dispute frequency |
+| Ownership | Beneficial owners and corporate structure |
+| Settlement pattern | Unusual or inconsistent fund flows |
+
+Merchant risk is dynamic. A merchant's classification should be reviewed when transaction patterns, ownership, geography, or business activity change.
+
+### Merchant Fees
+
+A merchant's total payment acceptance cost may contain:
+
+- Interchange fees.
+- Network or scheme fees.
+- Acquirer processing fees.
+- Gateway fees.
+- Terminal rental or service fees.
+- Cross-border and currency conversion charges.
+- Chargeback and other service fees.
+
+**Merchant Discount Rate (MDR):** The fee charged to a merchant for payment acceptance, often expressed as a percentage of transaction value, sometimes with additional fixed charges.
+
+**Recall:** *MID identifies the merchant; TID identifies the terminal; MCC identifies the business category.*
 
 ---
 
-## 20.7 Emerging Domains
+## 20.10 POS, Terminal and SoftPOS Engineering
 
-### Emerging Domains
+### Terminal Architecture
 
-**Open Banking:** APIs allowing third-party access to bank data (PSD2 in EU, CMA in UK). Enables A2A payments, account aggregation, lending.
+A payment terminal is a specialized computing device designed to accept payment credentials and communicate securely with payment infrastructure.
 
-**Embedded Finance:** Financial services integrated into non-financial platforms (Shopify payments, Uber wallets).
+Typical terminal architecture:
 
-**BNPL (Buy Now Pay Later):** Installment payments at checkout (Klarna, Afterpay). Credit risk shifted to BNPL provider.
+```text
++---------------------------------------+
+|             APPLICATION               |
+|                                       |
+| Sale | Refund | Void | Settlement     |
++---------------------------------------+
+|          PAYMENT FRAMEWORK            |
+|                                       |
+| Transaction State | UI | Receipts     |
++---------------------------------------+
+|          PAYMENT SDK / EMV            |
+|                                       |
+| EMV | Contactless | PIN | QR          |
++---------------------------------------+
+|          SECURITY SERVICES            |
+|                                       |
+| Secure Storage | Key Operations       |
++---------------------------------------+
+|          COMMUNICATION                |
+|                                       |
+| Ethernet | Wi-Fi | Cellular | TLS     |
++---------------------------------------+
+|          OPERATING SYSTEM             |
+|                                       |
+| Android | Embedded Linux | RTOS       |
++---------------------------------------+
+|          HARDWARE                     |
+|                                       |
+| CPU | Secure Element | NFC | Display  |
+| Card Reader | Printer | SAM           |
++---------------------------------------+
+```
 
-**CBDCs (Central Bank Digital Currencies):** Government-issued digital currency. Retail vs wholesale. Examples: China's e-CNY, Sweden's e-Krona.
+### Terminal Types
 
-**Stablecoins:** Crypto pegged to fiat (USDC, USDT). Used for 24/7 settlement and cross-border efficiency.
+| Type | Characteristics |
+|---|---|
+| Countertop POS | Fixed installation, often Ethernet |
+| Portable POS | Battery-powered, Wi-Fi or cellular |
+| Smart POS | Android-based, application ecosystem |
+| Traditional POS | Specialized embedded operating system |
+| SoftPOS | Smartphone accepting contactless payments |
+| PIN Pad | Secure PIN entry peripheral |
+| Unattended POS | Kiosk, vending machine, transport terminal |
 
-**Recall:** *Open banking = data access; embedded finance = distribution; BNPL = credit at POS.*
+### Terminal Management System (TMS)
 
-### Design Patterns
+A TMS centrally manages deployed payment terminals.
 
-**Idempotency:** Every payment request must have a unique key to prevent duplicate charges on retry.
+Typical capabilities:
 
-**State Machine:** Payment lifecycle: initiated → authorized → captured → settled → refunded/charged back.
+- Terminal registration and activation.
+- Configuration distribution.
+- Application and firmware updates.
+- Parameter and AID management.
+- CAPK management.
+- Remote diagnostics.
+- Device inventory and status.
+- Security policy enforcement.
+- Remote Key Injection (RKI), where supported.
 
-**Saga Pattern:** Distributed transaction across payment, inventory, and shipping services.
+**TMS architecture:**
 
-**Event Sourcing:** All payment state changes as immutable events — audit trail, replay capability.
+```text
+                 TMS SERVER
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+      Inventory   Software   Parameters
+      Management  Updates    Management
+          |          |          |
+          +----------+----------+
+                     |
+               Secure Channel
+                     |
+                     v
+                POS TERMINAL
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+       Payment    EMV Kernel   Security
+       App        / Contactless Services
+```
 
-**Circuit Breaker:** Fail fast when processor is down, route to alternate.
+A TMS should authenticate devices, verify update integrity, protect configuration confidentiality where necessary, and maintain auditable deployment records.
 
-**Recall:** *Idempotency + state machine + saga = payment system reliability.*
+### EMV Terminal Parameters
 
-**SOTA (2024–2025):** Real-time cross-border, SoftPOS, AI fraud detection (LangGraph + pgvector RAG pipelines), A2A overlays (Wero), programmable payments, EU IPR, UK APP fraud reimbursement, FedNow expansion, durable workflow orchestration (Temporal replacing hand-rolled sagas).
+Important EMV-related configuration concepts include:
+
+- **AID:** Application Identifier; identifies a payment application.
+- **RID:** Registered Application Provider Identifier; identifies the application provider.
+- **CAPK:** Certification Authority Public Key; used in applicable offline authentication procedures.
+- **TAC:** Terminal Action Code; influences terminal risk-management decisions.
+- **IAC:** Issuer Action Code; influences issuer-defined action decisions.
+- **CVM:** Cardholder Verification Method.
+- **TVR:** Terminal Verification Results.
+- **TSI:** Transaction Status Information.
+
+Parameter configuration must be controlled and tested. Incorrect values can cause transaction failures, unexpected CVM behavior, or inconsistent terminal decisions.
+
+### SoftPOS
+
+SoftPOS allows a supported smartphone or tablet to accept contactless payments.
+
+Key engineering concerns:
+
+- NFC reader integration.
+- Device and operating-system compatibility.
+- Device integrity and attestation.
+- Secure PIN entry, where applicable.
+- Application and transaction protection.
+- Contactless kernel compliance.
+- Monitoring and lifecycle management.
+
+SoftPOS is not simply an NFC application. Payment acceptance must satisfy the applicable security, certification, and scheme requirements.
+
+**Recall:** *TMS manages the fleet; the terminal executes acceptance; EMV parameters govern payment application behavior.*
 
 ---
+
+## 20.11 Payment Transaction Lifecycle
+
+### Transaction State Machine
+
+A payment must be modeled as a state machine rather than a collection of loosely related status flags.
+
+```text
+             INITIATED
+                 |
+                 v
+             VALIDATED
+                 |
+                 v
+             AUTHORIZING
+              /      \
+             /        \
+            v          v
+        DECLINED    AUTHORIZED
+                       |
+                       v
+                   CAPTURED
+                       |
+                       v
+                    CLEARED
+                       |
+                       v
+                    SETTLED
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+           REFUNDED          DISPUTED
+                                |
+                                v
+                           CHARGEBACK
+```
+
+This is a simplified lifecycle. Actual schemes and processors have additional states, including reversals, partial captures, partial refunds, expired authorizations, and representment.
+
+### Important Transaction Operations
+
+| Operation | Purpose |
+|---|---|
+| Authorization | Requests approval for a transaction |
+| Capture | Requests financial completion of an authorized transaction |
+| Sale | May combine authorization and capture |
+| Void | Cancels an eligible transaction before completion or clearing |
+| Reversal | Attempts to undo or release the financial effect of a prior request |
+| Refund | Returns funds for a previously completed transaction |
+| Settlement | Transfers or accounts for funds through the settlement process |
+| Pre-authorization | Reserves an amount for later completion |
+| Incremental authorization | Requests an increase to an existing authorization |
+| Completion | Finalizes an eligible previously authorized transaction |
+
+**Void vs Reversal vs Refund:**
+
+- A void is a business operation used to cancel an eligible transaction.
+- A reversal is a payment-message operation used to correct or undo a previous transaction request or financial effect.
+- A refund is a new financial transaction returning funds to the cardholder.
+
+The exact semantics depend on the network, processor, and transaction lifecycle.
+
+### Timeout and Uncertain Outcomes
+
+One of the most important payment engineering problems is the uncertain outcome.
+
+Example:
+
+1. POS sends a payment request.
+2. Acquirer processes it.
+3. Issuer approves it.
+4. Response is lost before reaching POS.
+5. POS reports a timeout.
+
+The terminal does not know whether the payment was approved.
+
+```text
+POS                  SWITCH                ISSUER
+ |                      |                     |
+ |------ Request ------>|                     |
+ |                      |------ Request ----->|
+ |                      |<----- Approved -----|
+ |       X              |                     |
+ |  Response lost       |                     |
+ |                      |                     |
+ |------ Retry? ------->|                     |
+```
+
+Blindly retrying with a new transaction identity can create duplicate charges.
+
+Correct handling requires:
+
+- Stable transaction identifiers.
+- Idempotency controls.
+- Duplicate detection.
+- Reversal or inquiry procedures.
+- Transaction status recovery.
+- Persistent transaction journals.
+
+**Recall:** *A timeout does not mean a decline. It means the outcome may be unknown.*
+
+---
+
+## 20.12 Payment Ledger and Accounting
+
+### Ledger Fundamentals
+
+A payment ledger records financial effects. It should not be confused with a transaction log or a payment status database.
+
+**Transaction record:** Describes what happened operationally.
+
+**Ledger entry:** Records the financial effect of an event.
+
+**Settlement record:** Describes funds due, transferred, or received through settlement.
+
+### Double-Entry Bookkeeping
+
+Each financial event is represented by balanced debit and credit entries.
+
+For every journal entry:
+
+\[
+\sum \text{Debits} = \sum \text{Credits}
+\]
+
+Illustrative merchant settlement accounting:
+
+```text
+Customer pays 100
+       |
+       v
+Payment is captured
+       |
+       v
+Merchant receivable: 100
+       |
+       v
+Processing fee: 2
+       |
+       v
+Merchant payable: 98
+```
+
+A simplified journal might be:
+
+| Account | Debit | Credit |
+|---|---:|---:|
+| Settlement receivable | 100 | |
+| Merchant payable | | 98 |
+| Processing fee revenue | | 2 |
+| **Total** | **100** | **100** |
+
+This is illustrative. Actual entries depend on accounting policy, timing, taxes, reserves, and the institution's chart of accounts.
+
+### Ledger Design Principles
+
+- Append-only financial history.
+- Immutable posted entries.
+- Explicit reversal or adjustment entries.
+- Balanced journal entries.
+- Currency-aware amounts.
+- High-precision monetary representation.
+- Unique transaction and journal identifiers.
+- Traceability to source events.
+- Controlled access and audit history.
+
+**Never use binary floating-point as the authoritative representation of money.**
+
+Prefer integer minor units where suitable, or a decimal representation with explicit precision and currency rules.
+
+For example:
+
+```text
+NPR 125.50
+    |
+    v
+Currency: NPR
+Amount:   12550
+Unit:     Paisa
+```
+
+### Ledger vs Event Sourcing
+
+Event sourcing stores state-changing events as the source of truth for application state.
+
+A financial ledger stores accounting entries representing financial effects.
+
+They can complement one another, but they are not interchangeable.
+
+**Recall:** *Payment status explains the workflow; the ledger explains the money.*
+
+---
+
+## 20.13 Clearing, Settlement and Reconciliation
+
+### Clearing
+
+Clearing determines the financial obligations between participants based on processed transactions.
+
+It may involve:
+
+- Transaction submission.
+- Validation.
+- Interchange calculation.
+- Fee calculation.
+- Net position calculation.
+- Exception handling.
+- Clearing file exchange.
+
+### Settlement
+
+Settlement fulfills financial obligations between participants.
+
+It may be:
+
+- Gross or net.
+- Real-time or deferred.
+- Bilateral or multilateral.
+- Prefunded or credit-based.
+
+**Gross settlement:** Each transaction or obligation is settled individually.
+
+**Net settlement:** Obligations are offset, and only the resulting net amount is settled.
+
+### Settlement Example
+
+Suppose an acquirer has the following obligations:
+
+| Item | Amount |
+|---|---:|
+| Funds collected for merchants | NPR 1,000,000 |
+| Interchange and network costs | NPR 12,000 |
+| Acquirer fees | NPR 8,000 |
+| Other adjustments | NPR 2,000 |
+| Merchant settlement | NPR 978,000 |
+
+This simplified example illustrates how gross transaction value differs from the final merchant payout.
+
+### Reconciliation
+
+Reconciliation compares independent records to identify missing, duplicate, mismatched, or incorrectly valued transactions.
+
+Typical reconciliation layers:
+
+1. POS-to-gateway reconciliation.
+2. Gateway-to-switch reconciliation.
+3. Switch-to-network reconciliation.
+4. Clearing-to-settlement reconciliation.
+5. Acquirer-to-bank reconciliation.
+6. Merchant-to-acquirer reconciliation.
+7. Ledger-to-bank reconciliation.
+
+### Reconciliation Matching Keys
+
+Potential matching fields include:
+
+- STAN.
+- RRN.
+- Transaction ID.
+- Authorization code.
+- Merchant ID.
+- Terminal ID.
+- Transaction date and time.
+- Amount and currency.
+- Card token or masked PAN reference.
+- Network reference.
+
+No single identifier is guaranteed to be globally unique across all systems. Matching rules must account for each participant's identifier scope and transaction lifecycle.
+
+### Exception Categories
+
+| Exception | Meaning |
+|---|---|
+| Missing transaction | Present in one system but absent in another |
+| Duplicate | Same financial event recorded more than once |
+| Amount mismatch | Different amounts across systems |
+| Currency mismatch | Different currency codes |
+| Timing mismatch | Records fall into different business dates |
+| Unmatched settlement | Funds movement without an expected transaction record |
+| Reversal mismatch | Original and reversal records do not correspond |
+| Fee mismatch | Expected and actual charges differ |
+
+**Recall:** *Clearing calculates obligations; settlement fulfills them; reconciliation verifies that records agree.*
+
+---
+
+## 20.14 Cryptography, HSM and Key Management
+
+### Payment Cryptography
+
+Payment systems use cryptography to protect sensitive information and authenticate messages.
+
+Important functions:
+
+- PIN encryption and translation.
+- Message Authentication Code generation and verification.
+- EMV cryptogram processing.
+- Data encryption.
+- Key generation and distribution.
+- Key rotation and revocation.
+- Secure device provisioning.
+
+### Hardware Security Module (HSM)
+
+An HSM is a specialized security device that protects cryptographic keys and performs sensitive cryptographic operations.
+
+Typical architecture:
+
+```text
+          PAYMENT APPLICATION
+                  |
+                  v
+           CRYPTOGRAPHY API
+                  |
+                  v
+             HSM MIDDLEWARE
+                  |
+                  v
+            HARDWARE HSM
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+     PIN       MAC /      Key
+   Operations  Crypto    Management
+```
+
+The application generally requests cryptographic operations without receiving the underlying protected key material.
+
+### Key Hierarchy
+
+A simplified payment key hierarchy:
+
+```text
+             ROOT / MASTER KEY
+                     |
+          +----------+----------+
+          |                     |
+          v                     v
+       KEK / ZMK              Other Keys
+          |
+          v
+    TRANSPORT / WRAPPING
+          |
+          v
+      WORKING KEYS
+          |
+     +----+----+
+     |         |
+     v         v
+   PIN Key   MAC Key
+```
+
+Actual hierarchies vary by environment, scheme, HSM architecture, and key-management standard.
+
+### Common Key Types
+
+| Key | Purpose |
+|---|---|
+| TMK | Terminal Master Key |
+| TPK | Terminal PIN Key |
+| TAK | Terminal Authentication Key |
+| ZMK | Zone Master Key |
+| KEK | Key Encryption Key |
+| ZPK | Zone PIN Key |
+| ZAK | Zone Authentication Key |
+| DEK | Data Encryption Key |
+| BDK | Base Derivation Key |
+
+### DUKPT
+
+**DUKPT:** Derived Unique Key Per Transaction.
+
+It is a key-management method that derives transaction-specific keys from a base derivation key and transaction-related derivation data.
+
+Conceptually:
+
+```text
+BASE DERIVATION KEY
+         |
+         v
+TERMINAL INITIALIZATION
+         |
+         v
+TRANSACTION COUNTER
+         |
+         v
+UNIQUE TRANSACTION KEY
+         |
+         v
+PIN / DATA / MAC OPERATION
+```
+
+DUKPT helps limit the impact of an individual transaction-key compromise. It does not eliminate the need for secure key injection, key protection, counter management, and proper cryptographic controls.
+
+### PIN Block
+
+A PIN block is a structured representation of a PIN combined with other data according to a defined format before encryption.
+
+Important concepts:
+
+- ISO 9564 PIN block formats.
+- PIN block formation.
+- PIN encryption.
+- PIN translation between secure domains.
+- HSM-controlled PIN verification.
+
+PIN data must never be logged or stored in plaintext.
+
+### MAC
+
+A Message Authentication Code provides integrity and authenticity assurance using a shared secret key.
+
+It can help detect message modification or unauthorized message creation.
+
+A MAC is not the same as encryption: it authenticates data but does not inherently conceal it.
+
+### TR-31 and TR-34
+
+- **TR-31:** Defines a key-block format for securely exchanging symmetric keys with associated usage and control attributes.
+- **TR-34:** Defines mechanisms for secure distribution of symmetric keys using asymmetric cryptography.
+
+**Recall:** *HSM protects key operations; DUKPT derives transaction keys; PIN blocks protect PIN representation; MACs authenticate messages.*
+
+---
+
+## 20.15 Payment Security and Compliance Engineering
+
+### PCI DSS
+
+PCI DSS establishes security requirements for environments that store, process, or transmit payment account data, and systems that can affect the security of the cardholder data environment.
+
+Important areas include:
+
+- Network security.
+- Secure configuration.
+- Protection of stored account data.
+- Encryption during transmission.
+- Malware protection.
+- Secure software development.
+- Access control.
+- Authentication.
+- Logging and monitoring.
+- Security testing.
+- Governance and risk management.
+
+### PCI DSS Scope
+
+A system's scope is not limited to the database containing PAN.
+
+It can include systems that:
+
+- Store, process, or transmit account data.
+- Connect to the cardholder data environment.
+- Can affect the security of that environment.
+- Provide security services to in-scope systems.
+
+Network segmentation and tokenization can reduce scope when implemented and validated correctly.
+
+### Secure Software Development
+
+Payment applications should integrate security throughout the SDLC.
+
+```text
+Requirements
+     |
+     v
+Threat Modeling
+     |
+     v
+Secure Design
+     |
+     v
+Code Review / SAST
+     |
+     v
+Build and Dependency Checks
+     |
+     v
+DAST / Security Testing
+     |
+     v
+Release Approval
+     |
+     v
+Monitoring and Response
+```
+
+Useful controls:
+
+- Threat modeling.
+- Secure coding standards.
+- Dependency and vulnerability scanning.
+- Secrets management.
+- Code review.
+- Software composition analysis.
+- SAST and DAST.
+- Penetration testing.
+- Release integrity verification.
+- Vulnerability response.
+
+### EMV and PCI Are Different
+
+| Standard / Program | Focus |
+|---|---|
+| PCI DSS | Protection of account data environments |
+| PCI PTS | Security requirements for PIN transaction devices |
+| PCI P2PE | Protection of account data from capture to decryption |
+| PCI Secure Software | Security of payment software |
+| EMVCo | Payment chip and related technology specifications |
+| Card scheme rules | Network-specific operating and acceptance requirements |
+
+Compliance with one standard does not automatically establish compliance with another.
+
+**Recall:** *PCI protects payment environments; EMV defines payment application technology; schemes define their network rules.*
+
+---
+
+## 20.16 Payment Reliability and Distributed Systems
+
+### Idempotency
+
+An idempotent operation produces the same intended effect when repeated with the same identity.
+
+For payment requests:
+
+```text
+Request A
+   |
+   v
+Idempotency Key: PAY-123
+   |
+   v
+Process Payment
+   |
+   v
+Persist Result
+   |
+   v
+Retry with PAY-123
+   |
+   v
+Return Existing Result
+```
+
+The same key must not be used for a different business transaction.
+
+### Exactly-Once Processing
+
+Distributed systems cannot generally guarantee exactly-once delivery across arbitrary network boundaries.
+
+Payment platforms instead combine:
+
+- At-least-once delivery.
+- Idempotent processing.
+- Durable transaction records.
+- Duplicate detection.
+- Reconciliation.
+- Recovery procedures.
+
+The goal is exactly-once financial effect, not necessarily exactly-once message delivery.
+
+### Transactional Outbox
+
+The transactional outbox pattern avoids the problem of updating a database and publishing an event as two unrelated operations.
+
+```text
+       DATABASE TRANSACTION
+                |
+       +--------+--------+
+       |                 |
+       v                 v
+  Update Payment     Insert Outbox
+       |                 |
+       +--------+--------+
+                |
+             COMMIT
+                |
+                v
+         OUTBOX PUBLISHER
+                |
+                v
+           MESSAGE BUS
+                |
+                v
+        DOWNSTREAM SERVICE
+```
+
+The payment update and outbox event are committed together. A publisher later delivers the event, usually with retry and duplicate handling.
+
+### Circuit Breaker
+
+A circuit breaker prevents repeated calls to a failing downstream service.
+
+States:
+
+- **Closed:** Requests flow normally.
+- **Open:** Calls are rejected or redirected.
+- **Half-open:** Limited calls test recovery.
+
+### Failover and Routing
+
+Failover can redirect traffic when a processor or network becomes unavailable.
+
+However, payment failover requires care:
+
+- Did the original processor receive the request?
+- Could the transaction have been approved?
+- Is the alternate processor able to recognize the same transaction?
+- Is the transaction permitted to be routed through another path?
+- Are scheme and acquirer rules satisfied?
+
+A timeout should not automatically trigger a new financial request through another processor.
+
+**Recall:** *Reliability is not just retrying; it is knowing what happened before retrying.*
+
+---
+
+## 20.17 Fraud, Risk and Dispute Management
+
+### Fraud Categories
+
+| Category | Description |
+|---|---|
+| Lost/stolen card fraud | Unauthorized use of compromised physical card |
+| Counterfeit fraud | Use of copied or cloned card data |
+| Card-not-present fraud | Unauthorized remote card transaction |
+| Account takeover | Attacker gains control of a legitimate account |
+| Application fraud | Fraudulent identity or account creation |
+| Merchant fraud | Merchant abuses the payment system |
+| Friendly fraud | Legitimate transaction disputed by the cardholder, intentionally or unintentionally |
+| First-party misuse | Legitimate account holder abuses payment or credit processes |
+
+### Fraud Detection Pipeline
+
+```text
+Payment Request
+      |
+      v
+Feature Extraction
+      |
+      v
+Rules Engine
+      |
+      v
+Risk Model
+      |
+      v
+Decision / Score
+      |
+ +----+-----+------+
+ |          |      |
+ v          v      v
+Approve   Decline  Review
+```
+
+Possible features:
+
+- Transaction amount.
+- Velocity and frequency.
+- Merchant category.
+- Device and network characteristics.
+- Geographic consistency.
+- Historical behavior.
+- Account age.
+- Authentication results.
+- Previous disputes.
+
+### Fraud Metrics
+
+| Metric | Meaning |
+|---|---|
+| Fraud rate | Fraudulent value or count relative to total activity |
+| False positive rate | Legitimate transactions incorrectly flagged |
+| False negative rate | Fraudulent transactions not detected |
+| Approval rate | Percentage of approved authorization requests |
+| Chargeback rate | Disputed transactions relative to a defined transaction base |
+| Precision | Fraction of fraud alerts that are actually fraud |
+| Recall | Fraction of actual fraud detected |
+
+A model that blocks every transaction has high fraud detection but no useful payment acceptance. Fraud prevention must balance loss reduction and legitimate approval rates.
+
+### Chargeback Lifecycle
+
+```text
+Cardholder Dispute
+        |
+        v
+Issuer Review
+        |
+        v
+Chargeback
+        |
+        v
+Acquirer Notification
+        |
+        v
+Merchant Evidence
+        |
+        v
+Representment
+        |
+        v
+Network / Issuer Decision
+        |
+        v
+Final Financial Outcome
+```
+
+**Representment:** The process of presenting evidence to challenge a chargeback.
+
+Evidence may include transaction records, delivery confirmation, authentication results, receipts, and customer communications, subject to scheme rules and applicable law.
+
+**Recall:** *Fraud detection protects transactions; dispute management resolves contested transactions.*
+
+---
+
+## 20.18 Payment APIs and Integration Engineering
+
+### API Design
+
+Payment APIs should expose clear business operations rather than simply mirror internal database structures.
+
+Example resource model:
+
+```text
+POST   /payments
+GET    /payments/{payment_id}
+POST   /payments/{payment_id}/capture
+POST   /payments/{payment_id}/void
+POST   /payments/{payment_id}/refund
+GET    /refunds/{refund_id}
+GET    /merchants/{merchant_id}
+GET    /terminals/{terminal_id}
+```
+
+### Important API Properties
+
+- Authentication and authorization.
+- Idempotency.
+- Input validation.
+- Explicit currency and amount representation.
+- Versioning.
+- Rate limiting.
+- Request correlation.
+- Consistent error models.
+- Audit logging.
+- Secure webhook delivery.
+
+### Webhooks
+
+Webhooks notify external systems about payment events.
+
+Example:
+
+```text
+Payment Service
+      |
+      v
+Event Publisher
+      |
+      v
+Merchant Webhook Endpoint
+      |
+      v
+Merchant Application
+```
+
+A webhook consumer should:
+
+1. Verify the webhook signature.
+2. Validate the event identity.
+3. Reject invalid or replayed messages according to policy.
+4. Persist the event.
+5. Process it asynchronously.
+6. Return an appropriate response.
+7. Handle duplicate delivery safely.
+
+Webhooks are usually delivered at least once, not guaranteed exactly once.
+
+### Error Classification
+
+| Error class | Example | Typical handling |
+|---|---|---|
+| Validation | Invalid amount | Correct request |
+| Authentication | Invalid credential | Fix authentication |
+| Authorization | Insufficient permission | Review access |
+| Business decline | Insufficient funds | Present decline |
+| Network failure | Connection unavailable | Retry safely |
+| Timeout | Outcome unknown | Inquiry/recovery |
+| Internal failure | Processing exception | Investigate and recover |
+| Duplicate | Reused transaction identity | Return existing result or reject conflict |
+
+**Recall:** *A payment API must communicate business outcomes, not just HTTP status codes.*
+
+---
+
+## 20.19 Payment Operations, Monitoring and Observability
+
+### Operational Metrics
+
+Payment systems require monitoring at transaction, service, network, and business levels.
+
+| Metric | Why it matters |
+|---|---|
+| Authorization rate | Measures payment acceptance |
+| Decline distribution | Reveals issuer and routing patterns |
+| End-to-end latency | Measures customer experience |
+| Timeout rate | Detects connectivity and processing problems |
+| Reversal rate | Highlights uncertain or failed transaction handling |
+| Duplicate rate | Detects retry and idempotency issues |
+| Settlement delay | Measures funds movement performance |
+| Reconciliation breaks | Detects financial inconsistencies |
+| Terminal availability | Measures acceptance infrastructure health |
+| Fraud loss | Measures financial risk |
+
+### Distributed Tracing
+
+A transaction may pass through many systems. A correlation identifier enables investigation across service boundaries.
+
+```text
+POS
+ |
+ | trace_id = ABC123
+ v
+Gateway
+ |
+ | trace_id = ABC123
+ v
+Switch
+ |
+ | trace_id = ABC123
+ v
+Issuer Connector
+ |
+ | trace_id = ABC123
+ v
+Issuer
+```
+
+Trace identifiers are operational identifiers, not substitutes for payment identifiers such as STAN or RRN.
+
+### Logging
+
+Useful structured fields may include:
+
+- Timestamp.
+- Severity.
+- Service.
+- Environment.
+- Event.
+- Message.
+- Trace ID.
+- Transaction reference.
+- Merchant and terminal references, subject to access controls.
+
+Never log sensitive authentication data, plaintext PINs, cryptographic keys, or full payment credentials where prohibited.
+
+### Incident Response
+
+A payment incident response process should include:
+
+1. Detection and alerting.
+2. Severity classification.
+3. Transaction impact assessment.
+4. Containment.
+5. Recovery and failover.
+6. Reconciliation of uncertain transactions.
+7. Stakeholder communication.
+8. Root-cause analysis.
+9. Corrective action.
+10. Post-incident review.
+
+**Recall:** *Payment observability must explain both system health and financial correctness.*
+
+---
+
+## 20.20 Nepal Payment Ecosystem and Regulatory Context
+
+### Ecosystem Overview
+
+Nepal's payment environment includes banks and financial institutions, payment system operators, payment service providers, merchants, card networks, and domestic payment infrastructure.
+
+Important institutions and systems include:
+
+- **Nepal Rastra Bank (NRB):** Central bank and payment-system regulator.
+- **Nepal Clearing House Limited (NCHL):** Operates payment infrastructure and services.
+- **National Payment Switch (NPS):** Domestic payment interoperability initiative and infrastructure.
+- **ConnectIPS:** Account-to-account payment service.
+- **NEPALPAY QR:** Domestic QR payment ecosystem.
+- **Fonepay:** QR and digital payment network.
+- **SCT:** Domestic card and payment network.
+- **International card schemes:** Visa, Mastercard, and other supported networks.
+
+The roles of these participants differ. A payment network, payment service provider, payment system operator, and acquiring bank are not interchangeable categories.
+
+### Regulatory Areas
+
+A Nepal-focused payment architecture should investigate:
+
+- NRB licensing and regulatory requirements.
+- Payment System Operator (PSO) and Payment Service Provider (PSP) requirements.
+- Customer due diligence and KYC.
+- AML and counter-terrorist financing controls.
+- Transaction limits and reporting.
+- Consumer protection.
+- Data protection and information security.
+- Settlement and liquidity requirements.
+- Outsourcing and third-party risk.
+- Incident reporting and business continuity.
+
+Regulatory requirements evolve. A production system should use the latest applicable NRB directives, circulars, licensing conditions, and scheme rules rather than relying on a static learning summary.
+
+### Domestic vs International Processing
+
+| Area | Domestic processing | International processing |
+|---|---|---|
+| Currency | Often NPR | Multiple currencies |
+| Routing | Domestic participants | International networks and partners |
+| Settlement | Domestic settlement arrangements | Cross-border settlement arrangements |
+| Compliance | Nepal regulatory requirements | Multiple jurisdictions and scheme rules |
+| FX | May be absent | Currency conversion and FX risk |
+| Reconciliation | Domestic participants | Multiple institutions and time zones |
+
+### Practical Engineering Context
+
+For a domestic POS payment platform, the architecture may include:
+
+```text
+          BANK / FINANCIAL INSTITUTION
+                       |
+                       v
+                PAYMENT GATEWAY
+                       |
+                       v
+                  CORE SWITCH
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+       ACQUIRER      QR RAIL      CARD RAIL
+          |            |            |
+          +------------+------------+
+                       |
+                       v
+                 SETTLEMENT
+                       |
+                       v
+                   MERCHANT
+```
+
+The actual architecture depends on the contractual and technical responsibilities of each participant.
+
+**Recall:** *Understand the regulator, operator, provider, network, and bank as distinct roles.*
+
+---
+
+## 20.21 Payment Data and Financial Messaging Beyond ISO 8583
+
+### ISO 8583 vs ISO 20022
+
+| Dimension | ISO 8583 | ISO 20022 |
+|---|---|---|
+| Typical use | Card transaction messaging | Broad financial messaging |
+| Structure | Bitmap and data elements | Structured message model |
+| Representation | Often packed or encoded binary/ASCII | XML or other defined representations |
+| Data richness | Often constrained by field definitions | Richer structured business information |
+| Extensibility | Network-specific implementation | Business model and message definitions |
+| Typical participants | Acquirers, issuers, card networks | Banks, payment systems, financial institutions |
+
+Neither standard simply replaces the other across all payment systems.
+
+### ISO 20022 Message Families
+
+| Family | General purpose |
+|---|---|
+| pain | Payment initiation |
+| pacs | Payments clearing and settlement |
+| camt | Cash management |
+| admi | Administrative messages |
+| reda | Reference data |
+
+Examples:
+
+- `pain.001`: Customer credit transfer initiation.
+- `pacs.008`: Financial institution to financial institution customer credit transfer.
+- `pacs.002`: Payment status report.
+- `pacs.009`: Financial institution credit transfer.
+- `camt.053`: Bank-to-customer statement.
+- `camt.054`: Bank-to-customer debit/credit notification.
+
+The exact message version and implementation guidelines matter. A message name alone does not guarantee interoperability.
+
+### Financial Message Mapping
+
+When translating between ISO 8583 and ISO 20022, systems must consider:
+
+- Different transaction models.
+- Field cardinality.
+- Data length and precision.
+- Currency representation.
+- Participant identifiers.
+- Transaction references.
+- Remittance information.
+- Status semantics.
+- Rejection and exception codes.
+
+Translation is not always one-to-one. Some information may be absent in the source format or require a defined mapping policy.
+
+**Recall:** *ISO 8583 is common in card authorization; ISO 20022 provides a broader structured financial messaging model.*
+
+---
+
+## 20.22 Practical Engineering Projects
+
+The following projects progress from message handling to a small payment platform. Use synthetic credentials, test cards, sandbox systems, and simulated financial data.
+
+### Project 1 — ISO 8583 Message Inspector
+
+**Goal:** Understand payment messages at byte and field level.
+
+Tasks:
+- Parse MTI.
+- Decode primary and secondary bitmaps.
+- Identify present data elements.
+- Validate field lengths and encodings.
+- Display a human-readable message.
+- Compare authorization and reversal messages.
+
+Tools:
+- Python.
+- An ISO 8583 library.
+- Hex editors.
+- Synthetic message fixtures.
+
+Deliverable: An ISO 8583 parser and message inspector.
+
+### Project 2 — Payment State Machine
+
+**Goal:** Build a payment lifecycle engine.
+
+Tasks:
+- Model authorization.
+- Implement capture and void.
+- Implement refund.
+- Define legal state transitions.
+- Reject invalid transitions.
+- Persist state changes.
+- Record an audit history.
+
+Deliverable: A payment state-machine service.
+
+### Project 3 — Idempotent Payment API
+
+**Goal:** Prevent duplicate financial effects.
+
+Tasks:
+- Create payment endpoint.
+- Add idempotency keys.
+- Store request fingerprints.
+- Handle concurrent duplicate requests.
+- Return existing results for matching retries.
+- Reject conflicting reuse of keys.
+
+Deliverable: An API with safe retry behavior.
+
+### Project 4 — Mini Payment Switch
+
+**Goal:** Build a simplified routing engine.
+
+Tasks:
+- Normalize inbound requests.
+- Configure simulated processors.
+- Implement routing rules.
+- Add timeouts and circuit breakers.
+- Record routing decisions.
+- Simulate processor failure.
+- Recover uncertain transaction outcomes.
+
+Deliverable: A switch simulator with multiple connectors.
+
+### Project 5 — Double-Entry Ledger
+
+**Goal:** Record financial effects safely.
+
+Tasks:
+- Create accounts.
+- Implement journal entries.
+- Enforce debit-credit equality.
+- Support reversal entries.
+- Use currency-aware amounts.
+- Produce account balances.
+- Prevent mutation of posted entries.
+
+Deliverable: A minimal double-entry ledger.
+
+### Project 6 — Settlement and Reconciliation
+
+**Goal:** Understand financial correctness across systems.
+
+Tasks:
+- Generate synthetic clearing records.
+- Generate settlement records.
+- Match transactions.
+- Identify duplicates and missing entries.
+- Detect amount and currency mismatches.
+- Generate exception reports.
+
+Deliverable: A reconciliation engine.
+
+### Project 7 — Terminal-to-Host Simulator
+
+**Goal:** Understand a POS transaction from the terminal to the host.
+
+Tasks:
+- Simulate terminal request generation.
+- Construct synthetic ISO 8583 messages.
+- Add terminal and merchant identifiers.
+- Simulate network communication.
+- Simulate issuer responses.
+- Handle timeout and reversal scenarios.
+- Print a transaction receipt.
+
+Deliverable: A POS-to-switch integration simulator.
+
+### Project 8 — Cryptographic Service Simulator
+
+**Goal:** Learn payment cryptographic architecture without handling production keys.
+
+Tasks:
+- Understand key hierarchies.
+- Simulate key identifiers and key states.
+- Explore MAC verification using test keys.
+- Model HSM request/response interfaces.
+- Simulate key rotation.
+- Implement audit logging for cryptographic operations.
+
+Deliverable: A mock HSM service interface.
+
+Do not implement production PIN processing or key management using ordinary application code as a substitute for certified payment security components.
+
+### Project 9 — Fraud Detection Prototype
+
+**Goal:** Build a risk-scoring pipeline.
+
+Tasks:
+- Generate synthetic transaction data.
+- Engineer velocity and behavioral features.
+- Create a rule-based baseline.
+- Train a classification model.
+- Measure precision, recall, and false positives.
+- Evaluate class imbalance.
+- Add model monitoring.
+
+Deliverable: A fraud analytics prototype.
+
+### Project 10 — Payment Observability Platform
+
+**Goal:** Monitor a distributed payment workflow.
+
+Tasks:
+- Emit structured logs.
+- Propagate trace identifiers.
+- Collect transaction metrics.
+- Build dashboards.
+- Add latency and error alerts.
+- Track uncertain transactions.
+- Create an incident report.
+
+Deliverable: A small payment observability stack.
+
+---
+
+## 20.23 Mastery Checklist
+
+### Ecosystem and Standards
+- [ ] Understand issuer, acquirer, network, gateway, and aggregator.
+- [ ] Explain four-party and three-party card models.
+- [ ] Understand ISO 8583 structure and common MTIs.
+- [ ] Understand ISO 20022 message families.
+- [ ] Explain dual-message and single-message processing.
+- [ ] Distinguish authorization, clearing, and settlement.
+
+### Card and Terminal Technology
+- [ ] Explain EMV chip transaction processing.
+- [ ] Understand AID, CAPK, CVM, TVR, and TSI.
+- [ ] Distinguish contact, contactless, and SoftPOS.
+- [ ] Understand PAN tokenization.
+- [ ] Explain TMS architecture and remote key injection.
+- [ ] Understand terminal security boundaries.
+
+### Processing and Financial Architecture
+- [ ] Design a payment switch.
+- [ ] Explain issuer decisioning.
+- [ ] Model payment state transitions.
+- [ ] Implement idempotent requests.
+- [ ] Understand uncertain transaction outcomes.
+- [ ] Explain double-entry bookkeeping.
+- [ ] Design settlement and reconciliation workflows.
+
+### Security and Compliance
+- [ ] Understand PCI DSS scope.
+- [ ] Distinguish PCI DSS, PTS, P2PE, and EMV.
+- [ ] Explain HSM responsibilities.
+- [ ] Understand DUKPT, PIN blocks, and MACs.
+- [ ] Understand secure key exchange concepts.
+- [ ] Apply secure development practices to payment systems.
+
+### Reliability and Operations
+- [ ] Implement safe retry behavior.
+- [ ] Understand circuit breakers and failover.
+- [ ] Design distributed tracing.
+- [ ] Monitor approval rates and latency.
+- [ ] Handle reversals and reconciliation exceptions.
+- [ ] Understand fraud and chargeback workflows.
+
+---
+
+## 20.24 Quick Revision
+
+| Concept | Essential understanding |
+|---|---|
+| Issuer | Manages cardholder relationship and authorization |
+| Acquirer | Enables merchant acceptance and settlement |
+| Network | Connects participants and defines scheme rules |
+| Gateway | Provides payment connectivity and integration |
+| Switch | Routes and processes payment messages |
+| ISO 8583 | Common card transaction messaging format |
+| ISO 20022 | Structured financial messaging standard |
+| EMV | Chip and contactless payment technology |
+| AID | Identifies a payment application |
+| CAPK | Public key used in applicable EMV authentication |
+| Tokenization | Replaces PAN with a surrogate credential |
+| TMS | Manages payment terminal fleets |
+| HSM | Protects cryptographic keys and operations |
+| DUKPT | Derives unique transaction keys |
+| Authorization | Requests approval |
+| Capture | Requests financial completion |
+| Reversal | Corrects or undoes a prior transaction effect |
+| Refund | Returns funds |
+| Clearing | Determines financial obligations |
+| Settlement | Fulfills financial obligations |
+| Reconciliation | Compares records across systems |
+| Ledger | Records financial effects |
+| Idempotency | Prevents repeated requests from creating duplicate effects |
+| Saga | Coordinates distributed business transactions |
+| Outbox | Reliably publishes events from committed database transactions |
+| 3DS | Adds authentication to eligible remote card payments |
+| PCI DSS | Protects payment account data environments |
+| Chargeback | Dispute-related reversal of a transaction's financial effect |
+
+---
+
+## 20.25 Transition to Next Topic
+
+**Next: #21 · Blockchain & Web3**
+
+The next topic builds on distributed systems, cryptography, ledgers, financial infrastructure, and digital assets.
+
+It will cover:
+
+- Distributed ledger fundamentals.
+- Cryptographic hashes and digital signatures.
+- Public-key cryptography and wallet architecture.
+- Bitcoin and UTXO models.
+- Ethereum and account-based models.
+- Smart contracts and virtual machines.
+- Consensus mechanisms.
+- Proof of Work and Proof of Stake.
+- DeFi protocols.
+- Stablecoins and tokenized assets.
+- Bridges and interoperability.
+- Layer 2 scaling.
+- Blockchain security and smart-contract auditing.
+- Privacy, regulation, and enterprise blockchain.
+
+**Conceptual bridge:** Payment platforms maintain trusted financial records through controlled institutions and regulated infrastructure. Blockchain systems explore alternative ways to maintain shared state and verify ownership across distributed participants.
+
