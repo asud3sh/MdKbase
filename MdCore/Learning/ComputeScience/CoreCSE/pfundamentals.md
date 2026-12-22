@@ -619,7 +619,7 @@ This is a conceptual layout, not a universal arrangement. Actual process layouts
 
 **Thread-local storage:**
 
-\- Provides separate instances of variables for each thread.
+- Provides separate instances of variables for each thread.
 
 **Code/text segment:**
 
@@ -2036,13 +2036,13 @@ Common techniques:
 
 Hoare triple:
 
-\\[ \\{P\\}\ C\ \\{Q\\} \\]
+${P}\ C\ {Q}$
 
 Where:
 
-- \\(P\\): Preconditions.
-- \\(C\\): Program command.
-- \\(Q\\): Postconditions.
+- $(P)$: Preconditions.
+- $(C)$: Program command.
+- $(Q)$: Postconditions.
 
 **Loop invariant:** Property that remains true throughout loop execution.
 
@@ -2306,13 +2306,13 @@ Allowlist validation is generally preferable when the acceptable input domain ca
 
 **Amdahl's Law:** Describes the maximum speedup achievable when only part of a program is improved.
 
-\\[ S(N)=\frac{1}{(1-P)+\frac{P}{N}} \\]
+$[ S(N)=\frac{1}{(1-P)+\frac{P}{N}} ]$
 
 Where:
 
-- \\(P\\) is the parallelizable fraction.
-- \\(N\\) is the number of processors.
-- \\(S(N)\\) is the theoretical speedup.
+- $(P)$ is the parallelizable fraction.
+- $(N)$ is the number of processors.
+- $(S(N))$ is the theoretical speedup.
 
 **Recall:** *Measure first; optimize the actual bottleneck.*
 

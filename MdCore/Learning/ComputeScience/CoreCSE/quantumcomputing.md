@@ -1,5 +1,4 @@
 
-
 # 23 · QUANTUM COMPUTING
 
 ## 23.1 Introduction to Quantum Computing
@@ -63,9 +62,9 @@ Quantum computing depends on linear algebra, complex numbers, probability, and m
 
 A complex number has the form:
 
-[\
-z=a+bi\
-]
+$
+z=a+bi
+$
 
 Where:
 
@@ -78,21 +77,21 @@ Quantum states use complex-valued probability amplitudes.
 
 The complex conjugate of:
 
-[\
-z=a+bi\
-]
+$
+z=a+bi
+$
 
 is:
 
-[\
-z^\*=a-bi\
-]
+$
+z^\*=a-bi
+$
 
 The magnitude squared is:
 
-[\
-|z|^2=zz^\*=a^2+b^2\
-]
+$
+|z|^2=zz^\*=a^2+b^2
+$
 
 This magnitude squared is important because quantum measurement probabilities are calculated from probability amplitudes.
 
@@ -102,66 +101,66 @@ A quantum state is represented mathematically as a vector in a complex vector sp
 
 A single-qubit state is commonly represented as:
 
-[\
+$
 |\psi\rangle =\
 \begin{bmatrix}\
 \alpha\\\
 \beta\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 Where:
 
-- (\alpha): amplitude of state (|0\rangle)
-- (\beta): amplitude of state (|1\rangle)
+- ($\alpha$): amplitude of state (|0\rangle)
+- ($\beta$): amplitude of state (|1\rangle)
 
 The computational basis vectors are:
 
-[\
+$
 |0\rangle =\
 \begin{bmatrix}\
 1\\\
 0\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
-[\
+$
 |1\rangle =\
 \begin{bmatrix}\
 0\\\
 1\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
-The symbols (|0\rangle) and (|1\rangle) are called **ket notation**, part of Dirac notation.
+The symbols $(|0\rangle)$ and $(|1\rangle$) are called **ket notation**, part of Dirac notation.
 
 ### 23.2.3 Inner Products and Norms
 
 The inner product measures the relationship between vectors.
 
-For vectors (|u\rangle) and (|v\rangle):
+For vectors $(|u\rangle)$ and $(|v\rangle)$:
 
-[\
-\langle u|v\rangle\
-]
+$
+\langle u|v\rangle
+$
 
 The norm of a state vector is:
 
-[\
-|\psi|=\sqrt{\langle\psi|\psi\rangle}\
-]
+$
+|\psi|=\sqrt{\langle\psi|\psi\rangle}
+$
 
 A valid normalized quantum state satisfies:
 
-[\
-\langle\psi|\psi\rangle=1\
-]
+$
+\langle\psi|\psi\rangle=1
+$
 
 For a single qubit:
 
-[\
-|\alpha|^2+|\beta|^2=1\
-]
+$
+|\alpha|^2+|\beta|^2=1
+$
 
 This is the normalization condition.
 
@@ -171,9 +170,9 @@ Quantum gates are represented using matrices.
 
 For a gate (U):
 
-[\
-|\psi'\rangle=U|\psi\rangle\
-]
+$
+|\psi'\rangle=U|\psi\rangle
+$
 
 Where:
 
@@ -183,14 +182,14 @@ Where:
 
 Quantum gate matrices must be unitary.
 
-[\
-U^\dagger U=UU^\dagger=I\
-]
+$
+U^\dagger U=UU^\dagger=I
+$
 
 Here:
 
-- (U^\dagger): conjugate transpose
-- (I): identity matrix
+- $(U^\dagger)$: conjugate transpose
+- $(I)$: identity matrix
 
 Unitarity ensures that quantum evolution preserves total probability.
 
@@ -200,21 +199,21 @@ Tensor products combine quantum state spaces.
 
 For two qubits:
 
-[\
-|\psi\rangle=|\psi_1\rangle\otimes|\psi_2\rangle\
-]
+$
+|\psi\rangle=|\psi_1\rangle\otimes|\psi_2\rangle
+$
 
 The combined system has four computational basis states:
 
-[\
-|00\rangle,\ |01\rangle,\ |10\rangle,\ |11\rangle\
-]
+$
+|00\rangle,\ |01\rangle,\ |10\rangle,\ |11\rangle
+$
 
 For (n) qubits, the state vector has:
 
-[\
-2^n\
-]
+$
+2^n
+$
 
 complex amplitudes.
 
@@ -228,25 +227,25 @@ Quantum measurement probabilities are derived from amplitudes.
 
 For:
 
-[\
-|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\
-]
+$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+$
 
 The probabilities are:
 
-[\
-P(0)=|\alpha|^2\
-]
+$
+P(0)=|\alpha|^2
+$
 
-[\
-P(1)=|\beta|^2\
-]
+$
+P(1)=|\beta|^2
+$
 
 And:
 
-[\
-P(0)+P(1)=1\
-]
+$
+P(0)+P(1)=1
+$
 
 **Recall:** Amplitudes are not probabilities. The squared magnitudes of amplitudes determine measurement probabilities.
 
@@ -260,15 +259,15 @@ A qubit is the fundamental unit of quantum information.
 
 Unlike a classical bit, a qubit can be represented as a superposition:
 
-[\
-|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\
-]
+$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+$
 
 Where:
 
-[\
-|\alpha|^2+|\beta|^2=1\
-]
+$
+|\alpha|^2+|\beta|^2=1
+$
 
 A qubit is not simply a classical bit that is simultaneously 0 and 1. Its state contains complex amplitudes whose interference affects measurement outcomes.
 
@@ -276,7 +275,7 @@ A qubit is not simply a classical bit that is simultaneously 0 and 1. Its state 
 
 The two standard basis states are:
 
-[\
+$
 |0\rangle =\
 \begin{bmatrix}\
 1\\\
@@ -287,12 +286,12 @@ The two standard basis states are:
 \begin{bmatrix}\
 0\\\
 1\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
-A qubit initialized in (|0\rangle) produces outcome 0 when measured in the computational basis.
+A qubit initialized in $(|0\rangle)$ produces outcome 0 when measured in the computational basis.
 
-Likewise, a qubit initialized in (|1\rangle) produces outcome 1.
+Likewise, a qubit initialized in $(|1\rangle)$ produces outcome 1.
 
 ### 23.3.3 Superposition
 
@@ -300,25 +299,25 @@ Superposition is the ability of a quantum system to exist in a linear combinatio
 
 Example:
 
-[\
-|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt{2}}\
-]
+$
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt{2}}
+$
 
 Measurement in the computational basis gives:
 
-[\
-P(0)=\frac{1}{2}\
-]
+$
+P(0)=\frac{1}{2}
+$
 
-[\
-P(1)=\frac{1}{2}\
-]
+$
+P(1)=\frac{1}{2}
+$
 
 Another state is:
 
-[\
-\|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt{2}}\
-]
+$
+\|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt{2}}
+$
 
 Both states produce the same computational-basis measurement probabilities, but they are different quantum states because their relative phases differ.
 
@@ -330,13 +329,13 @@ A quantum state can contain phase information.
 
 Consider:
 
-[\
-|\psi_1\rangle=\frac{|0\rangle+|1\rangle}{\sqrt{2}}\
-]
+$
+|\psi_1\rangle=\frac{|0\rangle+|1\rangle}{\sqrt{2}}
+$
 
-[\
-|\psi_2\rangle=\frac{|0\rangle-|1\rangle}{\sqrt{2}}\
-]
+$
+|\psi_2\rangle=\frac{|0\rangle-|1\rangle}{\sqrt{2}}
+$
 
 Their computational-basis measurement distributions are identical.
 
@@ -352,35 +351,35 @@ The Bloch sphere is a geometric representation of a pure single-qubit state.
 
 A normalized pure state can be represented as:
 
-[\
+$
 |\psi\rangle=\
 \cos\left(\frac{\theta}{2}\right)|0\rangle+\
 e^{i\phi}\
-\sin\left(\frac{\theta}{2}\right)|1\rangle\
-]
+\sin\left(\frac{\theta}{2}\right)|1\rangle
+$
 
 Where:
 
-- (\theta): polar angle
-- (\phi): azimuthal angle
+- ($\theta$): polar angle
+- ($\phi$): azimuthal angle
 
-\<escape>\
-&#x20;                |0>\
-&#x20;                 |\
-&#x20;                 |\
-&#x20;            .----+----.\
-&#x20;          .'     |     '.\
-&#x20;         /       |       \\\
-&#x20;        \|        |        |\
-&#x20;        \|        +--------|----> X\
-&#x20;        \|       /         |\
-&#x20;         \     /         /\
-&#x20;          '.  /       .'\
-&#x20;            '--+----'\
-&#x20;               |\
-&#x20;               |\
-&#x20;              |1>\
-\</escape>
+```
+            |0>\
+             |\
+             |\
+        .----+----.\
+      .'     |     '.\
+     /       |       \\\
+    \|        |        |\
+    \|        +--------|----> X\
+    \|       /         |\
+     \     /         /\
+      '.  /       .'\
+        '--+----'\
+           |\
+           |\
+          |1>\
+```
 
 The Bloch sphere helps visualize:
 
@@ -400,14 +399,14 @@ A **mixed state** represents a statistical ensemble of possible quantum states.
 
 It is represented by a density matrix:
 
-[\
-\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|\
-]
+$
+\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|
+$
 
 Where:
 
-- (p_i): probability of component state
-- (|\psi_i\rangle): component state
+- $(p_i)$: probability of component state
+- $(|\psi_i\rangle)$: component state
 
 Density matrices are useful for describing:
 
@@ -419,15 +418,15 @@ Density matrices are useful for describing:
 
 A pure state satisfies:
 
-[\
-\operatorname{Tr}(\rho^2)=1\
-]
+$
+\operatorname{Tr}(\rho^2)=1
+$
 
 A mixed state has:
 
-[\
-\operatorname{Tr}(\rho^2)<1\
-]
+$
+\operatorname{Tr}(\rho^2)<1
+$
 
 ### 23.3.7 Decoherence
 
@@ -458,16 +457,16 @@ It is one of the central engineering challenges in building reliable quantum com
 
 For two qubits, an entangled state cannot be expressed as:
 
-[\
-|\psi\rangle=|\psi_A\rangle\otimes|\psi_B\rangle\
-]
+$
+|\psi\rangle=|\psi_A\rangle\otimes|\psi_B\rangle
+$
 
 One important example is the Bell state:
 
-[\
+$
 |\Phi^+\rangle=\
-\frac{|00\rangle+|11\rangle}{\sqrt{2}}\
-]
+\frac{|00\rangle+|11\rangle}{\sqrt{2}}
+$
 
 When measured in the computational basis, the outcomes are correlated:
 
@@ -480,25 +479,25 @@ Each individual result is unpredictable, but the relationship between the result
 
 There are four maximally entangled two-qubit Bell states:
 
-[\
+$
 |\Phi^+\rangle=\
-\frac{|00\rangle+|11\rangle}{\sqrt{2}}\
-]
+\frac{|00\rangle+|11\rangle}{\sqrt{2}}
+$
 
-[\
+$
 |\Phi^-\rangle=\
-\frac{|00\rangle-|11\rangle}{\sqrt{2}}\
-]
+\frac{|00\rangle-|11\rangle}{\sqrt{2}}
+$
 
-[\
+$
 |\Psi^+\rangle=\
-\frac{|01\rangle+|10\rangle}{\sqrt{2}}\
-]
+\frac{|01\rangle+|10\rangle}{\sqrt{2}}
+$
 
-[\
+$
 |\Psi^-\rangle=\
-\frac{|01\rangle-|10\rangle}{\sqrt{2}}\
-]
+\frac{|01\rangle-|10\rangle}{\sqrt{2}}
+$
 
 They are fundamental resources in quantum information theory.
 
@@ -560,57 +559,57 @@ The Pauli gates are fundamental single-qubit operations.
 
 **Pauli-X**
 
-[\
+$
 X=\
 \begin{bmatrix}\
 0&1\\\
 1&0\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 Effect:
 
-[\
-X|0\rangle=|1\rangle\
-]
+$
+X|0\rangle=|1\rangle
+$
 
-[\
-X|1\rangle=|0\rangle\
-]
+$
+X|1\rangle=|0\rangle
+$
 
 It behaves like a bit flip.
 
 **Pauli-Y**
 
-[\
+$
 Y=\
 \begin{bmatrix}\
 0&-i\\\
 i&0\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 It combines bit-flip and phase-related behavior.
 
 **Pauli-Z**
 
-[\
+$
 Z=\
 \begin{bmatrix}\
 1&0\\\
 0&-1\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 Effect:
 
-[\
-Z|0\rangle=|0\rangle\
-]
+$
+Z|0\rangle=|0\rangle
+$
 
-[\
-Z|1\rangle=-|1\rangle\
-]
+$
+Z|1\rangle=-|1\rangle
+$
 
 It changes the relative phase of the basis components.
 
@@ -618,29 +617,29 @@ It changes the relative phase of the basis components.
 
 The Hadamard gate creates equal-amplitude superpositions from computational basis states.
 
-[\
+$
 H=\frac{1}{\sqrt{2}}\
 \begin{bmatrix}\
 1&1\\\
 1&-1\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 Effects:
 
-[\
-H|0\rangle=|+\rangle\
-]
+$
+H|0\rangle=|+\rangle
+$
 
-[\
-H|1\rangle=|-\rangle\
-]
+$
+H|1\rangle=|-\rangle
+$
 
 Applying the Hadamard gate twice returns the original state:
 
-[\
-H^2=I\
-]
+$
+H^2=I
+$
 
 ### 23.5.4 Phase Gates
 
@@ -648,23 +647,23 @@ The phase gate changes relative phase.
 
 **S gate**
 
-[\
+$
 S=\
 \begin{bmatrix}\
 1&0\\\
 0&i\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 **T gate**
 
-[\
+$
 T=\
 \begin{bmatrix}\
 1&0\\\
 0&e^{i\pi/4}\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 These gates are important in quantum circuit construction and fault-tolerant quantum computing.
 
@@ -672,29 +671,29 @@ These gates are important in quantum circuit construction and fault-tolerant qua
 
 Single-qubit rotations include:
 
-[\
+$
 R_x(\theta)=\
 \begin{bmatrix}\
 \cos(\theta/2)&-i\sin(\theta/2)\\\
 -i\sin(\theta/2)&\cos(\theta/2)\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
-[\
+$
 R_y(\theta)=\
 \begin{bmatrix}\
 \cos(\theta/2)&-\sin(\theta/2)\\\
 \sin(\theta/2)&\cos(\theta/2)\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
-[\
+$
 R_z(\theta)=\
 \begin{bmatrix}\
 e^{-i\theta/2}&0\\\
 0&e^{i\theta/2}\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 They rotate the qubit state around axes of the Bloch sphere.
 
@@ -714,15 +713,15 @@ The target qubit flips when the control qubit is 1.
 
 Its matrix is:
 
-[\
+$
 CNOT=\
 \begin{bmatrix}\
 1&0&0&0\\\
 0&1&0&0\\\
 0&0&0&1\\\
 0&0&1&0\
-\end{bmatrix}\
-]
+\end{bmatrix}
+$
 
 Other controlled operations include:
 
@@ -794,14 +793,14 @@ Measurement converts quantum information into classical outcomes.
 
 For a single qubit:
 
-[\
-|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\
-]
+$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+$
 
 Computational-basis measurement produces:
 
-- Outcome 0 with probability (|\alpha|^2)
-- Outcome 1 with probability (|\beta|^2)
+- Outcome 0 with probability $(|\alpha|^2)$
+- Outcome 1 with probability $(|\beta|^2)$
 
 For an ideal projective measurement, the post-measurement state is the corresponding measured basis state.
 
@@ -909,17 +908,17 @@ Grover's algorithm searches an unstructured search space of (N) possibilities.
 
 Classical exhaustive search requires:
 
-[\
-O(N)\
-]
+$
+O(N)
+$
 
 queries in the general case.
 
 Grover's algorithm requires approximately:
 
-[\
-O(\sqrt{N})\
-]
+$
+O(\sqrt{N})
+$
 
 oracle queries.
 
@@ -970,15 +969,15 @@ Quantum Phase Estimation estimates an eigenvalue phase associated with a unitary
 
 If:
 
-[\
-U|\psi\rangle=e^{2\pi i\phi}|\psi\rangle\
-]
+$
+U|\psi\rangle=e^{2\pi i\phi}|\psi\rangle
+$
 
 The algorithm estimates:
 
-[\
-\phi\
-]
+$
+\phi
+$
 
 It is important in:
 
@@ -1231,15 +1230,15 @@ Two fundamental single-qubit error types are:
 
 **Bit flip:**
 
-[\
-X|0\rangle=|1\rangle\
-]
+$
+X|0\rangle=|1\rangle
+$
 
 **Phase flip:**
 
-[\
-Z|+\rangle=|-\rangle\
-]
+$
+Z|+\rangle=|-\rangle
+$
 
 A general quantum error can involve combinations of Pauli operators.
 
@@ -1255,19 +1254,19 @@ Quantum error correction therefore encodes logical information across entangled 
 
 A simplified bit-flip code encodes:
 
-[\
-|0_L\rangle=|000\rangle\
-]
+$
+|0_L\rangle=|000\rangle
+$
 
-[\
-|1_L\rangle=|111\rangle\
-]
+$
+|1_L\rangle=|111\rangle
+$
 
 The logical state is:
 
-[\
-|\psi_L\rangle=\alpha|000\rangle+\beta|111\rangle\
-]
+$
+|\psi_L\rangle=\alpha|000\rangle+\beta|111\rangle
+$
 
 If one physical qubit flips, parity measurements can help identify and correct the error without directly measuring the logical information.
 
@@ -1662,7 +1661,7 @@ Types include:
 - Tensor-network simulators
 - GPU-accelerated simulators
 
-A state-vector simulator stores (2^n) amplitudes for an (n)-qubit pure state.
+A state-vector simulator stores $(2^n)$ amplitudes for an $(n)$-qubit pure state.
 
 This memory requirement grows exponentially, although specialized simulators can exploit circuit structure and restricted gate sets.
 
@@ -2443,69 +2442,69 @@ This is analogous to some aspects of classical cloud orchestration, but quantum 
 
 **Single-qubit state**
 
-[\
-|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\
-]
+$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+$
 
 **Normalization**
 
-[\
-|\alpha|^2+|\beta|^2=1\
-]
+$
+|\alpha|^2+|\beta|^2=1
+$
 
 **Measurement probabilities**
 
-[\
-P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2\
-]
+$
+P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2
+$
 
 **Unitary transformation**
 
-[\
-|\psi'\rangle=U|\psi\rangle\
-]
+$
+|\psi'\rangle=U|\psi\rangle
+$
 
 **Unitarity**
 
-[\
-U^\dagger U=I\
-]
+$
+U^\dagger U=I
+$
 
 **Tensor product**
 
-[\
-|\psi\rangle=|\psi_1\rangle\otimes|\psi_2\rangle\
-]
+$
+|\psi\rangle=|\psi_1\rangle\otimes|\psi_2\rangle
+$
 
 **Bell state**
 
-[\
-|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt{2}}\
-]
+$
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt{2}}
+$
 
 **State-space dimension**
 
-[\
-\dim(\mathcal{H})=2^n\
-]
+$
+\dim(\mathcal{H})=2^n
+$
 
 **Grover search query complexity**
 
-[\
-O(\sqrt{N})\
-]
+$
+O(\sqrt{N})
+$
 
 **Classical unstructured search**
 
-[\
-O(N)\
-]
+$
+O(N)
+$
 
 **Density matrix**
 
-[\
-\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|\
-]
+$
+\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|
+$
 
 ---
 
@@ -2553,32 +2552,3 @@ Quantum computing combines mathematical foundations, physical hardware, algorith
 ```
 
 The most important conceptual distinction is that quantum computing is not about trying every answer simultaneously and reading all answers at once. It is about preparing quantum states, applying carefully designed operations, exploiting interference and entanglement, and measuring outcomes to extract useful information.
-
----
-
-## 23.22 Transition to the Next Topic
-
-# 24 · GAME THEORY & OPERATIONS RESEARCH
-
-Quantum computing completes the study of a different computational model based on quantum information and physical systems.
-
-The next topic explores mathematical methods for decision-making, competition, resource allocation, and optimization.
-
-It will cover:
-
-- Game theory fundamentals
-- Strategic-form and extensive-form games
-- Nash equilibrium
-- Zero-sum and non-zero-sum games
-- Cooperative and non-cooperative games
-- Auctions and mechanism design
-- Linear and nonlinear programming
-- Integer and combinatorial optimization
-- Dynamic programming
-- Network optimization
-- Scheduling and resource allocation
-- Stochastic optimization
-- Simulation and decision analysis
-- Operations research applications in logistics, finance, computing, and engineering
-
-**Connection:** Quantum computing investigates alternative ways to perform computation; game theory and operations research investigate how to make optimal decisions under constraints, uncertainty, and strategic interaction.

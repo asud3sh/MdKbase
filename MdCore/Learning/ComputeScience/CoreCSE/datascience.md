@@ -44,9 +44,9 @@
 
 **Agent function:** Maps percept history to an action.
 
-[\
-f:P^\*\rightarrow A\
-]
+$
+f:P^\*\rightarrow A
+$
 
 Where:
 
@@ -57,9 +57,9 @@ Where:
 
 A rational agent selects actions that maximize expected performance according to its information and objectives.
 
-[\
-a^\*=\arg\max_a \mathbb{E}[U(a)]\
-]
+$
+a^\*=\arg\max_a \mathbb{E}[U(a)]
+$
 
 Rationality does not mean omniscience. An agent may make a rational decision with incomplete information and still receive an unfavorable outcome.
 
@@ -134,9 +134,9 @@ Approximate complexity:
 
 | Algorithm | Time     | Space    |
 | --------- | -------- | -------- |
-| BFS       | (O(b^d)) | (O(b^d)) |
-| DFS       | (O(b^m)) | (O(bm))  |
-| IDDFS     | (O(b^d)) | (O(bd))  |
+| BFS       | $(O(b^d))$ | $(O(b^d))$ |
+| DFS       | $(O(b^m))$ | $(O(bm))$  |
+| IDDFS     | $(O(b^d))$ | $(O(bd))$  |
 
 ### Informed search
 
@@ -156,9 +156,9 @@ Uses a heuristic to guide exploration.
 
 A heuristic is written as:
 
-[\
-h(n)\approx h^\*(n)\
-]
+$
+h(n)\approx h^\*(n)
+$
 
 Where (h^\*(n)) is the actual minimum remaining cost.
 
@@ -166,17 +166,17 @@ Where (h^\*(n)) is the actual minimum remaining cost.
 
 A heuristic is admissible if it never overestimates the optimal remaining cost.
 
-[\
-0\leq h(n)\leq h^\*(n)\
-]
+$
+0\leq h(n)\leq h^\*(n)
+$
 
 ### Consistency
 
 A heuristic is consistent if it satisfies the triangle inequality for every transition:
 
-[\
-h(n)\leq c(n,n')+h(n')\
-]
+$
+h(n)\leq c(n,n')+h(n')
+$
 
 Consistency implies admissibility under the usual goal and nonnegative-cost assumptions.
 
@@ -184,25 +184,25 @@ Consistency implies admissibility under the usual goal and nonnegative-cost assu
 
 **Manhattan distance:**
 
-[\
-d_1=|x_1-x_2|+|y_1-y_2|\
-]
+$
+d_1=|x_1-x_2|+|y_1-y_2|
+$
 
 Useful for grid movement restricted to horizontal and vertical directions.
 
 **Euclidean distance:**
 
-[\
-d_2=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}\
-]
+$
+d_2=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}
+$
 
 Useful when direct geometric distance is relevant.
 
 **Chebyshev distance:**
 
-[\
-d\_\infty=\max(|x_1-x_2|,|y_1-y_2|)\
-]
+$
+d\_\infty=\max(|x_1-x_2|,|y_1-y_2|)
+$
 
 Useful for grids where diagonal movement costs the same as straight movement.
 
@@ -214,9 +214,9 @@ Useful for grids where diagonal movement costs the same as straight movement.
 
 **Definition:** A best-first search algorithm that evaluates nodes using both the cost already incurred and the estimated remaining cost.
 
-[\
-f(n)=g(n)+h(n)\
-]
+$
+f(n)=g(n)+h(n)
+$
 
 Where:
 
@@ -282,13 +282,13 @@ Assumes both players act optimally.
 - **MIN:** Minimizes the utility.
 - **Terminal utility:** Value assigned to a final game state.
 
-[\
+$
 V(s)=\
 \begin{cases}\
 \max\limits\_{a}V(Result(s,a)), & \text{MAX}\\\
 \min\limits\_{a}V(Result(s,a)), & \text{MIN}\
-\end{cases}\
-]
+\end{cases}
+$
 
 ### Alpha-beta pruning
 
@@ -298,9 +298,9 @@ Reduces the search tree by eliminating branches that cannot influence the final 
 - (\beta): Best value MIN can guarantee.
 - Prune when:
 
-[\
-\alpha\geq\beta\
-]
+$
+\alpha\geq\beta
+$
 
 With good move ordering, alpha-beta can substantially reduce the number of evaluated nodes.
 
@@ -345,19 +345,19 @@ Typical stages:
 
 ### Predicate logic example
 
-[\
-Human(x)\rightarrow Mortal(x)\
-]
+$
+Human(x)\rightarrow Mortal(x)
+$
 
-[\
-Human(Socrates)\
-]
+$
+Human(Socrates)
+$
 
 Therefore:
 
-[\
-Mortal(Socrates)\
-]
+$
+Mortal(Socrates)
+$
 
 ### Ontologies
 
@@ -454,9 +454,9 @@ A classical planning representation defines:
 
 An action can be represented as:
 
-[\
-a=(Pre(a),Add(a),Del(a))\
-]
+$
+a=(Pre(a),Add(a),Del(a))
+$
 
 ### PDDL
 
@@ -611,9 +611,9 @@ Monitoring and Improvement
 
 **Definition:** Learning a mapping from input features (X) to known target labels (Y).
 
-[\
-f:X\rightarrow Y\
-]
+$
+f:X\rightarrow Y
+$
 
 ### Classification
 
@@ -655,23 +655,23 @@ Examples:
 
 ### Linear regression
 
-[\
-\hat{y}=w_0+w_1x_1+\cdots+w_nx_n\
-]
+$
+\hat{y}=w_0+w_1x_1+\cdots+w_nx_n
+$
 
 Typically trained by minimizing a loss such as mean squared error.
 
 ### Logistic regression
 
-[\
-P(y=1|x)=\sigma(w^Tx+b)\
-]
+$
+P(y=1|x)=\sigma(w^Tx+b)
+$
 
 Where:
 
-[\
-\sigma(z)=\frac{1}{1+e^{-z}}\
-]
+$
+\sigma(z)=\frac{1}{1+e^{-z}}
+$
 
 ### Decision trees
 
@@ -704,10 +704,10 @@ Groups similar observations.
 
 Objective:
 
-[\
+$
 \min\_{\mu_1,\ldots,\mu_k}\
-\sum\_{i=1}^{n}\min_j|x_i-\mu_j|^2\
-]
+\sum\_{i=1}^{n}\min_j|x_i-\mu_j|^2
+$
 
 **Hierarchical clustering:** Builds a tree of clusters through agglomerative or divisive operations.
 
@@ -760,9 +760,9 @@ Methods:
 
 An MDP is represented as:
 
-[\
-(S,A,P,R,\gamma)\
-]
+$
+(S,A,P,R,\gamma)
+$
 
 Where:
 
@@ -774,25 +774,25 @@ Where:
 
 ### Return
 
-[\
-G_t=\sum\_{k=0}^{\infty}\gamma^kR\_{t+k+1}\
-]
+$
+G_t=\sum\_{k=0}^{\infty}\gamma^kR\_{t+k+1}
+$
 
 ### Major algorithms
 
 **Q-learning:** Off-policy temporal-difference learning.
 
-[\
+$
 Q(s,a)\leftarrow Q(s,a)+\
-\alpha[r+\gamma\max\_{a'}Q(s',a')-Q(s,a)]\
-]
+\alpha[r+\gamma\max\_{a'}Q(s',a')-Q(s,a)]
+$
 
 **SARSA:** On-policy temporal-difference learning.
 
-[\
+$
 Q(s,a)\leftarrow Q(s,a)+\
-\alpha[r+\gamma Q(s',a')-Q(s,a)]\
-]
+\alpha[r+\gamma Q(s',a')-Q(s,a)]
+$
 
 **Policy gradients:** Directly optimize a parameterized policy.
 
@@ -882,15 +882,15 @@ Example:
 
 **Min-max normalization:**
 
-[\
-x'=\frac{x-x\_{\min}}{x\_{\max}-x\_{\min}}\
-]
+$
+x'=\frac{x-x\_{\min}}{x\_{\max}-x\_{\min}}
+$
 
 **Z-score standardization:**
 
-[\
-z=\frac{x-\mu}{\sigma}\
-]
+$
+z=\frac{x-\mu}{\sigma}
+$
 
 ### Encoding
 
@@ -957,28 +957,28 @@ Examples:
 
 **Mean Squared Error:**
 
-[\
-MSE=\frac{1}{n}\sum\_{i=1}^{n}(y_i-\hat{y}\_i)^2\
-]
+$
+MSE=\frac{1}{n}\sum\_{i=1}^{n}(y_i-\hat{y}\_i)^2
+$
 
 **Root Mean Squared Error:**
 
-[\
-RMSE=\sqrt{MSE}\
-]
+$
+RMSE=\sqrt{MSE}
+$
 
 **Mean Absolute Error:**
 
-[\
-MAE=\frac{1}{n}\sum\_{i=1}^{n}|y_i-\hat{y}\_i|\
-]
+$
+MAE=\frac{1}{n}\sum\_{i=1}^{n}|y_i-\hat{y}\_i|
+$
 
 **Coefficient of determination:**
 
-[\
+$
 R^2=1-\frac{\sum_i(y_i-\hat{y}\_i)^2}\
-{\sum_i(y_i-\bar{y})^2}\
-]
+{\sum_i(y_i-\bar{y})^2}
+$
 
 ### Cross-validation
 
@@ -1012,9 +1012,9 @@ Repeatedly optimizing against the test set causes test-set leakage.
 
 A simplified decomposition:
 
-[\
-E\_{\text{total}}\approx Bias^2+Variance+Noise\
-]
+$
+E\_{\text{total}}\approx Bias^2+Variance+Noise
+$
 
 ### Underfitting
 
@@ -1048,17 +1048,17 @@ E\_{\text{total}}\approx Bias^2+Variance+Noise\
 
 ### L1 regularization
 
-[\
-L=L\_{\text{data}}+\lambda\sum_i|w_i|\
-]
+$
+L=L\_{\text{data}}+\lambda\sum_i|w_i|
+$
 
 Encourages sparse weights.
 
 ### L2 regularization
 
-[\
-L=L\_{\text{data}}+\lambda\sum_iw_i^2\
-]
+$
+L=L\_{\text{data}}+\lambda\sum_iw_i^2
+$
 
 Penalizes large weights.
 
@@ -1128,20 +1128,20 @@ Examples in image recognition:
 
 **Artificial neuron:** Computes a weighted sum followed by an activation function.
 
-[\
-z=\sum\_{i=1}^{n}w_ix_i+b\
-]
+$
+z=\sum\_{i=1}^{n}w_ix_i+b
+$
 
-[\
-a=\phi(z)\
-]
+$
+a=\phi(z)
+$
 
 Where:
 
-- (x_i): Input.
-- (w_i): Weight.
-- (b): Bias.
-- (\phi): Activation function.
+- $(x_i)$: Input.
+- $(w_i)$: Weight.
+- $(b)$: Bias.
+- $(\phi)$: Activation function.
 
 ### Network layers
 
@@ -1199,17 +1199,17 @@ Next Batch
 ## 18.3.3 Backpropagation and Optimization
 
 **Backpropagation:** Applies the chain rule to compute how changes in parameters affect a loss function.
-
-\frac{\partial L}{\partial a}\
-\frac{\partial a}{\partial z}\
-\frac{\partial z}{\partial w}\
-]
+$
+\frac{\partial L}{\partial a}
+\frac{\partial a}{\partial z}
+\frac{\partial z}{\partial w}
+$
 
 ### Gradient descent
 
-[\
-w\leftarrow w-\eta\nabla_wL\
-]
+$
+w\leftarrow w-\eta\nabla_wL
+$
 
 Where (\eta) is the learning rate.
 
@@ -1263,9 +1263,9 @@ Where (\eta) is the learning rate.
 
 A filter moves across an input and computes local weighted combinations.
 
-[\
-Y(i,j)=\sum_m\sum_n X(i+m,j+n)K(m,n)\
-]
+$
+Y(i,j)=\sum_m\sum_n X(i+m,j+n)K(m,n)
+$
 
 ### Important parameters
 
@@ -1310,9 +1310,9 @@ Reduces spatial dimensions.
 
 **RNN:** A neural architecture that processes sequential information while maintaining a hidden state.
 
-[\
-h_t=f(W_xx_t+W_hh\_{t-1}+b)\
-]
+$
+h_t=f(W_xx_t+W_hh\_{t-1}+b)
+$
 
 ### Characteristics
 
@@ -1471,10 +1471,10 @@ Task Head / Decoder
 
 ### Scaled dot-product attention
 
-[\
+$
 Attention(Q,K,V)=\
-softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V\
-]
+softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+$
 
 ### Multi-head attention
 
@@ -1508,9 +1508,9 @@ Prevents a token from attending to future tokens during autoregressive generatio
 
 Progressively adds noise to training data.
 
-[\
-q(x_t|x\_{t-1})\
-]
+$
+q(x_t|x\_{t-1})
+$
 
 ### Reverse process
 
@@ -1562,9 +1562,9 @@ Generated Image
 
 ### Graph representation
 
-[\
-G=(V,E)\
-]
+$
+G=(V,E)
+$
 
 Where:
 
@@ -1649,10 +1649,10 @@ Examples of model families include GPT, Llama, Gemini, and CLIP.
 
 ### Autoregressive objective
 
-[\
+$
 P(x_1,\ldots,x_n)=\
-\prod\_{t=1}^{n}P(x_t|x_1,\ldots,x\_{t-1})\
-]
+\prod\_{t=1}^{n}P(x_t|x_1,\ldots,x\_{t-1})
+$
 
 ### Typical training pipeline
 
@@ -2199,21 +2199,21 @@ Objects with similar semantic or structural properties may have nearby embedding
 
 **Cosine similarity:**
 
-[\
-\cos(\theta)=\frac{A\cdot B}{|A||B|}\
-]
+$
+\cos(\theta)=\frac{A\cdot B}{|A||B|}
+$
 
 **Euclidean distance:**
 
-[\
-d(A,B)=\sqrt{\sum_i(A_i-B_i)^2}\
-]
+$
+d(A,B)=\sqrt{\sum_i(A_i-B_i)^2}
+$
 
 **Dot product:**
 
-[\
-A\cdot B=\sum_iA_iB_i\
-]
+$
+A\cdot B=\sum_iA_iB_i
+$
 
 ### Approximate nearest-neighbor algorithms
 
@@ -2597,10 +2597,10 @@ The same word can have different embeddings in different sentences.
 
 Uses a limited preceding context.
 
-[\
+$
 P(w_t|w_1,\ldots,w\_{t-1})\
-\approx P(w_t|w\_{t-n+1},\ldots,w\_{t-1})\
-]
+\approx P(w_t|w\_{t-n+1},\ldots,w\_{t-1})
+$
 
 ### Neural language models
 
@@ -2620,9 +2620,9 @@ P(w_t|w_1,\ldots,w\_{t-1})\
 
 **Perplexity:**
 
-[\
-PP(W)=P(w_1,\ldots,w_N)^{-1/N}\
-]
+$
+PP(W)=P(w_1,\ldots,w_N)^{-1/N}
+$
 
 Lower perplexity generally indicates better predictive performance on the evaluated distribution, but does not establish overall task quality.
 
@@ -2838,9 +2838,9 @@ Modern end-to-end systems may combine several stages in one neural model.
 
 **Word Error Rate:**
 
-[\
-WER=\frac{S+D+I}{N}\
-]
+$
+WER=\frac{S+D+I}{N}
+$
 
 Where:
 
@@ -2898,15 +2898,15 @@ A digital image can be represented as a matrix or tensor.
 
 For a grayscale image:
 
-[\
-I\in\mathbb{R}^{H\times W}\
-]
+$
+I\in\mathbb{R}^{H\times W}
+$
 
 For a color image:
 
-[\
-I\in\mathbb{R}^{H\times W\times C}\
-]
+$
+I\in\mathbb{R}^{H\times W\times C}
+$
 
 Where (H), (W), and (C) represent height, width, and channels.
 
@@ -3031,9 +3031,9 @@ CNNs learn hierarchical visual features.
 
 **Intersection over Union:**
 
-[\
-IoU=\frac{|A\cap B|}{|A\cup B|}\
-]
+$
+IoU=\frac{|A\cap B|}{|A\cup B|}
+$
 
 Other metrics:
 
@@ -3161,9 +3161,9 @@ Cosine similarity and Euclidean distance are common embedding comparison measure
 
 **Point cloud:** Collection of 3D points.
 
-[\
-P={(x_i,y_i,z_i)}\
-]
+$
+P={(x_i,y_i,z_i)}
+$
 
 **Mesh:** Vertices, edges, and faces represent a surface.
 
@@ -3195,15 +3195,15 @@ P={(x_i,y_i,z_i)}\
 
 ### Disparity
 
-[\
-d=x_L-x_R\
-]
+$
+d=x_L-x_R
+$
 
 For a rectified stereo camera:
 
-[\
-Z=\frac{fB}{d}\
-]
+$
+Z=\frac{fB}{d}
+$
 
 Where:
 
@@ -3593,15 +3593,15 @@ learning   D4, D5
 
 Term Frequency-Inverse Document Frequency.
 
-[\
-TFIDF(t,d)=TF(t,d)\times IDF(t)\
-]
+$
+TFIDF(t,d)=TF(t,d)\times IDF(t)
+$
 
 A common IDF formulation is:
 
-[\
-IDF(t)=\log\left(\frac{N}{df(t)}\right)\
-]
+$
+IDF(t)=\log\left(\frac{N}{df(t)}\right)
+$
 
 Where:
 
@@ -3670,9 +3670,9 @@ Recommends items with features similar to those a user previously preferred.
 
 Represents users and items using latent factors.
 
-[\
-R\approx UV^T\
-]
+$
+R\approx UV^T
+$
 
 Where:
 
@@ -3774,15 +3774,15 @@ Occurs when there is insufficient interaction history for a new user or item.
 
 ### Probability
 
-[\
-P(A|B)=\frac{P(A\cap B)}{P(B)}\
-]
+$
+P(A|B)=\frac{P(A\cap B)}{P(B)}
+$
 
 ### Bayes' theorem
 
-[\
-P(A|B)=\frac{P(B|A)P(A)}{P(B)}\
-]
+$
+P(A|B)=\frac{P(B|A)P(A)}{P(B)}
+$
 
 ### Probability distributions
 
@@ -3877,9 +3877,9 @@ An outlier is not automatically an error.
 
 ### ARIMA
 
-[\
-ARIMA(p,d,q)\
-]
+$
+ARIMA(p,d,q)
+$
 
 Where:
 
@@ -3934,15 +3934,15 @@ Where:
 
 ### Potential outcomes
 
-[\
-Y(1),Y(0)\
-]
+$
+Y(1),Y(0)
+$
 
 The individual treatment effect is:
 
-[\
-\tau=Y(1)-Y(0)\
-]
+$
+\tau=Y(1)-Y(0)
+$
 
 Only one potential outcome is generally observed for a given individual, creating the fundamental problem of causal inference.
 
@@ -4184,16 +4184,16 @@ Differential privacy limits how much the output of a randomized mechanism can re
 
 A mechanism (M) satisfies ((\epsilon,\delta))-differential privacy if, for neighboring datasets (D) and (D'), and every measurable output set (S):
 
-[\
-P(M(D)\in S)\leq e^\epsilon P(M(D')\in S)+\delta\
-]
+$
+P(M(D)\in S)\leq e^\epsilon P(M(D')\in S)+\delta
+$
 
 ### Parameters
 
-- (\epsilon): Privacy loss parameter.
-- (\delta): Probability allowance for approximate DP.
+- ($\epsilon$): Privacy loss parameter.
+- ($\delta$): Probability allowance for approximate DP.
 
-Smaller (\epsilon) generally means stronger privacy, but often requires a greater utility trade-off.
+Smaller ($\epsilon$) generally means stronger privacy, but often requires a greater utility trade-off.
 
 ### Mechanisms
 
@@ -4270,13 +4270,13 @@ Repeated releases consume privacy budget. Composition must be considered across 
 
 A simplified discrete system:
 
-[\
-h_t=Ah\_{t-1}+Bx_t\
-]
+$
+h_t=Ah\_{t-1}+Bx_t
+$
 
-[\
-y_t=Ch_t+Dx_t\
-]
+$
+y_t=Ch_t+Dx_t
+$
 
 ### Neural state-space models
 
@@ -4990,56 +4990,3 @@ Specific names such as a claimed new model version or agent-native model should 
 | World model              | Predict environment dynamics                   |
 
 ---
-
-# 18.21 TRANSITION TO NEXT TOPIC
-
-**Next: # 19 · GRAPHICS & SIGNAL PROCESSING**
-
-The next topic applies mathematical, computational, and data-science foundations to visual information, digital signals, image formation, rendering, and multimedia systems.
-
-It will cover:
-
-- Computer graphics foundations and rendering pipelines.
-- 2D and 3D geometry.
-- Coordinate systems and transformations.
-- Rasterization and vector graphics.
-- Color science and image representation.
-- Lighting, shading, materials, and textures.
-- Cameras, projections, and visibility.
-- Ray tracing and path tracing.
-- Animation and simulation.
-- Digital signal processing.
-- Sampling, quantization, and reconstruction.
-- Fourier analysis and transforms.
-- Filtering and convolution.
-- Audio and speech signal processing.
-- Image processing and enhancement.
-- Video compression and multimedia systems.
-- GPU computing and graphics programming.
-- OpenGL, Vulkan, WebGPU, and shader concepts.
-- Neural rendering and differentiable graphics.
-
-### Core progression
-
-```
-Mathematical Foundations
-          |
-          v
-   Data and Computation
-          |
-          v
-     Artificial Intelligence
-          |
-          v
-      Visual Data
-          |
-          v
- Graphics and Signal Processing
-          |
-          v
-   Rendering and Multimedia
-```
-
-**Final recall:** *Understand data, discover patterns, build intelligent models, evaluate their behavior, and deploy systems that turn information into useful decisions and actions.*
-
-Add a chapter navigation mapAdd prerequisites and study order

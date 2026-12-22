@@ -11,17 +11,19 @@ It connects programming languages, compilers, operating systems, digital logic, 
 ### Computer Architecture vs Computer Organization
 
 **Computer Architecture**
+
 - Defines the programmer-visible properties of a computer system.
 - Includes instruction sets, registers, addressing modes, data types, memory models, and execution behavior.
 - Describes *what* a computer does.
 
 **Computer Organization**
+
 - Describes how architectural features are implemented internally.
 - Includes pipelines, caches, buses, control units, execution units, and physical interconnections.
 - Describes *how* a computer does it.
 
 | Concept | Architecture | Organization |
-|---|---|---|
+| --- | --- | --- |
 | Instruction set | Defines available instructions | Defines how instructions execute |
 | Registers | Defines visible registers | Defines physical implementation |
 | Memory | Defines address space and semantics | Defines cache and memory hierarchy |
@@ -57,6 +59,7 @@ Each layer provides an abstraction over the implementation beneath it.
 The stored-program architecture stores both instructions and data in memory.
 
 The processor:
+
 1. Fetches an instruction.
 2. Decodes its meaning.
 3. Executes the required operation.
@@ -68,7 +71,7 @@ This is the foundation of most general-purpose computing systems.
 ### Major Computer Components
 
 | Component | Responsibility |
-|---|---|
+| --- | --- |
 | CPU | Executes instructions |
 | ALU | Performs arithmetic and logic |
 | Control Unit | Coordinates instruction execution |
@@ -105,11 +108,13 @@ A traditional stored-program model in which instructions and data share a common
 ```
 
 **Advantages**
+
 - Simple and flexible design.
 - Programs can be stored and modified in memory.
 - Supports general-purpose computation.
 
 **Limitations**
+
 - Instruction and data transfers compete for memory bandwidth.
 - Memory latency can limit processor performance.
 - Known as the Von Neumann bottleneck.
@@ -133,11 +138,13 @@ Uses physically or logically separate instruction and data memories and pathways
 ```
 
 **Advantages**
+
 - Instruction fetch and data access can occur simultaneously.
 - Different memory technologies and widths can be used.
 - Useful in DSPs and microcontrollers.
 
 **Modified Harvard Architecture**
+
 - Uses a unified main memory but separate instruction and data caches.
 - Common in modern processors.
 
@@ -150,7 +157,7 @@ Computers represent information using binary states.
 ### Number Systems
 
 | System | Base | Digits |
-|---|---:|---|
+| --- | ---: | --- |
 | Binary | 2 | 0, 1 |
 | Octal | 8 | 0–7 |
 | Decimal | 10 | 0–9 |
@@ -167,7 +174,7 @@ A binary number represents a sum of powers of two.
 ### Binary Units
 
 | Unit | Size |
-|---|---:|
+| --- | ---: |
 | Bit | 1 binary digit |
 | Nibble | 4 bits |
 | Byte | 8 bits |
@@ -202,33 +209,35 @@ Negative values are represented by inverting every bit.
 The standard representation for signed integers in most modern general-purpose processors.
 
 To calculate the negative representation:
+
 1. Invert all bits.
 2. Add one.
 
-For an \(n\)-bit signed integer:
+For an (n)-bit signed integer:
 
-\[
+$$
 Range = -2^{n-1} \text{ to } 2^{n-1}-1
-\]
+$$
 
 For 8 bits:
 
-\[
+$$
 -128 \text{ to } 127
-\]
+$$
 
 **Advantages**
+
 - Single representation of zero.
 - Efficient addition and subtraction.
 - Simplifies hardware arithmetic.
 
 ### Unsigned Integers
 
-For an \(n\)-bit unsigned integer:
+For an (n)-bit unsigned integer:
 
-\[
+$$
 Range = 0 \text{ to } 2^n-1
-\]
+$$
 
 Overflow occurs when a result exceeds the representable range.
 
@@ -238,20 +247,21 @@ Most modern systems use IEEE 754 floating-point formats.
 
 A floating-point number is represented conceptually as:
 
-\[
+$$
 (-1)^s \times 1.f \times 2^{e-bias}
-\]
+$$
 
 Where:
-- \(s\): sign bit.
-- \(f\): fraction/significand field.
-- \(e\): stored exponent.
-- \(bias\): exponent bias.
+
+- $(s)$: sign bit.
+- $(f)$: fraction/significand field.
+- $(e)$: stored exponent.
+- (bias): exponent bias.
 
 Common formats:
 
 | Format | Total Bits | Typical Use |
-|---|---:|---|
+| --- | ---: | --- |
 | Binary16 | 16 | ML and graphics |
 | Bfloat16 | 16 | Machine learning |
 | Binary32 | 32 | Single precision |
@@ -259,6 +269,7 @@ Common formats:
 | Binary128 | 128 | Extended precision |
 
 **Important properties**
+
 - Finite precision.
 - Rounding errors.
 - Positive and negative zero.
@@ -268,16 +279,14 @@ Common formats:
 
 Floating-point arithmetic is not generally associative:
 
-\[
-(a+b)+c \neq a+(b+c)
-\]
+$(a+b)+c \neq a+(b+c)$
 
 This matters in numerical computing, parallel reductions, financial calculations, and compiler optimization.
 
 ### Character Encoding
 
 | Encoding | Description |
-|---|---|
+| --- | --- |
 | ASCII | Traditional 7-bit character encoding |
 | Extended ASCII | Informal family of 8-bit encodings |
 | Unicode | Universal character repertoire |
@@ -286,6 +295,7 @@ This matters in numerical computing, parallel reductions, financial calculations
 | UTF-32 | Fixed-width 32-bit code units |
 
 **UTF-8**
+
 - Uses one to four bytes per Unicode code point.
 - ASCII-compatible.
 - Widely used in modern software and web systems.
@@ -295,9 +305,11 @@ This matters in numerical computing, parallel reductions, financial calculations
 Defines the byte order used to represent multi-byte values in memory.
 
 **Big-endian**
+
 - Most significant byte stored first.
 
 **Little-endian**
+
 - Least significant byte stored first.
 
 Example: storing `0x12345678`.
@@ -310,6 +322,7 @@ Little-endian: 78   56   34   12
 ```
 
 **Why it matters**
+
 - Network protocols.
 - Binary file formats.
 - Embedded systems.
@@ -345,6 +358,7 @@ Byte offset:
 Actual layout depends on the ABI, compiler, and target architecture.
 
 **Key concepts**
+
 - Alignment.
 - Padding.
 - Structure layout.
@@ -371,20 +385,20 @@ The exact voltage thresholds depend on the technology and interface standard.
 
 Boolean variables take values:
 
-\[
+$$
 A \in \{0,1\}
-\]
+$$
 
 Fundamental operations:
 
 | Operation | Symbol | Meaning |
-|---|---|---|
-| AND | \(A \cdot B\) | True if both are true |
-| OR | \(A+B\) | True if at least one is true |
-| NOT | \(\overline{A}\) | Inverts value |
-| XOR | \(A \oplus B\) | True if inputs differ |
-| NAND | \(\overline{AB}\) | Inverted AND |
-| NOR | \(\overline{A+B}\) | Inverted OR |
+| --- | --- | --- |
+| AND | $(A \cdot B)$ | True if both are true |
+| OR | $(A+B)$ | True if at least one is true |
+| NOT | $(\overline{A})$ | Inverts value |
+| XOR | $(A \oplus B)$ | True if inputs differ |
+| NAND | $(\overline{AB})$ | Inverted AND |
+| NOR | $(\overline{A+B})$ | Inverted OR |
 
 ### Logic Gates
 
@@ -413,7 +427,7 @@ B ----/
 ### Truth Tables
 
 | A | B | AND | OR | XOR | NAND | NOR |
-|---:|---:|---:|---:|---:|---:|---:|
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
@@ -424,6 +438,7 @@ B ----/
 Output depends only on current input values.
 
 Examples:
+
 - Adders.
 - Multiplexers.
 - Decoders.
@@ -436,6 +451,7 @@ Examples:
 Output depends on current inputs and stored state.
 
 Examples:
+
 - Latches.
 - Flip-flops.
 - Counters.
@@ -445,14 +461,17 @@ Examples:
 ### Latches and Flip-Flops
 
 **Latch**
+
 - Level-sensitive storage element.
 - Output may change while the enable signal is active.
 
 **Flip-Flop**
+
 - Edge-triggered storage element.
 - Commonly updates on a clock edge.
 
 Common types:
+
 - SR flip-flop.
 - D flip-flop.
 - JK flip-flop.
@@ -463,6 +482,7 @@ Common types:
 A register is a collection of flip-flops used to store a multi-bit value.
 
 Examples:
+
 - General-purpose registers.
 - Program counter.
 - Instruction register.
@@ -472,7 +492,7 @@ Examples:
 ### Combinational vs Sequential Logic
 
 | Property | Combinational | Sequential |
-|---|---|---|
+| --- | --- | --- |
 | Output depends on | Current inputs | Inputs and state |
 | Memory | No internal state | Stores state |
 | Clock | Usually unnecessary | Often clock-driven |
@@ -512,7 +532,7 @@ It specifies the instructions and architectural behavior visible to programs.
 ### Instruction Categories
 
 | Category | Purpose | Examples |
-|---|---|---|
+| --- | --- | --- |
 | Data Transfer | Move data | LOAD, STORE, MOV |
 | Arithmetic | Numeric operations | ADD, SUB, MUL |
 | Logical | Boolean operations | AND, OR, XOR |
@@ -583,12 +603,14 @@ Not every instruction uses every stage. Modern processors overlap many instructi
 CISC architectures provide relatively complex instruction sets, often including instructions that perform multiple lower-level operations.
 
 Characteristics:
+
 - Variable-length instruction formats are common.
 - Many addressing modes.
 - Complex instruction semantics.
 - Historically strong emphasis on code density.
 
 Examples:
+
 - x86.
 - x86-64.
 
@@ -599,6 +621,7 @@ Modern x86 processors commonly translate complex instructions into simpler inter
 RISC architectures generally emphasize simpler, regular instructions and a load/store model.
 
 Characteristics:
+
 - Register-oriented operations.
 - Separate load and store instructions.
 - Regular instruction formats in many designs.
@@ -606,6 +629,7 @@ Characteristics:
 - Compiler-friendly instruction selection.
 
 Examples:
+
 - ARM.
 - RISC-V.
 - MIPS.
@@ -616,7 +640,7 @@ Examples:
 ### CISC vs RISC
 
 | Feature | CISC | RISC |
-|---|---|---|
+| --- | --- | --- |
 | Instruction complexity | Often more complex | Generally simpler |
 | Instruction length | Often variable | Often regular or fixed |
 | Memory operations | May be integrated into instructions | Usually explicit load/store |
@@ -657,6 +681,7 @@ The Central Processing Unit executes program instructions and coordinates system
 ### Arithmetic Logic Unit (ALU)
 
 Performs:
+
 - Integer addition and subtraction.
 - Bitwise operations.
 - Comparisons.
@@ -666,6 +691,7 @@ Performs:
 ### Floating-Point Unit (FPU)
 
 Performs floating-point operations:
+
 - Addition.
 - Subtraction.
 - Multiplication.
@@ -678,6 +704,7 @@ Performs floating-point operations:
 Responsible for coordinating instruction execution.
 
 Functions:
+
 - Instruction decoding.
 - Control signal generation.
 - Execution sequencing.
@@ -689,7 +716,7 @@ Functions:
 Registers are small, high-speed storage locations inside the processor.
 
 | Register | Purpose |
-|---|---|
+| --- | --- |
 | Program Counter (PC) | Address of next instruction or current control-flow position |
 | Instruction Register (IR) | Holds an instruction in simple CPU models |
 | Stack Pointer (SP) | Points to the current stack position |
@@ -716,13 +743,16 @@ They support comparisons, arithmetic, and conditional control flow.
 ### CPU Cores and Threads
 
 **Core**
+
 - A physical processing unit capable of executing instruction streams.
 
 **Hardware Thread**
+
 - A logical execution context exposed by a processor.
 - Multiple hardware threads may share execution resources.
 
 **Simultaneous Multithreading (SMT)**
+
 - Allows multiple hardware threads to share one physical core's resources.
 - Can improve utilization when one thread is stalled.
 - Does not guarantee twice the performance.
@@ -735,15 +765,15 @@ They support comparisons, arithmetic, and conditional control flow.
 
 Clock frequency represents the number of clock cycles per second.
 
-\[
+$$
 Frequency = \frac{1}{Clock\ Period}
-\]
+$$
 
 Example:
 
-\[
+$$
 3GHz = 3 \times 10^9 \text{ cycles/second}
-\]
+$$
 
 Higher clock frequency does not automatically mean higher performance.
 
@@ -751,49 +781,50 @@ Higher clock frequency does not automatically mean higher performance.
 
 IPC measures the average number of instructions completed per clock cycle.
 
-\[
+$$
 IPC = \frac{Instructions\ Retired}{Clock\ Cycles}
-\]
+$$
 
 ### Cycles Per Instruction (CPI)
 
-\[
+$$
 CPI = \frac{Clock\ Cycles}{Instructions\ Executed}
-\]
+$$
 
 For a simple single-issue model:
 
-\[
+$$
 IPC \approx \frac{1}{CPI}
-\]
+$$
 
 For modern out-of-order processors, aggregate IPC can exceed 1.
 
 ### CPU Execution Time
 
-\[
+$$
 CPU\ Time = Instruction\ Count \times CPI \times Clock\ Cycle\ Time
-\]
+$$
 
 Or:
 
-\[
+$$
 CPU\ Time =
 \frac{Instruction\ Count \times CPI}{Clock\ Frequency}
-\]
+$$
 
 ### Amdahl's Law
 
 Describes the maximum theoretical speedup when only part of a program is improved.
 
-\[
+$$
 Speedup =
 \frac{1}{(1-P)+\frac{P}{S}}
-\]
+$$
 
 Where:
-- \(P\): fraction of execution time improved.
-- \(S\): speedup of the improved portion.
+
+- $(P)$: fraction of execution time improved.
+- $(S)$: speedup of the improved portion.
 
 Even extremely fast optimization of a small fraction of a workload has limited overall impact.
 
@@ -814,15 +845,19 @@ Even extremely fast optimization of a small fraction of a workload has limited o
 ### Benchmarking Concepts
 
 **Latency**
+
 - Time required to complete an operation.
 
 **Throughput**
+
 - Number of operations completed per unit of time.
 
 **Bandwidth**
+
 - Amount of data transferred per unit of time.
 
 **Benchmark considerations**
+
 - Warm-up and initialization.
 - Input distribution.
 - Cache state.
@@ -842,7 +877,7 @@ Pipelining overlaps the execution of multiple instructions by dividing instructi
 ### Classic Five-Stage Pipeline
 
 | Stage | Name | Responsibility |
-|---|---|---|
+| --- | --- | --- |
 | IF | Instruction Fetch | Fetch instruction |
 | ID | Instruction Decode | Decode and read operands |
 | EX | Execute | Perform operation |
@@ -872,9 +907,11 @@ A hazard prevents an instruction from executing in its intended cycle.
 Occurs when multiple instructions need the same hardware resource simultaneously.
 
 Example:
+
 - Two instructions require a single memory port.
 
 Solutions:
+
 - Duplicate resources.
 - Multi-ported structures.
 - Scheduling.
@@ -887,7 +924,7 @@ Occurs when an instruction depends on the result of another instruction.
 Types:
 
 | Hazard | Meaning |
-|---|---|
+| --- | --- |
 | RAW | Read After Write |
 | WAR | Write After Read |
 | WAW | Write After Write |
@@ -902,6 +939,7 @@ I2: R4 = R1 + R5
 Instruction 2 needs the result produced by instruction 1.
 
 Solutions:
+
 - Forwarding / bypassing.
 - Pipeline stalls.
 - Instruction scheduling.
@@ -912,6 +950,7 @@ Solutions:
 Occurs when the processor encounters a branch or other control-flow instruction whose next execution path is uncertain.
 
 Solutions:
+
 - Branch prediction.
 - Speculative execution.
 - Branch target buffers.
@@ -941,6 +980,7 @@ A superscalar processor can issue or execute multiple instructions in one clock 
 Instructions may execute in an order different from the program's original instruction order when dependencies and architectural rules permit.
 
 Typical stages:
+
 1. Decode.
 2. Rename registers.
 3. Dispatch.
@@ -973,17 +1013,19 @@ Tracks in-flight instructions and supports precise architectural state updates.
 Predicts the outcome and destination of control-flow instructions before the outcome is known.
 
 **Static prediction**
+
 - Uses fixed rules.
 - Does not rely on runtime history.
 
 **Dynamic prediction**
+
 - Uses execution history.
 - Adapts to observed behavior.
 
 ### Prediction Structures
 
 | Structure | Purpose |
-|---|---|
+| --- | --- |
 | Branch History Table | Stores branch behavior history |
 | Branch Target Buffer | Predicts branch destinations |
 | Return Address Stack | Predicts return targets |
@@ -1018,11 +1060,13 @@ The prediction usually changes direction only after multiple contradictory obser
 The processor executes instructions before knowing whether the predicted control path is correct.
 
 **Benefits**
+
 - Reduces branch-related stalls.
 - Improves instruction-level parallelism.
 - Increases resource utilization.
 
 **Risks**
+
 - Incorrect predictions waste work.
 - Speculative microarchitectural state can create side channels.
 - Security vulnerabilities can arise when secret-dependent behavior influences observable microarchitectural effects.
@@ -1032,12 +1076,15 @@ The processor executes instructions before knowing whether the predicted control
 Major examples demonstrating that architectural correctness does not necessarily prevent information leakage through microarchitectural side channels.
 
 **Spectre**
+
 - Exploits speculative execution and prediction behavior to expose information through side channels.
 
 **Meltdown**
+
 - Exploited transient execution behavior in affected processors to expose protected data under specific conditions.
 
 Mitigations include:
+
 - Hardware updates.
 - Microcode updates.
 - Compiler transformations.
@@ -1091,7 +1138,7 @@ Computer memory is organized into levels with different capacities, speeds, and 
 ### Memory Types
 
 | Memory | Volatile | Relative Speed | Typical Role |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Registers | Yes | Extremely high | CPU operands |
 | SRAM Cache | Yes | Very high | CPU cache |
 | DRAM | Yes | High | Main memory |
@@ -1102,6 +1149,7 @@ Computer memory is organized into levels with different capacities, speeds, and 
 ### SRAM
 
 Static Random Access Memory:
+
 - Commonly used for CPU caches.
 - Does not require periodic refresh.
 - Typically faster and more expensive per bit than DRAM.
@@ -1109,6 +1157,7 @@ Static Random Access Memory:
 ### DRAM
 
 Dynamic Random Access Memory:
+
 - Commonly used as main memory.
 - Stores information using capacitive cells.
 - Requires periodic refresh.
@@ -1117,9 +1166,11 @@ Dynamic Random Access Memory:
 ### Memory Latency and Bandwidth
 
 **Latency**
+
 - Time required to complete an individual memory access.
 
 **Bandwidth**
+
 - Amount of data transferred per unit of time.
 
 A system can have high memory bandwidth but still experience significant latency for dependent accesses.
@@ -1129,12 +1180,15 @@ A system can have high memory bandwidth but still experience significant latency
 Programs tend to access memory according to recurring patterns.
 
 **Temporal Locality**
+
 - Recently accessed data is likely to be accessed again.
 
 **Spatial Locality**
+
 - Nearby memory locations are likely to be accessed.
 
 **Sequential Locality**
+
 - Instructions and data are often accessed in sequence.
 
 Caches exploit these properties.
@@ -1148,7 +1202,7 @@ A cache stores copies of frequently or recently accessed memory blocks.
 ### Cache Levels
 
 | Cache | Typical Characteristics |
-|---|---|
+| --- | --- |
 | L1 | Smallest, fastest, often split into instruction and data caches |
 | L2 | Larger, slower than L1 |
 | L3 | Larger still, often shared among multiple cores |
@@ -1158,28 +1212,30 @@ Actual cache organization varies by processor.
 ### Cache Hit and Miss
 
 **Cache Hit**
+
 - Requested data is found in the cache.
 
 **Cache Miss**
+
 - Requested data is not found and must be retrieved from another memory level.
 
 ### Cache Hit Rate
 
-\[
+$$
 Hit\ Rate = \frac{Cache\ Hits}{Total\ Accesses}
-\]
+$$
 
-\[
+$$
 Miss\ Rate = 1-Hit\ Rate
-\]
+$$
 
 ### Average Memory Access Time (AMAT)
 
 For a simple two-level model:
 
-\[
+$$
 AMAT = Hit\ Time + Miss\ Rate \times Miss\ Penalty
-\]
+$$
 
 For multiple levels, calculate each level's effective miss penalty recursively.
 
@@ -1190,10 +1246,12 @@ For multiple levels, calculate each level's effective miss penalty recursively.
 Each memory block maps to exactly one cache line.
 
 Advantages:
+
 - Simple.
 - Fast lookup.
 
 Disadvantages:
+
 - Conflict misses can be frequent.
 
 #### Fully Associative Cache
@@ -1201,10 +1259,12 @@ Disadvantages:
 A memory block can occupy any cache line.
 
 Advantages:
+
 - Flexible placement.
 - Fewer conflict misses.
 
 Disadvantages:
+
 - More complex lookup hardware.
 
 #### Set-Associative Cache
@@ -1212,6 +1272,7 @@ Disadvantages:
 A memory block maps to one set but can occupy any line within that set.
 
 Common examples:
+
 - 2-way.
 - 4-way.
 - 8-way.
@@ -1220,7 +1281,7 @@ Common examples:
 ### Cache Replacement Policies
 
 | Policy | Description |
-|---|---|
+| --- | --- |
 | LRU | Evict least recently used |
 | FIFO | Evict oldest entry |
 | Random | Select an entry randomly |
@@ -1229,22 +1290,26 @@ Common examples:
 ### Cache Write Policies
 
 **Write-Through**
+
 - Writes update cache and lower memory level.
 
 **Write-Back**
+
 - Writes update cache first.
 - Modified data is written to lower memory when evicted.
 
 **Write Allocate**
+
 - A write miss brings the block into cache.
 
 **No-Write Allocate**
+
 - A write miss bypasses cache and writes to a lower level.
 
 ### Cache Miss Types
 
 | Type | Explanation |
-|---|---|
+| --- | --- |
 | Compulsory | First access to a block |
 | Capacity | Cache cannot hold the working set |
 | Conflict | Multiple blocks compete for the same set |
@@ -1255,6 +1320,7 @@ Common examples:
 Ensures that multiple cached copies of shared data remain consistent under the system's memory model.
 
 Common protocols:
+
 - MESI.
 - MOESI.
 - Directory-based coherence.
@@ -1265,7 +1331,7 @@ Common protocols:
 Four common states:
 
 | State | Meaning |
-|---|---|
+| --- | --- |
 | Modified | Cache has the only modified copy |
 | Exclusive | Cache has the only clean copy |
 | Shared | Multiple caches may hold clean copies |
@@ -1278,6 +1344,7 @@ Occurs when independent variables used by different threads occupy the same cach
 Even if threads modify different variables, cache coherence traffic can reduce performance.
 
 Mitigations:
+
 - Padding.
 - Alignment.
 - Data layout changes.
@@ -1290,6 +1357,7 @@ Mitigations:
 ### DRAM Organization
 
 DRAM is organized into structures such as:
+
 - Channels.
 - DIMMs or memory modules.
 - Ranks.
@@ -1302,12 +1370,15 @@ A memory controller coordinates access to DRAM.
 ### DRAM Access Concepts
 
 **Row Activation**
+
 - Opens a row in a DRAM bank.
 
 **Column Access**
+
 - Selects data within an activated row.
 
 **Precharge**
+
 - Prepares a bank for a different row access.
 
 ### Memory Channels
@@ -1327,9 +1398,11 @@ In NUMA systems, memory access latency depends on which processor or socket owns
 ```
 
 **Local memory**
+
 - Memory attached to the current node.
 
 **Remote memory**
+
 - Memory attached to another node.
 
 NUMA-aware applications attempt to keep computation close to the memory they use.
@@ -1339,6 +1412,7 @@ NUMA-aware applications attempt to keep computation close to the memory they use
 Hardware and operating systems enforce memory access permissions.
 
 Common concepts:
+
 - User and kernel address spaces.
 - Read/write/execute permissions.
 - Page tables.
@@ -1355,9 +1429,11 @@ Virtual memory provides each process with an abstraction of a private address sp
 ### Virtual vs Physical Address
 
 **Virtual Address**
+
 - Address generated by software and used by a process.
 
 **Physical Address**
+
 - Address used to access physical memory.
 
 The Memory Management Unit (MMU) translates virtual addresses into physical addresses.
@@ -1406,14 +1482,17 @@ Stores mappings between virtual pages and physical frames, along with permission
 A cache of recent address translations.
 
 **TLB hit**
+
 - Translation is found directly.
 
 **TLB miss**
+
 - Hardware or software performs a page-table walk.
 
 ### Page Fault
 
 Occurs when an access requires operating-system intervention, for example:
+
 - The page is not currently mapped.
 - The page is not resident in physical memory.
 - Access violates permissions.
@@ -1438,6 +1517,7 @@ Use larger page sizes to reduce translation overhead in suitable workloads.
 Map file contents into a process's virtual address space.
 
 Applications include:
+
 - Database storage.
 - Shared-memory communication.
 - File processing.
@@ -1490,9 +1570,11 @@ Uses a separate I/O address space and dedicated instructions on architectures th
 The CPU directly checks device status and transfers data.
 
 **Advantages**
+
 - Simple implementation.
 
 **Disadvantages**
+
 - CPU time can be wasted waiting for devices.
 
 ### Interrupt-Driven I/O
@@ -1522,11 +1604,13 @@ Driver processes event
 Allows devices or DMA controllers to transfer data to or from memory with reduced CPU involvement.
 
 **Advantages**
+
 - Efficient large data transfers.
 - Reduced CPU overhead.
 - Better I/O throughput.
 
 **Important considerations**
+
 - Cache coherency.
 - Buffer alignment.
 - IOMMU mapping.
@@ -1537,7 +1621,7 @@ Allows devices or DMA controllers to transfer data to or from memory with reduce
 ### Polling vs Interrupts
 
 | Property | Polling | Interrupts |
-|---|---|---|
+| --- | --- | --- |
 | CPU behavior | Repeatedly checks status | Responds to events |
 | Latency | Can be predictable | Depends on interrupt handling |
 | CPU overhead | Can be high | Often lower for infrequent events |
@@ -1547,6 +1631,7 @@ Allows devices or DMA controllers to transfer data to or from memory with reduce
 ### Interrupt Controller
 
 Coordinates interrupts from multiple devices and manages:
+
 - Priority.
 - Masking.
 - Routing.
@@ -1554,6 +1639,7 @@ Coordinates interrupts from multiple devices and manages:
 - Nested interrupts.
 
 Examples include:
+
 - APIC.
 - GIC.
 - NVIC in ARM Cortex-M systems.
@@ -1563,6 +1649,7 @@ Examples include:
 An Input-Output Memory Management Unit translates and restricts device DMA addresses.
 
 Benefits:
+
 - Device isolation.
 - DMA protection.
 - Virtualization support.
@@ -1577,12 +1664,15 @@ System interconnects transport data, addresses, and control information between 
 ### Traditional Bus Signals
 
 **Data Bus**
+
 - Carries data.
 
 **Address Bus**
+
 - Identifies memory or device locations.
 
 **Control Bus**
+
 - Carries control and coordination signals.
 
 ### Bus Characteristics
@@ -1601,6 +1691,7 @@ System interconnects transport data, addresses, and control information between 
 Determines which component may use a shared communication resource.
 
 Methods:
+
 - Centralized arbitration.
 - Distributed arbitration.
 - Fixed priority.
@@ -1610,7 +1701,7 @@ Methods:
 ### Common Interconnect Technologies
 
 | Technology | Typical Use |
-|---|---|
+| --- | --- |
 | PCI Express (PCIe) | High-speed peripheral communication |
 | USB | External peripherals |
 | SATA | Storage |
@@ -1627,6 +1718,7 @@ Methods:
 PCIe is a high-speed serial point-to-point interconnect.
 
 Key concepts:
+
 - Lanes.
 - Link width.
 - Generations.
@@ -1642,6 +1734,7 @@ A link may use configurations such as x1, x4, x8, and x16.
 ### On-Chip Interconnects
 
 System-on-Chip designs use internal communication networks to connect:
+
 - CPU cores.
 - Memory controllers.
 - GPUs.
@@ -1660,7 +1753,7 @@ A Graphics Processing Unit is designed to execute many operations in parallel.
 ### CPU vs GPU
 
 | Property | CPU | GPU |
-|---|---|---|
+| --- | --- | --- |
 | Primary focus | Low-latency general-purpose execution | High-throughput parallel execution |
 | Core design | Relatively complex cores | Many simpler execution lanes or units |
 | Control flow | Strong general-purpose support | Optimized for parallel workloads |
@@ -1672,6 +1765,7 @@ A Graphics Processing Unit is designed to execute many operations in parallel.
 GPUs organize computation into groups of threads.
 
 Terminology varies by architecture:
+
 - NVIDIA: threads, warps, thread blocks, grids.
 - AMD: work-items, wavefronts, workgroups, dispatches.
 - OpenCL: work-items and workgroups.
@@ -1686,6 +1780,7 @@ A common GPU execution model where groups of threads execute similar instruction
 One instruction operates on multiple data elements.
 
 Examples:
+
 - Vector addition.
 - Image processing.
 - Matrix operations.
@@ -1694,6 +1789,7 @@ Examples:
 ### GPU Memory Hierarchy
 
 Typical conceptual levels:
+
 - Registers.
 - Shared memory / local data store.
 - L1 cache.
@@ -1712,7 +1808,7 @@ It can reduce execution efficiency because different paths may be serialized or 
 ### GPU Programming Models
 
 | Technology | Purpose |
-|---|---|
+| --- | --- |
 | CUDA | NVIDIA GPU computing |
 | OpenCL | Cross-platform heterogeneous computing |
 | HIP | GPU programming portability ecosystem |
@@ -1741,6 +1837,7 @@ Modern systems use specialized processing units to improve performance and energ
 Optimized for repetitive numerical operations.
 
 Applications:
+
 - Audio.
 - Video.
 - Communications.
@@ -1748,6 +1845,7 @@ Applications:
 - Control systems.
 
 Features may include:
+
 - Multiply-accumulate units.
 - Circular addressing.
 - Saturating arithmetic.
@@ -1759,6 +1857,7 @@ Features may include:
 Designed to accelerate neural network workloads.
 
 Common operations:
+
 - Matrix multiplication.
 - Convolution.
 - Tensor transformations.
@@ -1773,12 +1872,14 @@ A specialized accelerator architecture designed primarily for tensor and machine
 A reconfigurable digital logic device.
 
 **Advantages**
+
 - Hardware-level parallelism.
 - Reconfigurable logic.
 - Potentially low latency.
 - Custom data paths.
 
 **Limitations**
+
 - Development complexity.
 - Resource constraints.
 - Timing closure challenges.
@@ -1789,11 +1890,13 @@ A reconfigurable digital logic device.
 A chip designed for a particular application or workload.
 
 Advantages:
+
 - High performance.
 - Potentially excellent energy efficiency.
 - Tailored hardware implementation.
 
 Disadvantages:
+
 - High development cost.
 - Long design cycle.
 - Limited post-fabrication flexibility.
@@ -1801,7 +1904,7 @@ Disadvantages:
 ### Accelerator Comparison
 
 | Hardware | Primary Strength | Typical Workload |
-|---|---|---|
+| --- | --- | --- |
 | CPU | General-purpose flexibility | Applications and OS |
 | GPU | Parallel throughput | Graphics and ML |
 | DSP | Signal-processing efficiency | Audio and communications |
@@ -1822,6 +1925,7 @@ A system with multiple processors or processing units.
 Multiple processors share a common memory space and operating-system environment.
 
 Characteristics:
+
 - Shared memory.
 - Similar processor privileges.
 - OS scheduling across processors.
@@ -1832,6 +1936,7 @@ Characteristics:
 A single processor package contains multiple CPU cores.
 
 Benefits:
+
 - Parallel execution.
 - Improved throughput.
 - Better performance per watt in suitable workloads.
@@ -1841,10 +1946,12 @@ Benefits:
 Multiple processors access a common memory address space.
 
 Advantages:
+
 - Convenient communication.
 - Shared data structures.
 
 Challenges:
+
 - Synchronization.
 - Cache coherence.
 - Memory consistency.
@@ -1857,6 +1964,7 @@ Each processing node has its own local memory.
 Communication occurs through a network or explicit message-passing mechanism.
 
 Common in:
+
 - Clusters.
 - High-performance computing.
 - Large-scale distributed systems.
@@ -1866,7 +1974,7 @@ Common in:
 Classifies computer architectures based on instruction and data streams.
 
 | Architecture | Meaning | Example |
-|---|---|---|
+| --- | --- | --- |
 | SISD | Single Instruction, Single Data | Traditional sequential processor |
 | SIMD | Single Instruction, Multiple Data | Vector processor |
 | MISD | Multiple Instruction, Single Data | Rare; specialized fault-tolerant or pipeline models |
@@ -1892,6 +2000,7 @@ C[0:3] = A[0:3] + B[0:3]
 ### SIMD Instruction Extensions
 
 Examples:
+
 - SSE.
 - AVX.
 - AVX-512.
@@ -1904,6 +2013,7 @@ Examples:
 Multiple processors need rules governing how memory operations become visible to one another.
 
 Important concepts:
+
 - Atomic operations.
 - Memory barriers.
 - Acquire/release semantics.
@@ -1913,6 +2023,7 @@ Important concepts:
 - Lock-free algorithms.
 
 Cache coherence and memory consistency are related but distinct:
+
 - Coherence concerns the behavior of accesses to individual memory locations.
 - Consistency defines ordering guarantees across memory operations.
 
@@ -1926,33 +2037,39 @@ Modern computer architecture must balance performance, power, heat, and energy.
 
 Dynamic power can be approximated by:
 
-\[
+$$
 P_{dynamic} = \alpha C V^2 f
-\]
+$$
 
 Where:
-- \(\alpha\): switching activity factor.
-- \(C\): effective capacitance.
-- \(V\): voltage.
-- \(f\): clock frequency.
+
+- $(\alpha)$: switching activity factor.
+- $(C)$: effective capacitance.
+- $(V)$: voltage.
+- $(f)$: clock frequency.
 
 Static power includes leakage-related consumption.
 
 ### Power Management Techniques
 
 **DVFS — Dynamic Voltage and Frequency Scaling**
+
 - Adjusts voltage and frequency based on workload and power constraints.
 
 **Clock Gating**
+
 - Disables clock signals to inactive circuit regions.
 
 **Power Gating**
+
 - Disconnects power from inactive blocks where supported.
 
 **Turbo / Boost**
+
 - Temporarily increases operating frequency within thermal and power limits.
 
 **Sleep States**
+
 - Reduce activity during idle periods.
 
 ### Thermal Management
@@ -1966,11 +2083,12 @@ Static power includes leakage-related consumption.
 
 ### Performance per Watt
 
-\[
+$$
 Energy\ Efficiency = \frac{Performance}{Power}
-\]
+$$
 
 Useful for:
+
 - Data centers.
 - Mobile devices.
 - Embedded systems.
@@ -2010,6 +2128,7 @@ Firmware initializes hardware and prepares the system to execute an operating sy
 Software stored in non-volatile memory that provides low-level hardware initialization and control.
 
 Examples:
+
 - BIOS.
 - UEFI.
 - Bootloader.
@@ -2049,6 +2168,7 @@ User Applications
 ### BIOS
 
 Basic Input/Output System:
+
 - Traditional PC firmware interface.
 - Performs initial hardware setup.
 - Locates and starts boot code.
@@ -2056,6 +2176,7 @@ Basic Input/Output System:
 ### UEFI
 
 Unified Extensible Firmware Interface:
+
 - Modern firmware interface.
 - Supports structured boot management.
 - Supports GPT-based boot configurations.
@@ -2066,6 +2187,7 @@ Unified Extensible Firmware Interface:
 Verifies signatures or trust relationships for boot components according to configured platform policy.
 
 Purpose:
+
 - Reduce the risk of unauthorized boot software.
 - Establish a chain of trust.
 
@@ -2108,17 +2230,19 @@ Embedded processors are designed for specific devices, control systems, and cons
 ### Microprocessor vs Microcontroller
 
 **Microprocessor**
+
 - Primarily a CPU.
 - Usually requires external memory and peripheral components.
 - Common in general-purpose computing systems.
 
 **Microcontroller**
+
 - Integrates CPU, memory, and peripherals on a chip.
 - Designed for embedded control.
 - Often includes timers, GPIO, ADC, UART, SPI, and I²C.
 
 | Feature | Microprocessor | Microcontroller |
-|---|---|---|
+| --- | --- | --- |
 | CPU | Yes | Yes |
 | RAM | Often external | Often integrated |
 | Flash | Often external | Often integrated |
@@ -2129,7 +2253,7 @@ Embedded processors are designed for specific devices, control systems, and cons
 ### ARM Cortex Families
 
 | Family | Typical Focus |
-|---|---|
+| --- | --- |
 | Cortex-A | Application processors |
 | Cortex-R | Real-time and safety-oriented processing |
 | Cortex-M | Microcontrollers and embedded control |
@@ -2139,6 +2263,7 @@ Embedded processors are designed for specific devices, control systems, and cons
 RISC-V is an open standard instruction set architecture.
 
 Features:
+
 - Modular ISA.
 - Base integer instruction sets.
 - Optional extensions.
@@ -2175,6 +2300,7 @@ Digital-to-Analog Converter converts digital values into analog signals.
 ### Timers and Counters
 
 Used for:
+
 - Time measurement.
 - PWM generation.
 - Event counting.
@@ -2190,6 +2316,7 @@ Resets or otherwise recovers a system if expected software activity does not occ
 Pulse-Width Modulation controls the average power delivered to a load by varying the duty cycle.
 
 Applications:
+
 - Motor control.
 - LED brightness.
 - Power electronics.
@@ -2205,6 +2332,7 @@ Hardware architecture contributes to system security through isolation, access c
 Processors provide different execution privilege levels.
 
 Typical concepts:
+
 - User mode.
 - Kernel / supervisor mode.
 - Hypervisor mode.
@@ -2227,6 +2355,7 @@ An MMU supports virtual memory and address translation, commonly with page-level
 Prevents selected memory regions from being executed as instructions.
 
 Examples:
+
 - NX bit.
 - XD bit.
 
@@ -2241,6 +2370,7 @@ Its effectiveness depends on entropy, implementation, and the threat model.
 Provide hardware-supported isolation for sensitive code and data.
 
 Examples:
+
 - ARM TrustZone.
 - Intel SGX (legacy and deployment-dependent).
 - AMD SEV family.
@@ -2257,6 +2387,7 @@ Protected execution environments intended to isolate sensitive operations from o
 Specialized hardware for protecting cryptographic keys and performing sensitive cryptographic operations.
 
 Applications:
+
 - Payment processing.
 - Key management.
 - Secure boot.
@@ -2268,6 +2399,7 @@ Applications:
 Exploit information leaked through physical or microarchitectural behavior.
 
 Examples:
+
 - Timing analysis.
 - Cache attacks.
 - Power analysis.
@@ -2287,10 +2419,12 @@ Virtualization allows multiple isolated operating-system environments or executi
 A software layer that manages virtual machines.
 
 **Type 1**
+
 - Runs directly on hardware.
 - Common in server virtualization.
 
 **Type 2**
+
 - Runs on a host operating system.
 - Common in desktop virtualization.
 
@@ -2313,6 +2447,7 @@ A software layer that manages virtual machines.
 ### Hardware Virtualization Support
 
 Examples:
+
 - Intel VT-x.
 - AMD-V.
 - ARM virtualization extensions.
@@ -2333,6 +2468,7 @@ Host Physical Address
 ```
 
 Examples:
+
 - Intel Extended Page Tables (EPT).
 - AMD Nested Page Tables (NPT).
 - ARM Stage-2 translation.
@@ -2340,6 +2476,7 @@ Examples:
 ### I/O Virtualization
 
 Techniques:
+
 - Device emulation.
 - Paravirtualized drivers.
 - Device passthrough.
@@ -2349,7 +2486,7 @@ Techniques:
 ### Containers vs Virtual Machines
 
 | Property | Containers | Virtual Machines |
-|---|---|---|
+| --- | --- | --- |
 | Kernel | Share host kernel | Usually separate guest kernel |
 | Isolation | OS-level | Hardware virtualization |
 | Startup | Often fast | Generally heavier |
@@ -2365,6 +2502,7 @@ Understanding architecture helps explain why some software implementations perfo
 ### Cache-Friendly Programming
 
 Good practices:
+
 - Sequential memory access.
 - Compact data structures.
 - Reuse frequently accessed data.
@@ -2421,6 +2559,7 @@ SoA can improve vectorization and cache efficiency when processing one field acr
 Processors can execute independent instructions concurrently.
 
 Software can expose more independent operations by:
+
 - Reducing dependency chains.
 - Scheduling independent calculations.
 - Using appropriate data structures.
@@ -2430,22 +2569,24 @@ Software can expose more independent operations by:
 
 The Roofline Model estimates performance limits based on compute capability and memory bandwidth.
 
-\[
+$$
 Performance \leq
 \min(Peak\ Compute,\ Memory\ Bandwidth \times Arithmetic\ Intensity)
-\]
+$$
 
 Where:
 
-\[
+$$
 Arithmetic\ Intensity =
 \frac{Operations}{Bytes\ Transferred}
-\]
+$$
 
 **Compute-bound workload**
+
 - Limited by arithmetic throughput.
 
 **Memory-bound workload**
+
 - Limited by memory bandwidth or access behavior.
 
 This model helps identify whether optimization should target computation or data movement.
@@ -2493,7 +2634,7 @@ This model helps identify whether optimization should target computation or data
 ### Comparison
 
 | ISA Family | Design Style | Common Domains |
-|---|---|---|
+| --- | --- | --- |
 | x86-64 | CISC | PCs and servers |
 | ARM | RISC | Mobile, embedded, servers |
 | RISC-V | RISC | Embedded, research, accelerators |
@@ -2510,12 +2651,14 @@ This model helps identify whether optimization should target computation or data
 A processor is constructed from multiple smaller dies integrated into one package.
 
 Benefits:
+
 - Modular design.
 - Manufacturing flexibility.
 - Potential yield improvements.
 - Reuse of specialized components.
 
 Challenges:
+
 - Interconnect latency.
 - Packaging complexity.
 - Power delivery.
@@ -2526,6 +2669,7 @@ Challenges:
 Stacks semiconductor dies vertically to increase integration density and reduce some communication distances.
 
 Applications:
+
 - 3D-stacked cache.
 - Memory integration.
 - Heterogeneous chip packages.
@@ -2535,6 +2679,7 @@ Applications:
 Moves selected computation closer to memory or integrates computation within memory structures.
 
 Motivation:
+
 - Reduce data movement.
 - Improve memory-bound workloads.
 - Reduce energy consumption.
@@ -2548,6 +2693,7 @@ Places compute resources close to memory rather than requiring all data to move 
 Uses hardware tailored to a particular class of workloads.
 
 Examples:
+
 - Tensor accelerators.
 - Video codecs.
 - Cryptographic accelerators.
@@ -2557,6 +2703,7 @@ Examples:
 ### AI-Driven Architecture Design
 
 Machine learning is increasingly used to assist:
+
 - Floorplanning.
 - Placement.
 - Routing.
@@ -2568,6 +2715,7 @@ Machine learning is increasingly used to assist:
 ### Chiplet and Advanced Packaging Ecosystems
 
 Important areas:
+
 - High-bandwidth memory.
 - Die-to-die interconnects.
 - Advanced substrate technologies.
@@ -2577,6 +2725,7 @@ Important areas:
 ### RISC-V Ecosystem Expansion
 
 Research and development areas:
+
 - Vector processing.
 - Vector cryptography.
 - AI accelerators.
@@ -2590,6 +2739,7 @@ Research and development areas:
 Quantum processors are specialized accelerators rather than replacements for conventional CPUs.
 
 Hybrid systems combine:
+
 - Classical host processors.
 - Quantum control hardware.
 - Quantum processing units.
@@ -2600,6 +2750,7 @@ Hybrid systems combine:
 Explores hardware inspired by biological neural systems.
 
 Potential benefits:
+
 - Event-driven computation.
 - Sparse processing.
 - Energy-efficient inference.
@@ -2626,7 +2777,7 @@ Understanding computer architecture requires inspecting real hardware and observ
 ### Hardware Information Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | `lscpu` | CPU architecture and topology |
 | `lshw` | Hardware inventory |
 | `dmidecode` | Firmware-provided hardware information |
@@ -2640,7 +2791,7 @@ Understanding computer architecture requires inspecting real hardware and observ
 ### Assembly and Binary Inspection
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | GCC | C/C++ compilation |
 | Clang | C/C++ compilation |
 | Compiler Explorer | Inspect compiler-generated assembly |
@@ -2655,6 +2806,7 @@ Understanding computer architecture requires inspecting real hardware and observ
 ### Cache and Performance Analysis
 
 Useful tools:
+
 - Linux `perf stat`.
 - Linux `perf record`.
 - Intel VTune.
@@ -2664,6 +2816,7 @@ Useful tools:
 - PAPI.
 
 Hardware performance counters can expose:
+
 - Cache misses.
 - Branch mispredictions.
 - Instructions retired.
@@ -2676,61 +2829,73 @@ Counter availability and interpretation depend on the processor and operating sy
 ### Suggested Practical Labs
 
 **Lab 1 — CPU Identification**
+
 - Inspect CPU model and architecture.
 - Identify core and thread counts.
 - Examine cache sizes.
 - Determine supported instruction extensions.
 
 **Lab 2 — Integer Representation**
+
 - Convert decimal values into binary and hexadecimal.
 - Inspect two's-complement values.
 - Observe signed and unsigned overflow behavior in a controlled language environment.
 
 **Lab 3 — Endianness**
+
 - Store a multi-byte integer.
 - Inspect its memory representation.
 - Compare byte ordering.
 
 **Lab 4 — Compiler-to-Assembly Mapping**
+
 - Compile a small C program at different optimization levels.
 - Inspect the generated assembly.
 - Identify arithmetic, branching, and memory instructions.
 
 **Lab 5 — Cache Locality**
+
 - Compare sequential and irregular memory access.
 - Measure execution time and cache misses.
 - Investigate how working-set size affects performance.
 
 **Lab 6 — Branch Prediction**
+
 - Compare predictable and less predictable branch patterns.
 - Measure branch misses.
 - Interpret results cautiously because compiler transformations and workload details matter.
 
 **Lab 7 — SIMD**
+
 - Compare scalar and vectorized operations.
 - Inspect compiler-generated SIMD instructions.
 - Measure throughput and verify correctness.
 
 **Lab 8 — Memory Hierarchy**
+
 - Measure access behavior across different working-set sizes.
 - Relate performance changes to cache capacity and memory latency.
 
 **Lab 9 — Virtual Memory**
+
 - Inspect process memory mappings.
 - Observe page faults.
 - Explore memory-mapped files.
 
 **Lab 10 — Embedded Architecture**
+
 - Examine a microcontroller datasheet.
 - Identify CPU, flash, SRAM, peripherals, and memory map.
 - Inspect GPIO, timer, UART, and DMA capabilities.
 
 **Lab 11 — Interrupt and DMA**
+
 - Implement or study interrupt-driven peripheral communication.
 - Compare polling and interrupt-based behavior.
 - Examine DMA buffer ownership and synchronization.
 
 **Lab 12 — Hardware Performance Profiling**
+
 - Profile a computational workload.
 - Identify whether it is CPU-bound, memory-bound, or branch-bound.
 - Propose an optimization and validate the result.
@@ -2740,25 +2905,25 @@ Counter availability and interpretation depend on the processor and operating sy
 ## 9.27 Key Equations and Concepts — Quick Reference
 
 | Concept | Formula / Principle |
-|---|---|
-| Clock frequency | \(f=1/T\) |
-| CPU time | \(IC \times CPI \times Clock\ Period\) |
-| CPI | \(Cycles/Instructions\) |
-| IPC | \(Instructions/Cycles\) |
-| Amdahl's Law | \(1/((1-P)+P/S)\) |
-| Cache hit rate | \(Hits/Total\ Accesses\) |
-| Cache miss rate | \(1-Hit\ Rate\) |
-| AMAT | \(Hit\ Time + Miss\ Rate \times Miss\ Penalty\) |
-| Dynamic power | \(\alpha CV^2f\) |
-| Arithmetic intensity | \(Operations/Bytes\ Transferred\) |
-| Roofline bound | \(\min(Peak\ Compute, Bandwidth \times Intensity)\) |
-| \(n\)-bit unsigned range | \(0\) to \(2^n-1\) |
-| \(n\)-bit signed range | \(-2^{n-1}\) to \(2^{n-1}-1\) |
+| --- | --- |
+| Clock frequency | $(f=1/T)$ |
+| CPU time | $(IC \times CPI \times Clock\ Period)$ |
+| CPI | $(Cycles/Instructions)$ |
+| IPC | $(Instructions/Cycles)$ |
+| Amdahl's Law | $(1/((1-P)+P/S))$ |
+| Cache hit rate | $(Hits/Total\ Accesses)$ |
+| Cache miss rate | $(1-Hit\ Rate)$ |
+| AMAT | $(Hit\ Time + Miss\ Rate \times Miss\ Penalty)$ |
+| Dynamic power | $(\alpha CV^2f)$ |
+| Arithmetic intensity | $(Operations/Bytes\ Transferred)$ |
+| Roofline bound | $(\min(Peak\ Compute, Bandwidth \times Intensity))$ |
+| $(n)$-bit unsigned range | $(0)$ to $(2^n-1)$ |
+| $(n)$-bit signed range | $(-2^{n-1})$ to $(2^{n-1}-1)$ |
 
 ### Important Distinctions
 
 | Concept A | Concept B |
-|---|---|
+| --- | --- |
 | Architecture | Organization |
 | ISA | Microarchitecture |
 | RISC | CISC |
@@ -2784,6 +2949,7 @@ Counter availability and interpretation depend on the processor and operating sy
 ## 9.28 Mastery Checklist
 
 ### Fundamentals
+
 - [ ] Explain computer architecture and organization.
 - [ ] Compare Von Neumann and Harvard architectures.
 - [ ] Explain the stored-program concept.
@@ -2792,12 +2958,14 @@ Counter availability and interpretation depend on the processor and operating sy
 - [ ] Understand endianness, alignment, and padding.
 
 ### Digital Logic
+
 - [ ] Understand Boolean algebra and logic gates.
 - [ ] Explain combinational and sequential circuits.
 - [ ] Understand latches, flip-flops, and registers.
 - [ ] Explain propagation delay and timing constraints.
 
 ### CPU and ISA
+
 - [ ] Understand ISA components and instruction formats.
 - [ ] Compare RISC and CISC.
 - [ ] Explain CPU components and registers.
@@ -2807,6 +2975,7 @@ Counter availability and interpretation depend on the processor and operating sy
 - [ ] Explain branch prediction and speculation.
 
 ### Memory
+
 - [ ] Understand the memory hierarchy.
 - [ ] Explain cache mapping and replacement policies.
 - [ ] Understand cache coherence and false sharing.
@@ -2814,18 +2983,21 @@ Counter availability and interpretation depend on the processor and operating sy
 - [ ] Understand virtual memory, paging, and TLBs.
 
 ### I/O and Interconnects
+
 - [ ] Understand MMIO and port-mapped I/O.
 - [ ] Compare polling and interrupt-driven I/O.
 - [ ] Explain DMA and IOMMU.
 - [ ] Understand PCIe and SoC interconnects.
 
 ### Parallel and Specialized Hardware
+
 - [ ] Compare CPU and GPU architectures.
 - [ ] Understand SIMD and SIMT.
 - [ ] Explain multicore and multiprocessor systems.
 - [ ] Understand DSP, NPU, FPGA, and ASIC architectures.
 
 ### Embedded and Security
+
 - [ ] Understand microcontroller architecture.
 - [ ] Explain firmware and boot processes.
 - [ ] Understand MPU, MMU, and privilege levels.
@@ -2833,6 +3005,7 @@ Counter availability and interpretation depend on the processor and operating sy
 - [ ] Explain hardware security and side-channel risks.
 
 ### Advanced Topics
+
 - [ ] Understand power and thermal management.
 - [ ] Apply the Roofline Model.
 - [ ] Understand chiplets and 3D integration.

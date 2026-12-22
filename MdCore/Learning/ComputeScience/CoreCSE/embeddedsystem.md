@@ -1,5 +1,4 @@
 
-
 # 27 · EMBEDDED & REAL-TIME SYSTEMS
 
 Embedded and real-time systems form the computational foundation of modern electronic and cyber-physical devices.
@@ -36,7 +35,7 @@ It combines hardware and software to monitor, control, or interact with its envi
 Examples:
 
 | Embedded System | Primary Function |
-|---|---|
+| --- | --- |
 | Washing machine controller | Manage washing cycles |
 | Automotive ECU | Control engine or vehicle functions |
 | Payment terminal | Process payment transactions |
@@ -148,7 +147,7 @@ Examples:
 ## Embedded System vs General-Purpose Computer
 
 | Dimension | Embedded System | General-Purpose Computer |
-|---|---|---|
+| --- | --- | --- |
 | Primary purpose | Dedicated functionality | Multiple applications |
 | Hardware | Application-specific | General-purpose |
 | Resources | Often constrained | Usually larger |
@@ -177,7 +176,7 @@ Firmware may run directly on a microcontroller, under an RTOS, or within embedde
 ## Firmware vs Software vs Hardware
 
 | Layer | Responsibility |
-|---|---|
+| --- | --- |
 | Hardware | Physical computation and electrical operation |
 | Firmware | Low-level device operation |
 | System software | Scheduling, memory, drivers, services |
@@ -240,7 +239,7 @@ Applications:
 ## Microprocessor vs Microcontroller
 
 | Feature | Microprocessor | Microcontroller |
-|---|---|---|
+| --- | --- | --- |
 | CPU | Integrated | Integrated |
 | RAM | Commonly external or system-level | Commonly integrated |
 | Flash | Often external storage | Often integrated |
@@ -324,7 +323,7 @@ ARM is widely used in embedded computing.
 Important families:
 
 | Family | Typical Application |
-|---|---|
+| --- | --- |
 | Cortex-M | Microcontrollers |
 | Cortex-R | Real-time and safety-oriented processing |
 | Cortex-A | Application processors |
@@ -481,7 +480,7 @@ Stores function-call state, local variables, and other temporary execution infor
 ## Stack vs Heap
 
 | Stack | Heap |
-|---|---|
+| --- | --- |
 | Function-call-oriented | Dynamic allocation |
 | Usually automatic management | Explicit or allocator-managed |
 | Fast allocation in common implementations | Allocation may be more complex |
@@ -630,7 +629,7 @@ Important topics:
 The `<stdint.h>` header provides types such as:
 
 | Type | Width |
-|---|---:|
+| --- | ---: |
 | `uint8_t` | 8 bits |
 | `int8_t` | 8 bits |
 | `uint16_t` | 16 bits |
@@ -646,9 +645,9 @@ Fixed-width types help define hardware registers, protocol fields, and binary da
 Embedded programming frequently manipulates individual register bits.
 
 | Operation | Meaning |
-|---|---|
+| --- | --- |
 | AND `&` | Mask or test bits |
-| OR `|` | Set bits |
+| OR ` | ` | Set bits |
 | XOR `^` | Toggle bits |
 | NOT `~` | Invert bits |
 | Left shift `<<` | Shift bits left |
@@ -877,7 +876,7 @@ Unsafe code should be minimized and carefully reviewed.
 ## Rust vs C for Embedded
 
 | Dimension | C | Rust |
-|---|---|---|
+| --- | --- | --- |
 | Hardware ecosystem | Very mature | Growing |
 | Memory safety | Programmer-managed | Strong compile-time guarantees in safe code |
 | Low-level control | Excellent | Excellent |
@@ -936,23 +935,23 @@ Important concepts:
 
 For an ideal N-bit ADC:
 
-\[
+$
 2^N
-\]
+$
 
 discrete output levels are available.
 
 For a unipolar ADC with reference voltage \(V_{ref}\), an approximate ideal resolution is:
 
-\[
+$
 \Delta V \approx \frac{V_{ref}}{2^N}
-\]
+$
 
 For example, a 12-bit ADC has:
 
-\[
+$
 2^{12}=4096
-\]
+$
 
 possible digital codes.
 
@@ -986,21 +985,21 @@ Applications:
 
 Duty cycle:
 
-\[
+$
 D=\frac{T_{ON}}{T}
-\]
+$
 
 Percentage duty cycle:
 
-\[
+$
 D_{\%}=\frac{T_{ON}}{T}\times100
-\]
+$
 
 For an ideal 0-to-\(V\) PWM signal:
 
-\[
+$
 V_{avg}=D\cdot V
-\]
+$
 
 This average-voltage interpretation assumes an appropriate load or filtering. Motors and switching power systems respond dynamically rather than behaving as simple resistive loads.
 
@@ -1494,7 +1493,7 @@ Applications:
 ## Protocol Comparison
 
 | Protocol | Main Characteristics | Typical Use |
-|---|---|---|
+| --- | --- | --- |
 | UART | Simple asynchronous serial | Debugging and modules |
 | SPI | Fast synchronous interface | Displays and high-speed sensors |
 | I²C | Addressed two-wire bus | Low-speed sensors |
@@ -1576,20 +1575,20 @@ Examples:
 A periodic task is often described using:
 
 | Parameter | Meaning |
-|---|---|
-| \(T\) | Period |
-| \(C\) | Worst-case execution time |
-| \(D\) | Relative deadline |
-| \(P\) | Priority |
-| \(J\) | Release jitter |
+| --- | --- |
+| $(T)$ | Period |
+| $(C)$ | Worst-case execution time |
+| $(D)$ | Relative deadline |
+| $(P)$ | Priority |
+| $(J)$ | Release jitter |
 
 For a periodic task:
 
-\[
+$
 f=\frac{1}{T}
-\]
+$
 
-Where \(f\) is its execution frequency.
+Where $(f)$ is its execution frequency.
 
 ## Timing Constraints
 
@@ -1700,21 +1699,21 @@ Rate Monotonic Scheduling (RMS) assigns higher priority to tasks with shorter pe
 
 For independent periodic tasks with deadlines equal to periods and under classical assumptions, a sufficient utilization bound is:
 
-\[
+$
 U\leq n(2^{1/n}-1)
-\]
+$
 
 Where:
 
-\[
+$
 U=\sum_{i=1}^{n}\frac{C_i}{T_i}
-\]
+$
 
-As \(n\) approaches infinity, the bound approaches:
+As $(n)$ approaches infinity, the bound approaches:
 
-\[
+$
 \ln 2\approx0.693
-\]
+$
 
 This is a sufficient schedulability bound, not a necessary condition. A task set can sometimes be schedulable even when utilization exceeds this bound.
 
@@ -1724,16 +1723,16 @@ EDF assigns the highest priority to the task with the nearest absolute deadline.
 
 Under the classical single-processor model with independent preemptive tasks and deadlines equal to periods, EDF can schedule task sets with utilization up to 100%.
 
-\[
+$
 U\leq1
-\]
+$
 
 Additional constraints and overheads can reduce practical schedulability.
 
 ## Scheduling Comparison
 
 | Algorithm | Priority Basis | Characteristic |
-|---|---|---|
+| --- | --- | --- |
 | FCFS | Arrival order | Simple |
 | Round Robin | Time quantum | Fair time sharing |
 | Fixed Priority | Assigned priority | Predictable priority ordering |
@@ -1745,20 +1744,20 @@ Additional constraints and overheads can reduce practical schedulability.
 
 For a fixed-priority task under a simplified preemptive model, response-time analysis can be expressed iteratively:
 
-\[
+$
 R_i^{(k+1)}=
 C_i+B_i+
 \sum_{j\in hp(i)}
 \left\lceil\frac{R_i^{(k)}}{T_j}\right\rceil C_j
-\]
+$
 
 Where:
 
-- \(R_i\): Response time of task \(i\).
-- \(C_i\): Execution time.
-- \(B_i\): Blocking time.
-- \(hp(i)\): Higher-priority tasks.
-- \(T_j\): Period of higher-priority task \(j\).
+- $(R_i)$: Response time of task (i).
+- $(C_i)$: Execution time.
+- $(B_i)$: Blocking time.
+- $(hp(i))$: Higher-priority tasks.
+- $(T_j)$: Period of higher-priority task (j).
 
 A task is schedulable if its response time does not exceed its deadline under the model's assumptions.
 
@@ -1812,7 +1811,7 @@ An RTOS is an operating system designed to support predictable task scheduling, 
 ## RTOS vs General-Purpose OS
 
 | Dimension | RTOS | General-Purpose OS |
-|---|---|---|
+| --- | --- | --- |
 | Primary objective | Predictable timing | General performance and usability |
 | Scheduling | Real-time-oriented | General scheduling |
 | Latency | Designed to control latency | May have variable latency |
@@ -1825,7 +1824,7 @@ A general-purpose OS can support real-time workloads with suitable configuration
 ## Common RTOS Platforms
 
 | RTOS | Typical Use |
-|---|---|
+| --- | --- |
 | FreeRTOS | Microcontroller applications |
 | Zephyr | Connected and resource-constrained devices |
 | ThreadX / Azure RTOS | Embedded and industrial systems |
@@ -1889,7 +1888,7 @@ Priority determines task importance under a scheduling policy.
 Example:
 
 | Task | Priority |
-|---|---|
+| --- | --- |
 | Emergency shutdown | Highest |
 | Motor control | Very high |
 | Sensor acquisition | High |
@@ -1943,7 +1942,7 @@ Semaphores can signal events or manage limited resources.
 ## Mutex vs Semaphore
 
 | Mutex | Semaphore |
-|---|---|
+| --- | --- |
 | Primarily protects shared resources | Primarily coordinates events or resource counts |
 | Has ownership semantics | Usually does not have mutex-style ownership |
 | Often supports priority inheritance | Priority inheritance is not generally inherent |
@@ -2276,7 +2275,7 @@ A Linux distribution and ecosystem primarily associated with networking devices 
 ## Embedded Linux vs RTOS
 
 | Dimension | Embedded Linux | RTOS |
-|---|---|---|
+| --- | --- | --- |
 | Application complexity | High | Varies |
 | Memory requirements | Generally higher | Often lower |
 | Process isolation | Strong support | Depends on RTOS |
@@ -2459,22 +2458,22 @@ Power efficiency is important in battery-operated and energy-constrained devices
 
 Electrical power:
 
-\[
+$
 P=VI
-\]
+$
 
 Energy:
 
-\[
+$
 E=Pt
-\]
+$
 
 Where:
 
-- \(P\): Power.
-- \(V\): Voltage.
-- \(I\): Current.
-- \(t\): Time.
+- $(P)$: Power.
+- $(V)$: Voltage.
+- $(I)$: Current.
+- $(t)$: Time.
 
 Battery life depends on usable battery energy and the system's average power consumption, with additional effects from temperature, discharge rate, conversion losses, and battery aging.
 
@@ -2837,7 +2836,7 @@ Runs software on a target or representative processor and exchanges data with a 
 ## Debugging Interfaces
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | GDB | Software debugging |
 | JTAG | Hardware-assisted debugging |
 | SWD | ARM debugging interface |
@@ -3049,7 +3048,7 @@ Embedded AI must consider memory, inference latency, energy, model robustness, a
 ## Programming and Build Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | GCC | Compiler |
 | Clang/LLVM | Compiler infrastructure |
 | CMake | Build configuration |
@@ -3723,7 +3722,7 @@ Future platforms increasingly integrate:
 # 27.28 QUICK REVISION
 
 | Concept | Central Idea | Recall Cue |
-|---|---|---|
+| --- | --- | --- |
 | Embedded system | Dedicated computer inside a larger product | Computing inside devices |
 | Firmware | Hardware-oriented software | Device logic |
 | MCU | CPU, memory, and peripherals integrated | Control computer |
@@ -3836,41 +3835,3 @@ The central lesson is that embedded software cannot be designed independently of
 A functionally correct algorithm can still fail as an embedded system if it misses a deadline, corrupts memory, loses a communication message, consumes excessive power, or responds incorrectly to a hardware fault.
 
 ---
-
-# 27.30 TRANSITION TO THE NEXT TOPIC
-
-# 28 · ADVANCED & CROSS-CUTTING TOPICS
-
-The next topic connects the major areas of computer science and engineering into broader concepts, emerging research fields, and interdisciplinary architectures.
-
-It will cover:
-
-- Systems thinking and complex systems.
-- Cyber-physical systems.
-- Systems engineering.
-- Formal methods and verification.
-- Model-driven engineering.
-- Domain-specific languages.
-- Programming language theory.
-- Advanced distributed computing.
-- Event-driven and reactive architectures.
-- High-performance computing.
-- GPU and heterogeneous computing.
-- Parallel algorithm design.
-- Scientific computing.
-- Numerical stability.
-- Digital twins.
-- Edge intelligence.
-- Federated learning.
-- Privacy-preserving computation.
-- Explainable and trustworthy AI.
-- Human-computer interaction.
-- Accessibility engineering.
-- Sustainable computing.
-- Green software engineering.
-- Computational ethics.
-- Research methodologies.
-- Emerging computing paradigms.
-
-**Connection:** Embedded and real-time systems establish the foundations for reliable physical computing. Advanced and cross-cutting topics examine how these foundations combine with AI, distributed systems, security, mathematics, software architecture, and emerging technologies to create complex modern computing systems.
-

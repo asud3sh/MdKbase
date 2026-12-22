@@ -20,7 +20,7 @@ An algorithm describes *how to solve a problem*, independently of the programmin
 **Algorithm versus program:**
 
 | Algorithm | Program |
-|---|---|
+| --- | --- |
 | Abstract computational procedure | Concrete implementation |
 | Language-independent | Written in a programming language |
 | Focuses on logic and correctness | Includes implementation details |
@@ -42,7 +42,7 @@ Before designing an algorithm, identify:
 **Problem types:**
 
 | Type | Objective | Example |
-|---|---|---|
+| --- | --- | --- |
 | Decision | Return yes/no | Is a graph connected? |
 | Search | Find a valid object | Find a path |
 | Optimization | Find the best object | Minimum-cost path |
@@ -87,17 +87,17 @@ After inserting the next element into the correct position, the invariant remain
 
 A program operation can be described using a Hoare triple:
 
-\[
-\{P\}\ C\ \{Q\}
-\]
+$
+{P} C {Q}
+$
 
 Where:
 
-- \(P\): Precondition.
-- \(C\): Program command.
-- \(Q\): Postcondition.
+- ($P$): Precondition.
+- ($C$): Program command.
+- ($Q$): Postcondition.
 
-It means that if \(P\) holds and command \(C\) terminates, then \(Q\) holds.
+It means that if ($P$) holds and command ($C$) terminates, then ($Q$) holds.
 
 Example:
 
@@ -120,7 +120,7 @@ Postcondition:
 A paradigm is a general strategy for constructing algorithms.
 
 | Paradigm | Strategy | Representative problems |
-|---|---|---|
+| --- | --- | --- |
 | Brute force | Enumerate possibilities | Exhaustive search |
 | Divide and conquer | Split, solve and combine | Merge sort |
 | Decrease and conquer | Reduce to a smaller instance | Binary search |
@@ -148,22 +148,22 @@ A paradigm is a general strategy for constructing algorithms.
 Asymptotic analysis describes how computational requirements grow as input size increases.
 
 | Notation | Meaning |
-|---|---|
-| \(O(f(n))\) | Asymptotic upper bound |
-| \(\Omega(f(n))\) | Asymptotic lower bound |
-| \(\Theta(f(n))\) | Tight asymptotic bound |
-| \(o(f(n))\) | Strict asymptotic upper bound |
-| \(\omega(f(n))\) | Strict asymptotic lower bound |
+| --- | --- |
+| $(O(f(n)))$ | Asymptotic upper bound |
+| $(Omega(f(n)))$ | Asymptotic lower bound |
+| $(Theta(f(n)))$ | Tight asymptotic bound |
+| $(o(f(n)))$ | Strict asymptotic upper bound |
+| $(omega(f(n)))$ | Strict asymptotic lower bound |
 
 Typical growth rates:
 
-\[
-O(1) < O(\log n) < O(n) < O(n\log n)
-\]
+$
+O(1) < O(log n) < O(n) < O(nlog n)
+$
 
-\[
+$
 < O(n^2) < O(n^3) < O(2^n) < O(n!)
-\]
+$
 
 **Important:** Big-O does not automatically mean worst-case complexity. It expresses an upper bound; the analyzed case must be stated separately.
 
@@ -173,14 +173,14 @@ Measures the growth in computational work relative to input size.
 
 Common complexity classes:
 
-- Constant: \(O(1)\)
-- Logarithmic: \(O(\log n)\)
-- Linear: \(O(n)\)
-- Linearithmic: \(O(n\log n)\)
-- Quadratic: \(O(n^2)\)
-- Cubic: \(O(n^3)\)
-- Exponential: \(O(2^n)\)
-- Factorial: \(O(n!)\)
+- Constant: $(O(1))$
+- Logarithmic: $(O(log n))$
+- Linear: $(O(n))$
+- Linearithmic: $(O(nlog n))$
+- Quadratic: $(O(n^2))$
+- Cubic: $(O(n^3))$
+- Exponential: $(O(2^n))$
+- Factorial: $(O(n!))$
 
 Time complexity is not identical to actual execution time. Hardware, compiler optimization, memory access and implementation constants matter.
 
@@ -198,20 +198,20 @@ Distinguish:
 Example:
 
 | Algorithm | Typical auxiliary space |
-|---|---:|
-| Iterative linear search | \(O(1)\) |
-| Merge sort | \(O(n)\) |
-| Recursive binary search | \(O(\log n)\) |
-| Iterative binary search | \(O(1)\) |
+| --- | ---: |
+| Iterative linear search | $(O(1))$ |
+| Merge sort | $(O(n))$ |
+| Recursive binary search | $(O(log n))$ |
+| Iterative binary search | $(O(1))$ |
 
 ### 5.2.4 Best, Average, Worst and Expected Cases
 
-- **Best case:** Minimum work for an input of size \(n\).
-- **Worst case:** Maximum work for an input of size \(n\).
+- **Best case:** Minimum work for an input of size ($n$).
+- **Worst case:** Maximum work for an input of size ($n$).
 - **Average case:** Expected work under an assumed input distribution.
 - **Expected case:** Mathematical expectation over randomness in an algorithm or input model.
 
-Example: Quicksort can have expected \(O(n\log n)\) performance with randomized pivots, but its worst-case complexity remains \(O(n^2)\).
+Example: Quicksort can have expected $(O(nlog n))$ performance with randomized pivots, but its worst-case complexity remains $(O(n^2))$.
 
 ### 5.2.5 Recurrence Relations
 
@@ -219,54 +219,54 @@ Recursive algorithms are frequently analyzed using recurrence relations.
 
 General divide-and-conquer recurrence:
 
-\[
+$
 T(n)=aT(n/b)+f(n)
-\]
+$
 
 Where:
 
-- \(a\): Number of subproblems.
-- \(n/b\): Size of each subproblem.
-- \(f(n)\): Work outside recursive calls.
+- $(a)$: Number of subproblems.
+- $(n/b)$: Size of each subproblem.
+- $(f(n))$: Work outside recursive calls.
 
 **Master Theorem:**
 
 Let:
 
-\[
-d=\log_b a
-\]
+$
+d=log_b a
+$
 
 Three standard cases:
 
-1. If \(f(n)=O(n^{d-\epsilon})\), then:
+1. If $(f(n)=O(n^{d-epsilon}))$, then:
 
-\[
-T(n)=\Theta(n^d)
-\]
+$
+T(n)=Theta(n^d)
+$
 
-2. If \(f(n)=\Theta(n^d\log^k n)\), for \(k\geq0\), then:
+1. If $(f(n)=Theta(n^dlog^k n))$, for $(kgeq0)$, then:
 
-\[
-T(n)=\Theta(n^d\log^{k+1}n)
-\]
+$
+T(n)=Theta(n^dlog^{k+1}n)
+$
 
-3. If \(f(n)=\Omega(n^{d+\epsilon})\), and the regularity condition holds, then:
+1. If $(f(n)=Omega(n^{d+epsilon}))$, and the regularity condition holds, then:
 
-\[
-T(n)=\Theta(f(n))
-\]
+$
+T(n)=Theta(f(n))
+$
 
 The theorem has assumptions and does not solve every recurrence.
 
 **Examples:**
 
 | Algorithm | Recurrence | Complexity |
-|---|---|---|
-| Binary search | \(T(n)=T(n/2)+O(1)\) | \(O(\log n)\) |
-| Merge sort | \(T(n)=2T(n/2)+O(n)\) | \(O(n\log n)\) |
-| Strassen multiplication | \(T(n)=7T(n/2)+O(n^2)\) | \(O(n^{2.807})\) approximately |
-| FFT | \(T(n)=2T(n/2)+O(n)\) | \(O(n\log n)\) |
+| --- | --- | --- |
+| Binary search | $(T(n)=T(n/2)+O(1))$ | $(O(log n))$ |
+| Merge sort | $(T(n)=2T(n/2)+O(n))$ | $(O(nlog n))$ |
+| Strassen multiplication | $(T(n)=7T(n/2)+O(n^2))$ | $(O(n^{2.807}))$ approximately |
+| FFT | $(T(n)=2T(n/2)+O(n))$ | $(O(nlog n))$ |
 
 ### 5.2.6 Advanced Recurrence Analysis
 
@@ -292,23 +292,23 @@ Methods:
 
 Example: Dynamic-array append.
 
-A resizing operation may cost \(O(n)\), but geometric growth gives \(O(1)\) amortized append cost.
+A resizing operation may cost $(O(n))$, but geometric growth gives $(O(1))$ amortized append cost.
 
 ### 5.2.8 Potential Method
 
-Define a potential function \(\Phi\) that represents stored computational credit.
+Define a potential function $(Phi)$ that represents stored computational credit.
 
 Amortized cost:
 
-\[
-\hat{c_i}=c_i+\Phi(D_i)-\Phi(D_{i-1})
-\]
+$
+hat{c_i}=c_i+Phi(D_i)-Phi(D_{i-1})
+$
 
 Where:
 
-- \(c_i\): Actual cost.
-- \(D_i\): Data structure state after operation \(i\).
-- \(\Phi(D_i)\): Potential of that state.
+- $(c_i)$: Actual cost.
+- $(D_i)$: Data structure state after operation $(i)$.
+- $(Phi(D_i))$: Potential of that state.
 
 This is useful for analyzing dynamic arrays, stacks and self-adjusting structures.
 
@@ -318,15 +318,15 @@ A lower bound establishes the minimum resources required by a problem under a sp
 
 Examples:
 
-- Comparison sorting requires \(\Omega(n\log n)\) comparisons in the general case.
-- Reading an arbitrary input array requires \(\Omega(n)\) input inspections in the relevant model.
+- Comparison sorting requires $(Omega(nlog n))$ comparisons in the general case.
+- Reading an arbitrary input array requires $(Omega(n))$ input inspections in the relevant model.
 - Some problems require exponential time unless stronger assumptions or restrictions are introduced.
 
-**Decision-tree argument:** A comparison sort must distinguish among \(n!\) possible permutations. Its decision tree therefore needs sufficient depth to distinguish those outcomes.
+**Decision-tree argument:** A comparison sort must distinguish among $(n!)$ possible permutations. Its decision tree therefore needs sufficient depth to distinguish those outcomes.
 
-\[
-\log_2(n!)=\Omega(n\log n)
-\]
+$
+log_2(n!)=Omega(nlog n)
+$
 
 Non-comparison sorting can avoid this comparison lower bound by exploiting additional information about keys.
 
@@ -373,7 +373,7 @@ Components:
 **Recursion versus iteration:**
 
 | Recursion | Iteration |
-|---|---|
+| --- | --- |
 | Uses recursive calls | Uses loops |
 | Often expresses hierarchical problems naturally | Often has lower call overhead |
 | May consume call-stack memory | Can use constant auxiliary memory |
@@ -444,13 +444,13 @@ Examples:
 
 Split a difficult search problem into two smaller searches.
 
-For example, a subset-sum problem with \(n\) elements can be divided into two halves, generating approximately \(2^{n/2}\) combinations per half rather than enumerating all \(2^n\) subsets directly.
+For example, a subset-sum problem with $(n)$ elements can be divided into two halves, generating approximately $(2^{n/2})$ combinations per half rather than enumerating all $(2^n)$ subsets directly.
 
 Typical time and memory trade-offs are around:
 
-\[
+$
 O(2^{n/2})
-\]
+$
 
 This is useful for moderately sized exponential problems.
 
@@ -483,13 +483,13 @@ Proof techniques:
 ### 5.4.3 Classic Greedy Algorithms
 
 | Algorithm | Greedy choice | Complexity |
-|---|---|---|
-| Activity selection | Earliest finishing activity | \(O(n\log n)\) including sorting |
-| Huffman coding | Merge two least-frequent nodes | \(O(n\log n)\) |
-| Kruskal MST | Select smallest safe edge | \(O(E\log E)\) |
+| --- | --- | --- |
+| Activity selection | Earliest finishing activity | $(O(nlog n))$ including sorting |
+| Huffman coding | Merge two least-frequent nodes | $(O(nlog n))$ |
+| Kruskal MST | Select smallest safe edge | $(O(Elog E))$ |
 | Prim MST | Select minimum crossing edge | Heap-dependent |
 | Dijkstra | Finalize minimum tentative distance | Heap-dependent |
-| Fractional knapsack | Highest value-to-weight ratio | \(O(n\log n)\) |
+| Fractional knapsack | Highest value-to-weight ratio | $(O(nlog n))$ |
 | Job sequencing | Select profitable feasible jobs | Depends on implementation |
 
 ### 5.4.4 Matroids
@@ -537,7 +537,7 @@ Not every problem with recursion is a DP problem. Reuse of subproblem results is
 ### 5.5.2 Memoization and Tabulation
 
 | Memoization | Tabulation |
-|---|---|
+| --- | --- |
 | Top-down | Bottom-up |
 | Usually recursive | Usually iterative |
 | Computes needed states | Often computes a planned state range |
@@ -559,18 +559,18 @@ Not every problem with recursion is a DP problem. Reuse of subproblem results is
 ### 5.5.4 Classic DP Problems
 
 | Problem | Typical complexity | Main concept |
-|---|---|---|
-| Fibonacci | \(O(n)\) | Basic recurrence |
-| 0/1 Knapsack | \(O(nW)\) | Capacity-state DP |
-| Longest Common Subsequence | \(O(mn)\) | Two-sequence DP |
-| Edit Distance | \(O(mn)\) | Minimum transformations |
-| Matrix Chain Multiplication | \(O(n^3)\) | Interval DP |
-| Longest Increasing Subsequence | \(O(n\log n)\) optimized | Sequence DP |
-| Coin Change | \(O(nW)\) typical | Unbounded choices |
-| Subset Sum | \(O(nW)\) pseudo-polynomial | Reachability |
-| Floyd-Warshall | \(O(V^3)\) | All-pairs shortest paths |
+| --- | --- | --- |
+| Fibonacci | $(O(n))$ | Basic recurrence |
+| 0/1 Knapsack | $(O(nW))$ | Capacity-state DP |
+| Longest Common Subsequence | $(O(mn))$ | Two-sequence DP |
+| Edit Distance | $(O(mn))$ | Minimum transformations |
+| Matrix Chain Multiplication | $(O(n^3))$ | Interval DP |
+| Longest Increasing Subsequence | $(O(nlog n))$ optimized | Sequence DP |
+| Coin Change | $(O(nW))$ typical | Unbounded choices |
+| Subset Sum | $(O(nW))$ pseudo-polynomial | Reachability |
+| Floyd-Warshall | $(O(V^3))$ | All-pairs shortest paths |
 | Tree DP | Problem-dependent | Subtree states |
-| Bitmask DP | Often \(O(2^n n)\) or more | Subset states |
+| Bitmask DP | Often $(O(2^n n))$ or more | Subset states |
 | Digit DP | State-dependent | Digit constraints |
 
 ### 5.5.5 DP Classification
@@ -678,7 +678,7 @@ Applications:
 **Backtracking versus branch and bound:**
 
 | Backtracking | Branch and bound |
-|---|---|
+| --- | --- |
 | Focuses on feasibility | Focuses on optimization |
 | Prunes invalid branches | Prunes branches unable to improve the bound |
 | Often uses constraints | Uses objective bounds |
@@ -750,24 +750,24 @@ Open-source tools include:
 ### 5.7.1 Comparison-Based Sorting
 
 | Algorithm | Best | Average | Worst | Auxiliary space | Stable |
-|---|---:|---:|---:|---:|---|
-| Bubble sort | \(O(n)\)* | \(O(n^2)\) | \(O(n^2)\) | \(O(1)\) | Yes |
-| Selection sort | \(O(n^2)\) | \(O(n^2)\) | \(O(n^2)\) | \(O(1)\) | No |
-| Insertion sort | \(O(n)\) | \(O(n^2)\) | \(O(n^2)\) | \(O(1)\) | Yes |
-| Merge sort | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n)\) | Yes |
-| Quicksort | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n^2)\) | Expected \(O(\log n)\) stack | Usually no |
-| Heapsort | \(O(n\log n)\) | \(O(n\log n)\) | \(O(n\log n)\) | \(O(1)\) | No |
-| Shell sort | Gap-dependent | Gap-dependent | Gap-dependent | \(O(1)\) | No |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Bubble sort | $(O(n))*$ | $(O(n^2))$ | $(O(n^2))$ | $(O(1))$ | Yes |
+| Selection sort | $(O(n^2))$ | $(O(n^2))$ | $(O(n^2))$ | $(O(1))$ | No |
+| Insertion sort | $(O(n))$ | $(O(n^2))$ | $(O(n^2))$ | $(O(1))$ | Yes |
+| Merge sort | $(O(nlog n))$ | $(O(nlog n))$ | $(O(nlog n))$ | $(O(n))$ | Yes |
+| Quicksort | $(O(nlog n))$ | $(O(nlog n))$ | $(O(n^2))$ | Expected (O(log n)) stack | Usually no |
+| Heapsort | $(O(nlog n))$ | $(O(nlog n))$ | $(O(nlog n))$ | $(O(1))$ | No |
+| Shell sort | Gap-dependent | Gap-dependent | Gap-dependent | $(O(1))$ | No |
 
-*Optimized bubble sort can achieve \(O(n)\) when the input is already sorted.*
+*Optimized bubble sort can achieve (O(n)) when the input is already sorted.*
 
 ### 5.7.2 Non-Comparison Sorting
 
 | Algorithm | Complexity | Requirements |
-|---|---|---|
-| Counting sort | \(O(n+k)\) | Bounded integer key range |
-| Radix sort | \(O(d(n+k))\) | Process keys digit by digit |
-| Bucket sort | Expected \(O(n+k)\) under suitable assumptions | Distribution-friendly buckets |
+| --- | --- | --- |
+| Counting sort | $(O(n+k))$ | Bounded integer key range |
+| Radix sort | $(O(d(n+k)))$ | Process keys digit by digit |
+| Bucket sort | Expected $(O(n+k))$ under suitable assumptions | Distribution-friendly buckets |
 
 These algorithms exploit properties of the keys rather than relying solely on comparisons.
 
@@ -817,12 +817,12 @@ Consider:
 ### 5.8.1 Basic Searching
 
 | Algorithm | Complexity | Requirement |
-|---|---|---|
-| Linear search | \(O(n)\) | None |
-| Binary search | \(O(\log n)\) | Sorted data and efficient midpoint access |
-| Jump search | \(O(\sqrt n)\) | Sorted data |
-| Interpolation search | Expected \(O(\log\log n)\) under suitable uniform-distribution assumptions | Sorted numeric data |
-| Exponential search | \(O(\log n)\) | Sorted data, useful for unknown bounds |
+| --- | --- | --- |
+| Linear search | $(O(n))$ | None |
+| Binary search | $(O(log n))$ | Sorted data and efficient midpoint access |
+| Jump search | $(O(sqrt n))$ | Sorted data |
+| Interpolation search | Expected $(O(loglog n))$ under suitable uniform-distribution assumptions | Sorted numeric data |
+| Exponential search | $(O(log n))$ | Sorted data, useful for unknown bounds |
 | Ternary search | Problem-dependent | Unimodal objective in appropriate setting |
 
 ### 5.8.2 Binary Search Variants
@@ -846,12 +846,12 @@ Selection finds an element by rank without necessarily sorting the complete inpu
 
 **Quickselect:**
 
-- Expected \(O(n)\).
-- Worst-case \(O(n^2)\).
+- Expected $(O(n))$.
+- Worst-case $(O(n^2))$.
 
 **Median of Medians:**
 
-- Worst-case \(O(n)\).
+- Worst-case $(O(n))$.
 - Larger constants than typical randomized selection.
 
 **Applications:**
@@ -866,13 +866,13 @@ Selection finds an element by rank without necessarily sorting the complete inpu
 
 Techniques:
 
-- Min-heap of size \(k\).
+- Min-heap of size $(k)$.
 - Max-heap over candidates.
 - Quickselect.
 - Partial sorting.
 - Streaming heavy-hitter algorithms.
 
-For selecting the largest \(k\) values from \(n\) elements, a heap of size \(k\) provides approximately \(O(n\log k)\) time.
+For selecting the largest $(k)$ values from $(n)$ elements, a heap of size $(k)$ provides approximately $(O(nlog k))$ time.
 
 ---
 
@@ -882,14 +882,14 @@ For selecting the largest \(k\) values from \(n\) elements, a heap of size \(k\)
 
 A graph is:
 
-\[
+$
 G=(V,E)
-\]
+$
 
 Where:
 
-- \(V\): Vertices.
-- \(E\): Edges.
+- $(V)$: Vertices.
+- $(E)$: Edges.
 
 Types:
 
@@ -914,27 +914,27 @@ Types:
 - Explores level by level.
 - Uses a queue.
 - Finds shortest paths in unweighted graphs.
-- Complexity: \(O(V+E)\) using adjacency lists.
+- Complexity: $(O(V+E))$ using adjacency lists.
 
 **Depth-First Search (DFS):**
 
 - Explores as deeply as possible.
 - Uses recursion or an explicit stack.
 - Supports cycle detection, topological sorting and component analysis.
-- Complexity: \(O(V+E)\).
+- Complexity: $(O(V+E))$.
 
 ### 5.9.3 Connectivity and Structural Algorithms
 
 | Algorithm | Purpose | Complexity |
-|---|---|---|
-| Connected components | Partition undirected graph | \(O(V+E)\) |
-| Strongly connected components | Identify mutually reachable directed components | \(O(V+E)\) |
-| Tarjan SCC | SCC discovery | \(O(V+E)\) |
-| Kosaraju SCC | SCC discovery | \(O(V+E)\) |
-| Bridge finding | Identify critical edges | \(O(V+E)\) |
-| Articulation points | Identify critical vertices | \(O(V+E)\) |
-| Cycle detection | Detect cycles | \(O(V+E)\) |
-| Bipartite testing | Check two-colorability | \(O(V+E)\) |
+| --- | --- | --- |
+| Connected components | Partition undirected graph | $(O(V+E))$ |
+| Strongly connected components | Identify mutually reachable directed components | $(O(V+E))$ |
+| Tarjan SCC | SCC discovery | $(O(V+E))$ |
+| Kosaraju SCC | SCC discovery | $(O(V+E))$ |
+| Bridge finding | Identify critical edges | $(O(V+E))$ |
+| Articulation points | Identify critical vertices | $(O(V+E))$ |
+| Cycle detection | Detect cycles | $(O(V+E))$ |
+| Bipartite testing | Check two-colorability | $(O(V+E))$ |
 
 ### 5.9.4 Topological Sorting
 
@@ -947,9 +947,9 @@ Algorithms:
 
 Complexity:
 
-\[
+$
 O(V+E)
-\]
+$
 
 Applications:
 
@@ -971,9 +971,9 @@ An MST connects all vertices in a connected, weighted, undirected graph with min
 
 Complexity:
 
-\[
-O(E\log E)
-\]
+$
+O(Elog E)
+$
 
 **Prim's algorithm:**
 
@@ -982,26 +982,26 @@ O(E\log E)
 
 With a binary heap and adjacency lists:
 
-\[
-O((V+E)\log V)
-\]
+$
+O((V+E)log V)
+$
 
 With a suitable Fibonacci heap:
 
-\[
-O(E+V\log V)
-\]
+$
+O(E+Vlog V)
+$
 
 ### 5.9.6 Shortest-Path Algorithms
 
 | Algorithm | Negative edges | Main complexity |
-|---|---|---|
-| BFS | No weighted edges | \(O(V+E)\) |
-| Dijkstra | Not supported | \(O((V+E)\log V)\) with binary heap |
-| Bellman-Ford | Supported | \(O(VE)\) |
-| Floyd-Warshall | Supported, but negative cycles require handling | \(O(V^3)\) |
-| Johnson | Supports negative edges without negative cycles | \(O(VE+V^2\log V)\) with typical heap-based implementation |
-| A* | Depends on cost model | Heuristic-dependent |
+| --- | --- | --- |
+| BFS | No weighted edges | $(O(V+E))$ |
+| Dijkstra | Not supported | $(O((V+E)log V))$ with binary heap |
+| Bellman-Ford | Supported | $(O(VE))$ |
+| Floyd-Warshall | Supported, but negative cycles require handling | $(O(V^3))$ |
+| Johnson | Supports negative edges without negative cycles | $(O(VE+V^2log V))$ with typical heap-based implementation |
+| $A*$ | Depends on cost model | Heuristic-dependent |
 
 **Dijkstra:** Greedily finalizes the closest unsettled vertex. It requires non-negative edge weights.
 
@@ -1013,14 +1013,14 @@ O(E+V\log V)
 
 **A*:** Uses:
 
-\[
+$
 f(n)=g(n)+h(n)
-\]
+$
 
 Where:
 
-- \(g(n)\): Cost already incurred.
-- \(h(n)\): Estimated remaining cost.
+- $(g(n))$: Cost already incurred.
+- $(h(n))$: Estimated remaining cost.
 
 An admissible heuristic does not overestimate the true remaining cost. Consistency is a stronger property that supports efficient graph-search implementations without reopening previously expanded nodes under the standard assumptions.
 
@@ -1043,10 +1043,10 @@ Algorithms:
 Typical complexity:
 
 | Algorithm | Complexity |
-|---|---|
+| --- | --- |
 | Ford-Fulkerson | Depends on capacities and augmenting-path choices; pseudo-polynomial in integral-capacity settings |
-| Edmonds-Karp | \(O(VE^2)\) |
-| Dinic | \(O(V^2E)\) general bound |
+| Edmonds-Karp | $(O(VE^2))$ |
+| Dinic | $(O(V^2E))$ general bound |
 | Push-relabel | Polynomial; several variants and bounds |
 
 ### 5.9.8 Matching Algorithms
@@ -1062,15 +1062,15 @@ Algorithms:
 
 Hopcroft-Karp:
 
-\[
-O(E\sqrt V)
-\]
+$
+O(Esqrt V)
+$
 
 Hungarian algorithm for a standard square assignment problem:
 
-\[
+$
 O(n^3)
-\]
+$
 
 ### 5.9.9 Advanced Graph Algorithms
 
@@ -1104,11 +1104,11 @@ O(n^3)
 
 Worst-case complexity:
 
-\[
+$
 O(nm)
-\]
+$
 
-Where \(n\) is text length and \(m\) is pattern length.
+Where $(n)$ is text length and $(m)$ is pattern length.
 
 ### 5.10.2 Knuth-Morris-Pratt (KMP)
 
@@ -1116,15 +1116,15 @@ Uses a prefix-function or failure-function table to avoid rechecking matched cha
 
 Complexity:
 
-\[
+$
 O(n+m)
-\]
+$
 
 ### 5.10.3 Rabin-Karp
 
 Uses rolling hashes to compare pattern windows.
 
-- Expected performance: \(O(n+m)\) under suitable hashing assumptions.
+- Expected performance: $(O(n+m))$ under suitable hashing assumptions.
 - Worst case can degrade due to collisions and verification costs.
 
 Applications:
@@ -1139,9 +1139,9 @@ Computes a Z-array where each entry describes the length of the longest substrin
 
 Complexity:
 
-\[
+$
 O(n)
-\]
+$
 
 ### 5.10.5 Aho-Corasick
 
@@ -1149,15 +1149,15 @@ Finds multiple patterns in a text using a trie with failure links.
 
 Typical complexity:
 
-\[
+$
 O(n+L+z)
-\]
+$
 
 Where:
 
-- \(n\): Text length.
-- \(L\): Total pattern length.
-- \(z\): Number of reported matches.
+- $(n)$: Text length.
+- $(L)$: Total pattern length.
+- $(z)$: Number of reported matches.
 
 ### 5.10.6 Suffix Structures
 
@@ -1177,7 +1177,7 @@ Applications:
 
 ### 5.10.7 Additional String Algorithms
 
-- Manacher's algorithm: Longest palindromic substring in \(O(n)\).
+- Manacher's algorithm: Longest palindromic substring in $(O(n))$.
 - Longest Common Subsequence.
 - Longest Common Substring.
 - Edit distance.
@@ -1236,13 +1236,13 @@ Finds the smallest convex polygon containing a set of points.
 Algorithms:
 
 | Algorithm | Complexity |
-|---|---|
-| Graham scan | \(O(n\log n)\) |
-| Andrew's monotone chain | \(O(n\log n)\) |
-| Jarvis march | \(O(nh)\) |
-| Chan's algorithm | \(O(n\log h)\) |
+| --- | --- |
+| Graham scan | $(O(nlog n))$ |
+| Andrew's monotone chain | $(O(nlog n))$ |
+| Jarvis march | $(O(nh))$ |
+| Chan's algorithm | $(O(nlog h))$ |
 
-Where \(h\) is the number of hull vertices.
+Where ($h$) is the number of hull vertices.
 
 ### 5.11.3 Sweep-Line Algorithms
 
@@ -1288,15 +1288,15 @@ This section is essential for scientific computing, cryptography, signal process
 
 **Euclidean algorithm:** Computes greatest common divisor.
 
-\[
-\gcd(a,b)=\gcd(b,a\bmod b)
-\]
+$
+gcd(a,b)=gcd(b,abmod b)
+$
 
 Complexity:
 
-\[
-O(\log(\min(a,b)))
-\]
+$
+O(log(min(a,b)))
+$
 
 Other algorithms:
 
@@ -1329,15 +1329,15 @@ Other algorithms:
 
 Classical matrix multiplication:
 
-\[
+$
 O(n^3)
-\]
+$
 
 Strassen:
 
-\[
-O(n^{\log_2 7})
-\]
+$
+O(n^{log_2 7})
+$
 
 Asymptotically faster matrix multiplication algorithms exist, but practical performance depends heavily on constants, hardware and matrix size.
 
@@ -1347,9 +1347,9 @@ Asymptotically faster matrix multiplication algorithms exist, but practical perf
 
 **Fast Fourier Transform (FFT):** Efficiently computes the DFT.
 
-\[
-O(n\log n)
-\]
+$
+O(nlog n)
+$
 
 Other techniques:
 
@@ -1409,19 +1409,19 @@ Optimization seeks a solution that minimizes or maximizes an objective function 
 
 General form:
 
-\[
-\min_x f(x)
-\]
+$
+min_x f(x)
 
+$
 Subject to:
 
-\[
+$
 g_i(x)\leq0
-\]
+$
 
-\[
+$
 h_j(x)=0
-\]
+$
 
 Problem categories:
 
@@ -1475,11 +1475,11 @@ Applications:
 
 For minimization:
 
-\[
+$
 \frac{ALG}{OPT}\leq\rho
-\]
 
-Where \(\rho\) is the approximation ratio.
+$
+Where (\rho) is the approximation ratio.
 
 Types:
 
@@ -1627,9 +1627,9 @@ Examples:
 
 Compares an online algorithm with an optimal offline algorithm.
 
-\[
-CR=\sup_I\frac{ALG(I)}{OPT(I)}
-\]
+$
+CR= sup_I \frac{ALG(I)}{OPT(I)}
+$
 
 For minimization problems, this measures how much worse the online algorithm can be than an optimal solution with future knowledge.
 
@@ -1655,7 +1655,7 @@ Characteristics:
 Important structures and algorithms:
 
 | Technique | Purpose |
-|---|---|
+| --- | --- |
 | Bloom filter | Approximate membership |
 | Count-Min Sketch | Frequency estimation |
 | HyperLogLog | Distinct-count estimation |
@@ -1721,29 +1721,21 @@ Parallelism types:
 
 **Work:** Total operations performed.
 
-\[
-W(n)
-\]
+$W(n)$
 
 **Span:** Length of the longest dependency chain.
 
-\[
-S(n)
-\]
+$S(n)$
 
 **Parallelism:**
 
-\[
-P(n)=\frac{W(n)}{S(n)}
-\]
+$P(n)=frac{W(n)}{S(n)}$
 
 Amdahl's law:
 
-\[
-Speedup(N)=\frac{1}{(1-p)+p/N}
-\]
+$Speedup(N)=frac{1}{(1-p)+p/N}$
 
-Where \(p\) is the parallelizable fraction.
+Where $(p)$ is the parallelizable fraction.
 
 Gustafson's law provides another model for scaling problem size with processor count.
 
@@ -1912,7 +1904,7 @@ Algorithms are fundamental to database execution and optimization.
 **Join algorithms:**
 
 | Algorithm | Principle | Typical use |
-|---|---|---|
+| --- | --- | --- |
 | Nested-loop join | Compare matching candidates | Small inputs |
 | Block nested-loop join | Process blocks | Reduced I/O |
 | Index nested-loop join | Use an index for matching | Indexed lookup |
@@ -2125,7 +2117,7 @@ Important concepts:
 ### 5.21.2 Important Quantum Algorithms
 
 | Algorithm | Purpose |
-|---|---|
+| --- | --- |
 | Shor's algorithm | Integer factorization and discrete logarithms |
 | Grover's algorithm | Unstructured search |
 | Deutsch-Jozsa | Quantum query demonstration |
@@ -2167,7 +2159,7 @@ Performance depends on:
 ### 5.22.1 Complexity Classes
 
 | Class | General meaning |
-|---|---|
+| --- | --- |
 | P | Problems solvable in polynomial time |
 | NP | Problems with polynomially verifiable certificates |
 | co-NP | Complements of NP problems |
@@ -2220,15 +2212,13 @@ Important problems:
 
 ### 5.22.4 Parameterized Complexity
 
-Parameterized algorithms analyze complexity using both input size \(n\) and a parameter \(k\).
+Parameterized algorithms analyze complexity using both input size $(n)$ and a parameter $(k)$.
 
 Fixed-parameter tractable (FPT):
 
-\[
-T(n,k)=f(k)\cdot n^{O(1)}
-\]
+$T(n,k)=f(k)cdot n^{O(1)}$
 
-Where \(f(k)\) may be exponential, but the exponent of \(n\) is independent of \(k\).
+Where $(f(k))$ may be exponential, but the exponent of $(n)$ is independent of $(k)$.
 
 Important techniques:
 
@@ -2513,7 +2503,7 @@ Factors:
 ### 5.24.5 Benchmark Metrics
 
 | Metric | Meaning |
-|---|---|
+| --- | --- |
 | Latency | Time to complete an operation |
 | Throughput | Operations per unit time |
 | Speedup | Relative performance improvement |
@@ -2589,7 +2579,7 @@ Factors:
 ### 5.25.6 Robotics and Autonomous Systems
 
 - A* and Dijkstra pathfinding.
-- D* and D* Lite.
+- D*and D* Lite.
 - RRT and RRT*.
 - Rapidly exploring random trees.
 - SLAM algorithms.
@@ -2606,7 +2596,7 @@ Factors:
 ### 5.26.1 Algorithm Libraries
 
 | Ecosystem | Libraries / tools | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | C++ | STL, Boost Graph Library | General algorithms and graphs |
 | Rust | std, petgraph, ndarray | Data structures, graphs and numerical computing |
 | Python | NumPy, SciPy, NetworkX | Scientific and graph algorithms |
@@ -2750,7 +2740,7 @@ Explore:
 ### Stage 6 — Practical Projects
 
 | Project | Algorithms and concepts |
-|---|---|
+| --- | --- |
 | Search engine prototype | Inverted index, ranking, string matching |
 | Route planner | Dijkstra, A*, graph representations |
 | Transaction matching engine | Sorting, hashing, indexing, optimization |
@@ -2769,7 +2759,7 @@ Explore:
 ## 5.28 Master Reference: Algorithm Selection
 
 | Problem | Starting algorithm or technique |
-|---|---|
+| --- | --- |
 | Find an element in unsorted data | Linear search |
 | Find an element in sorted data | Binary search |
 | Find kth smallest element | Quickselect |

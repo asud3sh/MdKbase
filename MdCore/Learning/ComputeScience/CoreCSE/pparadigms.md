@@ -41,6 +41,7 @@ for (int i = 1; i <= n; i++) {
 ```
 
 The program explicitly describes:
+
 1. Initialize the accumulator.
 2. Initialize the loop counter.
 3. Check the loop condition.
@@ -69,7 +70,7 @@ Final State
 ### Important concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | State | Current values of program variables and relevant runtime data |
 | Assignment | Changes a variable's binding or stored value |
 | Mutation | Changes existing mutable data |
@@ -153,7 +154,7 @@ Main Program
 ### Important concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Procedure | Named sequence of operations |
 | Function | Callable unit that produces a result |
 | Parameter | Variable declared in a function signature |
@@ -200,7 +201,7 @@ An object combines data with operations that manipulate or interpret that data.
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Class | Definition describing the structure and behavior of objects |
 | Object | Runtime instance of a class or object type |
 | Attribute / Field | Data associated with an object |
@@ -277,7 +278,7 @@ A reference of type `Animal` can refer to a `Dog`, and an overridden method can 
 ### Polymorphism types
 
 | Type | Description | Example |
-|---|---|---|
+| --- | --- | --- |
 | Subtype polymorphism | Different subtypes implement a common interface | Inheritance/interfaces |
 | Parametric polymorphism | Code works with a family of types | Generics |
 | Ad-hoc polymorphism | Same operation supports different types | Function/operator overloading |
@@ -286,10 +287,12 @@ A reference of type `Animal` can refer to a `Dog`, and an overridden method can 
 ### Static and dynamic dispatch
 
 **Static dispatch**
+
 - Method or function implementation is selected at compile time.
 - Common with non-virtual methods, templates, and monomorphized generics.
 
 **Dynamic dispatch**
+
 - Implementation is selected at runtime.
 - Common with virtual methods and interface-based object dispatch.
 
@@ -350,7 +353,7 @@ Composition is a design guideline, not an absolute rule. Inheritance remains use
 ### SOLID principles
 
 | Principle | Meaning |
-|---|---|
+| --- | --- |
 | SRP | Single Responsibility Principle |
 | OCP | Open-Closed Principle |
 | LSP | Liskov Substitution Principle |
@@ -395,6 +398,7 @@ Functional programming is not necessarily the complete absence of state or effec
 **1. Pure functions**
 
 A pure function:
+
 - Produces the same result for the same inputs under the same relevant conditions.
 - Does not modify externally observable state.
 - Does not depend on hidden mutable state or environmental changes.
@@ -416,6 +420,7 @@ Data cannot be modified after creation. Updates produce new values or new versio
 **3. First-class functions**
 
 Functions can be:
+
 - Assigned to variables.
 - Passed as arguments.
 - Returned from other functions.
@@ -477,7 +482,7 @@ foldr (+) 0 [1..5]
 ### Common higher-order operations
 
 | Operation | Meaning |
-|---|---|
+| --- | --- |
 | `map` | Transform each element |
 | `filter` | Retain elements satisfying a predicate |
 | `fold` | Combine elements into an accumulated result |
@@ -528,6 +533,7 @@ These are mathematical and programming abstractions; the exact definitions and a
 ### Effects and functional programming
 
 Real applications need:
+
 - File operations.
 - Network communication.
 - Database access.
@@ -697,6 +703,7 @@ A declarative logic language with restricted rule forms, often used in databases
 Combines logic programming with constraint-solving domains.
 
 Examples:
+
 - CLP(FD): Finite-domain constraints.
 - CLP(R): Real-number constraints.
 
@@ -796,7 +803,7 @@ A declarative infrastructure engine determines how to reconcile the current envi
 ### Declarative subcategories
 
 | Category | Purpose | Examples |
-|---|---|---|
+| --- | --- | --- |
 | Query languages | Describe data retrieval | SQL |
 | Logic languages | Express logical relationships | Prolog, Datalog |
 | Markup languages | Describe document structure | HTML, XML |
@@ -808,7 +815,7 @@ A declarative infrastructure engine determines how to reconcile the current envi
 ### Declarative vs imperative
 
 | Dimension | Imperative | Declarative |
-|---|---|---|
+| --- | --- | --- |
 | Focus | How | What |
 | Control flow | Explicitly specified | Often abstracted |
 | State | Frequently mutable | Often described as desired state |
@@ -819,6 +826,7 @@ A declarative infrastructure engine determines how to reconcile the current envi
 ### Important qualification
 
 Declarative programming does not necessarily mean:
+
 - No state.
 - No side effects.
 - No execution order.
@@ -870,7 +878,7 @@ A concurrent program can execute on one processor through interleaving. Parallel
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Process | An executing program instance with its own process-level resources |
 | Thread | An execution unit within a process |
 | Task | A unit of work scheduled by a runtime or framework |
@@ -898,6 +906,7 @@ Multiple threads access shared process memory.
 ```
 
 Synchronization mechanisms:
+
 - Mutexes.
 - Read-write locks.
 - Semaphores.
@@ -981,7 +990,7 @@ A high-priority task is indirectly blocked by a lower-priority task holding a re
 ### Synchronization concepts
 
 | Mechanism | Purpose |
-|---|---|
+| --- | --- |
 | Mutex | Protect critical sections |
 | Read-write lock | Allow concurrent readers and exclusive writers |
 | Semaphore | Limit concurrent access or coordinate events |
@@ -995,6 +1004,7 @@ A high-priority task is indirectly blocked by a lower-priority task holding a re
 Atomic operations do more than prevent torn updates. Their memory-ordering rules determine when writes performed by one thread become visible to another.
 
 Common ordering concepts:
+
 - Relaxed.
 - Acquire.
 - Release.
@@ -1022,6 +1032,7 @@ The goroutine sends a value through a channel, and the receiving operation obtai
 Asynchronous programming allows a task to suspend while waiting for an operation, allowing other work to proceed.
 
 Common abstractions:
+
 - `async` / `await`.
 - Futures and promises.
 - Event loops.
@@ -1034,7 +1045,7 @@ Common abstractions:
 ### Concurrency vs parallelism vs asynchrony
 
 | Concept | Primary concern |
-|---|---|
+| --- | --- |
 | Concurrency | Multiple computations making progress |
 | Parallelism | Multiple computations executing simultaneously |
 | Asynchrony | Non-blocking or deferred completion |
@@ -1071,7 +1082,7 @@ Instead of repeatedly requesting updated values, components can subscribe to cha
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Observable | Source of a sequence of values or events |
 | Observer | Consumer that reacts to emitted values |
 | Subscription | Relationship between a producer and consumer |
@@ -1110,7 +1121,7 @@ Instead of repeatedly requesting updated values, components can subscribe to cha
 ### Common operators
 
 | Operator | Purpose |
-|---|---|
+| --- | --- |
 | `map` | Transform emitted values |
 | `filter` | Retain matching values |
 | `merge` | Combine multiple streams |
@@ -1137,11 +1148,13 @@ observable
 ### Event-driven vs reactive programming
 
 **Event-driven programming**
+
 - Responds to discrete events.
 - Common in user interfaces and event loops.
 - Often uses handlers and callbacks.
 
 **Reactive programming**
+
 - Models ongoing streams and relationships.
 - Supports transformation, combination, and propagation.
 - Often includes explicit stream lifecycle and backpressure semantics.
@@ -1195,7 +1208,7 @@ These are architectural characteristics, not a strict definition of every reacti
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Node | Computational operation |
 | Edge | Data dependency or communication path |
 | Input | Data received by a node |
@@ -1231,20 +1244,25 @@ These are architectural characteristics, not a strict definition of every reacti
 ### Execution models
 
 **Static dataflow**
+
 - Graph structure and dependencies are largely fixed.
 - Execution follows a predefined dependency structure.
 
 **Dynamic dataflow**
+
 - Operations and dependencies may be created or modified during execution.
 
 **Synchronous dataflow**
+
 - Operations execute according to defined logical time steps.
 - Common in signal processing and embedded control systems.
 
 **Streaming dataflow**
+
 - Data items continuously move through processing stages.
 
 **Distributed dataflow**
+
 - Nodes execute across multiple machines, with data exchanged between them.
 
 ### Example applications
@@ -1302,7 +1320,7 @@ Load
 ### Dataflow vs control flow
 
 | Dimension | Dataflow | Control flow |
-|---|---|---|
+| --- | --- | --- |
 | Organization | Graph of data dependencies | Sequence and branches of instructions |
 | Execution trigger | Input availability | Control-flow rules |
 | Parallelism | Can emerge from independent nodes | Often explicitly structured |
@@ -1336,6 +1354,7 @@ Load
 Cross-cutting concerns are behaviors that affect multiple parts of a program and are otherwise repeated across many components.
 
 Examples:
+
 - Logging.
 - Authorization.
 - Authentication checks.
@@ -1347,7 +1366,7 @@ Examples:
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Aspect | Module encapsulating a cross-cutting concern |
 | Join point | A point in program execution where an aspect may apply |
 | Pointcut | Rule selecting join points |
@@ -1399,7 +1418,7 @@ This conceptual example applies logging advice before matching `save` method cal
 ### Weaving approaches
 
 | Approach | Description |
-|---|---|
+| --- | --- |
 | Compile-time | Aspects integrated during compilation |
 | Post-compile | Aspects integrated into compiled artifacts |
 | Load-time | Aspects integrated while classes are loaded |
@@ -1422,6 +1441,7 @@ This conceptual example applies logging advice before matching `save` method cal
 ### Modern alternatives and overlap
 
 AOP ideas also appear in:
+
 - Middleware.
 - Decorators.
 - Interceptors.
@@ -1578,6 +1598,7 @@ A variable whose value is governed by a probability distribution.
 A mathematical description of possible outcomes and their probabilities.
 
 Examples:
+
 - Bernoulli.
 - Binomial.
 - Normal.
@@ -1599,18 +1620,18 @@ Represents updated beliefs about parameters after incorporating observations.
 
 Bayes' theorem:
 
-\[
-P(\theta \mid D)
+$$P(\theta \mid D)
 =
 \frac{P(D \mid \theta)P(\theta)}{P(D)}
-\]
+$$
 
 Where:
-- \(\theta\): Unknown parameters.
-- \(D\): Observed data.
-- \(P(\theta)\): Prior.
-- \(P(D \mid \theta)\): Likelihood.
-- \(P(\theta \mid D)\): Posterior.
+
+- $(\theta)$: Unknown parameters.
+- $(D)$: Observed data.
+- $(P(\theta))$: Prior.
+- $(P(D \mid \theta))$: Likelihood.
+- $(P(\theta \mid D))$: Posterior.
 
 ### Probabilistic program structure
 
@@ -1658,7 +1679,7 @@ This model assumes observations are generated from a normal distribution with un
 ### Inference methods
 
 | Method | Description |
-|---|---|
+| --- | --- |
 | MCMC | Samples from a target probability distribution |
 | Metropolis-Hastings | MCMC algorithm using proposals and acceptance probabilities |
 | Gibbs sampling | Samples parameters conditionally |
@@ -1709,7 +1730,7 @@ It is widely used in interactive applications, servers, user interfaces, and emb
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Event | An occurrence that may trigger application behavior |
 | Event source | Component that produces an event |
 | Event handler | Function executed in response to an event |
@@ -1776,7 +1797,7 @@ Some runtimes also coordinate timers, asynchronous I/O completions, microtasks, 
 ### Event-driven vs reactive
 
 | Event-driven | Reactive |
-|---|---|
+| --- | --- |
 | Focuses on handling events | Focuses on propagation of changes and streams |
 | Often uses callbacks and handlers | Often uses stream abstractions and operators |
 | Events may be independent | Events may participate in data dependencies |
@@ -1855,7 +1876,7 @@ These approaches are especially useful for large datasets, continuous data, and 
 ### Batch vs streaming
 
 | Dimension | Batch processing | Stream processing |
-|---|---|---|
+| --- | --- | --- |
 | Input | Finite dataset | Continuous or unbounded data |
 | Execution | Processes collected data | Processes arriving events |
 | Latency | Often higher | Can be low |
@@ -1935,7 +1956,7 @@ Parametric polymorphism allows code to operate uniformly over types supplied as 
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Generic type | Type parameterized by other types |
 | Generic function | Function operating over type parameters |
 | Type parameter | Placeholder for a concrete type |
@@ -1975,7 +1996,7 @@ A constrained generic operation can require a type to support comparison, serial
 ### Forms of polymorphism
 
 | Form | Description |
-|---|---|
+| --- | --- |
 | Parametric | One implementation works across type parameters |
 | Ad-hoc | Different implementations for different types |
 | Subtype | A value is used through a compatible parent type or interface |
@@ -2022,7 +2043,7 @@ Reflection is the ability of a running program to inspect or interact with its o
 ### Core concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Macro | Language mechanism for transforming or generating code |
 | Reflection | Runtime or compile-time inspection of program structures |
 | Annotation | Metadata associated with program elements |
@@ -2039,6 +2060,7 @@ Reflection is the ability of a running program to inspect or interact with its o
 Code generation or transformation occurs during compilation.
 
 Examples:
+
 - C/C++ preprocessor macros.
 - Rust procedural macros.
 - C++ templates and `constexpr`.
@@ -2049,6 +2071,7 @@ Examples:
 A running program inspects or modifies program structures.
 
 Examples:
+
 - Python reflection.
 - Java reflection.
 - Dynamic proxies.
@@ -2156,15 +2179,13 @@ C = Evening
 
 A CSP is commonly represented as:
 
-\[
-CSP = (X, D, C)
-\]
+$CSP = (X, D, C)$
 
 Where:
 
-- \(X\): Variables.
-- \(D\): Domains of possible values.
-- \(C\): Constraints.
+- $(X)$: Variables.
+- $(D)$: Domains of possible values.
+- $(C)$: Constraints.
 
 ### Important techniques
 
@@ -2186,6 +2207,7 @@ Determines whether a Boolean formula has a satisfying assignment.
 **SMT (Satisfiability Modulo Theories)**
 
 Extends Boolean satisfiability with theories such as:
+
 - Integer arithmetic.
 - Real arithmetic.
 - Bit vectors.
@@ -2220,7 +2242,7 @@ Extends Boolean satisfiability with theories such as:
 These paradigms are related but should not be treated as synonyms.
 
 | Paradigm | Main abstraction | Typical expression |
-|---|---|---|
+| --- | --- | --- |
 | Imperative | Instructions and state | Assignments, loops |
 | Procedural | Procedures | Function calls |
 | OOP | Objects | Methods and interfaces |
@@ -2280,7 +2302,7 @@ Paradigms are complementary tools, not mutually exclusive categories.
 Paradigm selection depends on the problem, language, runtime, team, performance constraints, and maintainability requirements.
 
 | Problem domain | Useful paradigms |
-|---|---|
+| --- | --- |
 | Embedded firmware | Imperative, procedural, state-machine-based |
 | Operating systems | Imperative, procedural, concurrent |
 | Enterprise applications | OOP, procedural, functional |
@@ -2323,6 +2345,7 @@ The following are important modern directions and active research areas rather t
 Modern languages increasingly combine multiple approaches.
 
 Examples:
+
 - Rust: Imperative, functional, generic, concurrent.
 - Python: Procedural, OOP, functional, asynchronous.
 - Scala: OOP, functional, concurrent.
@@ -2360,6 +2383,7 @@ Separate deterministic business logic from external effects.
 ```
 
 Benefits:
+
 - Easier unit testing.
 - Reduced hidden state.
 - Clearer effect boundaries.
@@ -2370,6 +2394,7 @@ Benefits:
 Effect systems describe or constrain the effects a computation may perform.
 
 Potentially tracked effects include:
+
 - State mutation.
 - Exceptions.
 - I/O.
@@ -2386,6 +2411,7 @@ Algebraic effects and handlers provide mechanisms for defining and interpreting 
 Ownership-oriented programming makes resource lifetime and access rules explicit.
 
 Related concepts:
+
 - Ownership.
 - Borrowing.
 - Lifetimes.
@@ -2397,6 +2423,7 @@ Related concepts:
 A linear value must be used exactly once under the type system's rules. An affine value may be used at most once.
 
 These ideas help prevent:
+
 - Use-after-free.
 - Double-free.
 - Certain data races.
@@ -2426,6 +2453,7 @@ Integer where value > 0
 A positive integer represented as an integer with an additional predicate.
 
 Potential applications:
+
 - Protocol correctness.
 - Bounds safety.
 - Mathematical software.
@@ -2436,6 +2464,7 @@ Potential applications:
 ### 6. Gradual and advanced type systems
 
 Important directions include:
+
 - Gradual typing.
 - Structural and nominal typing.
 - Union and intersection types.
@@ -2464,6 +2493,7 @@ Component A
 ```
 
 Benefits:
+
 - Least-privilege design.
 - Reduced ambient authority.
 - Better isolation.
@@ -2474,6 +2504,7 @@ Capability concepts appear in secure runtimes, operating systems, distributed sy
 ### 8. Actor-oriented and distributed programming
 
 Modern distributed applications increasingly use:
+
 - Isolated actors.
 - Message passing.
 - Supervision trees.
@@ -2489,6 +2520,7 @@ Important challenge: Distributed systems introduce partial failure, message dupl
 Data-oriented design organizes software around data layout, memory access patterns, and transformations rather than primarily around object hierarchies.
 
 Important concepts:
+
 - Data locality.
 - Structure of Arrays (SoA).
 - Array of Structures (AoS).
@@ -2506,6 +2538,7 @@ Differentiable programming integrates automatic differentiation into program exe
 It allows gradients to be computed through supported computational operations.
 
 Applications:
+
 - Machine learning.
 - Scientific computing.
 - Physics simulation.
@@ -2518,6 +2551,7 @@ Related approaches include differentiable functional programs and differentiable
 ### 11. Probabilistic and neurosymbolic programming
 
 Emerging systems combine:
+
 - Probabilistic models.
 - Logical reasoning.
 - Constraint solving.
@@ -2531,6 +2565,7 @@ The goal is to combine learning from data with structured reasoning and explicit
 Programming models increasingly express computation for heterogeneous hardware.
 
 Important approaches:
+
 - SIMD and SIMT.
 - GPU kernels.
 - Tensor computation.
@@ -2539,6 +2574,7 @@ Important approaches:
 - Domain-specific accelerator languages.
 
 Examples:
+
 - CUDA.
 - OpenCL.
 - SYCL.
@@ -2554,7 +2590,7 @@ DSLs provide specialized abstractions for a particular problem domain.
 Examples:
 
 | Domain | DSL / Language |
-|---|---|
+| --- | --- |
 | Database queries | SQL |
 | Infrastructure | HCL |
 | Hardware design | SystemVerilog |
@@ -2569,6 +2605,7 @@ A DSL can improve clarity and correctness by limiting the language to operations
 ### 14. AI-assisted and generative programming
 
 AI coding systems increasingly support:
+
 - Code completion.
 - Natural-language-to-code generation.
 - Test generation.
@@ -2581,6 +2618,7 @@ AI coding systems increasingly support:
 - Agent-driven development workflows.
 
 Emerging research directions:
+
 - Program synthesis.
 - Search-based code generation.
 - Retrieval-augmented coding.
@@ -2596,6 +2634,7 @@ Emerging research directions:
 Formal methods increasingly integrate with programming languages and development workflows.
 
 Approaches include:
+
 - Refinement types.
 - Dependent types.
 - Hoare logic.
@@ -2625,6 +2664,7 @@ Implement using:
 5. Declarative SQL over a generated sequence, where supported.
 
 Compare:
+
 - Readability.
 - State mutation.
 - Memory allocation.
@@ -2636,6 +2676,7 @@ Compare:
 Design a simple banking model.
 
 Entities:
+
 - Account.
 - Customer.
 - Transaction.
@@ -2643,6 +2684,7 @@ Entities:
 - Bank.
 
 Practice:
+
 - Encapsulation.
 - Interfaces.
 - Composition.
@@ -2668,12 +2710,14 @@ Operations:
 ### Exercise 4 — Build a logic program
 
 Represent:
+
 - People.
 - Parent relationships.
 - Sibling relationships.
 - Ancestor relationships.
 
 Write queries to determine:
+
 - Parents.
 - Children.
 - Siblings.
@@ -2695,6 +2739,7 @@ Create a producer-consumer system.
 ```
 
 Investigate:
+
 - Synchronization.
 - Race conditions.
 - Queue capacity.
@@ -2705,6 +2750,7 @@ Investigate:
 ### Exercise 6 — Build a reactive pipeline
 
 Create an event stream that:
+
 1. Receives user input.
 2. Filters invalid values.
 3. Debounces rapid changes.
@@ -2739,6 +2785,7 @@ Identify independent nodes that could execute concurrently.
 ### Exercise 8 — Model constraints
 
 Build a scheduling problem with:
+
 - Multiple employees.
 - Multiple time slots.
 - Availability constraints.
@@ -2752,6 +2799,7 @@ Use a constraint solver to find a valid assignment.
 Design a small payment-processing application using a combination of paradigms.
 
 Consider:
+
 - Procedural validation.
 - OOP domain modeling.
 - Functional transaction transformations.
@@ -2831,8 +2879,6 @@ Explain why each paradigm is used.
 33. Why are multi-paradigm languages common?
 34. How would you select a paradigm for a payment-processing, embedded, or distributed application?
 
----
-
-**End of Topic 7 — Programming Paradigms**
+--
 
 **Key takeaway:** Programming paradigms are different ways of structuring computation. Mastery comes not from choosing one paradigm exclusively, but from understanding their assumptions, trade-offs, abstractions, and appropriate combinations.

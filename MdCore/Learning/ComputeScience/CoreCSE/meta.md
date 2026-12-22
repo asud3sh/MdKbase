@@ -375,9 +375,9 @@ INPUT: Array A containing n numbers
 OUTPUT: Largest element
 ```
 
-Time complexity: \\(O(n)\\).
+Time complexity: $(O(n))$.
 
-Space complexity: \\(O(1)\\), excluding the input.
+Space complexity: $(O(1))$, excluding the input.
 
 ### **Problem-Solving Workflow**
 
@@ -451,10 +451,10 @@ For example:
 
 | Approach                 | Time complexity |
 | ------------------------ | --------------- |
-| Linear search            | \\(O(n)\\)      |
-| Binary search            | \\(O(\log n)\\) |
-| Nested pair comparison   | \\(O(n^2)\\)    |
-| Exhaustive subset search | \\(O(2^n)\\)    |
+| Linear search            | $(O(n))$        |
+| Binary search            | $(O(\log n))$   |
+| Nested pair comparison   | $(O(n^2))$      |
+| Exhaustive subset search | $(O(2^n))$      |
 
 ### **Systems Thinking**
 
@@ -1419,9 +1419,7 @@ Maintain:
 
 Distinguish between timeless principles and version-dependent facts.
 
-### **Open-Source Knowledge Management Tools**
-
-[How I take notes as a developer is quickly evolving | by Bennett | Medium](https://images.openai.com/static-rsc-4/dBjG9BZYKIg_zuzYUFPNcXXfJ_y26JrofOD8gJz723xt18tO_G_emMMRXH4SxlmLpCvZXkb2-J_vF3bDyDI4SeWusGXYRpm779U5sp7fx9t2FhmdTHyr_5b0OCnifpaBWyO-B4DD2m3wE_LTU7S3Jp0HKWUuXOa7le4_74gR3oE?purpose=inline)
+### **Knowledge Management Tools**
 
 **Obsidian**
 
@@ -1429,9 +1427,7 @@ Local Markdown knowledge management, backlinks, graph relationships, and plugins
 
 Proprietary application; local-first.
 
-[Official website](https://obsidian.md/?utm_source=chatgpt.com)
-
-[Install Logseq on Linux | Flathub](https://images.openai.com/static-rsc-4/XaVkqE92DgFEjgSGtgBXx3KPQ9H7vE5p138hTcpmPOtHIDXeooe8PkdQSKXTE1fkaSInawtGJZYE8G1YTK_3kCGKfU-bOmCX0I0SIGHTYmgnTHLPfzK8yg5rw4Hvg26LtVEPJgyJWp_AHIGWbGEx280RKycrX3rmy4N4g6SkT7k?purpose=inline)
+[Official website](https://obsidian.md/)
 
 **Logseq**
 
@@ -1439,31 +1435,25 @@ Outliner-based notes, linked references, journals, and knowledge graphs.
 
 Open-source project.
 
-[Official website](https://logseq.com/?utm_source=chatgpt.com)
-
-[Explore the Best Notes App for Mac: Top 10 Choices](https://images.openai.com/static-rsc-4/rkL11NQxIIlYMj3G7lvBY-FnCkdHtJO5dGZks8MVgBTJJMURHJ_0q_EPevihwDJ4sF36gN1yHR5HU1aRRDaReD7CXv19TvSCZ-AOiOrjaf8hc4w9HrGJ3_cLRKbAushOCmEOmt1arpNKvtjIjOf1_HEJuX3QiKpfc8YMHN6sLU8?purpose=inline)
+[Official website](https://logseq.com/)
 
 **Joplin**
 
 Markdown notes, notebooks, attachments, synchronization, and encryption.
 
-[Official website](https://joplinapp.org/?utm_source=chatgpt.com)
-
-[Best of JS • Zettlr](https://images.openai.com/static-rsc-4/4rjv9ak-5-4vGTh-NMr0IwlSio4vF7W4NHDcJOD2BPkAYbNUUAuJMLpg8jkbvlR4E5QpiM2WR5elz8N5MKQ6vRMev9oguzptvD6Q-L8mdPlwJknrTc9Tm0owTSrG-Lgd07kU269Q9HJRyOTRfBlPXKc7cUJ980ahpZl_KUYyDK0?purpose=inline)
+[Official website](https://joplinapp.org/)
 
 **Zettlr**
 
 Markdown-based writing, Zettelkasten workflows, and academic research.
 
-[Official website](https://www.zettlr.com/?utm_source=chatgpt.com)
-
-[Install SiYuan on Linux | Flathub](https://images.openai.com/static-rsc-4/RZgbvbTp6KhO3QU8RrqttlnaKd1Y2KEqcm8MgonlKuICFwtnSJdYvrEmU4x_bg9v2cBB4Jytvp81IHFr0UB2mHI7rLrlNzG116rIp3T7k287NjPBmZf6q-Pd2MSisvT30PLqa2kgXlLaD29t8jE2QVULkBh6Zj-5nZBz6w5C1GE?purpose=inline)
+[Official website](https://www.zettlr.com/)
 
 **SiYuan**
 
 Block-based knowledge management, references, and structured notes.
 
-[Official website](https://b3log.org/siyuan/en/?utm_source=chatgpt.com)
+[Official website](https://b3log.org/siyuan/en/)
 
 ### **Knowledge Management Principles**
 
@@ -2607,7 +2597,3 @@ Tools, languages, frameworks, and platforms change. Mathematical foundations, ab
 ```
 
 **Central principle:** A strong computer scientist or computer engineer does not merely know programming languages, frameworks, algorithms, or tools. They understand the foundations, can reason about unfamiliar problems, can build and evaluate computational systems, and can independently acquire the knowledge necessary to solve new engineering challenges.
-
-**End of&#x20;**`meta.md`**&#x20;— Topic 1: Meta & Learning.**
-
-**Next in the Core CSE structure:** `math.md` — Mathematical Foundations, which you have already started with Logic & Proof, Discrete Structures, and Continuous & Applied Mathematics. The existing mathematical content can remain the foundation, with deeper elaboration where needed rather than duplicating this introductory material.

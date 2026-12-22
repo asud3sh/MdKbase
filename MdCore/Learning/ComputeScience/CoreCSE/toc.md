@@ -60,15 +60,15 @@ An alphabet is a finite, nonempty set of symbols.
 
 It is usually represented by:
 
-\\[ \Sigma \\]
+$[ \Sigma ]$
 
 Examples:
 
-\\[ \Sigma=\\{0,1\\} \\]
+$[ \Sigma={0,1} ]$
 
-\\[ \Sigma=\\{a,b,c\\} \\]
+$[ \Sigma={a,b,c} ]$
 
-\\[ \Sigma=\\{+,-,\*,/,(,)\\} \\]
+$[ \Sigma={+,-,\*,/,(,)} ]$
 
 **String**
 
@@ -76,7 +76,7 @@ A string is a finite sequence of symbols from an alphabet.
 
 If:
 
-\\[ \Sigma=\\{0,1\\} \\]
+$[ \Sigma={0,1} ]$
 
 then:
 
@@ -95,11 +95,11 @@ are strings over the alphabet.
 
 The empty string contains no symbols and is represented by:
 
-\\[ \varepsilon \\]
+$[ \varepsilon ]$
 
 Its length is:
 
-\\[ |\varepsilon|=0 \\]
+$[ |\varepsilon|=0 ]$
 
 It is different from the empty language.
 
@@ -107,27 +107,27 @@ It is different from the empty language.
 
 The set of all finite strings over an alphabet is represented by:
 
-\\[ \Sigma^\* \\]
+$[ \Sigma^\* ]$
 
 For a binary alphabet:
 
-\\[ \Sigma^\*=\\{\varepsilon,0,1,00,01,10,11,\ldots\\} \\]
+$[ \Sigma^\*={\varepsilon,0,1,00,01,10,11,\ldots} ]$
 
 The set of nonempty strings is:
 
-\\[ \Sigma^+=\Sigma^\*-\\{\varepsilon\\} \\]
+$[ \Sigma^+=\Sigma^\*-{\varepsilon} ]$
 
 **Formal language**
 
 A language is any set of strings over an alphabet.
 
-\\[ L\subseteq\Sigma^\* \\]
+$[ L\subseteq\Sigma^\* ]$
 
 Examples:
 
-\\[ L_1=\\{0,00,000,0000,\ldots\\} \\]
+$[ L_1={0,00,000,0000,\ldots} ]$
 
-\\[ L_2=\\{w\in\\{0,1\\}^\*:w\text{ ends in }1\\} \\]
+$[ L_2={w\in{0,1}^\*:w\text{ ends in }1} ]$
 
 A language can be finite or infinite.
 
@@ -137,53 +137,53 @@ A language can be finite or infinite.
 
 Contains strings belonging to either language:
 
-\\[ L_1\cup L_2 \\]
+$[ L_1\cup L_2 ]$
 
 **Intersection**
 
 Contains strings belonging to both:
 
-\\[ L_1\cap L_2 \\]
+$[ L_1\cap L_2 ]$
 
 **Difference**
 
 Contains strings belonging to L1 but not L2:
 
-\\[ L_1-L_2 \\]
+$[ L_1-L_2 ]$
 
 **Complement**
 
 Contains all strings over the chosen alphabet that are not in L:
 
-\\[ \overline L=\Sigma^\*-L \\]
+$[ \overline L=\Sigma^\*-L ]$
 
 **Concatenation**
 
 Combines strings from two languages:
 
-\\[ L_1L_2=\\{xy\mid x\in L_1,y\in L_2\\} \\]
+$[ L_1L_2={xy\mid x\in L_1,y\in L_2} ]$
 
 **Kleene star**
 
 Allows zero or more concatenations:
 
-\\[ L^\*=\\{\varepsilon\\}\cup L\cup L^2\cup L^3\cup\cdots \\]
+$[ L^\*={\varepsilon}\cup L\cup L^2\cup L^3\cup\cdots ]$
 
 **Kleene plus**
 
 Allows one or more concatenations:
 
-\\[ L^+=LL^\* \\]
+$[ L^+=LL^\* ]$
 
 ### **Example**
 
 Suppose:
 
-\\[ L_1=\\{a,b\\} \\]
+$[ L_1={a,b} ]$
 
 Then:
 
-\\[ L_1^\*= \\{\varepsilon,a,b,aa,ab,ba,bb,aaa,\ldots\\} \\]
+$[ L_1^\*= {\varepsilon,a,b,aa,ab,ba,bb,aaa,\ldots} ]$
 
 **Why it matters**
 
@@ -224,7 +224,7 @@ The hierarchy is:
 
 The inclusions are strict:
 
-\\[ REG\subset CFL\subset CSL\subset RE \\]
+$[ REG\subset CFL\subset CSL\subset RE ]$
 
 Examples:
 
@@ -232,7 +232,7 @@ Examples:
 | -------------------------------- | ------------------------------------- |
 | Strings ending in 01             | Regular                               |
 | Balanced parentheses             | Context-free                          |
-| \\(\\{a^nb^nc^n\mid n\geq0\\}\\) | Context-sensitive, not context-free   |
+| $({a^nb^nc^n\mid n\geq0})$       | Context-sensitive, not context-free   |
 | Halting problem language         | Recursively enumerable, not decidable |
 
 **Why it matters**
@@ -249,19 +249,19 @@ It is commonly used to recognize regular languages.
 
 A DFA is formally represented by a five-tuple:
 
-\\[ M=(Q,\Sigma,\delta,q_0,F) \\]
+$[ M=(Q,\Sigma,\delta,q_0,F) ]$
 
 Where:
 
 - Q: Finite set of states.
-- \\(\Sigma\\): Input alphabet.
-- \\(\delta\\): Transition function.
-- \\(q_0\\): Initial state.
+- ($\Sigma$): Input alphabet.
+- ($\delta$): Transition function.
+- ($q_0$): Initial state.
 - F: Set of accepting states.
 
 The transition function is:
 
-\\[ \delta:Q\times\Sigma\rightarrow Q \\]
+$[ \delta:Q\times\Sigma\rightarrow Q ]$
 
 For every current state and input symbol, exactly one next state exists.
 
@@ -269,12 +269,12 @@ For every current state and input symbol, exactly one next state exists.
 
 States:
 
-- \\(q_0\\): Initial state; current string does not end in 1.
-- \\(q_1\\): Current string ends in 1.
+- ($q_0$): Initial state; current string does not end in 1.
+- ($q_1$): Current string ends in 1.
 
 Accepting state:
 
-\\[ F=\\{q_1\\} \\]
+$[ F={q_1} ]$
 
 Transition diagram:
 
@@ -329,11 +329,11 @@ An NFA allows multiple possible transitions for a state and input symbol.
 
 Its transition function is:
 
-\\[ \delta:Q\times\Sigma\rightarrow\mathcal P(Q) \\]
+$[ \delta:Q\times\Sigma\rightarrow\mathcal P(Q) ]$
 
 An NFA may also include epsilon transitions:
 
-\\[ \varepsilon \\]
+$[ \varepsilon ]$
 
 An epsilon transition changes state without consuming an input symbol.
 
@@ -357,7 +357,7 @@ Each DFA state represents a set of NFA states.
 
 If the NFA has n states, the equivalent DFA may have up to:
 
-\\[ 2^n \\]
+$[ 2^n ]$
 
 states.
 
@@ -407,16 +407,16 @@ It can also be described using regular expressions or equivalent regular grammar
 
 ### **Regular expression syntax**
 
-| Expression        | Meaning                  |
+| Expression | Meaning |
 | ----------------- | ------------------------ |
-| \\(\emptyset\\)   | Empty language           |
-| \\(\varepsilon\\) | Empty string             |
-| \\(a\\)           | Symbol a                 |
-| \\(R_1\cup R_2\\) | Union                    |
-| \\(R_1R_2\\)      | Concatenation            |
-| \\(R^\*\\)        | Zero or more repetitions |
-| \\(R^+\\)         | One or more repetitions  |
-| \\(R?\\)          | Optional occurrence      |
+| ($\emptyset$) | Empty language |
+| ($\varepsilon$) | Empty string |
+| ($a$) | Symbol a |
+| ($R_1\cup R_2$) | Union |
+| ($R_1R_2$) | Concatenation |
+| ($R^\*$) | Zero or more repetitions |
+| ($R^+$) | One or more repetitions |
+| ($R?$) | Optional occurrence |
 
 In programming tools, the syntax often uses different symbols:
 
@@ -469,17 +469,17 @@ The pumping lemma gives a necessary property of regular languages.
 
 If L is regular, there exists a pumping length p such that every string s in L with:
 
-\\[ |s|\geq p \\]
+$[ |s|\geq p ]$
 
 can be divided into:
 
-\\[ s=xyz \\]
+$[ s=xyz ]$
 
 such that:
 
-1. \\(|y|>0\\)
-2. \\(|xy|\leq p\\)
-3. \\(xy^iz\in L\\) for every \\(i\geq0\\)
+1. $(|y|>0)$
+2. $(|xy|\leq p)$
+3. $(xy^iz\in L)$ for every $(i\geq0)$
 
 **Purpose**
 
@@ -491,35 +491,35 @@ It is a necessary condition, not a sufficient condition. Satisfying the pumping 
 
 Consider:
 
-\\[ L=\\{0^n1^n\mid n\geq0\\} \\]
+$[ L={0^n1^n\mid n\geq0} ]$
 
 Assume L is regular and let p be its pumping length.
 
 Choose:
 
-\\[ s=0^p1^p \\]
+$[ s=0^p1^p ]$
 
 Since:
 
-\\[ |xy|\leq p \\]
+$[ |xy|\leq p ]$
 
 the substring y consists only of zeroes.
 
 Since:
 
-\\[ |y|>0 \\]
+$[ |y|>0 ]$
 
 pumping y down to zero repetitions produces fewer zeroes than ones.
 
 Therefore:
 
-\\[ xz\notin L \\]
+$[ xz\notin L ]$
 
 This contradicts the pumping lemma.
 
 Hence:
 
-\\[ L\text{ is not regular} \\]
+$[ L\text{ is not regular} ]$
 
 ### **Myhill–Nerode theorem**
 
@@ -527,7 +527,7 @@ The Myhill–Nerode theorem provides a precise characterization of regular langu
 
 Two strings x and y are equivalent with respect to L if, for every possible suffix z:
 
-\\[ xz\in L\iff yz\in L \\]
+$[ xz\in L\iff yz\in L ]$
 
 A language is regular if and only if this equivalence relation has finitely many equivalence classes.
 
@@ -552,26 +552,26 @@ It is more powerful than a regular grammar because it can describe dependencies 
 
 A CFG is a four-tuple:
 
-\\[ G=(V,\Sigma,R,S) \\]
+$[ G=(V,\Sigma,R,S) ]$
 
 Where:
 
 - V: Variables or nonterminals.
-- \\(\Sigma\\): Terminals.
+- ($\Sigma$): Terminals.
 - R: Production rules.
 - S: Start symbol.
 
 A production rule has the general form:
 
-\\[ A\rightarrow\alpha \\]
+$[ A\rightarrow\alpha ]$
 
-where A is a single nonterminal and \\(\alpha\\) is a string of terminals and nonterminals.
+where $A$ is a single nonterminal and ($\alpha$) is a string of terminals and nonterminals.
 
 ### **Example: Balanced parentheses**
 
 Grammar:
 
-\\[ S\rightarrow(S)S\mid\varepsilon \\]
+$[ S\rightarrow(S)S\mid\varepsilon ]$
 
 Possible generated strings:
 
@@ -597,11 +597,11 @@ A derivation is a sequence of production-rule applications.
 
 For example:
 
-\\[ S\Rightarrow(S)S \\]
+$[ S\Rightarrow(S)S ]$
 
-\\[ \Rightarrow()S \\]
+$[ \Rightarrow()S ]$
 
-\\[ \Rightarrow() \\]
+$[ \Rightarrow() ]$
 
 The grammar has generated a balanced-parentheses string.
 
@@ -632,7 +632,7 @@ A grammar is ambiguous if at least one string has multiple distinct parse trees.
 
 Example:
 
-\\[ E\rightarrow E+E\mid E\*E\mid id \\]
+$[ E\rightarrow E+E\mid E\*E\mid id ]$
 
 The expression:
 
@@ -660,11 +660,11 @@ A grammar can be rewritten to enforce precedence.
 
 For example:
 
-\\[ E\rightarrow E+T\mid T \\]
+$[ E\rightarrow E+T\mid T ]$
 
-\\[ T\rightarrow T\*F\mid F \\]
+$[ T\rightarrow T\*F\mid F ]$
 
-\\[ F\rightarrow id\mid(E) \\]
+$[ F\rightarrow id\mid(E) ]$
 
 This gives multiplication higher precedence than addition.
 
@@ -672,17 +672,17 @@ This gives multiplication higher precedence than addition.
 
 A CFG is in Chomsky Normal Form when its production rules have the forms:
 
-\\[ A\rightarrow BC \\]
+$[ A\rightarrow BC ]$
 
 or:
 
-\\[ A\rightarrow a \\]
+$[ A\rightarrow a ]$
 
 where A, B and C are nonterminals and a is a terminal.
 
 The start symbol may also have:
 
-\\[ S\rightarrow\varepsilon \\]
+$[ S\rightarrow\varepsilon ]$
 
 when the language contains the empty string, subject to the usual CNF restrictions.
 
@@ -692,7 +692,7 @@ CNF is useful for formal proofs and parsing algorithms.
 
 A CFG is in Greibach Normal Form when productions have the general form:
 
-\\[ A\rightarrow aA_1A_2\ldots A_k \\]
+$[ A\rightarrow aA_1A_2\ldots A_k ]$
 
 where a is a terminal and the remaining symbols are nonterminals.
 
@@ -700,19 +700,19 @@ where a is a terminal and the remaining symbols are nonterminals.
 
 Every context-free language has a pumping length p such that sufficiently long strings can be decomposed into:
 
-\\[ s=uvxyz \\]
+$[ s=uvxyz ]$
 
 with conditions including:
 
-\\[ |vxy|\leq p \\]
+$[ |vxy|\leq p ]$
 
-\\[ |vy|>0 \\]
+$[ |vy|>0 ]$
 
 and:
 
-\\[ uv^ixy^iz\in L \\]
+$[ uv^ixy^iz\in L ]$
 
-for every \\(i\geq0\\).
+for every $(i\geq0)$.
 
 This lemma can be used to prove that certain languages are not context-free.
 
@@ -782,16 +782,16 @@ A PDA can:
 
 A PDA can be represented by a seven-tuple:
 
-\\[ M=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F) \\]
+$[ M=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F) ]$
 
 Where:
 
 - Q: States.
-- \\(\Sigma\\): Input alphabet.
-- \\(\Gamma\\): Stack alphabet.
-- \\(\delta\\): Transition relation.
-- \\(q_0\\): Start state.
-- \\(Z_0\\): Initial stack symbol.
+- ($\Sigma$): Input alphabet.
+- ($\Gamma$): Stack alphabet.
+- ($\delta$): Transition relation.
+- ($q_0$): Start state.
+- ($Z_0$): Initial stack symbol.
 - F: Accepting states.
 
 Different conventions define the transition function and acceptance modes slightly differently.
@@ -818,7 +818,7 @@ A PDA can recognize balanced parentheses by:
 
 The central equivalence is:
 
-\\[ CFG\equiv PDA \\]
+$[ CFG\equiv PDA ]$
 
 Every context-free grammar has an equivalent nondeterministic PDA, and every nondeterministic PDA has an equivalent CFG.
 
@@ -894,15 +894,15 @@ A production can depend on the surrounding context.
 
 A common production form is:
 
-\\[ \alpha A\beta\rightarrow\alpha\gamma\beta \\]
+$[ \alpha A\beta\rightarrow\alpha\gamma\beta ]$
 
-where \\(\gamma\\) is nonempty.
+where $(\gamma)$ is nonempty.
 
 In standard context-sensitive grammars, productions do not decrease string length, with a conventional exception for the start symbol generating the empty string.
 
 ### **Example language**
 
-\\[ L=\\{a^nb^nc^n\mid n\geq1\\} \\]
+$[ L={a^nb^nc^n\mid n\geq1} ]$
 
 This language requires equal numbers of a, b and c in the correct order.
 
@@ -1037,25 +1037,25 @@ The Turing machine is a standard mathematical model for general-purpose computat
 
 A deterministic Turing machine is commonly represented as:
 
-\\[ M=(Q,\Sigma,\Gamma,\delta,q_0,q\_{accept},q\_{reject}) \\]
+$[ M=(Q,\Sigma,\Gamma,\delta,q_0,q\_{accept},q\_{reject}) ]$
 
 Where:
 
 - Q: Finite set of states.
-- \\(\Sigma\\): Input alphabet.
-- \\(\Gamma\\): Tape alphabet.
-- \\(\delta\\): Transition function.
-- \\(q_0\\): Initial state.
-- \\(q\_{accept}\\): Accepting state.
-- \\(q\_{reject}\\): Rejecting state.
+- ($\Sigma$): Input alphabet.
+- ($\Gamma$): Tape alphabet.
+- ($\delta$): Transition function.
+- ($q_0$): Initial state.
+- ($q\_{accept}$): Accepting state.
+- ($q\_{reject}$): Rejecting state.
 
 The tape alphabet contains the input alphabet and a blank symbol:
 
-\\[ \Sigma\subseteq\Gamma \\]
+$[ \Sigma\subseteq\Gamma ]$
 
 The transition function is commonly defined as:
 
-\\[ \delta: (Q-\\{q\_{accept},q\_{reject}\\})\times\Gamma \rightarrow Q\times\Gamma\times\\{L,R\\} \\]
+$[ \delta: (Q-{q\_{accept},q\_{reject}})\times\Gamma \rightarrow Q\times\Gamma\times{L,R} ]$
 
 Some formal definitions also permit a stationary head movement.
 
@@ -1170,7 +1170,7 @@ Examples:
 
 Notation:
 
-\\[ \langle M,w\rangle \\]
+$[ \langle M,w\rangle ]$
 
 represents an encoding of machine M and input w.
 
@@ -1230,11 +1230,11 @@ A language L is co-recognizable if its complement is recognizable.
 
 The main relationships are:
 
-\\[ DECIDABLE\subseteq RE \\]
+$[ DECIDABLE\subseteq RE ]$
 
-\\[ DECIDABLE\subseteq coRE \\]
+$[ DECIDABLE\subseteq coRE ]$
 
-\\[ RE\cap coRE=DECIDABLE \\]
+$[ RE\cap coRE=DECIDABLE ]$
 
 A language is decidable if and only if both it and its complement are recognizable.
 
@@ -1256,7 +1256,7 @@ Given a program M and input w, will M eventually halt when executed on w?
 
 Formally:
 
-\\[ HALT=\\{\langle M,w\rangle\mid M\text{ halts on }w\\} \\]
+$[ HALT={\langle M,w\rangle\mid M\text{ halts on }w} ]$
 
 Alan Turing proved that no algorithm can decide this problem for every possible machine and input.
 
@@ -1354,11 +1354,11 @@ It is one of the most important techniques for proving undecidability and comput
 
 A language A is many-one reducible to B if there exists a total computable function f such that:
 
-\\[ x\in A\iff f(x)\in B \\]
+$[ x\in A\iff f(x)\in B ]$
 
 Notation:
 
-\\[ A\leq_m B \\]
+$[ A\leq_m B ]$
 
 The reduction transforms an instance of A into an instance of B while preserving the yes/no answer.
 
@@ -1368,7 +1368,7 @@ A is Turing reducible to B if a machine can decide A using an oracle that answer
 
 Notation:
 
-\\[ A\leq_T B \\]
+$[ A\leq_T B ]$
 
 Turing reductions are generally more flexible than many-one reductions.
 
@@ -1400,7 +1400,7 @@ Therefore B is undecidable.
 
 **Critical rule:**
 
-\\[ A\leq B \\]
+$[ A\leq B ]$
 
 and A is hard implies B is at least as hard under the chosen reduction.
 
@@ -1437,15 +1437,15 @@ Several classical problems demonstrate the limits of computation.
 
 Given a finite collection of pairs of strings:
 
-\\[ (u_1,v_1),(u_2,v_2),\ldots,(u_n,v_n) \\]
+$[ (u_1,v_1),(u_2,v_2),\ldots,(u_n,v_n) ]$
 
 determine whether there exists a nonempty sequence of indices:
 
-\\[ i_1,i_2,\ldots,i_k \\]
+$[ i_1,i_2,\ldots,i_k ]$
 
 such that:
 
-\\[ u\_{i_1}u\_{i_2}\cdots u\_{i_k} = v\_{i_1}v\_{i_2}\cdots v\_{i_k} \\]
+$[ u\_{i_1}u\_{i_2}\cdots u\_{i_k} = v\_{i_1}v\_{i_2}\cdots v\_{i_k} ]$
 
 The general PCP is undecidable.
 
@@ -1549,7 +1549,7 @@ The definition of input size depends on the problem.
 
 Time complexity measures the number of computational steps as a function of input size.
 
-\\[ T(n) \\]
+$[ T(n) ]$
 
 Examples:
 
@@ -1562,7 +1562,7 @@ Examples:
 
 Space complexity measures the amount of memory used by an algorithm.
 
-\\[ S(n) \\]
+$[ S(n) ]$
 
 It commonly excludes or includes input storage according to the adopted convention.
 
@@ -1598,23 +1598,23 @@ It abstracts away machine-specific constants and lower-order terms.
 
 An asymptotic upper bound.
 
-\\[ f(n)=O(g(n)) \\]
+$[ f(n)=O(g(n)) ]$
 
-if there exist positive constants c and \\(n_0\\) such that:
+if there exist positive constants c and $(n_0)$ such that:
 
-\\[ f(n)\leq cg(n) \\]
+$[ f(n)\leq cg(n) ]$
 
-for all \\(n\geq n_0\\).
+for all $(n\geq n_0)$.
 
 ### **Big-Omega**
 
 An asymptotic lower bound.
 
-\\[ f(n)=\Omega(g(n)) \\]
+$[ f(n)=\Omega(g(n)) ]$
 
 if:
 
-\\[ f(n)\geq cg(n) \\]
+$[ f(n)\geq cg(n) ]$
 
 for suitable positive constants and sufficiently large n.
 
@@ -1622,19 +1622,19 @@ for suitable positive constants and sufficiently large n.
 
 A tight asymptotic bound.
 
-\\[ f(n)=\Theta(g(n)) \\]
+$[ f(n)=\Theta(g(n)) ]$
 
-when f is both O(g) and \\(\Omega(g)\\).
+when f is both $O(g)$ and ($\Omega(g)$).
 
 ### **Little-o**
 
 A strict asymptotic upper bound.
 
-\\[ f(n)=o(g(n)) \\]
+$[ f(n)=o(g(n)) ]$
 
 if:
 
-\\[ \lim\_{n\rightarrow\infty}\frac{f(n)}{g(n)}=0 \\]
+$[ \lim\_{n\rightarrow\infty}\frac{f(n)}{g(n)}=0 ]$
 
 when the limit is defined in the usual setting.
 
@@ -1642,24 +1642,24 @@ when the limit is defined in the usual setting.
 
 A strict asymptotic lower bound.
 
-\\[ f(n)=\omega(g(n)) \\]
+$[ f(n)=\omega(g(n)) ]$
 
 if:
 
-\\[ \lim\_{n\rightarrow\infty}\frac{f(n)}{g(n)}=\infty \\]
+$[ \lim\_{n\rightarrow\infty}\frac{f(n)}{g(n)}=\infty ]$
 
 ### **Common growth rates**
 
 | Complexity       | Name         | Example                         |
 | ---------------- | ------------ | ------------------------------- |
-| \\(O(1)\\)       | Constant     | Array indexing                  |
-| \\(O(\log n)\\)  | Logarithmic  | Binary search                   |
-| \\(O(n)\\)       | Linear       | Linear scan                     |
-| \\(O(n\log n)\\) | Linearithmic | Merge sort                      |
-| \\(O(n^2)\\)     | Quadratic    | Basic nested-loop comparisons   |
-| \\(O(n^3)\\)     | Cubic        | Classical matrix multiplication |
-| \\(O(2^n)\\)     | Exponential  | Enumerating all subsets         |
-| \\(O(n!)\\)      | Factorial    | Enumerating all permutations    |
+| $(O(1))$       | Constant     | Array indexing                  |
+| $(O(\log n))$  | Logarithmic  | Binary search                   |
+| $(O(n))$       | Linear       | Linear scan                     |
+| $(O(n\log n))$ | Linearithmic | Merge sort                      |
+| $(O(n^2))$     | Quadratic    | Basic nested-loop comparisons   |
+| $(O(n^3))$     | Cubic        | Classical matrix multiplication |
+| $(O(2^n))$     | Exponential  | Enumerating all subsets         |
+| $(O(n!))$      | Factorial    | Enumerating all permutations    |
 
 Growth comparison:
 
@@ -1698,17 +1698,17 @@ A complexity class groups computational problems according to the resources requ
 
 ### **TIME(f(n))**
 
-The class TIME(f(n)) contains languages decidable by deterministic Turing machines within time \\(O(f(n))\\), subject to the adopted machine model.
+The class TIME$(f(n))$ contains languages decidable by deterministic Turing machines within time $(O(f(n)))$, subject to the adopted machine model.
 
 ### **SPACE(f(n))**
 
-Contains languages decidable using \\(O(f(n))\\) space.
+Contains languages decidable using $(O(f(n)))$ space.
 
 ### **P**
 
 P is the class of decision problems solvable by deterministic algorithms in polynomial time.
 
-\\[ P=\bigcup\_{k\geq1}TIME(n^k) \\]
+$[ P=\bigcup\_{k\geq1}TIME(n^k) ]$
 
 Examples:
 
@@ -1746,7 +1746,7 @@ EXP contains problems solvable in deterministic exponential time.
 
 A common definition is:
 
-\\[ EXP=\bigcup\_{k\geq1}TIME(2^{n^k}) \\]
+$[ EXP=\bigcup\_{k\geq1}TIME(2^{n^k}) ]$
 
 ### **BPP**
 
@@ -1772,15 +1772,15 @@ The error can be reduced through repetition.
 
 Known inclusions include:
 
-\\[ P\subseteq NP\subseteq PSPACE\subseteq EXP \\]
+$[ P\subseteq NP\subseteq PSPACE\subseteq EXP ]$
 
 Also:
 
-\\[ P\subseteq BPP\subseteq PSPACE \\]
+$[ P\subseteq BPP\subseteq PSPACE ]$
 
 And:
 
-\\[ P\subseteq coNP \\]
+$[ P\subseteq coNP ]$
 
 However, several important relationships remain unresolved.
 
@@ -1797,7 +1797,7 @@ The exact relationships between many classes are open research questions.
 
 The P versus NP problem asks whether every decision problem whose solution can be verified efficiently can also be solved efficiently.
 
-\\[ P\stackrel{?}{=}NP \\]
+$[ P\stackrel{?}{=}NP ]$
 
 ### **P**
 
@@ -1852,11 +1852,11 @@ P vs NP is one of the Clay Mathematics Institute Millennium Prize Problems, with
 
 A language A is polynomial-time many-one reducible to B if there is a polynomial-time computable function f satisfying:
 
-\\[ x\in A\iff f(x)\in B \\]
+$[ x\in A\iff f(x)\in B ]$
 
 Notation:
 
-\\[ A\leq_p B \\]
+$[ A\leq_p B ]$
 
 A polynomial reduction converts instances of one problem into instances of another while preserving their answers.
 
@@ -1882,7 +1882,7 @@ A decision problem is NP-complete if:
 
 Therefore:
 
-\\[ NPC=NP\cap NP\text{-hard} \\]
+$[ NPC=NP\cap NP\text{-hard} ]$
 
 ### **Cook–Levin theorem**
 
@@ -1924,7 +1924,7 @@ B is NP-complete
 
 ### **Why it matters**
 
-NP-completeness helps identify problems for which polynomial-time exact algorithms are unlikely under the assumption \\(P\neq NP\\).
+NP-completeness helps identify problems for which polynomial-time exact algorithms are unlikely under the assumption ($P\neq NP$).
 
 It guides the use of:
 
@@ -1943,9 +1943,9 @@ They are particularly useful for NP-hard optimization problems.
 
 ### **Approximation ratio**
 
-For a minimization problem, an algorithm has approximation ratio \\(\rho\\) if:
+For a minimization problem, an algorithm has approximation ratio $(\rho)$ if:
 
-\\[ \frac{ALG(I)}{OPT(I)}\leq\rho \\]
+$[ \frac{ALG(I)}{OPT(I)}\leq\rho ]$
 
 for every valid instance I, where:
 
@@ -1956,16 +1956,16 @@ For maximization problems, the ratio is commonly defined with the optimal value 
 
 ### **PTAS**
 
-A Polynomial-Time Approximation Scheme provides an approximation within a factor of \\(1+\varepsilon\\) for minimization problems, for every fixed \\(\varepsilon>0\\).
+A Polynomial-Time Approximation Scheme provides an approximation within a factor of $(1+\varepsilon)$ for minimization problems, for every fixed $(\varepsilon>0)$.
 
-Its running time is polynomial in input size for each fixed epsilon, but may depend non-polynomially on \\(1/\varepsilon\\).
+Its running time is polynomial in input size for each fixed epsilon, but may depend non-polynomially on $(1/\varepsilon)$.
 
 ### **FPTAS**
 
 A Fully Polynomial-Time Approximation Scheme runs in time polynomial in both:
 
 - Input size.
-- \\(1/\varepsilon\\).
+- $(1/\varepsilon)$.
 
 ### **APX**
 
@@ -2030,7 +2030,7 @@ Randomized quicksort.
 
 Its expected running time is:
 
-\\[ O(n\log n) \\]
+$[ O(n\log n) ]$
 
 under the usual random-pivot model.
 
@@ -2059,11 +2059,11 @@ Random pivot selection helps avoid consistently poor pivot choices.
 
 Expected complexity:
 
-\\[ O(n\log n) \\]
+$[ O(n\log n) ]$
 
 Worst-case complexity remains:
 
-\\[ O(n^2) \\]
+$[ O(n^2) ]$
 
 ### **Miller–Rabin**
 
@@ -2104,7 +2104,7 @@ An individual operation may be expensive, but a sequence of operations may still
 
 If n operations have total cost T(n):
 
-\\[ Amortized\ cost=\frac{T(n)}n \\]
+$[ Amortized\ cost=\frac{T(n)}n ]$
 
 ### **Accounting method**
 
@@ -2116,18 +2116,18 @@ Some operations pay extra and accumulate credits that can cover future expensive
 
 Define a potential function:
 
-\\[ \Phi(D) \\]
+$[ \Phi(D) ]$
 
 where D represents the data structure state.
 
 Amortized cost:
 
-\\[ \hat c_i=c_i+\Phi(D_i)-\Phi(D\_{i-1}) \\]
+$[ \hat c_i=c_i+\Phi(D_i)-\Phi(D\_{i-1}) ]$
 
 where:
 
-- \\(c_i\\): Actual cost.
-- \\(\hat c_i\\): Amortized cost.
+- $(c_i)$: Actual cost.
+- $(\hat c_i)$: Amortized cost.
 
 ### **Example: Dynamic array**
 
@@ -2152,7 +2152,7 @@ Across n insertions, the total copying cost is O(n).
 
 Therefore:
 
-\\[ \text{Amortized insertion cost}=O(1) \\]
+$[ \text{Amortized insertion cost}=O(1) ]$
 
 ### **Applications**
 
@@ -2188,7 +2188,7 @@ Counting complexity asks how many solutions exist.
 
 ### **#P**
 
-\#P is a class of counting problems associated with the number of accepting computation paths of a nondeterministic polynomial-time machine.
+`\#P` is a class of counting problems associated with the number of accepting computation paths of a nondeterministic polynomial-time machine.
 
 ### **Example: #SAT**
 
@@ -2211,7 +2211,7 @@ The decision version of a #P problem is often in NP, but counting the number of 
 
 The permanent of a square matrix A is:
 
-\\[ perm(A)=\sum\_{\sigma\in S_n}\prod\_{i=1}^{n}a\_{i,\sigma(i)} \\]
+$[ perm(A)=\sum\_{\sigma\in S_n}\prod\_{i=1}^{n}a\_{i,\sigma(i)} ]$
 
 Unlike the determinant, the permanent has no alternating sign factor.
 
@@ -2243,7 +2243,7 @@ PSPACE contains problems solvable using polynomial memory.
 
 The algorithm may take much longer than polynomial time.
 
-\\[ PSPACE=\bigcup\_{k\geq1}SPACE(n^k) \\]
+$[ PSPACE=\bigcup\_{k\geq1}SPACE(n^k) ]$
 
 ### **PSPACE-complete**
 
@@ -2258,7 +2258,7 @@ QBF extends Boolean satisfiability with universal and existential quantifiers.
 
 Example:
 
-\\[ \forall x\exists y,\quad (x\lor y) \\]
+$[ \forall x\exists y,\quad (x\lor y) ]$
 
 The problem asks whether the quantified formula is true.
 
@@ -2329,7 +2329,7 @@ IP is the class of problems having interactive proof systems with polynomial-tim
 
 A major result establishes:
 
-\\[ IP=PSPACE \\]
+$[ IP=PSPACE ]$
 
 This demonstrates the power of interaction in computational proof systems.
 
@@ -2366,12 +2366,12 @@ The PCP theorem establishes a surprising relationship between proof verification
 
 A standard characterization is:
 
-\\[ NP=PCP(O(\log n),O(1)) \\]
+$[ NP=PCP(O(\log n),O(1)) ]$
 
 Informally, every NP language has proofs that can be verified using:
 
-- \\(O(\log n)\\) random bits.
-- \\(O(1)\\) queried proof bits.
+- $(O(\log n))$ random bits.
+- $(O(1))$ queried proof bits.
 
 The verifier has a bounded probability of accepting an invalid proof.
 
@@ -2409,11 +2409,11 @@ Quantum computers use quantum states and operations to process information.
 
 A qubit is a two-dimensional quantum state:
 
-\\[ |\psi\rangle=\alpha|0\rangle+\beta|1\rangle \\]
+$[ |\psi\rangle=\alpha|0\rangle+\beta|1\rangle ]$
 
 where:
 
-\\[ |\alpha|^2+|\beta|^2=1 \\]
+$[ |\alpha|^2+|\beta|^2=1 ]$
 
 The amplitudes may be complex numbers.
 
@@ -2451,7 +2451,7 @@ Grover's algorithm provides a quadratic speedup for unstructured search.
 
 A search problem with N possible candidates can be searched using approximately:
 
-\\[ O(\sqrt N) \\]
+$[ O(\sqrt N) ]$
 
 oracle queries rather than O(N).
 
@@ -2459,11 +2459,11 @@ oracle queries rather than O(N).
 
 Some known relationships include:
 
-\\[ BQP\subseteq PSPACE \\]
+$[ BQP\subseteq PSPACE ]$
 
 and:
 
-\\[ BPP\subseteq BQP \\]
+$[ BPP\subseteq BQP ]$
 
 The exact relationships between BQP and other major classes, such as NP, remain unresolved.
 
@@ -2494,7 +2494,7 @@ Instead of measuring complexity only in terms of input size n, it also considers
 
 A problem is fixed-parameter tractable if it can be solved in:
 
-\\[ O(f(k)n^c) \\]
+$[ O(f(k)n^c) ]$
 
 where:
 
@@ -2561,11 +2561,11 @@ Traditional complexity theory may classify a problem as polynomial-time solvable
 
 Fine-grained complexity asks whether an algorithm can improve from:
 
-\\[ O(n^3) \\]
+$[ O(n^3) ]$
 
 to:
 
-\\[ O(n^{2.9}) \\]
+$[ O(n^{2.9}) ]$
 
 or whether such an improvement is unlikely under a particular hypothesis.
 
@@ -2575,7 +2575,7 @@ SETH is a conjecture about the time required to solve k-SAT as k grows.
 
 Informally, it asserts that there is no uniform algorithm that solves all k-SAT instances in time:
 
-\\[ O(2^{(1-\varepsilon)n}) \\]
+$[ O(2^{(1-\varepsilon)n}) ]$
 
 for a fixed positive epsilon across all sufficiently large k, under the standard formulation.
 
@@ -2615,7 +2615,7 @@ Instead of only asking how hard a problem is, it asks how difficult it is to det
 
 Kolmogorov complexity measures the length of the shortest program that produces a particular string on a fixed universal computational model.
 
-\\[ K(x)=\min\_{p:U(p)=x}|p| \\]
+$[ K(x)=\min\_{p:U(p)=x}|p| ]$
 
 It is uncomputable in general.
 
@@ -2625,7 +2625,7 @@ Time-bounded Kolmogorov complexity restricts the amount of time allowed for the 
 
 A common notation is:
 
-\\[ K^t(x) \\]
+$[ K^t(x) ]$
 
 meaning the shortest program that produces x within time t under the chosen definition.
 
@@ -2709,13 +2709,13 @@ Resolution is a rule for deriving clauses from other clauses.
 
 Example:
 
-\\[ (A\lor B) \\]
+$[ (A\lor B) ]$
 
-\\[ (¬A\lor C) \\]
+$[ (¬A\lor C) ]$
 
 can resolve to:
 
-\\[ (B\lor C) \\]
+$[ (B\lor C) ]$
 
 Resolution is widely used in SAT solving.
 
@@ -2745,7 +2745,7 @@ Two parties, Alice and Bob, receive separate inputs.
 
 They communicate according to a protocol to determine a function:
 
-\\[ f(x,y) \\]
+$[ f(x,y) ]$
 
 ### **Communication cost**
 
@@ -2765,7 +2765,7 @@ Alice holds x and Bob holds y.
 
 They want to determine whether:
 
-\\[ x=y \\]
+$[ x=y ]$
 
 The communication required depends on the protocol model and allowed error.
 

@@ -1,5 +1,4 @@
 
-
 # 21 · BLOCKCHAIN & WEB3
 
 ## 21.1 Blockchain Fundamentals
@@ -86,7 +85,7 @@ A Merkle proof can demonstrate that a transaction belongs to a committed block w
 ### Blockchain Properties
 
 | Property | Meaning | Qualification |
-|---|---|---|
+| --- | --- | --- |
 | Immutability | Historical changes are difficult to accept | Depends on consensus and governance |
 | Decentralization | Control is distributed | Degree varies by network |
 | Transparency | Ledger data can be publicly inspectable | Privacy and permissioning vary |
@@ -99,7 +98,7 @@ A Merkle proof can demonstrate that a transaction belongs to a committed block w
 ### Blockchain Categories
 
 | Type | Access | Typical governance |
-|---|---|---|
+| --- | --- | --- |
 | Public permissionless | Open participation | Protocol and community governance |
 | Private permissioned | Restricted participants | One organization |
 | Consortium | Selected organizations | Shared governance |
@@ -117,9 +116,9 @@ Blockchain systems depend on cryptographic primitives to establish integrity, ow
 
 A cryptographic hash function maps arbitrary-length input to a fixed-length digest.
 
-\[
+$
 H(m)=d
-\]
+$
 
 Where:
 
@@ -138,7 +137,7 @@ Important properties:
 Examples:
 
 | Algorithm | Typical use |
-|---|---|
+| --- | --- |
 | SHA-256 | Bitcoin hashing and general integrity |
 | Keccak-256 | Ethereum-related hashing |
 | SHA-3 | Standardized cryptographic hashing |
@@ -172,20 +171,20 @@ Digital signatures allow a participant to authorize a message using a private ke
 
 A simplified mathematical representation:
 
-\[
+$
 \sigma = Sign(sk,m)
-\]
+$
 
-\[
+$
 Verify(pk,m,\sigma) \in \{true,false\}
-\]
+$
 
 Where:
 
-- \(sk\) = private key.
-- \(pk\) = public key.
-- \(m\) = message.
-- \(\sigma\) = signature.
+- $(sk)$ = private key.
+- $(pk)$ = public key.
+- $(m)$ = message.
+- $(\sigma)$ = signature.
 
 Common signature schemes include:
 
@@ -210,25 +209,25 @@ Elliptic curve cryptography provides public-key cryptographic operations using a
 
 A simplified elliptic curve equation:
 
-\[
+$
 y^2 = x^3 + ax + b
-\]
+$
 
 For suitable parameters, points on the curve form a group.
 
 Private-key multiplication of a generator point produces a public key:
 
-\[
+$
 Q = dG
-\]
+$
 
 Where:
 
-- \(d\) = private scalar.
-- \(G\) = generator point.
-- \(Q\) = public point.
+- $(d)$ = private scalar.
+- $(G)$ = generator point.
+- $(Q)$ = public point.
 
-The reverse problem—recovering \(d\) from \(Q\)—is computationally difficult for appropriately selected curves and parameters.
+The reverse problem—recovering $(d)$ from $(Q)$—is computationally difficult for appropriately selected curves and parameters.
 
 ### Key Derivation and Wallet Standards
 
@@ -319,9 +318,9 @@ In Proof of Work, miners compete to find a valid block hash satisfying a difficu
 
 Simplified condition:
 
-\[
+$
 Hash(BlockHeader) < Target
-\]
+$
 
 A miner repeatedly varies data such as the nonce until a valid result is found.
 
@@ -362,9 +361,9 @@ Byzantine fault tolerance addresses failures in which participants may behave ar
 
 In classical BFT models, a system with \(n\) participants can tolerate up to \(f\) Byzantine participants when:
 
-\[
+$
 n \geq 3f+1
-\]
+$
 
 For example, four participants can tolerate one Byzantine participant under the assumptions of the corresponding classical model.
 
@@ -373,7 +372,7 @@ This is not a universal rule for every consensus protocol. Network assumptions, 
 ### Consensus Comparison
 
 | Mechanism | Main idea | Typical trade-off |
-|---|---|---|
+| --- | --- | --- |
 | PoW | Computational work | Energy and throughput |
 | PoS | Economic stake | Stake concentration and protocol complexity |
 | PBFT-style | Multi-round voting | Communication overhead |
@@ -465,7 +464,7 @@ Suppose a wallet controls one UTXO worth 1 BTC and wants to send 0.3 BTC.
 Illustrative transaction:
 
 | Item | Amount |
-|---|---:|
+| --- | ---: |
 | Input | 1.000 BTC |
 | Recipient output | 0.300 BTC |
 | Change output | 0.699 BTC |
@@ -537,7 +536,7 @@ Ethereum uses an account-based state model.
 Two major account categories:
 
 | Type | Description |
-|---|---|
+| --- | --- |
 | Externally Owned Account (EOA) | Controlled by a private key |
 | Contract Account | Controlled by deployed contract code |
 
@@ -576,10 +575,10 @@ A transaction's fee depends on gas used and applicable fee parameters.
 
 In the EIP-1559 model:
 
-\[
+$
 TransactionFee =
 GasUsed \times (BaseFee + PriorityFee)
-\]
+$
 
 The actual effective fee is subject to the transaction's fee cap and network conditions.
 
@@ -665,7 +664,7 @@ This is a minimal storage example, not a production contract.
 ### Contract Components
 
 | Component | Purpose |
-|---|---|
+| --- | --- |
 | State variables | Persist contract data |
 | Functions | Execute contract operations |
 | Modifiers | Apply reusable access conditions |
@@ -679,7 +678,7 @@ This is a minimal storage example, not a production contract.
 ### Function Mutability
 
 | Modifier | Meaning |
-|---|---|
+| --- | --- |
 | `view` | Reads state without modifying it |
 | `pure` | Does not read or modify contract state |
 | `payable` | Can receive native cryptocurrency |
@@ -759,7 +758,7 @@ Upgradeability creates additional risks involving storage layout, administrator 
 ### Common Vulnerabilities
 
 | Vulnerability | Explanation |
-|---|---|
+| --- | --- |
 | Reentrancy | External calls enable unexpected repeated execution |
 | Access control failure | Unauthorized users invoke privileged functions |
 | Integer errors | Arithmetic or conversion mistakes |
@@ -912,7 +911,7 @@ It is not a single protocol or universally agreed technical architecture.
 ### Major Components
 
 | Component | Role |
-|---|---|
+| --- | --- |
 | Frontend | User interface |
 | Wallet | Key management and transaction signing |
 | RPC provider | Blockchain communication |
@@ -1080,9 +1079,9 @@ AMMs use mathematical functions and liquidity pools to facilitate asset exchange
 
 A common constant-product model:
 
-\[
+$
 x \times y = k
-\]
+$
 
 Where:
 
@@ -1123,10 +1122,10 @@ Typical lending protocol functions:
 
 **Collateralization ratio:**
 
-\[
+$
 Collateralization =
 \frac{Collateral\ Value}{Debt\ Value}
-\]
+$
 
 A higher collateralization ratio generally provides a larger safety margin, although volatility, oracle accuracy, and protocol rules still matter.
 
@@ -1139,7 +1138,7 @@ When collateral value falls below a protocol-defined threshold, liquidators may 
 Stablecoins aim to maintain a reference value, often against a fiat currency.
 
 | Type | Mechanism |
-|---|---|
+| --- | --- |
 | Fiat-backed | Reserves held by an issuer or custodian |
 | Crypto-collateralized | Overcollateralized crypto assets |
 | Algorithmic | Supply and incentive mechanisms |
@@ -1269,7 +1268,7 @@ The Lightning Network is a prominent example of a payment-channel network built 
 ### Scaling Comparison
 
 | Approach | Main mechanism | Main consideration |
-|---|---|---|
+| --- | --- | --- |
 | Optimistic rollup | Fraud-proof model | Challenge period and proof systems |
 | ZK rollup | Validity proofs | Proof generation and data availability |
 | Sidechain | Separate consensus | Independent security model |
@@ -1412,7 +1411,7 @@ Components:
 ### Governance Models
 
 | Model | Description |
-|---|---|
+| --- | --- |
 | Token voting | Voting power based on token holdings |
 | One-person-one-vote | Equal voting power per verified participant |
 | Delegated voting | Participants delegate voting rights |
@@ -1443,7 +1442,7 @@ Even when addresses are pseudonymous, activity can be correlated through:
 ### Privacy Techniques
 
 | Technique | Purpose |
-|---|---|
+| --- | --- |
 | Zero-knowledge proofs | Prove statements without revealing underlying data |
 | Stealth addresses | Reduce public linkage between recipients and transactions |
 | Confidential transactions | Hide transaction amounts in supported systems |
@@ -1544,7 +1543,7 @@ A nominal staking yield is not equivalent to a guaranteed financial return.
 ### Threat Categories
 
 | Layer | Example threats |
-|---|---|
+| --- | --- |
 | Wallet | Seed theft, phishing, malicious signing |
 | Application | Authentication and business-logic flaws |
 | Smart contract | Reentrancy, access-control bugs |
@@ -1608,7 +1607,7 @@ Not every protocol has an emergency pause mechanism. The availability and use of
 ### Languages
 
 | Language | Common ecosystem |
-|---|---|
+| --- | --- |
 | Solidity | Ethereum and EVM-compatible networks |
 | Vyper | EVM smart contracts |
 | Rust | Solana and other blockchain ecosystems |
@@ -1620,7 +1619,7 @@ Not every protocol has an emergency pause mechanism. The availability and use of
 ### Development Frameworks
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | Foundry | Solidity development, testing, deployment |
 | Hardhat | EVM development environment |
 | Remix | Browser-based Solidity IDE |
@@ -1853,6 +1852,7 @@ All labs should begin with local development networks, test assets, synthetic da
 **Goal:** Understand hash functions and integrity.
 
 Tasks:
+
 - Hash text and files.
 - Change one byte and compare output.
 - Compare SHA-256 and Keccak-256.
@@ -1866,6 +1866,7 @@ Deliverable: Hash integrity explorer.
 **Goal:** Understand Merkle roots and inclusion proofs.
 
 Tasks:
+
 - Create leaf hashes.
 - Build parent nodes.
 - Generate a root.
@@ -1879,6 +1880,7 @@ Deliverable: Merkle tree implementation.
 **Goal:** Understand asymmetric authorization.
 
 Tasks:
+
 - Generate a test key pair.
 - Sign a message.
 - Verify the signature.
@@ -1894,6 +1896,7 @@ Use established cryptographic libraries rather than implementing production cryp
 **Goal:** Understand block linking and validation.
 
 Tasks:
+
 - Define a block structure.
 - Include previous block hash.
 - Generate a block hash.
@@ -1908,6 +1911,7 @@ Deliverable: Educational blockchain prototype.
 **Goal:** Understand UTXO transactions.
 
 Tasks:
+
 - Create sample UTXOs.
 - Select transaction inputs.
 - Generate outputs and change.
@@ -1921,6 +1925,7 @@ Deliverable: UTXO transaction simulator.
 **Goal:** Develop and deploy an EVM contract.
 
 Tasks:
+
 - Install Foundry or Hardhat.
 - Write a storage contract.
 - Compile bytecode.
@@ -1935,6 +1940,7 @@ Deliverable: A locally deployed smart contract.
 **Goal:** Understand token interfaces.
 
 Tasks:
+
 - Create an ERC-20 test token.
 - Implement transfer and allowance tests.
 - Explore access control.
@@ -1948,6 +1954,7 @@ Deliverable: Token contract with automated tests.
 **Goal:** Learn vulnerability identification.
 
 Tasks:
+
 - Study reentrancy using a local vulnerable example.
 - Write a safer implementation.
 - Run static analysis.
@@ -1962,6 +1969,7 @@ Deliverable: Security assessment report.
 **Goal:** Build a simple Web3 application.
 
 Tasks:
+
 - Connect a browser wallet.
 - Read contract state.
 - Request a transaction signature.
@@ -1976,6 +1984,7 @@ Deliverable: Minimal dApp.
 **Goal:** Understand automated market makers.
 
 Tasks:
+
 - Implement constant-product pricing.
 - Simulate trades.
 - Calculate pool reserves.
@@ -1990,6 +1999,7 @@ Deliverable: AMM simulation.
 **Goal:** Understand external price dependencies.
 
 Tasks:
+
 - Generate synthetic price feeds.
 - Calculate collateralization.
 - Simulate price changes.
@@ -2004,6 +2014,7 @@ Deliverable: Lending and oracle risk simulator.
 **Goal:** Understand rollup processing.
 
 Tasks:
+
 - Compare optimistic and validity-proof systems.
 - Trace transaction lifecycle.
 - Study sequencer roles.
@@ -2018,6 +2029,7 @@ Deliverable: Layer 2 architecture report.
 **Goal:** Understand on-chain data.
 
 Tasks:
+
 - Connect to a local node or testnet RPC.
 - Query blocks.
 - Query transactions.
@@ -2032,6 +2044,7 @@ Deliverable: Small blockchain explorer.
 **Goal:** Connect the concepts from Topic 20 and Topic 21.
 
 Tasks:
+
 - Model a payment represented by an on-chain transaction.
 - Compare centralized ledger and blockchain ledger.
 - Design a stablecoin settlement flow.
@@ -2046,6 +2059,7 @@ Deliverable: Payment-to-blockchain architecture document.
 ## 21.21 Mastery Checklist
 
 ### Blockchain and Cryptography
+
 - [ ] Explain blocks, hashes, and Merkle trees.
 - [ ] Distinguish blockchain from distributed databases.
 - [ ] Understand hash functions and digital signatures.
@@ -2054,6 +2068,7 @@ Deliverable: Payment-to-blockchain architecture document.
 - [ ] Explain zero-knowledge proofs.
 
 ### Distributed Consensus
+
 - [ ] Explain Proof of Work.
 - [ ] Explain Proof of Stake.
 - [ ] Understand Byzantine fault tolerance.
@@ -2062,6 +2077,7 @@ Deliverable: Payment-to-blockchain architecture document.
 - [ ] Explain validator and miner incentives.
 
 ### Bitcoin and Ethereum
+
 - [ ] Understand Bitcoin's UTXO model.
 - [ ] Explain transaction inputs and outputs.
 - [ ] Understand mining and confirmations.
@@ -2070,6 +2086,7 @@ Deliverable: Payment-to-blockchain architecture document.
 - [ ] Distinguish execution and consensus layers.
 
 ### Smart Contracts and Web3
+
 - [ ] Understand Solidity fundamentals.
 - [ ] Explain storage, memory, and calldata.
 - [ ] Understand events and contract logs.
@@ -2079,6 +2096,7 @@ Deliverable: Payment-to-blockchain architecture document.
 - [ ] Understand ERC-20, ERC-721, and ERC-1155.
 
 ### DeFi and Scaling
+
 - [ ] Explain AMMs and liquidity pools.
 - [ ] Understand collateralized lending.
 - [ ] Explain stablecoin mechanisms.
@@ -2088,6 +2106,7 @@ Deliverable: Payment-to-blockchain architecture document.
 - [ ] Explain state channels and bridges.
 
 ### Security and Economics
+
 - [ ] Understand smart-contract vulnerabilities.
 - [ ] Explain MEV and transaction ordering.
 - [ ] Understand bridge and oracle risks.
@@ -2100,7 +2119,7 @@ Deliverable: Payment-to-blockchain architecture document.
 ## 21.22 Quick Revision
 
 | Concept | Core idea |
-|---|---|
+| --- | --- |
 | Blockchain | Cryptographically linked distributed ledger |
 | Block | Header and transaction data |
 | Hash | Fixed-length cryptographic digest |
@@ -2128,33 +2147,3 @@ Deliverable: Payment-to-blockchain architecture document.
 | DAO | Blockchain-enabled governance organization |
 | Tokenomics | Economic design of a token ecosystem |
 | MEV | Value extracted through transaction ordering and inclusion |
-
----
-
-## 21.23 Transition to Next Topic
-
-**Next: #22 · CLOUD & EDGE COMPUTING**
-
-Blockchain development introduces distributed execution, replicated state, network protocols, cryptographic services, and infrastructure operations. Cloud and edge computing extend these concepts into scalable computing environments.
-
-Planned areas:
-
-1. Cloud computing fundamentals.
-2. IaaS, PaaS, SaaS, and serverless.
-3. Virtualization and containers.
-4. Docker and Kubernetes.
-5. Cloud networking.
-6. Storage and distributed databases.
-7. AWS, GCP, and Azure architectures.
-8. Infrastructure as Code.
-9. CI/CD and DevOps.
-10. Observability and reliability engineering.
-11. Edge computing and IoT.
-12. Fog computing.
-13. Cloud security and IAM.
-14. Distributed edge AI.
-15. Hybrid and multi-cloud architecture.
-16. Practical cloud and edge engineering projects.
-
-**Conceptual bridge:** Blockchain distributes trust and shared state across participants. Cloud computing distributes compute, storage, and services across infrastructure. Edge computing moves computation closer to devices, users, and physical processes.
-

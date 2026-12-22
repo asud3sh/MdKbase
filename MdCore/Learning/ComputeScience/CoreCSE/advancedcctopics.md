@@ -111,9 +111,9 @@ System dynamics models how system state changes over time.
 
 A general continuous-time state model is:
 
-[\
-\dot{x}(t)=f(x(t),u(t),t)\
-]
+$
+\dot{x}(t)=f(x(t),u(t),t)
+$
 
 Where:
 
@@ -124,9 +124,9 @@ Where:
 
 For discrete-time systems:
 
-[\
-x\_{k+1}=f(x_k,u_k)\
-]
+$
+x\_{k+1}=f(x_k,u_k)
+$
 
 These models are useful in:
 
@@ -516,9 +516,9 @@ Examples:
 
 A weighted decision model can be used:
 
-[\
-S(a)=\sum\_{i=1}^{n}w_i s_i(a)\
-]
+$
+S(a)=\sum\_{i=1}^{n}w_i s_i(a)
+$
 
 Where:
 
@@ -546,9 +546,9 @@ Typical fields:
 
 A traditional Risk Priority Number is:
 
-[\
-RPN=S\times O\times D\
-]
+$
+RPN=S\times O\times D
+$
 
 Where (S), (O), and (D) are severity, occurrence, and detection ratings.
 
@@ -581,9 +581,9 @@ A formal specification describes expected system behavior using mathematical not
 
 For example, a function may be defined as:
 
-[\
-f:A\rightarrow B\
-]
+$
+f:A\rightarrow B
+$
 
 Where (A) is the input domain and (B) is the output domain.
 
@@ -601,9 +601,9 @@ A system specification may define:
 
 Hoare logic expresses program correctness through triples:
 
-[\
-{P}\ C\ {Q}\
-]
+$
+{P}\ C\ {Q}
+$
 
 Where:
 
@@ -656,9 +656,9 @@ Common operators:
 
 Example:
 
-[\
-G(\text{request}\rightarrow F(\text{response}))\
-]
+$
+G(\text{request}\rightarrow F(\text{response}))
+$
 
 This expresses that every request should eventually receive a response.
 
@@ -700,17 +700,17 @@ Important concepts:
 
 Example:
 
-[\
-G(\neg \text{unauthorized_access})\
-]
+$
+G(\neg \text{unauthorized_access})
+$
 
 **Liveness:** Something good eventually happens.
 
 Example:
 
-[\
-G(\text{valid_request}\rightarrow F(\text{completion}))\
-]
+$
+G(\text{valid_request}\rightarrow F(\text{completion}))
+$
 
 A system may satisfy safety while failing liveness. For example, it may never process an invalid transaction but also never process a valid one.
 
@@ -950,9 +950,9 @@ Operational semantics describes program execution through state transitions.
 
 A small-step transition can be represented as:
 
-[\
-\langle e,\sigma\rangle\rightarrow\langle e',\sigma'\rangle\
-]
+$
+\langle e,\sigma\rangle\rightarrow\langle e',\sigma'\rangle
+$
 
 Where:
 
@@ -969,9 +969,9 @@ Denotational semantics assigns mathematical meanings to program constructs.
 
 Conceptually:
 
-[\
-\llbracket P\rrbracket = M\
-]
+$
+\llbracket P\rrbracket = M
+$
 
 Where (P) is a program and (M) is its mathematical meaning.
 
@@ -1235,9 +1235,9 @@ Compensation is a business-level corrective action, not necessarily a perfect ro
 
 An operation is idempotent if repeating it produces the same intended effect as performing it once.
 
-[\
-f(f(x))=f(x)\
-]
+$
+f(f(x))=f(x)
+$
 
 Idempotency is important in:
 
@@ -1517,9 +1517,9 @@ Examples:
 
 Amdahl's law estimates the maximum speedup achievable when only part of a program can be parallelized.
 
-[\
-S(N)=\frac{1}{(1-P)+\frac{P}{N}}\
-]
+$
+S(N)=\frac{1}{(1-P)+\frac{P}{N}}
+$
 
 Where:
 
@@ -1529,9 +1529,9 @@ Where:
 
 Even with infinitely many processors:
 
-[\
-S\_{\max}=\frac{1}{1-P}\
-]
+$
+S\_{\max}=\frac{1}{1-P}
+$
 
 The sequential fraction limits overall speedup.
 
@@ -1539,9 +1539,9 @@ The sequential fraction limits overall speedup.
 
 Gustafson's law considers how speedup can improve when problem size increases with the number of processors.
 
-[\
-S(N)=N-\alpha(N-1)\
-]
+$
+S(N)=N-\alpha(N-1)
+$
 
 Where:
 
@@ -1565,9 +1565,9 @@ It highlights the value of scaling problem size rather than keeping it fixed.
 
 Parallel efficiency:
 
-[\
-E(N)=\frac{S(N)}{N}\
-]
+$
+E(N)=\frac{S(N)}{N}
+$
 
 ---
 
@@ -1666,12 +1666,12 @@ GPU acceleration is not automatically beneficial.
 
 A simplified execution model is:
 
-[\
+$
 T\_{\text{total}}=\
 T\_{\text{transfer}}+\
 T\_{\text{kernel}}+\
-T\_{\text{synchronization}}\
-]
+T\_{\text{synchronization}}
+$
 
 If data transfer and synchronization dominate, a GPU implementation may be slower than a CPU implementation.
 
@@ -1739,9 +1739,9 @@ Organize computation into sequential stages that operate concurrently on differe
 
 Sequential sum:
 
-[\
-S=\sum\_{i=1}^{n}a_i\
-]
+$
+S=\sum\_{i=1}^{n}a_i
+$
 
 Parallel reduction:
 
@@ -1774,9 +1774,9 @@ Important metrics:
 
 A theoretical lower bound on execution time with (P) processors is:
 
-[\
-T_P\geq\max\left(\frac{W}{P},D\right)\
-]
+$
+T_P\geq\max\left(\frac{W}{P},D\right)
+$
 
 ### Parallel Algorithm Patterns
 
@@ -1973,9 +1973,9 @@ Computers represent many real numbers approximately. Arithmetic operations can i
 
 A floating-point number is approximately represented as:
 
-[\
-x=(-1)^s\times m\times b^e\
-]
+$
+x=(-1)^s\times m\times b^e
+$
 
 Where:
 
@@ -2026,9 +2026,9 @@ A problem can be inherently ill-conditioned even when solved by a stable algorit
 
 For a matrix (A), a common condition number is:
 
-[\
-\kappa(A)=|A||A^{-1}|\
-]
+$
+\kappa(A)=|A||A^{-1}|
+$
 
 A large condition number indicates that small input perturbations may cause large changes in the solution.
 
@@ -2036,9 +2036,9 @@ A large condition number indicates that small input perturbations may cause larg
 
 Consider:
 
-[\
-a=1.000001,\qquad b=1.000000\
-]
+$
+a=1.000001,\qquad b=1.000000
+$
 
 The difference is very small relative to the magnitudes of the original values. Finite precision may reduce the accuracy of the result.
 
@@ -2066,15 +2066,15 @@ It tracks a correction term for low-order information lost during floating-point
 
 For a computed solution (\hat{x}) to:
 
-[\
-Ax=b\
-]
+$
+Ax=b
+$
 
 The residual is:
 
-[\
-r=b-A\hat{x}\
-]
+$
+r=b-A\hat{x}
+$
 
 A small residual indicates that the computed solution closely satisfies the represented equations, but it does not alone guarantee a small solution error if the problem is ill-conditioned.
 
@@ -2330,9 +2330,9 @@ The goal is to reduce the need to centralize sensitive or distributed datasets.
 
 A common algorithm is Federated Averaging (FedAvg).
 
-[\
-w\_{t+1}=\sum\_{k=1}^{K}\frac{n_k}{n}w\_{t+1}^{(k)}\
-]
+$
+w\_{t+1}=\sum\_{k=1}^{K}\frac{n_k}{n}w\_{t+1}^{(k)}
+$
 
 Where:
 
@@ -2419,9 +2419,9 @@ Differential privacy provides a mathematical framework for limiting how much an 
 
 A randomized mechanism (M) satisfies ((\epsilon,\delta))-differential privacy if, for neighboring datasets (D) and (D'):
 
-[\
-P[M(D)\in S]\leq e^\epsilon P[M(D')\in S]+\delta\
-]
+$
+P[M(D)\in S]\leq e^\epsilon P[M(D')\in S]+\delta
+$
 
 Where:
 
@@ -2437,9 +2437,9 @@ Allows computation on encrypted data.
 
 Conceptually:
 
-[\
-E(a)\otimes E(b)=E(f(a,b))\
-]
+$
+E(a)\otimes E(b)=E(f(a,b))
+$
 
 The operation is performed without first decrypting the underlying values, subject to the supported cryptographic scheme.
 
@@ -2863,9 +2863,9 @@ Important strategies:
 
 Power Usage Effectiveness is a commonly used data-center efficiency metric:
 
-[\
-PUE=\frac{\text{Total Facility Energy}}{\text{IT Equipment Energy}}\
-]
+$
+PUE=\frac{\text{Total Facility Energy}}{\text{IT Equipment Energy}}
+$
 
 A value closer to 1 indicates less overhead energy relative to IT equipment energy.
 
@@ -3315,15 +3315,15 @@ Key concepts:
 
 A qubit can be represented as:
 
-[\
-|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\
-]
+$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+$
 
 Where:
 
-[\
-|\alpha|^2+|\beta|^2=1\
-]
+$
+|\alpha|^2+|\beta|^2=1
+$
 
 Quantum computing may offer advantages for specific classes of problems, but it is not universally faster than classical computing.
 

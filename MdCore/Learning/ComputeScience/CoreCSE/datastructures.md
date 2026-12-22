@@ -78,18 +78,18 @@ A data structure is evaluated according to the cost of its operations.
 
 | Complexity       | Meaning      | Example                      |
 | ---------------- | ------------ | ---------------------------- |
-| \\(O(1)\\)       | Constant     | Array access                 |
-| \\(O(\log n)\\)  | Logarithmic  | Balanced tree search         |
-| \\(O(n)\\)       | Linear       | Sequential search            |
-| \\(O(n\log n)\\) | Linearithmic | Efficient comparison sorting |
-| \\(O(n^2)\\)     | Quadratic    | Nested pair comparisons      |
-| \\(O(2^n)\\)     | Exponential  | Some exhaustive searches     |
+| $(O(1))$       | Constant     | Array access                 |
+| $(O(\log n))$  | Logarithmic  | Balanced tree search         |
+| $(O(n))$       | Linear       | Sequential search            |
+| $(O(n\log n))$ | Linearithmic | Efficient comparison sorting |
+| $(O(n^2))$     | Quadratic    | Nested pair comparisons      |
+| $(O(2^n))$     | Exponential  | Some exhaustive searches     |
 
 Important distinctions:
 
-- **Worst-case:** Maximum cost for an input of size \\(n\\).
+- **Worst-case:** Maximum cost for an input of size (n).
 - **Average-case:** Expected cost under an assumed input distribution.
-- **Best-case:** Minimum cost for an input of size \\(n\\).
+- **Best-case:** Minimum cost for an input of size (n).
 - **Amortized:** Average cost per operation over a sequence of operations, without assuming random inputs.
 
 **Recall:** *ADT defines behavior; data structure defines implementation.*
@@ -108,9 +108,9 @@ Array:  |  10 |  20 |  30 |  40 |  50 |
 Address: 1000  1004  1008  1012  1016
 ```
 
-If each element occupies \\(s\\) bytes, the address of element \\(i\\) is:
+If each element occupies (s) bytes, the address of element (i) is:
 
-\\[ Address(A[i]) = Base(A) + i \times s \\]
+$[ Address(A[i]) = Base(A) + i \times s ]$
 
 **Characteristics:**
 
@@ -124,13 +124,13 @@ If each element occupies \\(s\\) bytes, the address of element \\(i\\) is:
 
 | Operation                       | Complexity                          |
 | ------------------------------- | ----------------------------------- |
-| Access by index                 | \\(O(1)\\)                          |
-| Update by index                 | \\(O(1)\\)                          |
-| Search, unsorted                | \\(O(n)\\)                          |
-| Search, sorted                  | \\(O(\log n)\\) using binary search |
-| Insert at end, if space exists  | \\(O(1)\\)                          |
-| Insert at beginning or middle   | \\(O(n)\\)                          |
-| Delete from beginning or middle | \\(O(n)\\)                          |
+| Access by index                 | $(O(1))$                          |
+| Update by index                 | $(O(1))$                          |
+| Search, unsorted                | $(O(n))$                          |
+| Search, sorted                  | $(O(\log n))$ using binary search |
+| Insert at end, if space exists  | $(O(1))$                          |
+| Insert at beginning or middle   | $(O(n))$                          |
+| Delete from beginning or middle | $(O(n))$                          |
 
 ### **Dynamic Arrays**
 
@@ -158,13 +158,13 @@ Capacity = 8
 
 **Amortized insertion:**
 
-Although an individual resizing operation takes \\(O(n)\\), appending is generally \\(O(1)\\) amortized when capacity grows geometrically.
+Although an individual resizing operation takes $(O(n))$, appending is generally $(O(1))$ amortized when capacity grows geometrically.
 
 If capacity doubles:
 
-\\[ C\_{new} = 2C\_{old} \\]
+$[ C\_{new} = 2C\_{old} ]$
 
-The total copying over \\(n\\) appends is \\(O(n)\\), making the average cost per append \\(O(1)\\).
+The total copying over $(n)$ appends is $(O(n))$, making the average cost per append $(O(1))$.
 
 **Examples:**
 
@@ -196,15 +196,15 @@ Row 2 | 7 | 8 | 9 |
 - **Row-major:** Rows are stored consecutively.
 - **Column-major:** Columns are stored consecutively.
 
-For a matrix with \\(R\\) rows and \\(C\\) columns:
+For a matrix with (R) rows and (C) columns:
 
 Row-major offset:
 
-\\[ offset(i,j) = iC+j \\]
+$[ offset(i,j) = iC+j ]$
 
 Column-major offset:
 
-\\[ offset(i,j) = jR+i \\]
+$[ offset(i,j) = jR+i ]$
 
 **Applications:**
 
@@ -255,13 +255,13 @@ Node
 
 | Operation                      | Complexity |
 | ------------------------------ | ---------- |
-| Access by position             | \\(O(n)\\) |
-| Search                         | \\(O(n)\\) |
-| Insert at head                 | \\(O(1)\\) |
-| Delete at head                 | \\(O(1)\\) |
-| Insert after known node        | \\(O(1)\\) |
-| Delete after known predecessor | \\(O(1)\\) |
-| Traverse                       | \\(O(n)\\) |
+| Access by position             | $(O(n))$ |
+| Search                         | $(O(n))$ |
+| Insert at head                 | $(O(1))$ |
+| Delete at head                 | $(O(1))$ |
+| Insert after known node        | $(O(1))$ |
+| Delete after known predecessor | $(O(1))$ |
+| Traverse                       | $(O(n))$ |
 
 ### **Doubly Linked List**
 
@@ -311,15 +311,15 @@ Types:
 | Property             | Array                    | Linked List                  |
 | -------------------- | ------------------------ | ---------------------------- |
 | Memory               | Contiguous               | Non-contiguous               |
-| Index access         | \\(O(1)\\)               | \\(O(n)\\)                   |
-| Search               | \\(O(n)\\)               | \\(O(n)\\)                   |
-| Insert at beginning  | \\(O(n)\\)               | \\(O(1)\\)                   |
-| Delete at beginning  | \\(O(n)\\)               | \\(O(1)\\)                   |
+| Index access         | $(O(1))$                 | $(O(n))$                   |
+| Search               | $(O(n))$                 | $(O(n))$                   |
+| Insert at beginning  | $(O(n))$                 | $(O(1))$                   |
+| Delete at beginning  | $(O(n))$                 | $(O(1))$                   |
 | Cache locality       | Usually good             | Usually poor                 |
 | Extra pointer memory | No                       | Yes                          |
 | Resizing             | May require reallocation | Nodes allocated individually |
 
-**Important:** Linked lists do not automatically outperform arrays for insertion and deletion. Finding the insertion or deletion position may itself take \\(O(n)\\), and allocation and cache costs matter.
+**Important:** Linked lists do not automatically outperform arrays for insertion and deletion. Finding the insertion or deletion position may itself take $(O(n))$, and allocation and cache costs matter.
 
 **Recall:** *Array = contiguous; linked list = connected nodes.*
 
@@ -351,10 +351,10 @@ TOP -> |  30  |  <- Last inserted
 
 | Operation | Meaning             | Typical complexity |
 | --------- | ------------------- | ------------------ |
-| Push      | Insert at top       | \\(O(1)\\)         |
-| Pop       | Remove top          | \\(O(1)\\)         |
-| Peek/Top  | Read top            | \\(O(1)\\)         |
-| IsEmpty   | Check whether empty | \\(O(1)\\)         |
+| Push      | Insert at top       | $(O(1))$         |
+| Pop       | Remove top          | $(O(1))$         |
+| Peek/Top  | Read top            | $(O(1))$         |
+| IsEmpty   | Check whether empty | $(O(1))$         |
 
 ### **Stack Implementations**
 
@@ -431,18 +431,18 @@ DEQUEUE                         ENQUEUE
 
 | Operation  | Meaning           | Complexity |
 | ---------- | ----------------- | ---------- |
-| Enqueue    | Insert at rear    | \\(O(1)\\) |
-| Dequeue    | Remove from front | \\(O(1)\\) |
-| Front/Peek | Read front        | \\(O(1)\\) |
-| IsEmpty    | Check empty state | \\(O(1)\\) |
+| Enqueue    | Insert at rear    | $(O(1))$ |
+| Dequeue    | Remove from front | $(O(1))$ |
+| Front/Peek | Read front        | $(O(1))$ |
+| IsEmpty    | Check empty state | $(O(1))$ |
 
 ### **Circular Queue**
 
 A circular queue reuses available array positions by wrapping indices around.
 
-\\[ next(i) = (i+1) \bmod C \\]
+$[ next(i) = (i+1) \bmod C ]$
 
-where \\(C\\) is capacity.
+where $(C)$ is capacity.
 
 ```
        +----+----+----+----+----+
@@ -503,12 +503,12 @@ A common implementation is a binary heap.
 
 **Definition:** A hash table stores key-value pairs using a hash function to map keys to positions in an underlying array.
 
-\\[ index = h(key) \bmod m \\]
+$[ index = h(key) \bmod m ]$
 
 where:
 
-- \\(h(key)\\) is the hash value.
-- \\(m\\) is the number of table slots.
+- $(h(key))$ is the hash value.
+- $(m)$ is the number of table slots.
 - `index` identifies a storage position.
 
 ```
@@ -540,7 +540,7 @@ A good hash function should:
 
 **Collision:** Two different keys produce the same table index.
 
-\\[ h(k_1) = h(k_2), \quad k_1 \neq k_2 \\]
+$[ h(k_1) = h(k_2), \quad k_1 \neq k_2 ]$
 
 ### **Collision Resolution**
 
@@ -566,24 +566,24 @@ Methods:
 
 **Linear probing:**
 
-\\[ index_i = (h(k)+i)\bmod m \\]
+$[ index_i = (h(k)+i)\bmod m ]$
 
 **Quadratic probing:**
 
-\\[ index_i = (h(k)+c_1i+c_2i^2)\bmod m \\]
+$[ index_i = (h(k)+c_1i+c_2i^2)\bmod m ]$
 
 **Double hashing:**
 
-\\[ index_i = (h_1(k)+i h_2(k))\bmod m \\]
+$[ index_i = (h_1(k)+i h_2(k))\bmod m ]$
 
 ### **Load Factor**
 
-\\[ \alpha = \frac{n}{m} \\]
+$[ \alpha = \frac{n}{m} ]$
 
 where:
 
-- \\(n\\) = number of stored entries.
-- \\(m\\) = table capacity.
+- $(n)$ = number of stored entries.
+- $(m)$ = table capacity.
 
 A high load factor generally increases collision and probing costs.
 
@@ -591,11 +591,11 @@ Hash tables commonly resize and rehash when the load factor reaches an implement
 
 ### **Hash Table Complexity**
 
-| Operation | Average    | Worst case |
+| Operation | Average | Worst case |
 | --------- | ---------- | ---------- |
-| Search    | \\(O(1)\\) | \\(O(n)\\) |
-| Insert    | \\(O(1)\\) | \\(O(n)\\) |
-| Delete    | \\(O(1)\\) | \\(O(n)\\) |
+| Search | $(O(1))$ | $(O(n))$ |
+| Insert | $(O(1))$ | $(O(n))$ |
+| Delete | $(O(1))$ | $(O(n))$ |
 
 ### **Hashing vs Cryptographic Hashing**
 
@@ -676,15 +676,15 @@ Types:
 
 For a perfect binary tree with root at level zero:
 
-\\[ Nodes = 2^{h+1}-1 \\]
+$[ Nodes = 2^{h+1}-1 ]$
 
-where \\(h\\) is the height.
+where $(h)$ is the height.
 
-The maximum number of nodes at level \\(d\\) is:
+The maximum number of nodes at level $(d)$ is:
 
-\\[ 2^d \\]
+$[ 2^d ]$
 
-A binary tree with \\(n\\) nodes has \\(n-1\\) edges, assuming it is nonempty.
+A binary tree with $(n)$ nodes has $(n-1)$ edges, assuming it is nonempty.
 
 ### **Tree Traversals**
 
@@ -774,10 +774,10 @@ The exact handling of duplicate keys depends on the implementation.
 
 | Operation | Average/balanced | Worst case |
 | --------- | ---------------- | ---------- |
-| Search    | \\(O(\log n)\\)  | \\(O(n)\\) |
-| Insert    | \\(O(\log n)\\)  | \\(O(n)\\) |
-| Delete    | \\(O(\log n)\\)  | \\(O(n)\\) |
-| Traversal | \\(O(n)\\)       | \\(O(n)\\) |
+| Search | $(O(\log n))$ | $(O(n))$ |
+| Insert | $(O(\log n))$ | $(O(n))$ |
+| Delete | $(O(\log n))$ | $(O(n))$ |
+| Traversal | $(O(n))$ | $(O(n))$ |
 
 A BST can become skewed:
 
@@ -805,11 +805,11 @@ Balanced search trees address this problem.
 
 Balance factor:
 
-\\[ BF(node) = Height(left)-Height(right) \\]
+$[ BF(node) = Height(left)-Height(right) ]$
 
 For a valid AVL node:
 
-\\[ BF \in \\{-1,0,1\\} \\]
+$[ BF \in {-1,0,1} ]$
 
 When insertion or deletion causes imbalance, rotations restore the AVL property.
 
@@ -822,7 +822,7 @@ When insertion or deletion causes imbalance, rotations restore the AVL property.
 | LR   | Left rotation, then right rotation |
 | RL   | Right rotation, then left rotation |
 
-**Complexity:** Search, insertion, and deletion are \\(O(\log n)\\).
+**Complexity:** Search, insertion, and deletion are $(O(\log n))$.
 
 ### **Red-Black Trees**
 
@@ -922,9 +922,9 @@ The root contains the minimum element.
 
 For a zero-indexed binary heap:
 
-- Parent: \\(\lfloor(i-1)/2\rfloor\\)
-- Left child: \\(2i+1\\)
-- Right child: \\(2i+2\\)
+- Parent: $(\lfloor(i-1)/2\rfloor)$
+- Left child: $(2i+1)$
+- Right child: $(2i+2)$
 
 ```
 Tree:
@@ -943,11 +943,11 @@ Array:
 
 | Operation               | Complexity      |
 | ----------------------- | --------------- |
-| Peek minimum/maximum    | \\(O(1)\\)      |
-| Insert                  | \\(O(\log n)\\) |
-| Extract minimum/maximum | \\(O(\log n)\\) |
-| Build heap from array   | \\(O(n)\\)      |
-| Search arbitrary value  | \\(O(n)\\)      |
+| Peek minimum/maximum    | $(O(1))$      |
+| Insert                  | $(O(\log n))$ |
+| Extract minimum/maximum | $(O(\log n))$ |
+| Build heap from array   | $(O(n))$      |
+| Search arbitrary value  | $(O(n))$      |
 
 ### **Heapify**
 
@@ -970,7 +970,7 @@ Typical process:
 
 Complexity:
 
-\\[ O(n\log n) \\]
+$[ O(n\log n) ]$
 
 Heap sort is in-place in its standard array implementation, but is not stable.
 
@@ -1017,7 +1017,7 @@ A node represents a prefix, and terminal markers indicate complete stored words.
 - Delete a word.
 - Enumerate words sharing a prefix.
 
-If a word has length \\(L\\), typical insertion and lookup take \\(O(L)\\), assuming efficient child navigation.
+If a word has length $(L)$, typical insertion and lookup take $(O(L))$, assuming efficient child navigation.
 
 ### **Trie Variants**
 
@@ -1065,9 +1065,9 @@ Important methods:
 
 A graph is commonly represented as:
 
-\\[ G=(V,E) \\]
+$[ G=(V,E) ]$
 
-where \\(V\\) is the vertex set and \\(E\\) is the edge set.
+where $(V)$ is the vertex set and $(E)$ is the edge set.
 
 Example:
 
@@ -1095,18 +1095,18 @@ D   | 0 1 1 0
 
 Space complexity:
 
-\\[ O(V^2) \\]
+$[ O(V^2) ]$
 
 Advantages:
 
-- Edge lookup in \\(O(1)\\).
+- Edge lookup in $(O(1))$.
 - Convenient for dense graphs.
 - Simple representation.
 
 Disadvantages:
 
 - High memory use for sparse graphs.
-- Iterating neighbors can take \\(O(V)\\).
+- Iterating neighbors can take $(O(V))$.
 
 ### **Adjacency List**
 
@@ -1121,7 +1121,7 @@ D -> B -> C
 
 Space complexity:
 
-\\[ O(V+E) \\]
+$[ O(V+E) ]$
 
 Advantages:
 
@@ -1142,7 +1142,7 @@ Stores a collection of edges:
 
 Space complexity:
 
-\\[ O(E) \\]
+$[ O(E) ]$
 
 Useful for edge-centric algorithms such as Kruskal's minimum spanning tree algorithm.
 
@@ -1150,9 +1150,9 @@ Useful for edge-centric algorithms such as Kruskal's minimum spanning tree algor
 
 | Representation   | Space        | Edge lookup                   | Best suited for |
 | ---------------- | ------------ | ----------------------------- | --------------- |
-| Adjacency matrix | \\(O(V^2)\\) | \\(O(1)\\)                    | Dense graphs    |
-| Adjacency list   | \\(O(V+E)\\) | Depends on neighbor structure | Sparse graphs   |
-| Edge list        | \\(O(E)\\)   | \\(O(E)\\)                    | Edge processing |
+| Adjacency matrix | $(O(V^2))$ | $(O(1))$                    | Dense graphs    |
+| Adjacency list   | $(O(V+E))$ | Depends on neighbor structure | Sparse graphs   |
+| Edge list        | $(O(E))$   | $(O(E))$                    | Edge processing |
 
 ### **Specialized Graph Structures**
 
@@ -1175,8 +1175,8 @@ Useful for edge-centric algorithms such as Kruskal's minimum spanning tree algor
 It supports:
 
 - `make-set(x)`: Create a set.
-- `find(x)`: Find the representative of the set containing \\(x\\).
-- `union(x,y)`: Merge the sets containing \\(x\\) and \\(y\\).
+- `find(x)`: Find the representative of the set containing $(x)$.
+- `union(x,y)`: Merge the sets containing $(x)$ and $(y)$.
 
 ### **Conceptual Structure**
 
@@ -1206,9 +1206,9 @@ Union(B,C):
 
 With both optimizations, operations have near-constant amortized complexity:
 
-\\[ O(\alpha(n)) \\]
+$[ O(\alpha(n)) ]$
 
-where \\(\alpha(n)\\) is the inverse Ackermann function, which grows extremely slowly.
+where $(\alpha(n))$ is the inverse Ackermann function, which grows extremely slowly.
 
 ### **Applications**
 
@@ -1348,10 +1348,10 @@ Typical complexity:
 
 | Operation                          | Complexity            |
 | ---------------------------------- | --------------------- |
-| Build                              | \\(O(n)\\)            |
-| Range query                        | \\(O(\log n)\\)       |
-| Point update                       | \\(O(\log n)\\)       |
-| Range update with lazy propagation | Often \\(O(\log n)\\) |
+| Build                              | $(O(n))$            |
+| Range query                        | $(O(\log n))$       |
+| Point update                       | $(O(\log n))$       |
+| Range update with lazy propagation | Often $(O(\log n))$ |
 
 ### **Lazy Propagation**
 
@@ -1371,7 +1371,7 @@ Typical operations:
 
 Complexity:
 
-\\[ O(\log n) \\]
+$[ O(\log n) ]$
 
 for updates and prefix queries.
 
@@ -1383,7 +1383,7 @@ for updates and prefix queries.
 | Prefix sums    | Yes                                         | Yes                   |
 | Range queries  | Flexible                                    | Commonly sums         |
 | Range updates  | Supported with suitable design              | Supported in variants |
-| Memory         | Typically \\(O(n)\\), often larger constant | \\(O(n)\\)            |
+| Memory         | Typically $(O(n))$, often larger constant | $(O(n))$            |
 | Generality     | Higher                                      | More specialized      |
 
 **Recall:** *Segment tree for flexible range operations; Fenwick for compact prefix aggregation.*
@@ -2074,7 +2074,7 @@ Applications:
 
 A specialized structure for integer keys from a bounded universe.
 
-Under suitable assumptions, it supports operations such as predecessor, successor, insertion, and deletion in \\(O(\log\log U)\\), where \\(U\\) is the universe size.
+Under suitable assumptions, it supports operations such as predecessor, successor, insertion, and deletion in $(O(\log\log U))$, where $(U)$ is the universe size.
 
 ### **Cache-Oblivious Data Structures**
 
@@ -2235,23 +2235,23 @@ Sparse representations avoid storing large numbers of zero values.
 
 | Structure       | Primary purpose               | Typical key operation              |
 | --------------- | ----------------------------- | ---------------------------------- |
-| Array           | Indexed storage               | Access \\(O(1)\\)                  |
-| Dynamic array   | Resizable indexed storage     | Append \\(O(1)\\) amortized        |
-| Linked list     | Node-based sequential storage | Insert after known node \\(O(1)\\) |
-| Stack           | LIFO processing               | Push/pop \\(O(1)\\)                |
-| Queue           | FIFO processing               | Enqueue/dequeue \\(O(1)\\)         |
-| Deque           | Both-end processing           | End operations \\(O(1)\\)          |
-| Hash table      | Key-based lookup              | Average lookup \\(O(1)\\)          |
-| BST             | Ordered key storage           | Average lookup \\(O(\log n)\\)     |
-| AVL tree        | Strictly balanced search      | Lookup \\(O(\log n)\\)             |
-| Red-black tree  | Balanced search and updates   | Lookup \\(O(\log n)\\)             |
-| B+ tree         | Storage-oriented indexing     | Search \\(O(\log n)\\)             |
-| Heap            | Priority management           | Extract priority \\(O(\log n)\\)   |
-| Trie            | Prefix lookup                 | Lookup \\(O(L)\\)                  |
-| Graph           | Relationship modeling         | Traversal \\(O(V+E)\\)             |
-| DSU             | Dynamic connectivity          | Near \\(O(1)\\) amortized          |
-| Segment tree    | Range queries                 | Query \\(O(\log n)\\)              |
-| Fenwick tree    | Prefix aggregation            | Query \\(O(\log n)\\)              |
+| Array           | Indexed storage               | Access $(O(1))$                  |
+| Dynamic array   | Resizable indexed storage     | Append $(O(1))$ amortized        |
+| Linked list     | Node-based sequential storage | Insert after known node $(O(1))$ |
+| Stack           | LIFO processing               | Push/pop $(O(1))$                |
+| Queue           | FIFO processing               | Enqueue/dequeue $(O(1))$         |
+| Deque           | Both-end processing           | End operations $(O(1))$          |
+| Hash table      | Key-based lookup              | Average lookup $(O(1))$          |
+| BST             | Ordered key storage           | Average lookup $(O(\log n))$     |
+| AVL tree        | Strictly balanced search      | Lookup $(O(\log n))$             |
+| Red-black tree  | Balanced search and updates   | Lookup $(O(\log n))$             |
+| B+ tree         | Storage-oriented indexing     | Search $(O(\log n))$             |
+| Heap            | Priority management           | Extract priority $(O(\log n))$   |
+| Trie            | Prefix lookup                 | Lookup $(O(L))$                  |
+| Graph           | Relationship modeling         | Traversal $(O(V+E))$            |
+| DSU             | Dynamic connectivity          | Near $(O(1))$ amortized          |
+| Segment tree    | Range queries                 | Query $(O(\log n))$              |
+| Fenwick tree    | Prefix aggregation            | Query $(O(\log n))$              |
 | Bloom filter    | Approximate membership        | Fast probabilistic lookup          |
 | HyperLogLog     | Distinct count estimation     | Compact cardinality estimate       |
 | LSM tree        | Write-optimized storage       | Workload-dependent                 |

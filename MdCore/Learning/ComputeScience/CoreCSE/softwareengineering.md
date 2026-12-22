@@ -332,15 +332,15 @@ The Scrum Team is self-managing and cross-functional.
 
 Little's Law:
 
-[\
-L = \lambda W\
-]
+$
+L = \lambda W
+$
 
 Where:
 
-- (L): Average number of items in the system.
-- (\lambda): Average throughput.
-- (W): Average time an item spends in the system.
+- $(L)$: Average number of items in the system.
+- $(\lambda)$: Average throughput.
+- $(W)$: Average time an item spends in the system.
 
 Reducing unnecessary WIP often improves predictability and completion time.
 
@@ -588,10 +588,10 @@ Example:
 
 If a system receives 100 requests per second and each request generates 2 KB of stored data:
 
-[\
+$$
 100 \times 2 \times 86400\
-\= 17,280,000 \text{ KB/day}\
-]
+\= 17,280,000 \text{ KB/day}
+$$
 
 Approximately 17.3 GB/day using decimal units, before indexes, replication, and storage overhead.
 
@@ -1502,11 +1502,11 @@ Technical debt is not always accidental.
 
 A useful prioritization model considers:
 
-[\
+$$
 Priority \approx\
-\frac{Risk \times Impact \times Frequency}\
-{Remediation\ Cost}\
-]
+\frac{Risk \times Impact \times Frequency}
+{Remediation\ Cost}
+$$
 
 This is a heuristic, not a universal formula.
 
@@ -1648,9 +1648,9 @@ Good documentation should be:
 
 A Hoare triple:
 
-[\
-{P}\ C\ {Q}\
-]
+$
+{P}\ C\ {Q}
+$
 
 Where:
 
@@ -1948,9 +1948,9 @@ Confirmation
 
 For every valid integer (n):
 
-[\
-sort(sort(A)) = sort(A)\
-]
+$$
+sort(sort(A)) = sort(A)
+$$
 
 Sorting an already sorted collection should produce the same result.
 
@@ -2526,9 +2526,9 @@ If an SLO allows a fraction of requests to fail, the permitted failure amount is
 
 For an availability objective of 99.9%:
 
-[\
-Error\ Budget = 1 - 0.999 = 0.001\
-]
+$$
+Error\ Budget = 1 - 0.999 = 0.001
+$$
 
 That is 0.1% of the relevant measurement volume or time, depending on the SLI definition.
 
@@ -2673,9 +2673,7 @@ Limitations:
 
 ### Little's Law
 
-[\
-L = \lambda W\
-]
+$L = \lambda W$
 
 For a stable system, average work in progress equals throughput multiplied by average time in the system.
 
@@ -2939,9 +2937,9 @@ Changing one constraint can affect the others. Quality and risk must also be man
 
 Using optimistic (O), most likely (M), and pessimistic (P) estimates:
 
-[\
-E = \frac{O + 4M + P}{6}\
-]
+$$
+E = \frac{O + 4M + P}{6}
+$$
 
 This is the PERT weighted estimate.
 
@@ -2949,9 +2947,9 @@ This is the PERT weighted estimate.
 
 A simple risk score can be modeled as:
 
-[\
-Risk = Probability \times Impact\
-]
+$$
+Risk = Probability \times Impact
+$$
 
 Risk management includes:
 
@@ -3236,9 +3234,9 @@ Examples:
 
 ### Semantic versioning
 
-[\
-MAJOR.MINOR.PATCH\
-]
+$$
+MAJOR.MINOR.PATCH
+$$
 
 - Major: Incompatible changes.
 - Minor: Backward-compatible functionality.
@@ -4205,33 +4203,3 @@ Suggested system: A small transaction management platform.
 18. **Agentic Engineering:** Autonomous tools require constraints, verification, and human accountability.
 
 ---
-
-# 15.16 Transition to Next Topic
-
-## Next: 16 · SECURITY & CRYPTOGRAPHY
-
-Software Engineering explains how software is specified, designed, developed, tested, deployed, and maintained.
-
-Security and Cryptography examine how software, data, identities, communications, and infrastructure are protected against unauthorized access, manipulation, disclosure, and disruption.
-
-The next topic will cover:
-
-- Security foundations and principles.
-- CIA triad and security models.
-- Threat modeling and risk management.
-- Cryptographic foundations.
-- Symmetric and asymmetric cryptography.
-- Hash functions and message authentication.
-- Digital signatures and PKI.
-- TLS and secure communication.
-- Authentication and authorization.
-- Access control models.
-- Secure protocols.
-- Key management and hardware security modules.
-- Application and infrastructure security.
-- Privacy engineering.
-- Modern cryptography and post-quantum security.
-
-**Transition:** From engineering reliable software to engineering trustworthy and secure software.
-
-Add explicit modularity and coupling metricsClarify system versus software architecture

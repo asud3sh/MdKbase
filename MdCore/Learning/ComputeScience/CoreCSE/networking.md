@@ -35,7 +35,7 @@ A **computer network** is a collection of interconnected devices that exchange d
 ### Essential Networking Terms
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | Node | Device participating in a network |
 | Host | Network-connected system with an address |
 | Link | Communication connection between nodes |
@@ -98,19 +98,19 @@ Application Data
 
 The bandwidth-delay product estimates the amount of data that can be in transit on a link:
 
-\[
+$$
 BDP = Bandwidth \times RTT
-\]
+$$
 
 For a 100 Mbps connection with a 40 ms RTT:
 
-\[
+$$
 BDP = 100 \times 10^6 \times 0.04
-\]
+$$
 
-\[
+$$
 BDP = 4 \times 10^6 \text{ bits}
-\]
+$$
 
 Approximately 500 KB of data can be in flight at full utilization.
 
@@ -125,7 +125,7 @@ Networks can be classified by geographic scope, ownership, purpose, and physical
 ### Network Types by Scope
 
 | Network | Full Form | Typical Scope |
-|---|---|---|
+| --- | --- | --- |
 | PAN | Personal Area Network | Personal devices |
 | LAN | Local Area Network | Home, office, building |
 | WLAN | Wireless LAN | Wireless local network |
@@ -148,10 +148,12 @@ All devices share a common communication medium.
 ```
 
 Advantages:
+
 - Simple structure.
 - Low cabling requirements in historical implementations.
 
 Disadvantages:
+
 - Shared-medium contention.
 - Backbone failure affects communication.
 - Difficult fault isolation.
@@ -169,11 +171,13 @@ Devices connect through a central switch or hub.
 ```
 
 Advantages:
+
 - Easy management.
 - Simple fault isolation.
 - Individual link failures are usually localized.
 
 Disadvantages:
+
 - Central device can become a failure point.
 - Requires more cabling than a bus.
 
@@ -189,10 +193,12 @@ Devices form a logical or physical ring.
 ```
 
 Advantages:
+
 - Predictable access in some ring protocols.
 - Can support controlled transmission.
 
 Disadvantages:
+
 - Ring disruption may affect communication unless redundancy exists.
 - Adding or removing devices may be complex.
 
@@ -211,11 +217,13 @@ Devices have multiple interconnections.
 ```
 
 Advantages:
+
 - Multiple communication paths.
 - Better resilience.
 - Supports redundant routing.
 
 Disadvantages:
+
 - Higher infrastructure cost.
 - Complex configuration and management.
 
@@ -298,7 +306,7 @@ The Open Systems Interconnection model defines seven conceptual layers.
 ```
 
 | Layer | Name | Main Responsibility | Examples |
-|---:|---|---|---|
+| ---: | --- | --- | --- |
 | 7 | Application | Network services for applications | HTTP, DNS, SMTP |
 | 6 | Presentation | Data representation, encoding, encryption | TLS-related presentation functions, formats |
 | 5 | Session | Session establishment and coordination | Session-control concepts |
@@ -336,7 +344,7 @@ Some presentations split the network-access layer into data-link and physical la
 ### OSI vs TCP/IP
 
 | OSI | TCP/IP |
-|---|---|
+| --- | --- |
 | Application | Application |
 | Presentation | Application |
 | Session | Application |
@@ -377,7 +385,7 @@ At the receiver, the headers are processed and removed in reverse order.
 ### Protocol Data Units
 
 | Layer | Common PDU |
-|---|---|
+| --- | --- |
 | Application | Message / Data |
 | Transport | Segment (TCP), Datagram (UDP) |
 | Network | Packet / IP Datagram |
@@ -419,16 +427,19 @@ The physical layer concerns the transmission of signals through a physical mediu
 Common Ethernet medium.
 
 Types:
+
 - UTP: Unshielded Twisted Pair.
 - STP: Shielded Twisted Pair.
 
 Examples:
+
 - Cat5e.
 - Cat6.
 - Cat6A.
 - Cat8.
 
 Characteristics:
+
 - Low cost.
 - Easy installation.
 - Susceptible to electromagnetic interference depending on construction and environment.
@@ -439,6 +450,7 @@ Characteristics:
 Contains a central conductor, dielectric insulation, shielding, and an outer jacket.
 
 Applications:
+
 - Cable television.
 - Broadband access.
 - RF systems.
@@ -451,17 +463,19 @@ Transmits information using light.
 Types:
 
 | Type | Characteristics |
-|---|---|
+| --- | --- |
 | Single-mode fiber | Long-distance, narrow optical path |
 | Multimode fiber | Multiple propagation modes, commonly shorter links |
 
 Advantages:
+
 - High capacity.
 - Long-distance transmission.
 - Immunity to electromagnetic interference.
 - Electrical isolation.
 
 Limitations:
+
 - More specialized installation and termination.
 - Optical transceiver requirements.
 - Fiber handling and bend-radius considerations.
@@ -471,6 +485,7 @@ Limitations:
 Uses electromagnetic waves for communication.
 
 Examples:
+
 - Wi-Fi.
 - Bluetooth.
 - Cellular networks.
@@ -488,14 +503,15 @@ Examples:
 
 **Wavelength:** Physical distance occupied by one complete wave cycle.
 
-\[
+$$
 \lambda = \frac{v}{f}
-\]
+$$
 
 Where:
-- \(\lambda\): Wavelength.
-- \(v\): Propagation velocity.
-- \(f\): Frequency.
+
+- $(\lambda)$: Wavelength.
+- $(v)$: Propagation velocity.
+- $(f)$: Frequency.
 
 ### Analog and Digital Signals
 
@@ -509,6 +525,7 @@ Physical transmission can use analog waveforms to represent digital data.
 Modulation changes a carrier signal to encode information.
 
 Common techniques:
+
 - Amplitude Shift Keying (ASK).
 - Frequency Shift Keying (FSK).
 - Phase Shift Keying (PSK).
@@ -520,7 +537,7 @@ Common techniques:
 Multiplexing combines multiple logical signals over a shared medium.
 
 | Technique | Principle |
-|---|---|
+| --- | --- |
 | TDM | Time Division Multiplexing |
 | FDM | Frequency Division Multiplexing |
 | WDM | Wavelength Division Multiplexing |
@@ -541,14 +558,15 @@ Multiplexing combines multiple logical signals over a shared medium.
 
 The Shannon-Hartley theorem gives the theoretical capacity of an idealized channel with additive white Gaussian noise:
 
-\[
+$$
 C = B\log_2(1 + S/N)
-\]
+$$
 
 Where:
-- \(C\): Channel capacity in bits per second.
-- \(B\): Bandwidth in hertz.
-- \(S/N\): Signal-to-noise ratio as a linear power ratio.
+
+- $(C)$: Channel capacity in bits per second.
+- $(B)$: Bandwidth in hertz.
+- $(S/N)$: Signal-to-noise ratio as a linear power ratio.
 
 The theoretical capacity is not necessarily achievable in a real implementation.
 
@@ -596,6 +614,7 @@ A simplified Ethernet frame:
 ```
 
 Common Ethernet fields include:
+
 - Destination MAC.
 - Source MAC.
 - EtherType or length.
@@ -609,6 +628,7 @@ The preamble and Start Frame Delimiter are transmitted before the frame fields.
 Ethernet is standardized primarily through IEEE 802.3.
 
 Common Ethernet speeds:
+
 - 10 Mbps.
 - 100 Mbps.
 - 1 Gbps.
@@ -637,7 +657,7 @@ The switch learns source MAC addresses and associates them with ingress ports.
 ### MAC Address Table
 
 | MAC Address | Switch Port |
-|---|---|
+| --- | --- |
 | AA:AA:AA:AA:AA:AA | 1 |
 | BB:BB:BB:BB:BB:BB | 2 |
 | CC:CC:CC:CC:CC:CC | 3 |
@@ -697,6 +717,7 @@ IEEE 802.1Q defines VLAN tagging.
 ```
 
 VLAN benefits:
+
 - Segmentation.
 - Broadcast containment.
 - Administrative organization.
@@ -714,6 +735,7 @@ A VLAN alone is not a complete security boundary.
 STP prevents Layer 2 switching loops by creating a loop-free logical topology.
 
 Variants include:
+
 - STP.
 - RSTP.
 - MSTP.
@@ -725,6 +747,7 @@ Link aggregation combines multiple physical links into a logical connection.
 IEEE 802.1AX defines Link Aggregation.
 
 Benefits:
+
 - Increased aggregate capacity.
 - Link redundancy.
 - Improved resilience.
@@ -749,6 +772,7 @@ The Internet Protocol (IP) is the fundamental network-layer protocol of the Inte
 - Best-effort packet delivery.
 
 IP does not guarantee:
+
 - Delivery.
 - Ordering.
 - Duplicate suppression.
@@ -786,7 +810,7 @@ Example:
 Historically, IPv4 used classful addressing:
 
 | Class | First Octet Range | Historical Use |
-|---|---:|---|
+| --- | ---: | --- |
 | A | 1–126 | Large networks |
 | B | 128–191 | Medium networks |
 | C | 192–223 | Small networks |
@@ -800,7 +824,7 @@ Classful addressing is obsolete for modern routing and allocation. Classless Int
 Defined by RFC 1918:
 
 | Range | CIDR |
-|---|---|
+| --- | --- |
 | 10.0.0.0 – 10.255.255.255 | 10.0.0.0/8 |
 | 172.16.0.0 – 172.31.255.255 | 172.16.0.0/12 |
 | 192.168.0.0 – 192.168.255.255 | 192.168.0.0/16 |
@@ -810,7 +834,7 @@ Private addresses are not globally routable on the public Internet without trans
 ### Special IPv4 Addresses
 
 | Address / Range | Purpose |
-|---|---|
+| --- | --- |
 | 127.0.0.0/8 | Loopback |
 | 127.0.0.1 | Common loopback address |
 | 169.254.0.0/16 | Link-local addressing |
@@ -838,9 +862,9 @@ A `/25` prefix uses 25 network bits and leaves 7 host bits.
 
 The total number of addresses is:
 
-\[
+$$
 2^{32-25}=128
-\]
+$$
 
 In a conventional IPv4 subnet, the network and broadcast addresses are not assigned to ordinary hosts.
 
@@ -849,6 +873,7 @@ In a conventional IPv4 subnet, the network and broadcast addresses are not assig
 Classless Inter-Domain Routing represents network prefixes using a slash notation.
 
 Examples:
+
 - `10.0.0.0/8`
 - `172.16.0.0/12`
 - `192.168.1.0/24`
@@ -883,7 +908,7 @@ IPv6 addresses are represented using hexadecimal groups separated by colons.
 ### IPv6 Address Categories
 
 | Type | Purpose |
-|---|---|
+| --- | --- |
 | Global Unicast | Globally routable addressing |
 | Link-Local | Communication on a local link |
 | Unique Local | Private-like internal addressing |
@@ -893,7 +918,7 @@ IPv6 addresses are represented using hexadecimal groups separated by colons.
 ### Important IPv6 Addresses
 
 | Address | Purpose |
-|---|---|
+| --- | --- |
 | `::1` | Loopback |
 | `::` | Unspecified |
 | `fe80::/10` | Link-local |
@@ -904,7 +929,7 @@ IPv6 addresses are represented using hexadecimal groups separated by colons.
 ### IPv4 vs IPv6
 
 | Property | IPv4 | IPv6 |
-|---|---|---|
+| --- | --- | --- |
 | Address size | 32 bits | 128 bits |
 | Notation | Dotted decimal | Colon-separated hexadecimal |
 | Broadcast | Supported | Not supported |
@@ -919,6 +944,7 @@ IPv6 addresses are represented using hexadecimal groups separated by colons.
 Network Address Translation modifies IP address information as packets pass through a translating device.
 
 Common forms:
+
 - Static NAT.
 - Dynamic NAT.
 - Port Address Translation (PAT).
@@ -936,7 +962,7 @@ Routing determines paths through a network. Forwarding moves packets from an inc
 ### Routing vs Forwarding
 
 | Routing | Forwarding |
-|---|---|
+| --- | --- |
 | Determines paths | Sends packets to next hop |
 | Control-plane function | Data-plane function |
 | Builds routing information | Uses forwarding information |
@@ -949,7 +975,7 @@ A routing table contains destination prefixes and corresponding forwarding infor
 Example:
 
 | Destination | Next Hop | Interface |
-|---|---|---|
+| --- | --- | --- |
 | 192.168.1.0/24 | Direct | eth0 |
 | 10.0.0.0/8 | 192.168.1.1 | eth0 |
 | 0.0.0.0/0 | 192.168.1.254 | eth0 |
@@ -981,11 +1007,13 @@ For example, a destination matching both `10.0.0.0/8` and `10.1.0.0/16` uses the
 Routes are configured manually.
 
 Advantages:
+
 - Predictable.
 - Simple in small networks.
 - No routing-protocol overhead.
 
 Disadvantages:
+
 - Manual maintenance.
 - Limited adaptability.
 - Difficult to scale.
@@ -995,6 +1023,7 @@ Disadvantages:
 Routers exchange information to discover and maintain routes.
 
 Benefits:
+
 - Adaptation to topology changes.
 - Scalability.
 - Automatic route recalculation.
@@ -1002,7 +1031,7 @@ Benefits:
 ### Routing Protocol Categories
 
 | Category | Description | Examples |
-|---|---|---|
+| --- | --- | --- |
 | Distance Vector | Exchanges reachability and distance information | RIP |
 | Link State | Builds a topology view and calculates shortest paths | OSPF, IS-IS |
 | Path Vector | Advertises paths and policy attributes | BGP |
@@ -1023,6 +1052,7 @@ A shortest-path algorithm used by link-state routing protocols.
 Open Shortest Path First is an interior gateway protocol based on link-state routing.
 
 Characteristics:
+
 - Areas.
 - Link-state advertisements.
 - Shortest-path calculations.
@@ -1034,6 +1064,7 @@ Characteristics:
 Border Gateway Protocol exchanges routing information between autonomous systems.
 
 Important concepts:
+
 - Autonomous System Number (ASN).
 - AS path.
 - Prefix announcements.
@@ -1053,6 +1084,7 @@ An Autonomous System is a collection of IP networks under a common routing admin
 Internet Control Message Protocol carries network-layer control and diagnostic messages.
 
 Examples:
+
 - Echo Request.
 - Echo Reply.
 - Destination Unreachable.
@@ -1064,6 +1096,7 @@ Examples:
 Traceroute discovers intermediate routing hops by using packets with controlled TTL or Hop Limit values and observing responses.
 
 Common tools:
+
 - `traceroute`
 - `tracepath`
 - `tracert`
@@ -1100,7 +1133,7 @@ Transport protocols use port numbers to identify application endpoints.
 Port ranges:
 
 | Range | Category |
-|---|---|
+| --- | --- |
 | 0–1023 | Well-known ports |
 | 1024–49151 | Registered ports |
 | 49152–65535 | Dynamic/private ports |
@@ -1110,7 +1143,7 @@ Actual operating-system allocation policies can vary.
 ### Common Ports
 
 | Port | Protocol / Service |
-|---:|---|
+| ---: | --- |
 | 20/21 | FTP data/control |
 | 22 | SSH |
 | 23 | Telnet |
@@ -1141,6 +1174,7 @@ Ports are conventions, not proof that a particular service is running.
 Transmission Control Protocol provides a reliable, ordered byte stream.
 
 Characteristics:
+
 - Connection-oriented.
 - Sequence numbers.
 - Acknowledgments.
@@ -1153,6 +1187,7 @@ Characteristics:
 ### TCP Header Concepts
 
 Important fields:
+
 - Source port.
 - Destination port.
 - Sequence number.
@@ -1179,6 +1214,7 @@ Client                         Server
 ```
 
 Purpose:
+
 - Establish connection state.
 - Synchronize initial sequence numbers.
 - Confirm bidirectional reachability.
@@ -1209,6 +1245,7 @@ TCP uses a receive window to prevent a sender from overwhelming the receiver.
 Congestion control attempts to prevent the network from being overloaded.
 
 Important concepts:
+
 - Congestion window.
 - Slow start.
 - Congestion avoidance.
@@ -1218,6 +1255,7 @@ Important concepts:
 - Explicit Congestion Notification (ECN).
 
 Common congestion-control algorithms include:
+
 - Reno.
 - CUBIC.
 - BBR.
@@ -1229,6 +1267,7 @@ Availability and default selection depend on the operating system and network en
 User Datagram Protocol provides a connectionless datagram service.
 
 Characteristics:
+
 - No connection establishment.
 - No inherent retransmission.
 - No inherent ordering guarantee.
@@ -1241,7 +1280,7 @@ Applications may implement reliability and congestion control above UDP.
 ### TCP vs UDP
 
 | Property | TCP | UDP |
-|---|---|---|
+| --- | --- | --- |
 | Communication | Connection-oriented | Connectionless |
 | Delivery | Reliable transport | Best-effort |
 | Ordering | Ordered byte stream | No inherent ordering |
@@ -1257,6 +1296,7 @@ Applications may implement reliability and congestion control above UDP.
 QUIC is a secure transport protocol built over UDP.
 
 Key characteristics:
+
 - Integrated TLS 1.3 security.
 - Stream multiplexing.
 - Reduced connection-establishment latency in suitable cases.
@@ -1292,7 +1332,7 @@ Hypertext Transfer Protocol is the foundation of web communication.
 Common methods:
 
 | Method | Purpose |
-|---|---|
+| --- | --- |
 | GET | Retrieve a resource |
 | POST | Submit data or request processing |
 | PUT | Replace or create a resource at a known URI |
@@ -1304,7 +1344,7 @@ Common methods:
 ### HTTP Status Codes
 
 | Range | Meaning |
-|---|---|
+| --- | --- |
 | 1xx | Informational |
 | 2xx | Success |
 | 3xx | Redirection |
@@ -1312,6 +1352,7 @@ Common methods:
 | 5xx | Server error |
 
 Examples:
+
 - 200 OK.
 - 201 Created.
 - 204 No Content.
@@ -1332,7 +1373,7 @@ Examples:
 ### HTTP Versions
 
 | Version | Main Characteristics |
-|---|---|
+| --- | --- |
 | HTTP/1.0 | Early request-response protocol |
 | HTTP/1.1 | Persistent connections and standardized host handling |
 | HTTP/2 | Binary framing, multiplexed streams, header compression |
@@ -1343,6 +1384,7 @@ Examples:
 HTTPS is HTTP protected by TLS.
 
 It provides:
+
 - Confidentiality.
 - Integrity.
 - Server authentication.
@@ -1373,7 +1415,7 @@ IP Address
 Common DNS record types:
 
 | Record | Purpose |
-|---|---|
+| --- | --- |
 | A | IPv4 address |
 | AAAA | IPv6 address |
 | CNAME | Canonical name alias |
@@ -1392,6 +1434,7 @@ DNS typically uses UDP and TCP port 53. Other transport mechanisms and encrypted
 Dynamic Host Configuration Protocol automatically provides network configuration.
 
 Common DHCPv4 parameters:
+
 - IP address.
 - Subnet mask.
 - Default gateway.
@@ -1425,6 +1468,7 @@ Simple Mail Transfer Protocol is used to transfer email between mail systems and
 Secure Shell provides encrypted remote login and command execution.
 
 Uses:
+
 - Remote administration.
 - Secure file transfer.
 - Port forwarding.
@@ -1443,6 +1487,7 @@ SFTP is not simply FTP protected by TLS.
 Simple Network Management Protocol supports network monitoring and management.
 
 Concepts:
+
 - Manager.
 - Agent.
 - Managed objects.
@@ -1458,6 +1503,7 @@ Concepts:
 Network Time Protocol synchronizes system clocks over networks.
 
 Accurate time is important for:
+
 - Distributed logs.
 - Authentication.
 - Certificates.
@@ -1469,6 +1515,7 @@ Accurate time is important for:
 Message Queuing Telemetry Transport is a lightweight publish-subscribe messaging protocol.
 
 Components:
+
 - Publisher.
 - Subscriber.
 - Broker.
@@ -1479,7 +1526,7 @@ Components:
 MQTT QoS levels:
 
 | QoS | Delivery Semantics |
-|---|---|
+| --- | --- |
 | 0 | At most once |
 | 1 | At least once |
 | 2 | Exactly once at the MQTT protocol exchange level |
@@ -1491,6 +1538,7 @@ Application-level exactly-once business effects still require suitable applicati
 WebSocket provides full-duplex communication over a persistent connection, commonly established through an HTTP handshake.
 
 Useful for:
+
 - Real-time dashboards.
 - Notifications.
 - Interactive applications.
@@ -1509,6 +1557,7 @@ Network devices connect, forward, filter, secure, and manage network traffic.
 A NIC connects a device to a network.
 
 Responsibilities:
+
 - Frame transmission and reception.
 - MAC addressing.
 - Hardware queues.
@@ -1537,6 +1586,7 @@ Connects Layer 2 network segments and forwards frames using MAC addresses.
 A multiport Layer 2 forwarding device.
 
 Common capabilities:
+
 - MAC learning.
 - VLANs.
 - STP.
@@ -1550,6 +1600,7 @@ Common capabilities:
 Forwards packets between IP networks.
 
 Responsibilities:
+
 - Routing.
 - Packet forwarding.
 - Network segmentation.
@@ -1567,6 +1618,7 @@ The term can also refer to a default router in common networking usage.
 A modem performs modulation and demodulation for a communication medium.
 
 Examples:
+
 - Cable modem.
 - DSL modem.
 - Cellular modem.
@@ -1580,6 +1632,7 @@ Provides wireless stations access to a wired or bridged network.
 Enforces traffic policies between network zones or systems.
 
 Types:
+
 - Stateless packet filtering.
 - Stateful firewall.
 - Application-layer firewall.
@@ -1592,6 +1645,7 @@ Types:
 Distributes requests across multiple backend systems.
 
 Common algorithms:
+
 - Round Robin.
 - Weighted Round Robin.
 - Least Connections.
@@ -1604,6 +1658,7 @@ Common algorithms:
 A proxy acts as an intermediary for client or server communication.
 
 Types:
+
 - Forward proxy.
 - Reverse proxy.
 - Transparent proxy.
@@ -1646,7 +1701,7 @@ Wireless networking transfers data through electromagnetic waves rather than a d
 ### Wireless Technologies
 
 | Technology | Typical Use |
-|---|---|
+| --- | --- |
 | Wi-Fi | Local area networking |
 | Bluetooth | Personal area connectivity |
 | NFC | Very short-range communication |
@@ -1662,6 +1717,7 @@ Wireless networking transfers data through electromagnetic waves rather than a d
 Wi-Fi is based on IEEE 802.11 standards.
 
 Important generations include:
+
 - Wi-Fi 4: 802.11n.
 - Wi-Fi 5: 802.11ac.
 - Wi-Fi 6: 802.11ax.
@@ -1673,7 +1729,7 @@ Actual channel availability and permitted transmit power depend on regional regu
 ### Wi-Fi Bands
 
 | Band | Characteristics |
-|---|---|
+| --- | --- |
 | 2.4 GHz | Longer reach in many environments, more interference |
 | 5 GHz | More channel capacity, generally shorter range through obstacles |
 | 6 GHz | Additional spectrum where supported and permitted |
@@ -1705,12 +1761,14 @@ Router / Internet
 ### Wireless Security
 
 Historical and modern mechanisms:
+
 - WEP: Insecure and obsolete.
 - WPA: Transitional historical protocol.
 - WPA2: Commonly uses AES-CCMP.
 - WPA3: Modern security improvements.
 
 Important enterprise mechanisms:
+
 - IEEE 802.1X.
 - EAP.
 - RADIUS.
@@ -1722,6 +1780,7 @@ Important enterprise mechanisms:
 Bluetooth supports short-range wireless communication.
 
 Variants:
+
 - Bluetooth Classic.
 - Bluetooth Low Energy (BLE).
 
@@ -1732,6 +1791,7 @@ BLE is designed for low-power communication and is common in sensors, wearables,
 Zigbee provides low-power mesh-oriented communication based on IEEE 802.15.4.
 
 Common applications:
+
 - Smart lighting.
 - Sensors.
 - Industrial monitoring.
@@ -1742,13 +1802,14 @@ Common applications:
 Generational overview:
 
 | Generation | Broad Characteristics |
-|---|---|
+| --- | --- |
 | 2G | Digital cellular voice and basic data |
 | 3G | Mobile broadband |
 | 4G LTE | High-speed IP-based mobile broadband |
 | 5G | Enhanced broadband, low-latency and massive-device capabilities |
 
 5G concepts:
+
 - New Radio (NR).
 - Network slicing.
 - Massive MIMO.
@@ -1810,6 +1871,7 @@ Network security protects communication infrastructure, data, services, and conn
 The same secret key is used for encryption and decryption.
 
 Examples:
+
 - AES.
 - ChaCha20.
 
@@ -1818,6 +1880,7 @@ Examples:
 Uses mathematically related public and private keys.
 
 Examples:
+
 - RSA.
 - Elliptic-curve cryptography.
 - Ed25519 for digital signatures.
@@ -1827,6 +1890,7 @@ Examples:
 Produce fixed-length digests.
 
 Examples:
+
 - SHA-256.
 - SHA-3.
 
@@ -1835,6 +1899,7 @@ Examples:
 Provide integrity and authentication using a shared secret.
 
 Example:
+
 - HMAC-SHA-256.
 
 #### Digital Signatures
@@ -1846,6 +1911,7 @@ Provide origin authentication and integrity, and can support non-repudiation cla
 Transport Layer Security protects application communication.
 
 TLS provides:
+
 - Encryption.
 - Integrity.
 - Peer authentication.
@@ -1876,14 +1942,17 @@ This is simplified; TLS 1.3 handshake details include key shares, transcript aut
 IPsec provides security at the IP layer.
 
 Main protocols:
+
 - Authentication Header (AH).
 - Encapsulating Security Payload (ESP).
 
 Modes:
+
 - Transport mode.
 - Tunnel mode.
 
 Common use:
+
 - Site-to-site VPNs.
 - Remote-access VPNs.
 - Secure network tunnels.
@@ -1893,6 +1962,7 @@ Common use:
 A Virtual Private Network creates a protected logical communication path over an underlying network.
 
 Common technologies:
+
 - IPsec.
 - WireGuard.
 - OpenVPN.
@@ -1901,6 +1971,7 @@ Common technologies:
 ### Firewall Security
 
 Firewalls enforce rules based on:
+
 - Source and destination IP.
 - Protocol.
 - Port.
@@ -1914,6 +1985,7 @@ Firewalls enforce rules based on:
 Segmentation divides infrastructure into security zones.
 
 Examples:
+
 - User network.
 - Server network.
 - Database network.
@@ -1927,6 +1999,7 @@ Examples:
 Zero Trust is based on the principle that access should not be granted solely because a device or user is inside a trusted network.
 
 Important concepts:
+
 - Explicit verification.
 - Least privilege.
 - Continuous evaluation.
@@ -1961,7 +2034,7 @@ NAT changes addressing information in packet headers.
 Common variants:
 
 | Type | Description |
-|---|---|
+| --- | --- |
 | Static NAT | Fixed private-to-public mapping |
 | Dynamic NAT | Maps addresses from a pool |
 | PAT / NAPT | Maps multiple internal endpoints using transport ports |
@@ -1994,6 +2067,7 @@ Different translated ports
 DHCP automates client network configuration.
 
 DHCP may also provide:
+
 - DNS domain information.
 - Lease time.
 - NTP servers.
@@ -2002,6 +2076,7 @@ DHCP may also provide:
 ### DNS Services
 
 DNS supports:
+
 - Forward resolution.
 - Reverse resolution.
 - Service discovery.
@@ -2016,6 +2091,7 @@ Forward proxies mediate client access to external services.
 Reverse proxies mediate client access to backend services.
 
 Common reverse-proxy functions:
+
 - TLS termination.
 - Load balancing.
 - Request routing.
@@ -2028,6 +2104,7 @@ Common reverse-proxy functions:
 A Content Delivery Network distributes content through geographically and topologically distributed edge locations.
 
 Benefits:
+
 - Reduced latency.
 - Reduced origin load.
 - Better availability.
@@ -2038,6 +2115,7 @@ Benefits:
 Anycast allows multiple nodes to advertise the same IP prefix. Routing directs traffic to one of the available nodes according to routing policy and topology.
 
 Common uses:
+
 - DNS.
 - CDN infrastructure.
 - Distributed service front ends.
@@ -2047,6 +2125,7 @@ Common uses:
 QoS manages traffic treatment to support application requirements.
 
 Concepts:
+
 - Classification.
 - Marking.
 - Queuing.
@@ -2079,6 +2158,7 @@ Network programming allows applications to communicate using transport and appli
 A socket is an endpoint used by an application to send or receive data.
 
 Common socket types:
+
 - `SOCK_STREAM`: Stream-oriented communication, commonly TCP.
 - `SOCK_DGRAM`: Datagram communication, commonly UDP.
 - `SOCK_RAW`: Raw protocol access, subject to system permissions.
@@ -2122,6 +2202,7 @@ close()
 ### UDP Communication
 
 UDP applications commonly use:
+
 - `socket()`.
 - `bind()`.
 - `sendto()`.
@@ -2144,6 +2225,7 @@ The application must handle readiness, completion, or retry conditions.
 Allows an application to monitor multiple sockets or file descriptors.
 
 Common interfaces:
+
 - `select()`.
 - `poll()`.
 - `epoll()` on Linux.
@@ -2205,6 +2287,7 @@ Message B
 ```
 
 The receiver may observe:
+
 - Both messages in one read.
 - One message split across multiple reads.
 - A partial message followed by the rest later.
@@ -2212,6 +2295,7 @@ The receiver may observe:
 Applications must define their own framing strategy.
 
 Common framing methods:
+
 - Fixed-size records.
 - Delimiter-based framing.
 - Length-prefixed framing.
@@ -2220,7 +2304,7 @@ Common framing methods:
 ### Network Programming Languages and Libraries
 
 | Language | Common APIs / Libraries |
-|---|---|
+| --- | --- |
 | C | POSIX sockets, Winsock |
 | C++ | Boost.Asio, standalone Asio |
 | Rust | Tokio, async-std, mio |
@@ -2255,13 +2339,13 @@ Network performance depends on the interaction of applications, operating system
 
 A simplified end-to-end delay model:
 
-\[
+$$
 D_{total} =
 D_{processing} +
 D_{queueing} +
 D_{transmission} +
 D_{propagation}
-\]
+$$
 
 Where:
 
@@ -2272,21 +2356,22 @@ Where:
 
 Transmission delay:
 
-\[
+$$
 D_{transmission} = \frac{Packet\ Size}{Link\ Rate}
-\]
+$$
 
 Propagation delay:
 
-\[
+$$
 D_{propagation} = \frac{Distance}{Propagation\ Velocity}
-\]
+$$
 
 ### Congestion
 
 Network congestion occurs when offered traffic exceeds available forwarding or transmission capacity.
 
 Symptoms:
+
 - Increased queueing delay.
 - Packet loss.
 - Retransmissions.
@@ -2298,6 +2383,7 @@ Symptoms:
 Bufferbloat occurs when excessive buffering causes high latency under load.
 
 Possible mitigations:
+
 - Active Queue Management.
 - Proper queue sizing.
 - Fair queuing.
@@ -2333,6 +2419,7 @@ Path MTU Discovery determines an appropriate packet size along a path to avoid f
 NICs and operating systems can offload work from the CPU.
 
 Examples:
+
 - Checksum offload.
 - TCP Segmentation Offload (TSO).
 - Generic Segmentation Offload (GSO).
@@ -2357,6 +2444,7 @@ Examples:
 ### Benchmarking
 
 A useful network benchmark should control:
+
 - Test duration.
 - Payload size.
 - Concurrent connections.
@@ -2371,7 +2459,7 @@ A useful network benchmark should control:
 ### Common Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | `ping` | Basic reachability and RTT |
 | `iperf3` | Throughput testing |
 | `mtr` | Route and loss analysis |
@@ -2436,6 +2524,7 @@ Nodes communicate directly and may act as both clients and servers.
 RPC allows an application to invoke an operation on a remote service through a local-looking programming interface.
 
 Important concepts:
+
 - Client stub.
 - Server stub.
 - Serialization.
@@ -2446,6 +2535,7 @@ Important concepts:
 - Error propagation.
 
 RPC frameworks:
+
 - gRPC.
 - Apache Thrift.
 - JSON-RPC.
@@ -2455,7 +2545,7 @@ RPC frameworks:
 ### Serialization Formats
 
 | Format | Characteristics |
-|---|---|
+| --- | --- |
 | JSON | Human-readable, widely supported |
 | XML | Structured and extensible |
 | Protocol Buffers | Compact schema-based binary format |
@@ -2469,6 +2559,7 @@ RPC frameworks:
 A message broker receives, routes, and delivers messages between producers and consumers.
 
 Examples:
+
 - RabbitMQ.
 - Apache Kafka.
 - NATS.
@@ -2490,6 +2581,7 @@ End-to-end exactly-once business effects are difficult because retries, crashes,
 Service discovery allows applications to locate network services.
 
 Approaches:
+
 - DNS-based discovery.
 - Registry-based discovery.
 - Static configuration.
@@ -2500,6 +2592,7 @@ Approaches:
 An API gateway provides a controlled entry point for application APIs.
 
 Responsibilities may include:
+
 - Authentication.
 - Authorization.
 - Routing.
@@ -2514,6 +2607,7 @@ Responsibilities may include:
 A service mesh provides infrastructure-level service-to-service communication features.
 
 Common capabilities:
+
 - Service identity.
 - Mutual TLS.
 - Traffic management.
@@ -2523,6 +2617,7 @@ Common capabilities:
 - Policy enforcement.
 
 Examples:
+
 - Istio.
 - Linkerd.
 - Consul service mesh.
@@ -2596,6 +2691,7 @@ A VPC is a logically isolated virtual network within a cloud provider.
 Network virtualization abstracts physical network resources into logical networks.
 
 Technologies:
+
 - VLAN.
 - VXLAN.
 - GRE.
@@ -2633,6 +2729,7 @@ SDN separates control-plane decisions from data-plane forwarding.
 NFV implements network functions as software rather than dedicated appliances.
 
 Examples:
+
 - Virtual firewall.
 - Virtual router.
 - Virtual load balancer.
@@ -2654,6 +2751,7 @@ Examples:
 ### Kubernetes Networking
 
 Kubernetes networking provides communication between:
+
 - Pods.
 - Services.
 - Nodes.
@@ -2661,6 +2759,7 @@ Kubernetes networking provides communication between:
 - Ingress and gateway components.
 
 Core concepts:
+
 - Pod IP.
 - Cluster IP.
 - Service.
@@ -2675,6 +2774,7 @@ Core concepts:
 The Container Network Interface defines a plugin interface for configuring container network connectivity.
 
 Examples of CNI implementations:
+
 - Cilium.
 - Calico.
 - Flannel.
@@ -2683,6 +2783,7 @@ Examples of CNI implementations:
 ### eBPF-Based Networking
 
 eBPF can implement or accelerate:
+
 - Packet filtering.
 - Network policy.
 - Load balancing.
@@ -2713,6 +2814,7 @@ Network monitoring provides visibility into infrastructure health, traffic behav
 Telemetry collects and exports operational data.
 
 Types:
+
 - Metrics.
 - Logs.
 - Events.
@@ -2725,6 +2827,7 @@ Types:
 SNMP supports network-device monitoring through managed objects.
 
 Important concepts:
+
 - OID.
 - MIB.
 - Agent.
@@ -2738,6 +2841,7 @@ Important concepts:
 Flow technologies summarize network traffic.
 
 Common fields:
+
 - Source IP.
 - Destination IP.
 - Source port.
@@ -2753,6 +2857,7 @@ Common fields:
 Packet capture records traffic for analysis.
 
 Tools:
+
 - tcpdump.
 - Wireshark.
 - dumpcap.
@@ -2763,6 +2868,7 @@ Packet capture can expose sensitive data, so access and retention must be contro
 ### Network Performance Monitoring
 
 Important measurements:
+
 - Interface utilization.
 - Errors and drops.
 - RTT.
@@ -2777,7 +2883,7 @@ Important measurements:
 ### Network Management Protocols and Tools
 
 | Tool / Technology | Purpose |
-|---|---|
+| --- | --- |
 | SNMP | Device monitoring and management |
 | Syslog | Event and log transport |
 | NetFlow | Traffic flow records |
@@ -2798,6 +2904,7 @@ Important measurements:
 Automation reduces repetitive configuration and operational errors.
 
 Common approaches:
+
 - SSH-based automation.
 - NETCONF.
 - RESTCONF.
@@ -2822,6 +2929,7 @@ A reliable network configuration workflow includes:
 ### Site Reliability Engineering for Networks
 
 Important concepts:
+
 - Service Level Indicator (SLI).
 - Service Level Objective (SLO).
 - Service Level Agreement (SLA).
@@ -2861,7 +2969,7 @@ Physical
 ### Common Failure Categories
 
 | Layer / Area | Example Problem |
-|---|---|
+| --- | --- |
 | Physical | Cable, connector, radio, power |
 | Data Link | VLAN mismatch, MAC learning |
 | Network | IP, subnet, route, gateway |
@@ -2913,7 +3021,7 @@ Document Root Cause
 #### Linux
 
 | Command | Purpose |
-|---|---|
+| --- | --- |
 | `ip addr` | Inspect IP addresses |
 | `ip link` | Inspect network interfaces |
 | `ip route` | Inspect routes |
@@ -2933,7 +3041,7 @@ Document Root Cause
 #### Windows
 
 | Command / Tool | Purpose |
-|---|---|
+| --- | --- |
 | `ipconfig` | IP configuration |
 | `ping` | Reachability |
 | `tracert` | Route discovery |
@@ -2949,10 +3057,12 @@ Document Root Cause
 #### Scenario 1 — DNS Failure
 
 Symptoms:
+
 - IP connectivity works.
 - Domain names do not resolve.
 
 Investigate:
+
 - Resolver configuration.
 - DNS server reachability.
 - DNS records.
@@ -2963,6 +3073,7 @@ Investigate:
 #### Scenario 2 — Connection Refused
 
 Possible causes:
+
 - Service not listening.
 - Incorrect port.
 - Host firewall rejecting the connection.
@@ -2971,6 +3082,7 @@ Possible causes:
 #### Scenario 3 — Connection Timeout
 
 Possible causes:
+
 - Routing failure.
 - Firewall silently dropping packets.
 - Destination unavailable.
@@ -2981,6 +3093,7 @@ Possible causes:
 #### Scenario 4 — Intermittent Connectivity
 
 Investigate:
+
 - Packet loss.
 - Duplex or speed mismatch.
 - Wireless interference.
@@ -2992,6 +3105,7 @@ Investigate:
 #### Scenario 5 — API Works on a Laptop but Not on an Embedded Device
 
 Investigate:
+
 - DNS resolution.
 - Gateway and subnet.
 - TLS version and cipher support.
@@ -3036,6 +3150,7 @@ NAC controls whether devices can connect to network resources based on identity,
 IEEE 802.1X provides port-based network access control.
 
 Common components:
+
 - Supplicant.
 - Authenticator.
 - Authentication server.
@@ -3045,6 +3160,7 @@ Common components:
 ### IDS and IPS
 
 Detection approaches:
+
 - Signature-based.
 - Anomaly-based.
 - Behavior-based.
@@ -3071,7 +3187,7 @@ Within an authorized assessment:
 ### Defensive Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | Nmap | Authorized host and service discovery |
 | Wireshark | Packet analysis |
 | tcpdump | Packet capture |
@@ -3191,6 +3307,7 @@ Payment systems depend on reliable, secure, and auditable network communication 
 ### Payment Terminal Communication
 
 A terminal may communicate through:
+
 - Ethernet.
 - Wi-Fi.
 - Cellular networks.
@@ -3230,6 +3347,7 @@ Terminal
 ISO 8583 defines a message format commonly used in card-originated financial transaction systems.
 
 Important concepts:
+
 - Message Type Indicator (MTI).
 - Bitmap.
 - Data elements.
@@ -3247,6 +3365,7 @@ ISO 8583 is a message standard, not a transport protocol. It can be carried over
 ### Payment Communication Reliability
 
 Payment networks must handle:
+
 - Request timeouts.
 - Duplicate requests.
 - Delayed responses.
@@ -3264,6 +3383,7 @@ A timeout does not necessarily mean a transaction failed. The remote host may ha
 Idempotency ensures repeated processing of the same logical request does not create unintended duplicate effects.
 
 Typical mechanisms:
+
 - Unique transaction identifiers.
 - Idempotency keys.
 - Duplicate detection.
@@ -3273,6 +3393,7 @@ Typical mechanisms:
 ### Payment Network Security
 
 Relevant controls and standards may include:
+
 - PCI DSS.
 - PCI PTS.
 - PCI PIN Security.
@@ -3292,6 +3413,7 @@ Applicable requirements depend on the payment architecture, roles, scope, and ce
 A Hardware Security Module provides protected cryptographic operations and key management.
 
 Network considerations:
+
 - Authenticated client connections.
 - Restricted management interfaces.
 - Secure key lifecycle.
@@ -3334,7 +3456,7 @@ Response
 Failures should be classified separately:
 
 | Layer | Example Failure |
-|---|---|
+| --- | --- |
 | DNS | Hostname cannot resolve |
 | Routing | Destination network unreachable |
 | TCP | Connection timeout or refusal |
@@ -3382,7 +3504,7 @@ Embedded and IoT systems often operate under constraints involving power, memory
 ### IoT Communication Protocols
 
 | Protocol | Characteristics |
-|---|---|
+| --- | --- |
 | MQTT | Lightweight publish-subscribe |
 | CoAP | Constrained REST-style protocol |
 | HTTP | Widely supported request-response |
@@ -3422,6 +3544,7 @@ Publisher C ----+                      -> Subscriber Z
 Constrained Application Protocol is designed for constrained devices and networks.
 
 Characteristics:
+
 - REST-like interaction.
 - Compact binary encoding.
 - UDP-oriented design in its traditional form.
@@ -3434,6 +3557,7 @@ CoAP can also operate with other transports through defined mappings and extensi
 ### Industrial Networking
 
 Common industrial protocols:
+
 - Modbus TCP.
 - PROFINET.
 - EtherNet/IP.
@@ -3458,6 +3582,7 @@ Common industrial protocols:
 IEEE 802.1 TSN standards provide mechanisms for deterministic Ethernet behavior.
 
 Relevant concepts:
+
 - Time-aware scheduling.
 - Traffic shaping.
 - Frame preemption.
@@ -3500,12 +3625,14 @@ Protocol analysis examines packet structures and communication behavior.
 A packet capture records network packets for offline or live analysis.
 
 Common formats:
+
 - PCAP.
 - PCAPNG.
 
 ### Wireshark
 
 Wireshark provides:
+
 - Protocol dissection.
 - Packet filtering.
 - Stream reconstruction.
@@ -3545,6 +3672,7 @@ net 192.168.1.0/24
 ### TCP Stream Analysis
 
 Investigate:
+
 - SYN and SYN-ACK.
 - Sequence numbers.
 - Acknowledgments.
@@ -3558,6 +3686,7 @@ Investigate:
 ### DNS Analysis
 
 Investigate:
+
 - Query names.
 - Record types.
 - Response codes.
@@ -3570,6 +3699,7 @@ Investigate:
 ### TLS Analysis
 
 Investigate:
+
 - ClientHello.
 - ServerHello.
 - Supported versions.
@@ -3585,6 +3715,7 @@ Modern TLS encrypts application content, so packet captures may not expose HTTP 
 ### Packet Engineering
 
 Understanding packet construction is useful for:
+
 - Protocol implementation.
 - Embedded networking.
 - Driver development.
@@ -3593,6 +3724,7 @@ Understanding packet construction is useful for:
 - Security engineering.
 
 Important details:
+
 - Byte order.
 - Header length.
 - Checksums.
@@ -3622,6 +3754,7 @@ Networking continues to evolve around higher capacity, programmable infrastructu
 QUIC changes the transport architecture of modern web communication.
 
 Important advances:
+
 - TLS 1.3 integration.
 - Stream multiplexing.
 - Reduced connection establishment latency in suitable cases.
@@ -3634,6 +3767,7 @@ Important advances:
 IPv6 enables a vastly larger address space and supports modern network architectures.
 
 Ongoing challenges:
+
 - Legacy IPv4 dependencies.
 - Dual-stack complexity.
 - Address management.
@@ -3646,6 +3780,7 @@ Ongoing challenges:
 Programmable networking allows operators to customize packet processing behavior.
 
 Technologies:
+
 - P4.
 - eBPF.
 - SmartNICs.
@@ -3653,6 +3788,7 @@ Technologies:
 - Data-plane development kits.
 
 Potential applications:
+
 - Custom forwarding.
 - Network telemetry.
 - Load balancing.
@@ -3664,6 +3800,7 @@ Potential applications:
 eBPF enables verified programs to execute in selected kernel contexts.
 
 Use cases:
+
 - Packet filtering.
 - Traffic control.
 - Service load balancing.
@@ -3675,6 +3812,7 @@ Projects such as Cilium use eBPF for cloud-native networking and security.
 ### 5. Software-Defined Networking
 
 SDN continues to influence:
+
 - Enterprise networking.
 - Data centers.
 - WAN management.
@@ -3688,6 +3826,7 @@ Research and implementation challenges include controller resilience, scalabilit
 NFV replaces specialized network appliances with software-based network functions.
 
 Applications:
+
 - Virtual firewalls.
 - Virtual routers.
 - Virtual mobile-core functions.
@@ -3697,6 +3836,7 @@ Applications:
 ### 7. 5G Advanced and 6G Research
 
 5G-Advanced and 6G research explore:
+
 - AI-native network management.
 - Integrated sensing and communication.
 - Advanced spectrum use.
@@ -3711,6 +3851,7 @@ Many 6G capabilities remain research or standardization topics rather than broad
 ### 8. Wi-Fi 7 and Future WLANs
 
 Wi-Fi 7 introduces capabilities such as:
+
 - Multi-Link Operation.
 - Wider channel bandwidths.
 - Higher-order modulation.
@@ -3723,6 +3864,7 @@ Actual performance depends on regulatory domains, channel conditions, device sup
 Modern satellite networks increasingly use large constellations and inter-satellite links.
 
 Important areas:
+
 - Low Earth Orbit (LEO).
 - Inter-satellite optical links.
 - Beam steering.
@@ -3735,6 +3877,7 @@ Important areas:
 Edge computing places computation closer to data sources and users.
 
 Benefits:
+
 - Reduced latency.
 - Lower backhaul traffic.
 - Local autonomy.
@@ -3744,6 +3887,7 @@ Benefits:
 ### 11. AI for Network Operations (AIOps)
 
 AI can assist with:
+
 - Anomaly detection.
 - Traffic forecasting.
 - Root-cause analysis.
@@ -3753,6 +3897,7 @@ AI can assist with:
 - Incident correlation.
 
 Risks include:
+
 - False positives.
 - Model drift.
 - Incomplete telemetry.
@@ -3787,6 +3932,7 @@ Telemetry and Verification
 ### 13. Confidential and Secure Networking
 
 Emerging directions include:
+
 - Post-quantum cryptography.
 - Hardware-rooted network identity.
 - Confidential computing connectivity.
@@ -3801,6 +3947,7 @@ Post-quantum migration involves cryptographic agility, hybrid key establishment,
 Quantum networking investigates the distribution and manipulation of quantum states between distant systems.
 
 Research areas:
+
 - Quantum key distribution.
 - Quantum repeaters.
 - Entanglement distribution.
@@ -3812,6 +3959,7 @@ Quantum networking is distinct from conventional encrypted IP networking and rem
 ### 15. Agentic Network Operations
 
 Agentic systems may assist with:
+
 - Topology discovery.
 - Configuration analysis.
 - Incident triage.
@@ -3821,6 +3969,7 @@ Agentic systems may assist with:
 - Controlled remediation.
 
 Safe deployment requires:
+
 - Explicit authorization boundaries.
 - Read-only defaults.
 - Human approval for high-impact changes.
@@ -3843,6 +3992,7 @@ All network testing should use systems and networks that are owned or explicitly
 ### Laboratory 1 — Network Interface Inspection
 
 Explore:
+
 - Interface names.
 - MAC addresses.
 - IP addresses.
@@ -3851,6 +4001,7 @@ Explore:
 - Interface counters.
 
 Tools:
+
 - `ip`
 - `ifconfig`
 - `ethtool`
@@ -3859,6 +4010,7 @@ Tools:
 ### Laboratory 2 — IP Addressing and Subnetting
 
 Practice:
+
 - IPv4 subnet calculations.
 - CIDR.
 - Private address ranges.
@@ -3867,6 +4019,7 @@ Practice:
 - Static addressing.
 
 Tools:
+
 - `ipcalc`
 - `ip addr`
 - `ip route`
@@ -3874,6 +4027,7 @@ Tools:
 ### Laboratory 3 — DNS Investigation
 
 Explore:
+
 - A and AAAA records.
 - MX records.
 - CNAME.
@@ -3883,6 +4037,7 @@ Explore:
 - Resolver behavior.
 
 Tools:
+
 - `dig`
 - `nslookup`
 - `resolvectl`
@@ -3890,6 +4045,7 @@ Tools:
 ### Laboratory 4 — Routing and Connectivity
 
 Explore:
+
 - Routing tables.
 - Default routes.
 - Neighbor discovery.
@@ -3898,6 +4054,7 @@ Explore:
 - Gateway reachability.
 
 Tools:
+
 - `ip route`
 - `ip neigh`
 - `ping`
@@ -3907,6 +4064,7 @@ Tools:
 ### Laboratory 5 — TCP and UDP
 
 Explore:
+
 - TCP handshake.
 - Connection termination.
 - Port states.
@@ -3915,6 +4073,7 @@ Explore:
 - Socket states.
 
 Tools:
+
 - `ss`
 - `nc`
 - `tcpdump`
@@ -3923,6 +4082,7 @@ Tools:
 ### Laboratory 6 — HTTP and TLS
 
 Explore:
+
 - HTTP methods.
 - Status codes.
 - Headers.
@@ -3933,6 +4093,7 @@ Explore:
 - ALPN.
 
 Tools:
+
 - `curl`
 - `openssl`
 - Wireshark
@@ -3941,6 +4102,7 @@ Tools:
 ### Laboratory 7 — Ethernet and VLANs
 
 Explore:
+
 - MAC learning.
 - ARP.
 - VLAN tagging.
@@ -3953,6 +4115,7 @@ Use a managed switch or a virtual network lab.
 ### Laboratory 8 — Network Programming
 
 Build or inspect:
+
 - TCP client.
 - TCP server.
 - UDP client and server.
@@ -3962,6 +4125,7 @@ Build or inspect:
 - Nonblocking I/O.
 
 Languages:
+
 - C.
 - Rust.
 - Python.
@@ -3970,6 +4134,7 @@ Languages:
 ### Laboratory 9 — Packet Analysis
 
 Capture and analyze:
+
 - DNS query.
 - TCP handshake.
 - HTTP request.
@@ -3978,6 +4143,7 @@ Capture and analyze:
 - ICMP response.
 
 Tools:
+
 - Wireshark.
 - tcpdump.
 - tshark.
@@ -3985,6 +4151,7 @@ Tools:
 ### Laboratory 10 — Network Security
 
 In a controlled lab:
+
 - Configure firewall rules.
 - Segment networks.
 - Validate TLS certificates.
@@ -3994,6 +4161,7 @@ In a controlled lab:
 - Review exposed services.
 
 Tools:
+
 - nftables.
 - Nmap.
 - Zeek.
@@ -4003,6 +4171,7 @@ Tools:
 ### Laboratory 11 — IoT and Embedded Networking
 
 Explore:
+
 - MQTT broker.
 - Publisher and subscriber.
 - QoS.
@@ -4013,6 +4182,7 @@ Explore:
 - Low-memory socket behavior.
 
 Tools:
+
 - Mosquitto.
 - MQTT Explorer.
 - Wireshark.
@@ -4022,6 +4192,7 @@ Tools:
 ### Laboratory 12 — Network Automation
 
 Explore:
+
 - Configuration templates.
 - SSH automation.
 - API-based network configuration.
@@ -4031,6 +4202,7 @@ Explore:
 - Change verification.
 
 Tools:
+
 - Ansible.
 - Python.
 - NetBox.
@@ -4040,6 +4212,7 @@ Tools:
 ### Laboratory 13 — Cloud Networking
 
 Explore:
+
 - VPC.
 - Subnets.
 - Route tables.
@@ -4054,6 +4227,7 @@ Use a cloud sandbox or local virtualization lab.
 ### Laboratory 14 — Performance Analysis
 
 Measure:
+
 - Throughput.
 - RTT.
 - Packet loss.
@@ -4063,6 +4237,7 @@ Measure:
 - Interface errors.
 
 Tools:
+
 - `iperf3`
 - `ping`
 - `mtr`
@@ -4116,7 +4291,7 @@ Tools:
 ## 12.26 Key Concepts — Quick Revision
 
 | Concept | Essential Meaning |
-|---|---|
+| --- | --- |
 | Network | Interconnected systems exchanging information |
 | Protocol | Rules governing communication |
 | Topology | Arrangement of network components |

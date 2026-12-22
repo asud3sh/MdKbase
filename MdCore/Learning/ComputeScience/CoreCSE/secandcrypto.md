@@ -33,9 +33,9 @@ This chapter covers security principles, threat modeling, cryptographic foundati
 
 A common simplified risk model is:
 
-[\
-Risk = Likelihood \times Impact\
-]
+$
+Risk = Likelihood \times Impact
+$
 
 More sophisticated models also consider threat capability, exposure, vulnerability, asset value, and control effectiveness.
 
@@ -70,15 +70,15 @@ More sophisticated models also consider threat capability, exposure, vulnerabili
 
 ### CIA Triad
 
-\<diagram>\
-&#x20;             CONFIDENTIALITY\
-&#x20;                  /\\\
-&#x20;                 /  \\\
-&#x20;                /    \\\
-&#x20;               /      \\\
-&#x20;              /\_\_\_\_\_\_\_\_\\\
-&#x20;         INTEGRITY    AVAILABILITY\
-\</diagram>
+```
+        CONFIDENTIALITY
+             /\\\
+            /  \\\
+           /    \\\
+          /      \\\
+         /\_\_\_\_\_\
+    INTEGRITY    AVAILABILITY
+```
 
 - **Confidentiality:** Information is accessible only to authorized entities.
 - **Integrity:** Information remains accurate, complete, and protected from unauthorized modification.
@@ -535,47 +535,47 @@ Associated data might include protocol headers or record identifiers.
 
 RSA uses two large primes (p) and (q).
 
-[\
-n = pq\
-]
+$
+n = pq
+$
 
-[\
-\phi(n)=(p-1)(q-1)\
-]
+$
+\phi(n)=(p-1)(q-1)
+$
 
 Choose public exponent (e) such that:
 
-[\
-\gcd(e,\phi(n))=1\
-]
+$
+\gcd(e,\phi(n))=1
+$
 
 Compute private exponent:
 
-[\
-d=e^{-1}\pmod{\phi(n)}\
-]
+$
+d=e^{-1}\pmod{\phi(n)}
+$
 
 Public key:
 
-[\
-(e,n)\
-]
+$
+(e,n)
+$
 
 Private key:
 
-[\
-(d,n)\
-]
+$
+(d,n)
+$
 
 Textbook RSA mathematics:
 
-[\
-c=m^e \bmod n\
-]
+$
+c=m^e \bmod n
+$
 
-[\
-m=c^d \bmod n\
-]
+$
+m=c^d \bmod n
+$
 
 **Important:** Textbook RSA is not safe for practical use. Real systems use standardized padding schemes:
 
@@ -633,9 +633,9 @@ Client                         Server
 
 **Definition:** A deterministic function that maps arbitrary-length input to a fixed-length digest.
 
-[\
-h=H(m)\
-]
+$
+h=H(m)
+$
 
 ### Security properties
 
@@ -694,9 +694,9 @@ These deliberately increase computational cost, and some also consume substantia
 
 **MAC:** A cryptographic construction that verifies message integrity and authenticity using a shared secret key.
 
-[\
-MAC=F(K,m)\
-]
+$
+MAC=F(K,m)
+$
 
 Both communicating parties possess the shared key.
 
@@ -1088,9 +1088,9 @@ The browser's Same-Origin Policy restricts how scripts from one origin interact 
 
 An origin consists of:
 
-[\
-Origin = Scheme + Host + Port\
-]
+$
+Origin = Scheme + Host + Port
+$
 
 For example, these are different origins:
 
@@ -2232,11 +2232,11 @@ A user proves that they satisfy an age requirement without disclosing their exac
 
 A randomized mechanism (M) satisfies (\epsilon)-differential privacy if, for every pair of adjacent datasets (D,D') and every possible output set (S):
 
-[\
+$
 P[M(D)\in S]\
 \leq\
-e^\epsilon P[M(D')\in S]\
-]
+e^\epsilon P[M(D')\in S]
+$
 
 Here:
 
@@ -2281,9 +2281,9 @@ Differential privacy is not equivalent to anonymization or encryption. It provid
 
 Conceptually:
 
-[\
-Enc(a)\ \circ\ Enc(b)\
-]
+$
+Enc(a)\ \circ\ Enc(b)
+$
 
 can produce an encrypted result corresponding to a supported operation on (a) and (b).
 
@@ -3015,48 +3015,3 @@ This is increasingly important as algorithms evolve and post-quantum migration p
 | MPC                     | Joint computation without revealing private inputs |
 | TEE                     | Isolated execution environment                     |
 | Confidential computing  | Protect data while in use                          |
-
----
-
-# 16.15 Transition to Next Topic
-
-**Next: # 17 · OFFENSIVE SECURITY & PENETRATION TESTING**
-
-The next topic applies security fundamentals from an authorized attacker's and defender's perspectives.
-
-It will cover:
-
-- Ethical hacking methodology and rules of engagement
-- Reconnaissance and OSINT
-- Asset discovery and attack surface management
-- Vulnerability assessment
-- Network penetration testing
-- Web and API penetration testing
-- Authentication and authorization testing
-- Cloud and infrastructure security assessment
-- Wireless and IoT security testing
-- Exploit validation and controlled proof-of-concept work
-- Reporting, remediation, and retesting
-- Defensive validation and purple-team exercises
-- Open-source security tools and practical laboratories
-- AI-assisted and agentic security testing
-
-**Core progression:**
-
-```
-Security Foundations
-        |
-        v
-Cryptography and Secure Communication
-        |
-        v
-Application and Systems Security
-        |
-        v
-Security Engineering and Operations
-        |
-        v
-Offensive Security and Penetration Testing
-```
-
-**Final recall:** *Understand the system, identify its risks, protect its assets, verify its defenses, and continuously improve its security.*

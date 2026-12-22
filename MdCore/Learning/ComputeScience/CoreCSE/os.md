@@ -55,7 +55,7 @@ An OS may include many components outside the kernel.
 ### Important OS Abstractions
 
 | Hardware concept | OS abstraction |
-|---|---|
+| --- | --- |
 | CPU | Process, thread, virtual CPU |
 | Physical memory | Virtual address space |
 | Storage device | File and directory |
@@ -96,16 +96,19 @@ Most core operating-system services execute inside kernel space.
 ```
 
 **Advantages**
+
 - Efficient communication between kernel subsystems.
 - Low overhead for many internal operations.
 - Direct access to kernel facilities.
 
 **Disadvantages**
+
 - A faulty kernel component can crash the entire system.
 - Large trusted computing base.
 - Complex maintenance and debugging.
 
 Examples:
+
 - Linux
 - Traditional UNIX kernels
 - FreeBSD kernel architecture
@@ -129,17 +132,20 @@ Only essential mechanisms remain in the kernel. Other services execute as separa
 ```
 
 **Advantages**
+
 - Smaller kernel and reduced trusted computing base.
 - Better fault isolation.
 - Services can potentially be restarted independently.
 - Useful for security-critical and safety-critical systems.
 
 **Disadvantages**
+
 - More communication between user space and kernel.
 - IPC and context-switch overhead may affect performance.
 - More complex service coordination.
 
 Examples:
+
 - MINIX 3
 - QNX Neutrino
 - seL4
@@ -152,6 +158,7 @@ Combines architectural ideas from monolithic and microkernel systems.
 Some services that could be implemented in user space remain inside the kernel for performance or compatibility.
 
 Examples:
+
 - Windows NT family
 - Apple XNU (Mach-derived hybrid architecture)
 
@@ -162,6 +169,7 @@ A kernel supports dynamically loadable components such as device drivers and fil
 Linux supports loadable kernel modules.
 
 Advantages:
+
 - Extensibility.
 - Reduced need to rebuild the entire kernel.
 - Optional components can be loaded when needed.
@@ -179,6 +187,7 @@ An exokernel aims to provide minimal protection and resource multiplexing while 
 A specialized system image combines an application with only the necessary OS functionality.
 
 Characteristics:
+
 - Small deployment footprint.
 - Reduced general-purpose OS overhead.
 - Commonly used in specialized cloud and embedded environments.
@@ -187,7 +196,7 @@ Characteristics:
 ### Architecture Comparison
 
 | Architecture | Main characteristic | Example |
-|---|---|---|
+| --- | --- | --- |
 | Monolithic | Most services in kernel space | Linux |
 | Microkernel | Minimal kernel, external services | seL4, QNX |
 | Hybrid | Mixed design | Windows NT, XNU |
@@ -250,7 +259,7 @@ Modern protected operating systems separate execution into privilege domains.
 ```
 
 | Property | User Space | Kernel Space |
-|---|---|---|
+| --- | --- | --- |
 | Privilege | Restricted | Privileged |
 | Hardware access | Through controlled interfaces | Direct or mediated |
 | Memory access | Restricted address space | Kernel-managed access |
@@ -260,6 +269,7 @@ Modern protected operating systems separate execution into privilege domains.
 ### Kernel Mode
 
 Kernel mode permits privileged operations such as:
+
 - Configuring hardware.
 - Managing page tables.
 - Handling interrupts.
@@ -318,6 +328,7 @@ Application continues
 A **system call** is a controlled mechanism through which a user-space program requests a kernel service.
 
 Examples:
+
 - Creating a process.
 - Reading a file.
 - Writing to a device.
@@ -328,7 +339,7 @@ Examples:
 ### System Call Categories
 
 | Category | Typical operations |
-|---|---|
+| --- | --- |
 | Process control | Create, execute, wait, terminate |
 | File management | Open, read, write, close |
 | Device management | Configure, read, write |
@@ -358,6 +369,7 @@ Kernel Implementation
 ```
 
 A library function may:
+
 - Invoke one system call.
 - Invoke several system calls.
 - Perform work entirely in user space.
@@ -366,7 +378,7 @@ A library function may:
 ### Common POSIX Interfaces
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | `fork()` | Create a child process |
 | `execve()` | Replace process image |
 | `waitpid()` | Wait for a child process |
@@ -386,12 +398,13 @@ A file descriptor is a process-local integer handle referring to an open resourc
 Common standard descriptors:
 
 | Descriptor | Name | Purpose |
-|---:|---|---|
+| ---: | --- | --- |
 | 0 | stdin | Standard input |
 | 1 | stdout | Standard output |
 | 2 | stderr | Standard error |
 
 File descriptors may refer to:
+
 - Regular files.
 - Pipes.
 - Sockets.
@@ -442,6 +455,7 @@ Login / User Session
 BIOS or UEFI performs early hardware initialization and selects a boot device.
 
 UEFI commonly supports:
+
 - GPT partitioning.
 - Secure Boot.
 - Firmware drivers.
@@ -453,6 +467,7 @@ UEFI commonly supports:
 The bootloader loads the kernel and potentially an initial RAM filesystem.
 
 Examples:
+
 - GRUB.
 - systemd-boot.
 - U-Boot.
@@ -461,6 +476,7 @@ Examples:
 ### 3. Kernel Initialization
 
 The kernel:
+
 - Initializes CPU subsystems.
 - Sets up memory management.
 - Initializes interrupt handling.
@@ -474,6 +490,7 @@ The kernel:
 The initial user-space process manages system initialization and services.
 
 Linux examples:
+
 - systemd.
 - OpenRC.
 - BusyBox init.
@@ -482,6 +499,7 @@ Linux examples:
 ### 5. Service Initialization
 
 Typical services include:
+
 - Networking.
 - Logging.
 - Device management.
@@ -530,6 +548,7 @@ A program is passive executable code; a process is an active execution instance.
 ### Process Components
 
 A process commonly includes:
+
 - Virtual address space.
 - Code and data segments.
 - Heap.
@@ -594,7 +613,7 @@ The diagram is conceptual; actual layouts depend on the architecture, ABI, runti
 Typical states:
 
 | State | Meaning |
-|---|---|
+| --- | --- |
 | New | Being created |
 | Ready | Eligible for CPU execution |
 | Running | Currently executing |
@@ -608,6 +627,7 @@ Some operating systems expose additional states, such as stopped, suspended, or 
 A PCB is a kernel-maintained data structure containing information needed to manage a process.
 
 Typical fields:
+
 - Process identifier.
 - Process state.
 - Program counter.
@@ -621,6 +641,7 @@ Typical fields:
 ### Process Creation
 
 Process creation can involve:
+
 1. Allocating a process identifier.
 2. Creating kernel process structures.
 3. Setting up an address space.
@@ -684,12 +705,14 @@ The execution context includes the state necessary to resume execution, such as 
 A **thread** is an execution unit within a process.
 
 Threads in the same process generally share:
+
 - Code.
 - Global data.
 - Heap.
 - Open files and process resources.
 
 Each thread generally has its own:
+
 - Stack.
 - Register state.
 - Program counter.
@@ -699,7 +722,7 @@ Each thread generally has its own:
 ### Process vs Thread
 
 | Property | Process | Thread |
-|---|---|---|
+| --- | --- | --- |
 | Address space | Usually separate | Shared within process |
 | Resource ownership | Process-level | Uses process resources |
 | Creation overhead | Usually higher | Usually lower |
@@ -735,7 +758,7 @@ Each thread generally has its own:
 ### Thread Implementations
 
 | Model | Description |
-|---|---|
+| --- | --- |
 | User-level threads | Managed by a user-space runtime |
 | Kernel-level threads | Managed and scheduled by the OS |
 | Many-to-one | Many user threads mapped to one kernel thread |
@@ -747,12 +770,14 @@ Each thread generally has its own:
 A thread pool maintains reusable worker threads.
 
 Benefits:
+
 - Avoids repeated thread creation.
 - Controls concurrency.
 - Improves resource utilization.
 - Supports task queues.
 
 Potential problems:
+
 - Oversized pools cause contention.
 - Undersized pools limit throughput.
 - Blocking tasks can exhaust workers.
@@ -763,6 +788,7 @@ Potential problems:
 Thread-local storage provides per-thread variables, even when threads share a process.
 
 Useful for:
+
 - Per-thread error state.
 - Temporary buffers.
 - Request context.
@@ -777,6 +803,7 @@ Useful for:
 CPU scheduling determines which ready task receives processor time.
 
 The scheduler attempts to balance:
+
 - CPU utilization.
 - Throughput.
 - Response time.
@@ -796,7 +823,7 @@ Modern general-purpose systems emphasize short-term scheduling and memory pressu
 ### Scheduling Criteria
 
 | Metric | Meaning |
-|---|---|
+| --- | --- |
 | CPU utilization | Fraction of time CPU is busy |
 | Throughput | Jobs completed per unit time |
 | Turnaround time | Completion time minus arrival time |
@@ -812,10 +839,12 @@ Modern general-purpose systems emphasize short-term scheduling and memory pressu
 Processes execute in arrival order.
 
 Advantages:
+
 - Simple.
 - Easy to implement.
 
 Disadvantages:
+
 - Convoy effect.
 - Poor response time for short jobs behind long jobs.
 
@@ -824,9 +853,11 @@ Disadvantages:
 Selects the process with the shortest expected CPU burst.
 
 Advantages:
+
 - Minimizes average waiting time under ideal assumptions.
 
 Disadvantages:
+
 - Requires burst-time estimation.
 - Long tasks may starve.
 
@@ -841,9 +872,11 @@ A running task can be preempted when a shorter remaining task arrives.
 The highest-priority eligible task executes first.
 
 Potential problem:
+
 - Starvation of lower-priority tasks.
 
 Possible mitigation:
+
 - Aging: Gradually increase the priority of waiting tasks.
 
 #### 5. Round Robin (RR)
@@ -877,10 +910,12 @@ Repeat
 ```
 
 Advantages:
+
 - Responsive.
 - Suitable for time-sharing.
 
 Disadvantages:
+
 - Very small quantum increases context-switch overhead.
 - Very large quantum approaches FCFS behavior.
 
@@ -895,6 +930,7 @@ Each queue may use a different scheduling algorithm.
 Processes can move between queues according to their observed behavior.
 
 Typical behavior:
+
 - Interactive tasks receive favorable treatment.
 - CPU-intensive tasks may move to lower-priority queues.
 - Aging can prevent starvation.
@@ -902,7 +938,7 @@ Typical behavior:
 ### Scheduling Comparison
 
 | Algorithm | Preemptive | Main advantage | Main limitation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | FCFS | No | Simplicity | Convoy effect |
 | SJF | No | Low average waiting time | Burst prediction |
 | SRTF | Yes | Short-job responsiveness | Starvation |
@@ -915,6 +951,7 @@ Typical behavior:
 A context switch occurs when the CPU stops executing one task and begins executing another.
 
 It may involve:
+
 1. Saving registers.
 2. Saving execution state.
 3. Updating scheduler structures.
@@ -928,6 +965,7 @@ Context switching is necessary but introduces overhead.
 Linux uses the Completely Fair Scheduler (CFS) for conventional fair scheduling, alongside newer scheduling infrastructure and policies.
 
 Important concepts:
+
 - Virtual runtime.
 - Scheduling classes.
 - Task priority.
@@ -980,10 +1018,12 @@ Multiple processes access a common memory region.
 ```
 
 Advantages:
+
 - High performance for large data transfers.
 - Avoids repeated copying through some kernel interfaces.
 
 Disadvantages:
+
 - Requires synchronization.
 - Incorrect coordination can cause data corruption.
 - Shared memory is difficult to secure safely.
@@ -999,11 +1039,13 @@ Processes exchange messages through OS-managed communication mechanisms.
 ```
 
 Advantages:
+
 - Clear communication boundaries.
 - Easier isolation.
 - Useful across machines.
 
 Disadvantages:
+
 - Serialization and copying overhead.
 - Message ordering and failure handling require care.
 
@@ -1020,6 +1062,7 @@ Named pipes provide pipe-based communication through a filesystem-visible name o
 Messages are stored and retrieved through a queue abstraction.
 
 Useful for:
+
 - Producer-consumer systems.
 - Event processing.
 - Decoupled services.
@@ -1029,6 +1072,7 @@ Useful for:
 Signals notify a process that an event has occurred.
 
 Examples include:
+
 - Termination requests.
 - Interrupt notifications.
 - Child-process state changes.
@@ -1040,6 +1084,7 @@ Signals are not general-purpose reliable message-passing mechanisms.
 Sockets provide communication endpoints.
 
 Types include:
+
 - Unix-domain sockets.
 - TCP sockets.
 - UDP sockets.
@@ -1050,6 +1095,7 @@ Types include:
 A file or device can be mapped into a process address space.
 
 This supports:
+
 - Shared-memory IPC.
 - Efficient file access.
 - Memory-mapped databases.
@@ -1058,7 +1104,7 @@ This supports:
 ### IPC Comparison
 
 | Mechanism | Data model | Typical use |
-|---|---|---|
+| --- | --- | --- |
 | Shared memory | Shared address region | High-throughput local IPC |
 | Pipe | Byte stream | Parent-child communication |
 | FIFO | Named byte stream | Local process communication |
@@ -1110,7 +1156,7 @@ Not every race condition is a data race.
 ### Synchronization Primitives
 
 | Primitive | Purpose |
-|---|---|
+| --- | --- |
 | Mutex | Mutual exclusion |
 | Semaphore | Controls access using permits |
 | Spinlock | Busy-wait mutual exclusion |
@@ -1138,6 +1184,7 @@ Unlike a mutex, a semaphore does not inherently enforce ownership.
 A thread repeatedly checks whether a lock is available instead of sleeping.
 
 Useful when:
+
 - Critical sections are extremely short.
 - Sleeping is unsuitable.
 - Expected wait time is very small.
@@ -1155,6 +1202,7 @@ Correct usage requires checking the predicate in a loop because spurious wakeups
 Atomic operations execute indivisibly with respect to other relevant accesses.
 
 Examples:
+
 - Atomic load.
 - Atomic store.
 - Atomic exchange.
@@ -1244,6 +1292,7 @@ The Memory Management Unit (MMU) performs hardware-assisted address translation.
 Virtual memory provides each process with an abstraction of a private address space.
 
 Benefits:
+
 - Process isolation.
 - Simplified memory allocation.
 - Controlled sharing.
@@ -1274,6 +1323,7 @@ Different virtual addresses may map to the same physical page when shared memory
 ### Paging
 
 Paging divides:
+
 - Virtual memory into pages.
 - Physical memory into frames.
 
@@ -1282,6 +1332,7 @@ A page table maps virtual pages to physical frames.
 ### Page Table
 
 A page-table entry may contain:
+
 - Physical frame number.
 - Present/valid bit.
 - Read/write permission.
@@ -1302,6 +1353,7 @@ Without a TLB, address translation may require multiple memory accesses to walk 
 A page fault occurs when an access requires OS intervention or violates a memory mapping rule.
 
 Possible causes:
+
 - Page not currently resident.
 - Copy-on-write page requiring duplication.
 - Invalid address.
@@ -1314,6 +1366,7 @@ A page fault does not necessarily mean an application error.
 Pages are loaded into physical memory when they are first needed.
 
 Advantages:
+
 - Reduces unnecessary loading.
 - Improves memory utilization.
 - Supports large virtual address spaces.
@@ -1321,7 +1374,7 @@ Advantages:
 ### Page Replacement Algorithms
 
 | Algorithm | Principle |
-|---|---|
+| --- | --- |
 | FIFO | Replace oldest loaded page |
 | LRU | Replace least recently used page |
 | Optimal | Replace page used farthest in future |
@@ -1335,6 +1388,7 @@ Optimal replacement is mainly a theoretical benchmark because future memory refe
 Thrashing occurs when excessive paging activity prevents useful application progress.
 
 Typical causes:
+
 - Insufficient physical memory.
 - Excessive multiprogramming.
 - Poor locality.
@@ -1349,6 +1403,7 @@ Paging is generally more common in modern general-purpose virtual-memory systems
 ### Memory Allocation
 
 Memory allocation can be:
+
 - Static.
 - Stack-based.
 - Heap-based.
@@ -1359,6 +1414,7 @@ Memory allocation can be:
 ### Kernel Memory Allocators
 
 Common allocator concepts include:
+
 - Buddy allocation.
 - Slab allocation.
 - Slub allocation.
@@ -1419,6 +1475,7 @@ The buddy system divides memory into power-of-two-sized blocks and merges adjace
 A slab allocator maintains caches of frequently used kernel objects.
 
 Advantages:
+
 - Fast allocation of common object sizes.
 - Reduced fragmentation for kernel object allocation.
 - Object reuse.
@@ -1447,6 +1504,7 @@ A file system organizes persistent data and provides a logical interface to stor
 A file is a named abstraction representing stored data and associated metadata.
 
 Common metadata:
+
 - Name.
 - Size.
 - Type or format.
@@ -1490,10 +1548,12 @@ Common metadata:
 A file occupies consecutive storage blocks.
 
 Advantages:
+
 - Good sequential access.
 - Efficient direct access.
 
 Disadvantages:
+
 - External fragmentation.
 - Difficult file growth.
 
@@ -1502,10 +1562,12 @@ Disadvantages:
 Each block points to the next block.
 
 Advantages:
+
 - Easy file growth.
 - No requirement for contiguous blocks.
 
 Disadvantages:
+
 - Poor random access.
 - Pointer overhead.
 
@@ -1514,10 +1576,12 @@ Disadvantages:
 An index structure stores references to the file's blocks.
 
 Advantages:
+
 - Supports direct access.
 - Flexible allocation.
 
 Disadvantages:
+
 - Index metadata overhead.
 
 ### Inodes
@@ -1537,19 +1601,21 @@ Journaling modes differ in what data and metadata are protected.
 Copy-on-write file systems write modified data to new locations rather than overwriting existing blocks in place.
 
 Benefits can include:
+
 - Snapshots.
 - Checksums.
 - Efficient rollback.
 - Improved consistency properties.
 
 Examples:
+
 - ZFS.
 - Btrfs.
 
 ### Common File Systems
 
 | File system | Common context |
-|---|---|
+| --- | --- |
 | ext4 | Linux |
 | XFS | Linux servers |
 | Btrfs | Linux, snapshots and COW |
@@ -1591,6 +1657,7 @@ Mounting attaches a file system to a directory in the system namespace.
 Caching reduces storage latency by keeping frequently accessed data in memory.
 
 Important concepts:
+
 - Page cache.
 - Buffer cache.
 - Read-ahead.
@@ -1620,6 +1687,7 @@ The OS coordinates communication between applications and hardware devices.
 A device driver is software that provides a controlled interface to hardware.
 
 Responsibilities:
+
 - Device initialization.
 - Command submission.
 - Interrupt handling.
@@ -1665,6 +1733,7 @@ DMA still requires coordination, memory ownership rules, and completion notifica
 Buffering temporarily stores data during transfers.
 
 Types:
+
 - Single buffering.
 - Double buffering.
 - Circular buffering.
@@ -1675,6 +1744,7 @@ Types:
 Storage schedulers may reorder requests to improve throughput or latency.
 
 Traditional disk scheduling algorithms:
+
 - FCFS.
 - SSTF.
 - SCAN.
@@ -1701,6 +1771,7 @@ An interrupt or exception transfers CPU control to a handler that processes an e
 An interrupt is generally an asynchronous event, often generated by hardware.
 
 Examples:
+
 - Timer expiration.
 - Network packet arrival.
 - Storage completion.
@@ -1711,6 +1782,7 @@ Examples:
 An exception is generally synchronous with instruction execution.
 
 Examples:
+
 - Division by zero.
 - Invalid instruction.
 - Page fault.
@@ -1763,6 +1835,7 @@ Systems may prioritize interrupts to ensure urgent events are handled promptly.
 ### Timer Interrupts
 
 Timer events help the OS:
+
 - Maintain time.
 - Trigger scheduling decisions.
 - Enforce timeouts.
@@ -1804,6 +1877,7 @@ The OS provides network abstractions and implements or coordinates networking pr
 A socket is an endpoint for communication.
 
 Common socket types:
+
 - Stream sockets.
 - Datagram sockets.
 - Unix-domain sockets.
@@ -1812,7 +1886,7 @@ Common socket types:
 ### TCP vs UDP
 
 | Property | TCP | UDP |
-|---|---|---|
+| --- | --- | --- |
 | Connection model | Connection-oriented | Connectionless |
 | Reliability | Reliable ordered byte stream | No inherent delivery guarantee |
 | Flow control | Yes | No built-in flow control |
@@ -1837,6 +1911,7 @@ Other platforms provide mechanisms such as `kqueue` and IOCP.
 ### Network Buffering
 
 The OS maintains buffers for:
+
 - Incoming packets.
 - Outgoing packets.
 - TCP retransmission.
@@ -1880,11 +1955,13 @@ Common models:
 ### User and Group Permissions
 
 UNIX-like systems commonly associate files with:
+
 - Owner.
 - Group.
 - Other users.
 
 Permissions include:
+
 - Read.
 - Write.
 - Execute.
@@ -1900,6 +1977,7 @@ Virtual address spaces, privilege levels, and access controls prevent processes 
 ### Kernel Hardening
 
 Common techniques:
+
 - Address Space Layout Randomization (ASLR).
 - Data Execution Prevention (DEP/NX).
 - Stack canaries.
@@ -1916,6 +1994,7 @@ Common techniques:
 Sandboxing restricts application access to system resources.
 
 Examples:
+
 - Linux namespaces and seccomp.
 - Containers.
 - Windows AppContainer.
@@ -1931,6 +2010,7 @@ Secure Boot establishes a chain of trust by verifying boot components before exe
 A Trusted Execution Environment (TEE) provides an isolated execution region with hardware-assisted security properties.
 
 Examples include:
+
 - ARM TrustZone.
 - Intel SGX.
 - AMD SEV family.
@@ -1940,7 +2020,7 @@ Their security guarantees and threat models differ.
 ### Containers vs Virtual Machines
 
 | Property | Container | Virtual Machine |
-|---|---|---|
+| --- | --- | --- |
 | Kernel | Shares host kernel in common implementations | Guest kernel |
 | Isolation | OS-level | Hardware-virtualization-based |
 | Startup | Usually fast | Usually slower |
@@ -1969,6 +2049,7 @@ A hypervisor manages virtual machines.
 Runs directly on hardware.
 
 Examples:
+
 - VMware ESXi.
 - Microsoft Hyper-V architecture.
 - Xen.
@@ -1978,6 +2059,7 @@ Examples:
 Runs as software on a host operating system.
 
 Examples:
+
 - VirtualBox.
 - VMware Workstation.
 
@@ -2010,6 +2092,7 @@ The guest OS is aware of virtualization and uses specialized interfaces to coope
 Processor extensions support virtualization operations.
 
 Examples:
+
 - Intel VT-x.
 - AMD-V.
 - ARM virtualization extensions.
@@ -2019,6 +2102,7 @@ Examples:
 Containers isolate processes using OS-level mechanisms rather than running a separate kernel for each container.
 
 Linux technologies:
+
 - Namespaces.
 - cgroups.
 - Capabilities.
@@ -2070,15 +2154,16 @@ DVFS changes processor voltage and frequency according to workload and power con
 
 Dynamic power is approximately:
 
-\[
+$$
 P_{\text{dynamic}} = \alpha C V^2 f
-\]
+$$
 
 Where:
-- \(\alpha\): Switching activity factor.
-- \(C\): Effective capacitance.
-- \(V\): Supply voltage.
-- \(f\): Frequency.
+
+- $(\alpha)$: Switching activity factor.
+- $(C)$: Effective capacitance.
+- $(V)$: Supply voltage.
+- $(f)$: Frequency.
 
 ### CPU Idle States
 
@@ -2093,6 +2178,7 @@ The OS and firmware may reduce frequency or power when temperatures exceed safe 
 ### Battery Management
 
 Mobile operating systems coordinate:
+
 - Background activity.
 - CPU scheduling.
 - Display power.
@@ -2112,7 +2198,7 @@ Real-time computing is concerned with the correctness of both results and their 
 ### Real-Time Categories
 
 | Category | Meaning |
-|---|---|
+| --- | --- |
 | Hard real-time | Missing a deadline is unacceptable |
 | Firm real-time | Late results have no practical value |
 | Soft real-time | Late results reduce quality but may remain useful |
@@ -2130,6 +2216,7 @@ Real-time computing is concerned with the correctness of both results and their 
 ### Task States
 
 Typical states:
+
 - Ready.
 - Running.
 - Blocked.
@@ -2151,6 +2238,7 @@ A dynamic-priority algorithm that schedules the task with the nearest absolute d
 A high-priority task may be blocked by a lower-priority task holding a shared resource.
 
 RTOS designs may use:
+
 - Priority inheritance.
 - Priority ceiling.
 - Bounded critical sections.
@@ -2180,7 +2268,7 @@ Worst-Case Execution Time is an upper bound on the execution time of a task unde
 ### General-Purpose OS vs RTOS
 
 | Property | General-purpose OS | RTOS |
-|---|---|---|
+| --- | --- | --- |
 | Primary objective | Throughput and responsiveness | Timing predictability |
 | Scheduling | General-purpose policies | Deadline/priority-oriented |
 | Latency | Variable | Designed to be bounded |
@@ -2216,7 +2304,7 @@ Embedded operating systems operate within dedicated devices with limited resourc
 ### Bare-Metal vs RTOS
 
 | Property | Bare-metal | RTOS |
-|---|---|---|
+| --- | --- | --- |
 | Scheduler | Application-defined or absent | OS-managed |
 | Task coordination | Manual | OS primitives |
 | Memory footprint | Very small | Larger |
@@ -2237,6 +2325,7 @@ Embedded operating systems operate within dedicated devices with limited resourc
 ### Embedded Linux
 
 Common in:
+
 - Routers.
 - Industrial gateways.
 - Automotive infotainment.
@@ -2251,6 +2340,7 @@ A device tree describes hardware configuration to the kernel, commonly in ARM an
 ### Firmware Update
 
 Secure firmware updates should consider:
+
 - Image authenticity.
 - Integrity verification.
 - Version control.
@@ -2311,7 +2401,7 @@ An update should either complete successfully or leave the system in a recoverab
 ### Reliability Metrics
 
 | Metric | Meaning |
-|---|---|
+| --- | --- |
 | MTBF | Mean Time Between Failures |
 | MTTF | Mean Time To Failure |
 | MTTR | Mean Time To Repair |
@@ -2320,9 +2410,9 @@ An update should either complete successfully or leave the system in a recoverab
 
 For a simplified repairable system:
 
-\[
+$$
 A = \frac{MTBF}{MTBF + MTTR}
-\]
+$$
 
 This approximation assumes a suitable steady-state model and consistent metric definitions.
 
@@ -2337,6 +2427,7 @@ Operating-system observability helps identify resource bottlenecks and abnormal 
 ### Core Metrics
 
 #### CPU
+
 - Utilization.
 - Load average.
 - Context switches.
@@ -2345,6 +2436,7 @@ Operating-system observability helps identify resource bottlenecks and abnormal 
 - CPU frequency.
 
 #### Memory
+
 - Used and available RAM.
 - Page faults.
 - Swap activity.
@@ -2353,6 +2445,7 @@ Operating-system observability helps identify resource bottlenecks and abnormal 
 - Allocation failures.
 
 #### Storage
+
 - IOPS.
 - Throughput.
 - Latency.
@@ -2361,6 +2454,7 @@ Operating-system observability helps identify resource bottlenecks and abnormal 
 - Filesystem utilization.
 
 #### Network
+
 - Throughput.
 - Packet loss.
 - Retransmissions.
@@ -2371,7 +2465,7 @@ Operating-system observability helps identify resource bottlenecks and abnormal 
 ### Linux Observability Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | `top` | Process and CPU overview |
 | `htop` | Interactive process monitoring |
 | `ps` | Process information |
@@ -2452,6 +2546,7 @@ Operating systems continue to evolve around security, heterogeneous hardware, vi
 Rust offers memory-safety properties that can reduce classes of memory-corruption vulnerabilities.
 
 Potential benefits:
+
 - Ownership-based memory management.
 - Borrow checking.
 - Safer concurrency.
@@ -2459,6 +2554,7 @@ Potential benefits:
 - Strong type-system guarantees.
 
 Challenges:
+
 - Kernel integration.
 - Low-level hardware interfaces.
 - Unsafe code auditing.
@@ -2470,6 +2566,7 @@ Linux has incorporated Rust support for selected kernel development, while other
 ### 2. Memory-Safe Kernel Engineering
 
 A major direction is reducing vulnerabilities caused by:
+
 - Use-after-free.
 - Buffer overflows.
 - Double frees.
@@ -2477,6 +2574,7 @@ A major direction is reducing vulnerabilities caused by:
 - Invalid pointer operations.
 
 Strategies include:
+
 - Memory-safe languages.
 - Static analysis.
 - Runtime checking.
@@ -2489,6 +2587,7 @@ Strategies include:
 Confidential computing aims to protect data while it is being processed, using hardware-assisted isolation and attestation.
 
 Important concepts:
+
 - Trusted Execution Environments.
 - Memory encryption.
 - Remote attestation.
@@ -2498,6 +2597,7 @@ Important concepts:
 ### 4. Heterogeneous Computing
 
 Modern systems combine:
+
 - CPUs.
 - GPUs.
 - NPUs.
@@ -2506,6 +2606,7 @@ Modern systems combine:
 - Specialized accelerators.
 
 OS and runtime responsibilities increasingly include:
+
 - Device discovery.
 - Scheduling.
 - Memory sharing.
@@ -2518,6 +2619,7 @@ OS and runtime responsibilities increasingly include:
 eBPF allows verified programs to execute in controlled kernel contexts.
 
 Use cases:
+
 - Network observability.
 - Security monitoring.
 - Performance tracing.
@@ -2531,6 +2633,7 @@ It enables programmable system behavior without requiring a custom kernel module
 Unikernels and specialized runtime environments aim to reduce deployment size and attack surface for narrowly defined workloads.
 
 Potential applications:
+
 - Cloud services.
 - Edge computing.
 - Embedded workloads.
@@ -2541,6 +2644,7 @@ Potential applications:
 Capability-based systems aim to provide fine-grained authority over resources.
 
 Important ideas:
+
 - Least authority.
 - Explicit capability passing.
 - Strong isolation.
@@ -2552,6 +2656,7 @@ Important ideas:
 Formal methods aim to prove properties of OS components.
 
 Examples of target properties:
+
 - Memory safety.
 - Isolation.
 - Access-control correctness.
@@ -2565,6 +2670,7 @@ Projects such as seL4 demonstrate that formal verification can be applied to pro
 Emerging memory and storage designs challenge the traditional distinction between volatile memory and persistent storage.
 
 Research and engineering topics include:
+
 - Persistent-memory programming.
 - Crash consistency.
 - Durable transactions.
@@ -2574,6 +2680,7 @@ Research and engineering topics include:
 ### 10. Cloud-Native Operating Environments
 
 Modern operating systems increasingly support:
+
 - Container workloads.
 - Lightweight virtual machines.
 - Workload isolation.
@@ -2585,6 +2692,7 @@ Modern operating systems increasingly support:
 ### 11. Agent-Assisted System Administration
 
 AI-assisted tools can help administrators:
+
 - Interpret system telemetry.
 - Correlate logs and metrics.
 - Identify likely bottlenecks.
@@ -2593,6 +2701,7 @@ AI-assisted tools can help administrators:
 - Generate diagnostic workflows.
 
 However, autonomous system-level agents require strict controls:
+
 - Least privilege.
 - Human approval for high-impact operations.
 - Auditable actions.
@@ -2606,6 +2715,7 @@ However, autonomous system-level agents require strict controls:
 A research direction is integrating AI-driven planning into system management.
 
 Potential responsibilities:
+
 - Workload placement.
 - Resource allocation.
 - Power optimization.
@@ -2627,6 +2737,7 @@ Theoretical knowledge becomes useful when connected to real system behavior.
 ### Laboratory 1 — Process Inspection
 
 Explore:
+
 - Process IDs.
 - Parent-child relationships.
 - Process states.
@@ -2634,6 +2745,7 @@ Explore:
 - Open file descriptors.
 
 Linux tools:
+
 - `ps`
 - `top`
 - `htop`
@@ -2642,6 +2754,7 @@ Linux tools:
 ### Laboratory 2 — Thread Inspection
 
 Explore:
+
 - Thread creation.
 - Thread IDs.
 - Thread scheduling.
@@ -2649,6 +2762,7 @@ Explore:
 - Thread-local storage.
 
 Tools:
+
 - `ps -T`
 - `/proc/<pid>/task`
 - `top -H`
@@ -2656,6 +2770,7 @@ Tools:
 ### Laboratory 3 — System Calls
 
 Trace a simple application and identify:
+
 - File operations.
 - Memory mappings.
 - Process creation.
@@ -2663,11 +2778,13 @@ Trace a simple application and identify:
 - Error returns.
 
 Tool:
+
 - `strace`
 
 ### Laboratory 4 — Memory Management
 
 Investigate:
+
 - Virtual memory maps.
 - Resident memory.
 - Page faults.
@@ -2675,6 +2792,7 @@ Investigate:
 - Memory mappings.
 
 Tools:
+
 - `pmap`
 - `/proc/<pid>/maps`
 - `vmstat`
@@ -2682,6 +2800,7 @@ Tools:
 ### Laboratory 5 — File-System Exploration
 
 Explore:
+
 - Inodes.
 - File permissions.
 - Mount points.
@@ -2690,6 +2809,7 @@ Explore:
 - Open file handles.
 
 Tools:
+
 - `stat`
 - `df`
 - `du`
@@ -2699,6 +2819,7 @@ Tools:
 ### Laboratory 6 — I/O and Device Management
 
 Investigate:
+
 - Device files.
 - Driver messages.
 - Interrupt statistics.
@@ -2706,6 +2827,7 @@ Investigate:
 - DMA concepts.
 
 Tools:
+
 - `lsblk`
 - `dmesg`
 - `/proc/interrupts`
@@ -2714,6 +2836,7 @@ Tools:
 ### Laboratory 7 — Scheduling and Performance
 
 Explore:
+
 - CPU utilization.
 - Scheduling priority.
 - Context switches.
@@ -2721,6 +2844,7 @@ Explore:
 - Load averages.
 
 Tools:
+
 - `nice`
 - `renice`
 - `taskset`
@@ -2730,6 +2854,7 @@ Tools:
 ### Laboratory 8 — IPC
 
 Implement or inspect:
+
 - Pipes.
 - Named pipes.
 - Shared memory.
@@ -2741,6 +2866,7 @@ Compare latency, throughput, and synchronization requirements.
 ### Laboratory 9 — Virtualization and Containers
 
 Explore:
+
 - Virtual machines.
 - Container namespaces.
 - cgroups.
@@ -2749,6 +2875,7 @@ Explore:
 - Process isolation.
 
 Tools:
+
 - KVM.
 - QEMU.
 - Docker or Podman.
@@ -2758,6 +2885,7 @@ Tools:
 ### Laboratory 10 — Embedded OS
 
 Explore:
+
 - Bootloader stages.
 - Device trees.
 - UART console.
@@ -2767,6 +2895,7 @@ Explore:
 - Timer-driven scheduling.
 
 Tools and platforms:
+
 - QEMU.
 - Zephyr.
 - FreeRTOS.
@@ -2801,7 +2930,7 @@ Tools and platforms:
 ## 10.26 Key Concepts — Quick Revision
 
 | Concept | Essential meaning |
-|---|---|
+| --- | --- |
 | Operating System | Resource manager and abstraction layer |
 | Kernel | Privileged core of the OS |
 | System Call | Controlled request for kernel service |
@@ -2832,21 +2961,3 @@ Tools and platforms:
 | eBPF | Verified programmable kernel execution technology |
 
 **Core principle:** An operating system coordinates computation, memory, storage, devices, communication, and security while providing controlled abstractions over hardware.
-
----
-
-## 10.27 Transition to the Next Topic
-
-**Next: 11 · CONCURRENCY & PARALLELISM**
-
-Operating systems provide the mechanisms for process and thread execution, scheduling, synchronization, and resource sharing. Concurrency and parallelism examine these mechanisms more deeply, including:
-
-- Concurrent execution models.
-- Multithreading and task scheduling.
-- Synchronization and atomic operations.
-- Memory models and happens-before relationships.
-- Deadlocks, livelocks, and starvation.
-- Lock-free and wait-free algorithms.
-- Parallel programming models.
-- CPU, GPU, and heterogeneous execution.
-- Performance, scalability, and distributed coordination.

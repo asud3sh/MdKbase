@@ -7,6 +7,7 @@
 **Definition:** A distributed system is a collection of independent computers that communicates through a network and coordinates its activities to provide a unified service or appear as a single coherent system.
 
 **Core characteristics:**
+
 - Multiple autonomous nodes
 - Network-based communication
 - Concurrent execution
@@ -18,7 +19,7 @@
 **Why distribute:**
 
 | Goal | Explanation |
-|---|---|
+| --- | --- |
 | Scalability | Increase capacity by adding nodes |
 | Availability | Continue serving requests during failures |
 | Fault tolerance | Recover from node, disk, or network failures |
@@ -28,6 +29,7 @@
 | Organizational autonomy | Allow independent teams to operate services |
 
 **Challenges:**
+
 - No shared memory or globally synchronized clock
 - Unpredictable network latency
 - Message loss, duplication, and reordering
@@ -74,7 +76,7 @@
 ### Distributed System Types
 
 | Type | Description | Examples |
-|---|---|---|
+| --- | --- | --- |
 | Client-server | Clients request services from servers | Web applications |
 | Peer-to-peer | Nodes act as both clients and providers | BitTorrent |
 | Cluster computing | Connected machines work as one system | HPC clusters |
@@ -86,6 +88,7 @@
 | Federated systems | Independent administrative domains cooperate | Federated identity |
 
 **Important distinction:**
+
 - A cluster usually operates under coordinated administration.
 - A grid may span multiple organizations and administrative domains.
 - A cloud provides elastic, managed resources.
@@ -123,12 +126,13 @@ A client updates Node A to 20, but Node B cannot receive the update.
 **Common classifications:**
 
 | Classification | Partition behavior | Typical design tendency |
-|---|---|---|
+| --- | --- | --- |
 | CP | Reject or delay operations that cannot be safely completed | Consistency over availability |
 | AP | Continue responding, possibly with stale or divergent data | Availability over immediate consistency |
 | CA | Assumes no relevant partitions | Generally a non-partitioned or single-node abstraction |
 
 Examples are architectural tendencies, not permanent labels:
+
 - MongoDB replica sets can prioritize consistency for certain operations while sacrificing availability during some failures.
 - Cassandra supports tunable consistency levels and can be configured for different trade-offs.
 - DynamoDB offers configurable consistency behavior, including strongly consistent reads for supported operations.
@@ -158,7 +162,7 @@ Extends CAP by considering normal operation as well as partitions.
 Consistency models describe what values a read may observe after writes occur.
 
 | Model | Meaning |
-|---|---|
+| --- | --- |
 | Strong consistency | Reads observe the latest completed write according to the system's defined ordering |
 | Linearizability | Each operation appears instantaneous and respects real-time ordering |
 | Sequential consistency | Operations appear in one global order that preserves each process's program order |
@@ -201,6 +205,7 @@ The comment depends on the post. A causally consistent system must not expose th
 **Definition:** Replication maintains copies of data or computation across multiple nodes.
 
 **Objectives:**
+
 - Improve availability
 - Improve durability
 - Scale read operations
@@ -225,11 +230,13 @@ One leader accepts writes and propagates changes to followers.
 ```
 
 Advantages:
+
 - Simple write coordination
 - Easier conflict management
 - Followers can serve reads
 
 Limitations:
+
 - Leader can become a bottleneck.
 - Failover requires leader election or another coordination mechanism.
 - Followers may serve stale data.
@@ -247,10 +254,12 @@ Multiple nodes accept writes and exchange updates.
 ```
 
 Advantages:
+
 - Geographic write availability
 - Reduced write latency for remote clients
 
 Limitations:
+
 - Concurrent writes may conflict.
 - Conflict resolution becomes necessary.
 - Replication topology is more complex.
@@ -271,6 +280,7 @@ Commonly associated with Dynamo-style systems.
 ```
 
 Uses:
+
 - Quorum reads and writes
 - Versioning
 - Read repair
@@ -280,12 +290,14 @@ Uses:
 ### Synchronous and Asynchronous Replication
 
 **Synchronous replication:**
+
 - A write waits for required replica acknowledgments.
 - Can provide stronger durability or consistency guarantees.
 - Increases write latency.
 - May reduce availability if required replicas are unreachable.
 
 **Asynchronous replication:**
+
 - A write can complete before replicas receive it.
 - Usually offers lower write latency.
 - Replicas can temporarily diverge.
@@ -297,36 +309,36 @@ Uses:
 
 A quorum is the minimum number of replicas whose responses are required for an operation.
 
-For a system with \(N\) replicas:
+For a system with $(N)$ replicas:
 
-- \(W\): Number of acknowledgments required for a write.
-- \(R\): Number of replicas consulted for a read.
+- $(W)$: Number of acknowledgments required for a write.
+- $(R)$: Number of replicas consulted for a read.
 
 A common quorum condition is:
 
-\[
+$$
 R+W>N
-\]
+$$
 
 This ensures read and write quorums overlap.
 
 For write-write quorum intersection:
 
-\[
+$$
 2W>N
-\]
+$$
 
 **Example:**
 
-For \(N=3\):
+For $(N=3)$:
 
-\[
+$$
 W=2,\quad R=2
-\]
+$$
 
-\[
+$$
 R+W=4>3
-\]
+$$
 
 The read and write sets must overlap.
 
@@ -337,7 +349,7 @@ The read and write sets must overlap.
 Common strategies:
 
 | Strategy | Description |
-|---|---|
+| --- | --- |
 | Last-write-wins | Select update with greatest timestamp or version |
 | Version vectors | Track causal history |
 | Application-level merge | Business logic resolves conflicting values |
@@ -376,10 +388,12 @@ T-Z  -> Shard 4
 ```
 
 Advantages:
+
 - Efficient range queries
 - Natural ordering
 
 Disadvantages:
+
 - Hotspots when some ranges receive disproportionate traffic.
 - Uneven data distribution.
 
@@ -387,15 +401,17 @@ Disadvantages:
 
 A hash function determines the partition.
 
-\[
+$$
 partition = hash(key)\bmod N
-\]
+$$
 
 Advantages:
+
 - Generally distributes keys more uniformly.
 - Reduces range-based hotspots.
 
 Disadvantages:
+
 - Range queries may require contacting many shards.
 - Changing the number of shards can remap many keys.
 
@@ -413,10 +429,12 @@ A metadata service maps keys or key ranges to partitions.
 ```
 
 Advantages:
+
 - Flexible placement
 - Supports custom partition allocation
 
 Disadvantages:
+
 - Directory availability and consistency become important.
 
 **4. Consistent hashing**
@@ -439,6 +457,7 @@ When nodes join or leave, only a subset of keys needs reassignment.
 **Virtual nodes:** Each physical node owns multiple positions on the ring, improving distribution.
 
 **Challenges of sharding:**
+
 - Hot partitions
 - Cross-shard transactions
 - Rebalancing
@@ -455,6 +474,7 @@ When nodes join or leave, only a subset of keys needs reassignment.
 Good partitioning attempts to keep related data close together.
 
 **Consider:**
+
 - Query patterns
 - Read/write frequency
 - Data growth
@@ -485,6 +505,7 @@ Good partitioning attempts to keep related data close together.
 3. **Termination:** Correct nodes eventually decide, under the algorithm's timing and failure assumptions.
 
 Consensus is foundational for:
+
 - Replicated state machines
 - Distributed configuration
 - Leader election
@@ -497,6 +518,7 @@ Consensus is foundational for:
 **FLP theorem:** In a fully asynchronous distributed system, no deterministic consensus algorithm can guarantee termination in every execution if even one process may crash.
 
 **Why it matters:**
+
 - Network delay cannot always be distinguished from node failure.
 - A slow node may appear dead.
 - Timeout values cannot prove that a process has crashed.
@@ -511,6 +533,7 @@ Consensus is foundational for:
 **Definition:** Paxos is a family of consensus protocols designed to reach agreement despite certain node failures.
 
 **Classic roles:**
+
 - **Proposer:** Suggests a value.
 - **Acceptor:** Votes on proposals.
 - **Learner:** Learns the chosen value.
@@ -538,6 +561,7 @@ Learners learn chosen value
 ```
 
 **Core concepts:**
+
 - Proposal numbers
 - Quorums
 - Promises
@@ -547,11 +571,13 @@ Learners learn chosen value
 **Multi-Paxos:** Optimizes repeated consensus decisions by establishing a stable leader.
 
 **Strengths:**
+
 - Strong theoretical foundation
 - Fault-tolerant agreement
 - Used as a basis for replicated coordination systems
 
 **Challenges:**
+
 - Complex protocol reasoning
 - Subtle implementation details
 - Difficult debugging
@@ -563,7 +589,7 @@ Learners learn chosen value
 **Roles:**
 
 | Role | Responsibility |
-|---|---|
+| --- | --- |
 | Leader | Accepts client requests and coordinates replication |
 | Follower | Receives log entries and responds to RPCs |
 | Candidate | Requests votes during leader election |
@@ -620,6 +646,7 @@ Each term can have at most one elected leader under Raft's safety rules.
 - Committed entries are applied to the state machine.
 
 **Raft safety concepts:**
+
 - Election restriction
 - Log matching property
 - Leader completeness
@@ -631,7 +658,7 @@ Each term can have at most one elected leader under Raft's safety rules.
 ### Consensus vs Replication
 
 | Concept | Purpose |
-|---|---|
+| --- | --- |
 | Replication | Maintain copies of state |
 | Consensus | Agree on decisions or ordered log entries |
 | Replicated state machine | Execute the same ordered commands on replicas |
@@ -659,16 +686,19 @@ If replicas begin with equivalent state and execute the same deterministic comma
 **Purpose:** Select a coordinator for tasks such as writes, scheduling, or membership management.
 
 **Bully algorithm:**
+
 - Nodes have unique identifiers.
 - A node detecting leader failure contacts higher-ID nodes.
 - The highest eligible ID eventually becomes coordinator, assuming communication and failure-detection conditions permit it.
 
 **Ring algorithm:**
+
 - Nodes form a logical ring.
 - Election messages circulate.
 - Nodes participate in selecting a coordinator.
 
 **Raft election:**
+
 - Followers use election timeouts.
 - A follower becomes a candidate.
 - Candidates request votes.
@@ -687,6 +717,7 @@ A split-brain scenario occurs when multiple nodes believe they are authoritative
 **Distributed lock:** A coordination mechanism that grants exclusive access to a shared resource across nodes.
 
 **Common approaches:**
+
 - Database-backed locks
 - Redis-based locks
 - ZooKeeper ephemeral nodes
@@ -694,6 +725,7 @@ A split-brain scenario occurs when multiple nodes believe they are authoritative
 - Consul sessions
 
 **Important hazards:**
+
 - Lock expiration
 - Network partitions
 - Client pauses
@@ -720,12 +752,14 @@ Distributed nodes have independent clocks.
 **Clock skew:** Two clocks show different times at a particular moment.
 
 **Clock synchronization:**
+
 - NTP: Network Time Protocol
 - PTP: Precision Time Protocol
 - GPS-based time sources
 - Hardware clocks and timestamping
 
 **Challenges:**
+
 - Network delay
 - Clock drift
 - Asymmetric communication
@@ -749,27 +783,28 @@ Each process maintains a counter.
 2. Attach the counter to outgoing messages.
 3. On receiving a message with timestamp \(T\), update:
 
-\[
+$$
 L = \max(L,T)+1
-\]
+$$
 
 **Happened-before relation:**
 
 If event A causally precedes event B:
 
-\[
+$$
 A\rightarrow B
-\]
+$$
 
 Then:
 
-\[
+$$
 L(A)<L(B)
-\]
+$$
 
 However, the reverse is not guaranteed. A lower Lamport timestamp does not prove causality.
 
 **Use cases:**
+
 - Event ordering
 - Distributed logs
 - Coordination protocols
@@ -779,9 +814,10 @@ However, the reverse is not guaranteed. A lower Lamport timestamp does not prove
 
 **Definition:** Vector clocks use a vector of logical counters to represent causal history.
 
-For \(N\) nodes, each node maintains a vector of \(N\) counters.
+For $(N)$ nodes, each node maintains a vector of $(N)$ counters.
 
 **Rules:**
+
 - Increment the local component for an event.
 - Attach the vector to outgoing messages.
 - On receive, take the element-wise maximum and increment the receiver's own component.
@@ -796,27 +832,29 @@ C = [0,0,1]
 
 Comparison:
 
-\[
+$$
 V_1 < V_2
-\]
+$$
 
-if every component of \(V_1\) is less than or equal to the corresponding component of \(V_2\), and at least one component is strictly smaller.
+if every component of $(V_1)$ is less than or equal to the corresponding component of $(V_2)$, and at least one component is strictly smaller.
 
 If neither vector dominates the other:
 
-\[
+$$
 V_1 \parallel V_2
-\]
+$$
 
 The events are concurrent.
 
 **Use cases:**
+
 - Detecting concurrent updates
 - Conflict detection
 - Causal consistency
 - Distributed version tracking
 
 **Limitations:**
+
 - Vector size grows with the number of tracked participants.
 - Membership changes complicate representation.
 - Large systems may use optimized causal metadata.
@@ -828,6 +866,7 @@ The events are concurrent.
 They provide timestamps that remain close to physical time while preserving useful logical ordering properties.
 
 **Benefits:**
+
 - More compact than full vector clocks
 - Useful for distributed database transactions
 - Easier time-based indexing
@@ -838,6 +877,7 @@ They provide timestamps that remain close to physical time while preserving usef
 ### Event Ordering and Total Order
 
 Distributed systems may require:
+
 - Per-client ordering
 - Per-partition ordering
 - Causal ordering
@@ -848,6 +888,7 @@ Distributed systems may require:
 Achieving global ordering generally requires coordination or a centralized sequencing mechanism.
 
 **Examples:**
+
 - A single leader assigning log positions
 - Consensus-based replicated logs
 - Global transaction ordering
@@ -871,28 +912,29 @@ CRDTs support distributed updates without requiring every operation to coordinat
 2. **Operation-based CRDTs (CmRDTs):** Replicas exchange operations under defined delivery assumptions.
 
 **State-based merge should satisfy:**
+
 - Commutativity
 - Associativity
 - Idempotence
 
-\[
+$$
 a\sqcup b=b\sqcup a
-\]
+$$
 
-\[
+$$
 (a\sqcup b)\sqcup c=a\sqcup(b\sqcup c)
-\]
+$$
 
-\[
+$$
 a\sqcup a=a
-\]
+$$
 
 These properties make repeated, reordered state exchanges safe under the CRDT's assumptions.
 
 ### Common CRDT Types
 
 | CRDT | Behavior |
-|---|---|
+| --- | --- |
 | G-Counter | Grow-only counter |
 | PN-Counter | Counter supporting increments and decrements |
 | G-Set | Grow-only set |
@@ -906,25 +948,25 @@ These properties make repeated, reordered state exchanges safe under the CRDT's 
 
 Each replica maintains its own monotonically increasing component. The global value is the sum of components.
 
-\[
+$$
 Value=\sum_{i=1}^{N} counter_i
-\]
+$$
 
 **PN-Counter:**
 
 Uses separate positive and negative grow-only counters.
 
-\[
+$$
 Value=P-N
-\]
+$$
 
 **G-Set:**
 
 Replicas add elements. Merge is set union.
 
-\[
+$$
 S=S_1\cup S_2
-\]
+$$
 
 **OR-Set:**
 
@@ -944,6 +986,7 @@ Selects a value based on a timestamp or ordering token. Concurrent values are re
 - Physical-clock-based conflict resolution can be problematic.
 
 **Use cases:**
+
 - Collaborative editing
 - Distributed counters
 - Offline-first applications
@@ -959,7 +1002,7 @@ Selects a value based on a timestamp or ordering token. Concurrent values are re
 ### Failure Models
 
 | Failure | Description |
-|---|---|
+| --- | --- |
 | Crash-stop | Node halts permanently |
 | Crash-recovery | Node halts and later restarts |
 | Omission | Messages or operations are omitted |
@@ -978,42 +1021,52 @@ Partial failure is one of the defining challenges of distributed systems.
 ### Fault Tolerance Techniques
 
 **1. Redundancy**
+
 - Multiple servers
 - Multiple network paths
 - Replicated storage
 - Redundant power and connectivity
 
 **2. Replication**
+
 - Data replicas
 - Service replicas
 - State machine replication
 
 **3. Checkpointing**
+
 - Periodically save system state.
 - Recover from a previous checkpoint after failure.
 
 **4. Retry**
+
 - Repeat failed operations when safe.
 - Use bounded retry policies and backoff.
 
 **5. Failover**
+
 - Switch to a standby node or alternate service.
 
 **6. Graceful degradation**
+
 - Disable nonessential features while preserving critical functions.
 
 **7. Bulkheads**
+
 - Isolate failures so one component does not exhaust all shared resources.
 
 **8. Circuit breakers**
+
 - Temporarily stop requests to an unhealthy dependency.
 
 **9. Health checks**
+
 - Detect unhealthy processes and dependencies.
 
 ### Failure Detection
 
 A failure detector uses observations such as:
+
 - Heartbeats
 - Timeouts
 - Missed acknowledgments
@@ -1040,13 +1093,14 @@ Node A ---- heartbeat ----> Node B
 
 **Exponential backoff:**
 
-\[
+$$
 delay_n=\min(maxDelay,baseDelay\times 2^n)
-\]
+$$
 
 **Jitter:** Add random variation to retry delays to avoid synchronized retry storms.
 
 **Retry policy should define:**
+
 - Retryable errors
 - Maximum attempts
 - Maximum elapsed time
@@ -1061,11 +1115,12 @@ delay_n=\min(maxDelay,baseDelay\times 2^n)
 
 An operation is idempotent if repeating it has the same effect as executing it once.
 
-\[
+$$
 f(f(x))=f(x)
-\]
+$$
 
 Examples:
+
 - Setting a configuration value to a fixed value
 - Reading a resource
 - Updating a resource using a carefully designed idempotent operation
@@ -1106,6 +1161,7 @@ Return response
 Unlike crash failures, Byzantine failures cannot be assumed to be simple shutdowns.
 
 **Examples:**
+
 - A compromised replica sends different values to different nodes.
 - A faulty validator signs conflicting proposals.
 - A malicious node manipulates protocol messages.
@@ -1114,14 +1170,14 @@ Unlike crash failures, Byzantine failures cannot be assumed to be simple shutdow
 
 For classical Byzantine consensus under standard assumptions, tolerating \(f\) Byzantine nodes generally requires:
 
-\[
+$$
 N\geq 3f+1
-\]
+$$
 
 For example:
 
-| Byzantine faults \(f\) | Minimum nodes \(N\) |
-|---:|---:|
+| Byzantine faults $(f)$ | Minimum nodes $(N)$ |
+| ---: | ---: |
 | 1 | 4 |
 | 2 | 7 |
 | 3 | 10 |
@@ -1167,6 +1223,7 @@ A classical protocol designed to achieve state machine replication in the presen
 ```
 
 **Challenges:**
+
 - High communication overhead
 - Membership management
 - View changes
@@ -1176,7 +1233,7 @@ A classical protocol designed to achieve state machine replication in the presen
 ### Modern BFT Protocols
 
 | Protocol | Key idea |
-|---|---|
+| --- | --- |
 | PBFT | Classical Byzantine state machine replication |
 | Tendermint | BFT consensus with validators and voting rounds |
 | HotStuff | Chained BFT protocol with streamlined communication |
@@ -1184,6 +1241,7 @@ A classical protocol designed to achieve state machine replication in the presen
 | CometBFT | BFT consensus engine used in blockchain ecosystems |
 
 **Use cases:**
+
 - Permissioned blockchains
 - Distributed ledgers
 - Critical replicated services
@@ -1201,6 +1259,7 @@ A classical protocol designed to achieve state machine replication in the presen
 **Definition:** A distributed transaction coordinates changes across multiple services, databases, or nodes.
 
 **Challenges:**
+
 - Partial commit
 - Network interruption
 - Participant failure
@@ -1212,7 +1271,7 @@ A classical protocol designed to achieve state machine replication in the presen
 **ACID properties:**
 
 | Property | Meaning |
-|---|---|
+| --- | --- |
 | Atomicity | All transaction effects commit or none do |
 | Consistency | Database invariants remain valid |
 | Isolation | Concurrent operations follow defined isolation semantics |
@@ -1258,11 +1317,13 @@ Distributed transactions attempt to preserve these properties across multiple pa
 ```
 
 **Advantages:**
+
 - Atomic commit decision
 - Well-defined protocol
 - Useful when strong cross-database transaction semantics are required
 
 **Limitations:**
+
 - Coordinator can become a bottleneck.
 - Participants may hold locks while waiting.
 - Coordinator failure can leave prepared participants blocked.
@@ -1275,6 +1336,7 @@ Distributed transactions attempt to preserve these properties across multiple pa
 Adds a pre-commit phase between prepare and commit.
 
 **Phases:**
+
 1. CanCommit
 2. PreCommit
 3. DoCommit
@@ -1320,11 +1382,13 @@ C1: Cancel Order
 **Compensation:** A business operation that semantically reverses or offsets an earlier operation. It is not necessarily a literal database rollback.
 
 **Advantages:**
+
 - Avoids long-lived distributed database locks.
 - Works across independent services.
 - Supports long-running workflows.
 
 **Limitations:**
+
 - Intermediate states are visible.
 - Compensation may fail.
 - Workflows require careful recovery design.
@@ -1398,6 +1462,7 @@ Return    Process
 **Definition:** Microservices architecture organizes an application as independently deployable services, each responsible for a bounded business capability.
 
 **Characteristics:**
+
 - Independent deployment
 - Business capability boundaries
 - API-based communication
@@ -1429,6 +1494,7 @@ Return    Process
 ```
 
 **Benefits:**
+
 - Independent development
 - Independent deployment
 - Selective scaling
@@ -1436,6 +1502,7 @@ Return    Process
 - Organizational autonomy
 
 **Challenges:**
+
 - Distributed transactions
 - Network failures
 - Service discovery
@@ -1448,7 +1515,7 @@ Return    Process
 ### Monolith vs Microservices
 
 | Dimension | Monolith | Microservices |
-|---|---|---|
+| --- | --- | --- |
 | Deployment | One application unit | Multiple service units |
 | Communication | In-process calls | Network communication |
 | Data | Often shared database | Usually service-owned data |
@@ -1464,6 +1531,7 @@ Return    Process
 **Definition:** Domain-Driven Design (DDD) models software around business domains and their rules.
 
 **Key concepts:**
+
 - Domain
 - Subdomain
 - Bounded context
@@ -1498,6 +1566,7 @@ Each context owns its model and exposes an integration contract.
 **Definition:** A gateway provides a common entry point for client requests to backend services.
 
 **Responsibilities:**
+
 - Routing
 - Authentication
 - Authorization
@@ -1514,6 +1583,7 @@ Each context owns its model and exposes an integration contract.
 A BFF provides an API tailored to a specific client type, such as web, mobile, or an IoT device.
 
 **Benefits:**
+
 - Client-specific response shapes
 - Reduced unnecessary data transfer
 - Independent frontend evolution
@@ -1529,17 +1599,20 @@ A BFF provides an API tailored to a specific client type, such as web, mobile, o
 A caller waits for a response.
 
 **Examples:**
+
 - REST over HTTP
 - gRPC
 - GraphQL
 - Direct RPC
 
 **Advantages:**
+
 - Simple request-response model
 - Immediate result
 - Straightforward interaction flow
 
 **Disadvantages:**
+
 - Caller depends on service availability.
 - Latency accumulates across call chains.
 - Timeouts and retries complicate behavior.
@@ -1550,6 +1623,7 @@ A caller waits for a response.
 A sender publishes a message or event without requiring the receiver to process it immediately.
 
 **Examples:**
+
 - Kafka
 - RabbitMQ
 - NATS
@@ -1557,12 +1631,14 @@ A sender publishes a message or event without requiring the receiver to process 
 - Cloud message queues
 
 **Advantages:**
+
 - Loose coupling
 - Buffering
 - Independent processing
 - Better tolerance of temporary downstream outages
 
 **Disadvantages:**
+
 - Eventual consistency
 - Duplicate delivery
 - Message ordering challenges
@@ -1603,7 +1679,7 @@ A published event is delivered to multiple independent subscribers.
 ### Message Delivery Semantics
 
 | Delivery model | Meaning |
-|---|---|
+| --- | --- |
 | At-most-once | A message is delivered zero or one time |
 | At-least-once | A message is retried until acknowledged, possibly duplicated |
 | Exactly-once processing | A defined effect is applied once within specified system boundaries |
@@ -1615,6 +1691,7 @@ A published event is delivered to multiple independent subscribers.
 ### Message Ordering
 
 Ordering may be guaranteed:
+
 - Globally
 - Per topic
 - Per partition
@@ -1629,7 +1706,7 @@ For example, Kafka preserves order within a partition, not across all partitions
 ### Message Broker vs Event Log
 
 | Message broker | Event log |
-|---|---|
+| --- | --- |
 | Often focuses on delivery and routing | Focuses on durable ordered event history |
 | Messages may be removed after acknowledgment | Events may be retained for replay |
 | Queue-based consumption is common | Consumers track offsets |
@@ -1642,6 +1719,7 @@ Some systems support both queue and event-stream patterns.
 **Definition:** Backpressure is a mechanism for preventing producers from overwhelming consumers.
 
 **Strategies:**
+
 - Bounded queues
 - Consumer flow control
 - Rate limiting
@@ -1663,6 +1741,7 @@ Some systems support both queue and event-stream patterns.
 **Event:** A record that something meaningful happened.
 
 Examples:
+
 - `OrderCreated`
 - `PaymentAuthorized`
 - `InventoryReserved`
@@ -1687,7 +1766,7 @@ Examples:
 ### Event vs Command
 
 | Event | Command |
-|---|---|
+| --- | --- |
 | Describes something that happened | Requests an action |
 | Past-tense naming is common | Imperative naming is common |
 | Usually published for interested consumers | Usually addressed to a responsible handler |
@@ -1711,6 +1790,7 @@ Examples:
 ```
 
 **Benefits:**
+
 - Complete change history
 - Auditability
 - Replay
@@ -1718,6 +1798,7 @@ Examples:
 - Multiple projections
 
 **Challenges:**
+
 - Event schema evolution
 - Replay performance
 - Event versioning
@@ -1751,11 +1832,13 @@ Examples:
 ```
 
 **Benefits:**
+
 - Read and write models can evolve independently.
 - Read workloads can scale separately.
 - Query models can be optimized for specific use cases.
 
 **Costs:**
+
 - Eventual consistency between models
 - More infrastructure
 - Projection rebuilding
@@ -1766,12 +1849,14 @@ Examples:
 **Definition:** CDC captures database changes and publishes them to downstream systems.
 
 **Methods:**
+
 - Database transaction log parsing
 - Triggers
 - Timestamp-based polling
 - Native database change streams
 
 **Uses:**
+
 - Search indexing
 - Data warehouse ingestion
 - Cache invalidation
@@ -1783,6 +1868,7 @@ Examples:
 Events are contracts between producers and consumers.
 
 **Strategies:**
+
 - Add optional fields
 - Avoid changing existing field meanings
 - Use explicit schema versions
@@ -1791,6 +1877,7 @@ Events are contracts between producers and consumers.
 - Validate events before publication
 
 **Formats and schema systems:**
+
 - JSON
 - Protocol Buffers
 - Avro
@@ -1809,6 +1896,7 @@ Events are contracts between producers and consumers.
 **Definition:** A distributed database stores data across multiple network-connected nodes while presenting a coordinated data-management system.
 
 **Architectural goals:**
+
 - Horizontal scalability
 - Availability
 - Durability
@@ -1819,7 +1907,7 @@ Events are contracts between producers and consumers.
 ### Distributed Database Categories
 
 | Category | Examples | Characteristics |
-|---|---|---|
+| --- | --- | --- |
 | Distributed SQL | CockroachDB, YugabyteDB, TiDB | SQL with distributed transaction capabilities |
 | Wide-column | Cassandra, ScyllaDB, HBase | Partitioned, high-throughput workloads |
 | Document | MongoDB, Couchbase | Document-oriented data |
@@ -1833,6 +1921,7 @@ Events are contracts between producers and consumers.
 Distributed SQL systems aim to provide relational database semantics while distributing data across nodes.
 
 **Common features:**
+
 - SQL interface
 - Distributed transactions
 - Replication
@@ -1841,6 +1930,7 @@ Distributed SQL systems aim to provide relational database semantics while distr
 - Fault recovery
 
 **Challenges:**
+
 - Cross-region transaction latency
 - Distributed query planning
 - Hot keys
@@ -1850,6 +1940,7 @@ Distributed SQL systems aim to provide relational database semantics while distr
 ### Distributed Query Processing
 
 A distributed query engine may:
+
 1. Parse a query.
 2. Build a logical plan.
 3. Determine data locations.
@@ -1863,6 +1954,7 @@ A distributed query engine may:
 ### Distributed Joins
 
 Common strategies:
+
 - Broadcast join
 - Shuffle hash join
 - Sort-merge join
@@ -1873,6 +1965,7 @@ Common strategies:
 **Shuffle join:** Repartition datasets so matching keys are processed together.
 
 **Cost factors:**
+
 - Network transfer
 - Serialization
 - Memory consumption
@@ -1886,12 +1979,14 @@ Common strategies:
 **Erasure coding:** Splits data into fragments with redundancy, allowing reconstruction after some fragments are lost.
 
 **Trade-off:**
+
 - Replication is simple and fast but consumes more storage.
 - Erasure coding can reduce storage overhead but adds computational and reconstruction costs.
 
 ### Distributed Caching
 
 **Cache-aside:**
+
 1. Application checks cache.
 2. On miss, reads database.
 3. Stores result in cache.
@@ -1902,6 +1997,7 @@ Common strategies:
 **Write-behind:** Updates cache first and asynchronously persists to the backing store.
 
 **Cache challenges:**
+
 - Cache invalidation
 - Stale data
 - Stampedes
@@ -1912,6 +2008,7 @@ Common strategies:
 **Cache stampede:** Many requests simultaneously regenerate the same missing or expired value.
 
 **Mitigations:**
+
 - Request coalescing
 - Locking or single-flight
 - Randomized expiration
@@ -1929,6 +2026,7 @@ Common strategies:
 **Definition:** Distributed computing divides computation among multiple networked machines.
 
 **Execution models:**
+
 - Task parallelism
 - Data parallelism
 - Pipeline parallelism
@@ -1999,11 +2097,13 @@ dog -> 1
 ```
 
 **Strengths:**
+
 - Distributed batch processing
 - Fault recovery through task re-execution
 - Data-parallel computation
 
 **Limitations:**
+
 - Disk-heavy intermediate stages in classic implementations
 - Less suitable for low-latency interactive workloads
 - Iterative algorithms can be expensive
@@ -2013,6 +2113,7 @@ dog -> 1
 **Definition:** Apache Spark is a distributed processing engine supporting batch, SQL, streaming, and machine-learning workloads.
 
 **Core concepts:**
+
 - Driver
 - Executors
 - Cluster manager
@@ -2046,6 +2147,7 @@ dog -> 1
 **Definition:** Stream processing handles continuously arriving data rather than waiting for a complete batch.
 
 **Concepts:**
+
 - Event time
 - Processing time
 - Watermarks
@@ -2056,6 +2158,7 @@ dog -> 1
 - Late-arriving events
 
 **Window types:**
+
 - Tumbling
 - Sliding
 - Session
@@ -2070,6 +2173,7 @@ dog -> 1
 ### Exactly-Once Stream Processing
 
 Systems may provide exactly-once guarantees within defined boundaries through:
+
 - Checkpointing
 - Transactional sinks
 - Idempotent writes
@@ -2089,6 +2193,7 @@ External side effects still require careful coordination.
 **Definition:** Serverless computing lets developers deploy functions or services without directly managing the underlying server fleet.
 
 **Characteristics:**
+
 - Managed infrastructure
 - Automatic scaling
 - Event-driven execution
@@ -2113,12 +2218,14 @@ External side effects still require careful coordination.
 ```
 
 **Benefits:**
+
 - Reduced infrastructure management
 - Elastic execution
 - Fast deployment
 - Event integration
 
 **Challenges:**
+
 - Cold starts
 - Execution limits
 - Vendor lock-in
@@ -2150,6 +2257,7 @@ External side effects still require careful coordination.
 ```
 
 **Benefits:**
+
 - Lower response latency
 - Reduced bandwidth consumption
 - Local autonomy
@@ -2157,6 +2265,7 @@ External side effects still require careful coordination.
 - Data locality
 
 **Challenges:**
+
 - Physical security
 - Distributed updates
 - Resource constraints
@@ -2185,12 +2294,14 @@ Fog computing introduces intermediate processing and networking resources betwee
 **Definition:** Geo-distributed systems operate across multiple geographic regions.
 
 **Benefits:**
+
 - Low-latency access
 - Regional fault tolerance
 - Disaster recovery
 - Geographic data residency
 
 **Challenges:**
+
 - Inter-region latency
 - Replication lag
 - Conflicting updates
@@ -2199,6 +2310,7 @@ Fog computing introduces intermediate processing and networking resources betwee
 - Cross-region transaction coordination
 
 **Deployment patterns:**
+
 - Active-active
 - Active-passive
 - Read-local/write-global
@@ -2208,7 +2320,7 @@ Fog computing introduces intermediate processing and networking resources betwee
 ### Disaster Recovery Concepts
 
 | Metric | Meaning |
-|---|---|
+| --- | --- |
 | RPO | Recovery Point Objective: acceptable data loss measured in time |
 | RTO | Recovery Time Objective: acceptable restoration time |
 | Failover | Switch to another operational environment |
@@ -2228,14 +2340,14 @@ Fog computing introduces intermediate processing and networking resources betwee
 
 Availability is the proportion of time a service is operational and accessible according to its service definition.
 
-\[
+$$
 Availability=\frac{Uptime}{Uptime+Downtime}
-\]
+$$
 
 Common availability targets:
 
 | Availability | Approximate annual downtime |
-|---:|---:|
+| ---: | ---: |
 | 99% | 3.65 days |
 | 99.9% | 8.76 hours |
 | 99.99% | 52.56 minutes |
@@ -2255,6 +2367,7 @@ These are illustrative calculations using a 365-day year.
 **SLI — Service Level Indicator:** Measured reliability or performance metric.
 
 Examples:
+
 - Request success rate
 - Latency percentile
 - Availability
@@ -2276,9 +2389,9 @@ An error budget is the acceptable unreliability implied by an SLO.
 
 For a 99.9% availability objective:
 
-\[
+$$
 ErrorBudget=1-0.999=0.001
-\]
+$$
 
 The error budget helps balance feature delivery against reliability work.
 
@@ -2289,7 +2402,7 @@ The error budget helps balance feature delivery against reliability work.
 **States:**
 
 | State | Behavior |
-|---|---|
+| --- | --- |
 | Closed | Requests flow normally |
 | Open | Requests fail fast |
 | Half-open | Limited test requests determine recovery |
@@ -2318,6 +2431,7 @@ The error budget helps balance feature delivery against reliability work.
 Separates resource pools so failure in one component does not consume all resources.
 
 Examples:
+
 - Separate thread pools
 - Separate connection pools
 - Per-tenant limits
@@ -2328,6 +2442,7 @@ Examples:
 Every network call should have a bounded timeout.
 
 Consider:
+
 - Connection timeout
 - TLS handshake timeout
 - Request timeout
@@ -2341,6 +2456,7 @@ Consider:
 Reject or defer low-priority work when the system approaches capacity.
 
 **Strategies:**
+
 - Priority queues
 - Request quotas
 - Admission control
@@ -2352,6 +2468,7 @@ Reject or defer low-priority work when the system approaches capacity.
 A retry storm occurs when many clients retry simultaneously during an outage, increasing load and worsening the failure.
 
 **Mitigations:**
+
 - Exponential backoff
 - Jitter
 - Retry budgets
@@ -2380,6 +2497,7 @@ Three primary observability signals:
 Numeric measurements over time.
 
 Examples:
+
 - CPU and memory usage
 - Request rate
 - Error rate
@@ -2389,11 +2507,13 @@ Examples:
 - Replication lag
 
 **RED method:**
+
 - Rate
 - Errors
 - Duration
 
 **USE method:**
+
 - Utilization
 - Saturation
 - Errors
@@ -2416,6 +2536,7 @@ Logs record discrete events.
 ```
 
 Useful fields:
+
 - Timestamp
 - Severity
 - Service
@@ -2434,6 +2555,7 @@ Do not log credentials, private keys, payment secrets, or unnecessary sensitive 
 **Definition:** Distributed tracing follows a request as it travels across multiple services.
 
 **Core concepts:**
+
 - Trace
 - Span
 - Parent span
@@ -2469,6 +2591,7 @@ A trace links spans into a single request journey.
 A correlation ID links related events across services.
 
 **Important distinction:**
+
 - Trace ID identifies a distributed trace.
 - Span ID identifies one operation within that trace.
 - Request ID may identify an individual request.
@@ -2479,6 +2602,7 @@ A correlation ID links related events across services.
 OpenTelemetry provides vendor-neutral instrumentation and collection for traces, metrics, and logs.
 
 **Components:**
+
 - API
 - SDK
 - Instrumentation
@@ -2491,6 +2615,7 @@ OpenTelemetry provides vendor-neutral instrumentation and collection for traces,
 Collecting every trace can be expensive.
 
 **Sampling methods:**
+
 - Head-based sampling
 - Tail-based sampling
 - Probability sampling
@@ -2501,6 +2626,7 @@ Collecting every trace can be expensive.
 ### Distributed Debugging
 
 Useful techniques:
+
 - Correlation IDs
 - Trace visualization
 - Structured logs
@@ -2520,6 +2646,7 @@ Useful techniques:
 Distributed systems expand the security boundary because services communicate over networks and depend on multiple machines, identities, and administrative domains.
 
 **Security objectives:**
+
 - Confidentiality
 - Integrity
 - Availability
@@ -2531,7 +2658,7 @@ Distributed systems expand the security boundary because services communicate ov
 ### Threats
 
 | Threat | Description |
-|---|---|
+| --- | --- |
 | Man-in-the-middle | Intercepts or alters communication |
 | Replay | Reuses previously valid messages |
 | Spoofing | Impersonates a node or identity |
@@ -2564,6 +2691,7 @@ Mutual TLS additionally requires client authentication using certificates.
 ```
 
 **Uses:**
+
 - Service-to-service authentication
 - Internal APIs
 - Zero-trust service communication
@@ -2574,6 +2702,7 @@ Mutual TLS additionally requires client authentication using certificates.
 **Principle:** Never implicitly trust a user, device, or service solely because it is inside a network boundary.
 
 **Core ideas:**
+
 - Verify explicitly
 - Apply least privilege
 - Assume breach
@@ -2586,6 +2715,7 @@ Mutual TLS additionally requires client authentication using certificates.
 A service identity is a cryptographically verifiable identity assigned to a workload or process.
 
 **Mechanisms:**
+
 - X.509 certificates
 - SPIFFE identities
 - Short-lived tokens
@@ -2595,6 +2725,7 @@ A service identity is a cryptographically verifiable identity assigned to a work
 ### Secrets Management
 
 Secrets include:
+
 - API keys
 - Passwords
 - Database credentials
@@ -2603,6 +2734,7 @@ Secrets include:
 - Encryption keys
 
 Best practices:
+
 - Avoid hardcoding secrets.
 - Use dedicated secret stores.
 - Rotate credentials.
@@ -2633,6 +2765,7 @@ Divide systems into isolated security zones.
 ### Distributed Auditability
 
 A secure distributed system should preserve:
+
 - Authenticated identities
 - Request correlation
 - Tamper-resistant audit records
@@ -2668,6 +2801,7 @@ No architecture optimizes all dimensions simultaneously.
 A failure domain is a group of resources likely to fail together.
 
 Examples:
+
 - Process
 - Host
 - Rack
@@ -2683,11 +2817,13 @@ Examples:
 Multiple sites serve traffic simultaneously.
 
 **Benefits:**
+
 - Better resource utilization
 - Regional performance
 - Reduced dependency on one site
 
 **Challenges:**
+
 - Concurrent writes
 - Conflict resolution
 - Data replication
@@ -2699,10 +2835,12 @@ Multiple sites serve traffic simultaneously.
 One site serves traffic while another remains ready for failover.
 
 **Benefits:**
+
 - Simpler write ownership
 - Easier operational model
 
 **Challenges:**
+
 - Standby capacity
 - Failover delay
 - Replication lag
@@ -2711,6 +2849,7 @@ One site serves traffic while another remains ready for failover.
 ### High Availability Architecture
 
 A highly available system avoids single points of failure through:
+
 - Redundant services
 - Redundant network paths
 - Replicated storage
@@ -2722,6 +2861,7 @@ A highly available system avoids single points of failure through:
 ### Capacity Planning
 
 Consider:
+
 - Request rate
 - Peak traffic
 - Concurrent sessions
@@ -2739,6 +2879,7 @@ Consider:
 An ADR documents a significant technical decision.
 
 Typical sections:
+
 - Context
 - Decision
 - Alternatives
@@ -2755,7 +2896,7 @@ Typical sections:
 ### Development and Local Simulation
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | Docker | Containerized service environments |
 | Docker Compose | Multi-container local systems |
 | Kubernetes | Container orchestration |
@@ -2790,6 +2931,7 @@ Typical sections:
 **Objective:** Understand service-to-service communication.
 
 Create:
+
 - API gateway
 - User service
 - Order service
@@ -2797,6 +2939,7 @@ Create:
 - Message broker
 
 Observe:
+
 - Service discovery
 - Internal DNS
 - Network isolation
@@ -2808,6 +2951,7 @@ Observe:
 **Tools:** Docker Compose and Toxiproxy.
 
 Experiments:
+
 - Add latency.
 - Introduce packet loss.
 - Disconnect a service.
@@ -2822,6 +2966,7 @@ Experiments:
 Use a database that supports replication.
 
 Experiments:
+
 - Write to a primary.
 - Read from a replica.
 - Observe replication lag.
@@ -2829,6 +2974,7 @@ Experiments:
 - Test behavior during failover.
 
 Record:
+
 - Write acknowledgment latency
 - Replica lag
 - Read freshness
@@ -2839,6 +2985,7 @@ Record:
 **Tools:** etcd or a Raft-based demonstration implementation.
 
 Experiments:
+
 - Observe leader election.
 - Stop the leader.
 - Observe election timeout.
@@ -2853,6 +3000,7 @@ Do not assume a leader election implementation alone provides a complete distrib
 **Tools:** RabbitMQ, Kafka, or NATS.
 
 Build:
+
 - Producer
 - Broker
 - Consumer
@@ -2860,6 +3008,7 @@ Build:
 - Retry mechanism
 
 Test:
+
 - Duplicate delivery
 - Consumer crash
 - Broker restart
@@ -2871,16 +3020,19 @@ Test:
 Build a simple order management system.
 
 Commands:
+
 - Create order
 - Confirm order
 - Cancel order
 
 Events:
+
 - `OrderCreated`
 - `OrderConfirmed`
 - `OrderCancelled`
 
 Implement:
+
 - Append-only event storage
 - State reconstruction
 - Read projection
@@ -2909,6 +3061,7 @@ Database
 ```
 
 Capture:
+
 - Trace ID
 - Span ID
 - Service latency
@@ -2920,6 +3073,7 @@ Capture:
 **Objective:** Test system behavior under controlled failures.
 
 Experiments:
+
 - Kill a service.
 - Restart a database.
 - Introduce network delay.
@@ -2928,6 +3082,7 @@ Experiments:
 - Simulate zone failure in an isolated environment.
 
 For each experiment, document:
+
 1. Hypothesis
 2. Expected behavior
 3. Failure injection
@@ -2940,6 +3095,7 @@ For each experiment, document:
 Use etcd, Consul, or a database-backed locking mechanism.
 
 Implement:
+
 - Lease or lock acquisition
 - Ownership renewal
 - Lock expiration
@@ -2953,6 +3109,7 @@ Test client pauses and network partitions.
 Use multiple isolated environments or simulated regions.
 
 Investigate:
+
 - Replication lag
 - Regional failover
 - Read locality
@@ -2971,6 +3128,7 @@ Investigate:
 AI workloads increasingly depend on distributed infrastructure.
 
 **Areas:**
+
 - Distributed model training
 - Parameter servers
 - All-reduce communication
@@ -2985,7 +3143,7 @@ AI workloads increasingly depend on distributed infrastructure.
 **Distributed training patterns:**
 
 | Pattern | Description |
-|---|---|
+| --- | --- |
 | Data parallelism | Replicas train on different data partitions |
 | Model parallelism | Model layers or tensors are distributed |
 | Pipeline parallelism | Model stages execute across devices |
@@ -2998,6 +3156,7 @@ AI workloads increasingly depend on distributed infrastructure.
 **Definition:** Independent systems or organizations cooperate without necessarily centralizing their data or administration.
 
 Examples:
+
 - Federated identity
 - Federated learning
 - Federated search
@@ -3005,6 +3164,7 @@ Examples:
 - Federation protocols
 
 **Challenges:**
+
 - Trust relationships
 - Identity mapping
 - Policy differences
@@ -3016,6 +3176,7 @@ Examples:
 A distributed ledger maintains replicated records across participating nodes.
 
 **Core concepts:**
+
 - Blocks
 - Transactions
 - Cryptographic hashes
@@ -3032,6 +3193,7 @@ A distributed ledger maintains replicated records across participating nodes.
 Confidential computing uses hardware-supported trusted execution environments to protect data while it is being processed.
 
 **Use cases:**
+
 - Sensitive distributed analytics
 - Confidential workloads
 - Protected model inference
@@ -3042,7 +3204,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 ### Modern Frontiers
 
 | Area | Direction |
-|---|---|
+| --- | --- |
 | Geo-distributed SQL | Stronger transactional semantics across regions |
 | CRDTs | More sophisticated collaborative and offline-first applications |
 | Serverless | Event-driven and managed execution |
@@ -3063,6 +3225,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 ## 13.21 Mastery Checklist
 
 ### Fundamentals
+
 - [ ] Explain distributed systems and their goals.
 - [ ] Identify partial failures and network partitions.
 - [ ] Explain the fallacies of distributed computing.
@@ -3070,6 +3233,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 - [ ] Explain CAP and PACELC.
 
 ### Data Management
+
 - [ ] Compare leader-follower, multi-leader, and leaderless replication.
 - [ ] Explain synchronous and asynchronous replication.
 - [ ] Calculate read/write quorum conditions.
@@ -3078,6 +3242,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 - [ ] Describe replication conflict resolution.
 
 ### Consensus and Time
+
 - [ ] Explain FLP impossibility.
 - [ ] Describe Paxos roles and phases.
 - [ ] Explain Raft election and log replication.
@@ -3088,6 +3253,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 - [ ] Describe hybrid logical clocks.
 
 ### Reliability and Transactions
+
 - [ ] Distinguish crash, omission, timing, and Byzantine failures.
 - [ ] Explain failure detection and timeouts.
 - [ ] Design bounded retries with exponential backoff and jitter.
@@ -3097,6 +3263,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 - [ ] Describe compensation and idempotent consumers.
 
 ### Architecture and Messaging
+
 - [ ] Compare monoliths and microservices.
 - [ ] Explain bounded contexts.
 - [ ] Describe API gateways and service meshes.
@@ -3106,6 +3273,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 - [ ] Explain event sourcing, CQRS, and CDC.
 
 ### Advanced Systems
+
 - [ ] Explain distributed databases and query processing.
 - [ ] Describe MapReduce and Spark.
 - [ ] Explain distributed stream processing.
@@ -3122,7 +3290,7 @@ Confidential computing uses hardware-supported trusted execution environments to
 ## 13.22 Quick Revision
 
 | Concept | Key idea |
-|---|---|
+| --- | --- |
 | Distributed system | Many computers, one logical service |
 | Partial failure | Some components fail while others continue |
 | CAP | Partition forces a consistency–availability trade-off |
@@ -3164,9 +3332,9 @@ Confidential computing uses hardware-supported trusted execution environments to
 
 **Quorum intersection:**
 
-\[
+$$
 R+W>N
-\]
+$$
 
 **Write quorum intersection:**
 
@@ -3174,11 +3342,9 @@ $2W>N$
 
 **Availability:**
 
-
 $
 A=\frac{Uptime}{Uptime+Downtime}
 $
-
 
 **Exponential backoff:**
 
@@ -3188,43 +3354,20 @@ $
 
 **Classical Byzantine node requirement:**
 
-\[
+$$
 N\geq 3f+1
-\]
+$$
 
 **CRDT merge properties:**
 
-\[
+$$
 a\sqcup b=b\sqcup a
-\]
+$$
 
-\[
+$$
 (a\sqcup b)\sqcup c=a\sqcup(b\sqcup c)
-\]
+$$
 
-\[
+$$
 a\sqcup a=a
-\]
-
----
-
-## 13.23 Transition to the Next Topic
-
-**Next: 14 · DATABASES**
-
-Distributed systems explain how independent machines coordinate, communicate, replicate state, and recover from failures. Database engineering builds on these foundations to organize, query, secure, and manage persistent data.
-
-The next topic explores:
-
-- Relational database theory
-- SQL and relational algebra
-- Database design and normalization
-- Indexing and query optimization
-- Transactions and isolation levels
-- Storage engines and internals
-- NoSQL database models
-- Distributed databases
-- Database security and administration
-- Data warehousing and modern data platforms
-
-**Core transition:** From coordinating distributed computation to designing and managing the data systems that support it.
+$$

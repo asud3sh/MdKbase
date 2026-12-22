@@ -1,5 +1,4 @@
 
-
 # 25 · BIOINFORMATICS & COMPUTATIONAL BIOLOGY
 
 ## 25.1 Introduction to Bioinformatics and Computational Biology
@@ -177,13 +176,13 @@ DNA generally forms a double-stranded helix.
 
 Complementary base pairing:
 
-[\
-A\leftrightarrow T\
-]
+$
+A\leftrightarrow T
+$
 
-[\
-C\leftrightarrow G\
-]
+$
+C\leftrightarrow G
+$
 
 A DNA sequence can be represented computationally as a string:
 
@@ -356,15 +355,15 @@ The order is important because sequence changes can affect biological interpreta
 
 Computationally, sequences are treated as strings over an alphabet:
 
-[\
-\Sigma\_{DNA}={A,C,G,T}\
-]
+$
+\Sigma\_{DNA}={A,C,G,T}
+$
 
 For RNA:
 
-[\
-\Sigma\_{RNA}={A,C,G,U}\
-]
+$
+\Sigma\_{RNA}={A,C,G,U}
+$
 
 ### 25.3.2 Complementary Sequences
 
@@ -594,9 +593,9 @@ FASTQ is central to next-generation sequencing workflows.
 
 A Phred quality score expresses the probability of a base-calling error.
 
-[\
-Q=-10\log\_{10}(P\_{error})\
-]
+$
+Q=-10\log\_{10}(P\_{error})
+$
 
 Examples:
 
@@ -741,10 +740,10 @@ Alignment algorithms commonly assign scores for:
 
 A simple scoring model:
 
-[\
+$
 Score=\
-M(match)-P(mismatch)-G(gap)\
-]
+M(match)-P(mismatch)-G(gap)
+$
 
 More advanced systems use substitution matrices and affine gap penalties.
 
@@ -780,20 +779,20 @@ It constructs a score matrix.
 
 The recurrence is commonly expressed as:
 
-[\
+$
 F(i,j)=\max\
 \begin{cases}\
 F(i-1,j-1)+s(a_i,b_j)\\\
 F(i-1,j)-g\\\
 F(i,j-1)-g\
-\end{cases}\
-]
+\end{cases}
+$
 
 Where:
 
-- (F(i,j)): best score up to positions (i,j)
-- (s(a_i,b_j)): substitution score
-- (g): gap penalty
+- $(F(i,j))$: best score up to positions $(i,j)$
+- $(s(a_i,b_j))$: substitution score
+- $(g)$: gap penalty
 
 The final alignment is recovered through traceback.
 
@@ -803,15 +802,15 @@ Smith-Waterman performs local alignment.
 
 Its recurrence includes zero as a candidate:
 
-[\
+$
 H(i,j)=\max\
 \begin{cases}\
 0\\\
 H(i-1,j-1)+s(a_i,b_j)\\\
 H(i-1,j)-g\\\
 H(i,j-1)-g\
-\end{cases}\
-]
+\end{cases}
+$
 
 Traceback begins at the highest-scoring cell and continues until a zero-valued cell is reached.
 
@@ -884,15 +883,15 @@ Tools:
 
 Classical dynamic-programming alignment of two sequences of lengths (m) and (n) commonly requires:
 
-[\
-O(mn)\
-]
+$
+O(mn)
+$
 
 time and, in its straightforward form:
 
-[\
-O(mn)\
-]
+$
+O(mn)
+$
 
 space.
 
@@ -1285,9 +1284,9 @@ Common approaches include:
 
 A frequently used GWAS significance threshold is approximately:
 
-[\
-5\times10^{-8}\
-]
+$
+5\times10^{-8}
+$
 
 This is a conventional threshold in many studies, not a universal rule for every design.
 
@@ -1415,10 +1414,10 @@ Common tools:
 
 A common expression-change measure is log2 fold change:
 
-[\
+$
 \log_2FC=\
-\log_2\left(\frac{Expression_B}{Expression_A}\right)\
-]
+\log_2\left(\frac{Expression_B}{Expression_A}\right)
+$
 
 Interpretation:
 
@@ -1794,19 +1793,19 @@ Maximum parsimony selects the tree requiring the smallest number of evolutionary
 
 Maximum likelihood selects the tree and model parameters that maximize the probability of the observed data.
 
-[\
-L(\theta)=P(Data|\theta)\
-]
+$
+L(\theta)=P(Data|\theta)
+$
 
 ### 25.11.9 Bayesian Phylogenetics
 
 Bayesian methods estimate posterior probabilities over trees and model parameters.
 
-[\
+$
 P(\theta|D)\
 \propto\
-P(D|\theta)P(\theta)\
-]
+P(D|\theta)P(\theta)
+$
 
 ### 25.11.10 Branch Support
 
@@ -1887,19 +1886,19 @@ Structural comparison methods examine:
 
 RMSD measures the average positional difference between corresponding atoms after structural alignment.
 
-[\
+$
 RMSD=\
 \sqrt{\
 \frac{1}{N}\
 \sum\_{i=1}^{N}\
 |x_i-y_i|^2\
-}\
-]
+}
+$
 
 Where:
 
-- (N): number of corresponding atoms
-- (x_i,y_i): aligned atomic coordinates
+- $(N)$: number of corresponding atoms
+- $(x_i,y_i)$: aligned atomic coordinates
 
 RMSD depends on atom selection, alignment method, and structural flexibility.
 
@@ -2034,9 +2033,9 @@ interact to produce biological behavior.
 
 A biological network can be represented as:
 
-[\
-G=(V,E)\
-]
+$
+G=(V,E)
+$
 
 Where:
 
@@ -2084,17 +2083,17 @@ They are often modelled using directed graphs or stoichiometric matrices.
 
 A stoichiometric matrix represents the quantities of metabolites consumed or produced by reactions.
 
-[\
-S\_{ij}\
-]
+$
+S\_{ij}
+$
 
 represents the stoichiometric coefficient of metabolite (i) in reaction (j).
 
 The system's steady-state mass-balance condition is:
 
-[\
-Sv=0\
-]
+$
+Sv=0
+$
 
 Where:
 
@@ -2107,19 +2106,19 @@ Flux Balance Analysis (FBA) predicts feasible metabolic reaction rates under ste
 
 A simplified optimization model:
 
-[\
-\max c^Tv\
-]
+$
+\max c^Tv
+$
 
 Subject to:
 
-[\
-Sv=0\
-]
+$
+Sv=0
+$
 
-[\
-v\_{min}\leq v\leq v\_{max}\
-]
+$
+v\_{min}\leq v\leq v\_{max}
+$
 
 The objective may represent biomass production or another metabolic goal.
 
@@ -2334,15 +2333,15 @@ Single-cell workflows often use:
 
 A gene-expression count matrix can be represented as:
 
-[\
-X\in\mathbb{R}^{G\times C}\
-]
+$
+X\in\mathbb{R}^{G\times C}
+$
 
 Where:
 
-- (G): number of genes
-- (C): number of cells
-- (X\_{ij}): measured expression count for gene (i) in cell (j)
+- $(G)$: number of genes
+- $(C)$: number of cells
+- $(X\_{ij})$: measured expression count for gene (i) in cell (j)
 
 In many workflows, the underlying matrix is sparse because most genes are not detected in every cell.
 
@@ -2529,9 +2528,9 @@ QSAR models relate chemical structure descriptors to measured biological activit
 
 A simplified model:
 
-[\
-Activity=f(x_1,x_2,\ldots,x_n)\
-]
+$
+Activity=f(x_1,x_2,\ldots,x_n)
+$
 
 Where (x_i) represents molecular descriptors.
 
@@ -4336,88 +4335,88 @@ Choose one project:
 
 **GC content**
 
-[\
+$
 GC%=\
-\frac{G+C}{A+T+G+C}\times100\
-]
+\frac{G+C}{A+T+G+C}\times100
+$
 
 **Phred quality score**
 
-[\
-Q=-10\log\_{10}(P\_{error})\
-]
+$
+Q=-10\log\_{10}(P\_{error})
+$
 
 **Global alignment recurrence**
 
-[\
+$
 F(i,j)=\max\
 \begin{cases}\
 F(i-1,j-1)+s(a_i,b_j)\\\
 F(i-1,j)-g\\\
 F(i,j-1)-g\
-\end{cases}\
-]
+\end{cases}
+$
 
 **Local alignment recurrence**
 
-[\
+$
 H(i,j)=\max\
 \begin{cases}\
 0\\\
 H(i-1,j-1)+s(a_i,b_j)\\\
 H(i-1,j)-g\\\
 H(i,j-1)-g\
-\end{cases}\
-]
+\end{cases}
+$
 
 **Log2 fold change**
 
-[\
+$
 \log_2FC=\
-\log_2\left(\frac{Expression_B}{Expression_A}\right)\
-]
+\log_2\left(\frac{Expression_B}{Expression_A}\right)
+$
 
 **Bayes' theorem**
 
-[\
-P(H|E)=\frac{P(E|H)P(H)}{P(E)}\
-]
+$
+P(H|E)=\frac{P(E|H)P(H)}{P(E)}
+$
 
 **RMSD**
 
-[\
+$
 RMSD=\
 \sqrt{\frac{1}{N}\
-\sum\_{i=1}^{N}|x_i-y_i|^2}\
-]
+\sum\_{i=1}^{N}|x_i-y_i|^2}
+$
 
 **Metabolic steady-state constraint**
 
-[\
-Sv=0\
-]
+$
+Sv=0
+$
 
 **Flux Balance Analysis**
 
-[\
-\max c^Tv\
-]
+$
+\max c^Tv
+$
 
 Subject to:
 
-[\
-Sv=0\
-]
+$
+Sv=0
+$
 
-[\
-v\_{min}\leq v\leq v\_{max}\
-]
+$
+v\_{min}\leq v\leq v\_{max}
+$
 
 **Expected value**
 
-[\
-E[X]=\sum_i x_iP(X=x_i)\
-]
+$
+E[X]=\sum_i x_iP(X=x_i)
+$
 
 **False Discovery Rate**
 
@@ -4482,35 +4481,3 @@ A sequence similarity score is not automatically proof of shared function. A sta
 The strongest computational biology combines efficient algorithms, sound statistics, reliable data engineering, biological reasoning, and experimental validation.
 
 ---
-
-## 25.30 Transition to the Next Topic
-
-# 26 · ROBOTICS & AUTONOMOUS SYSTEMS
-
-The next topic connects computer science, control theory, electronics, mechanics, artificial intelligence, and real-time computing to build machines that perceive and interact with the physical world.
-
-It will cover:
-
-- Robotics foundations
-- Coordinate systems and transformations
-- Robot kinematics
-- Forward and inverse kinematics
-- Dynamics and motion control
-- Sensors and actuators
-- Embedded robotics
-- Control systems
-- Localization and mapping
-- SLAM
-- Computer vision
-- Path and motion planning
-- Autonomous navigation
-- ROS 2 architecture
-- Robot simulation
-- Reinforcement learning for robotics
-- Multi-robot systems
-- Autonomous vehicles
-- Industrial robotics
-- Safety and reliability engineering
-- Practical robotics projects
-
-**Connection:** Computational biology models complex living systems; robotics models and controls physical systems. Both rely on mathematics, algorithms, sensing, simulation, optimization, and intelligent decision-making.

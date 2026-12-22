@@ -13,6 +13,7 @@ A modern compiler is not necessarily a single translation step. It is commonly a
 **Definition:** A compiler is a program that translates source code from one representation or language into another, typically preserving the intended program semantics.
 
 A compiler may translate:
+
 - High-level source code into machine code.
 - Source code into assembly.
 - Source code into bytecode.
@@ -22,7 +23,7 @@ A compiler may translate:
 ### Compiler vs Interpreter
 
 | Dimension | Compiler | Interpreter |
-|---|---|---|
+| --- | --- | --- |
 | Primary operation | Translates program representation | Executes program through an implementation |
 | Translation | Often before execution | Often during execution |
 | Output | May produce executable or intermediate code | May produce no standalone executable |
@@ -141,7 +142,7 @@ Native Machine Code
 ### Compiler Stages
 
 | Stage | Main responsibility |
-|---|---|
+| --- | --- |
 | Preprocessing | Expand macros and process directives |
 | Lexical analysis | Convert characters into tokens |
 | Parsing | Recognize grammatical structure |
@@ -162,11 +163,11 @@ A compiler should preserve the observable behavior of a program according to the
 
 Conceptually:
 
-\[
+$$
 \operatorname{Behavior}(P)
 =
 \operatorname{Behavior}(\operatorname{Compile}(P))
-\]
+$$
 
 This is an idealized statement. Actual correctness depends on the language specification, target architecture, execution environment, and defined behavior of the source program.
 
@@ -181,6 +182,7 @@ This is an idealized statement. Actual correctness depends on the language speci
 The frontend analyzes source code and determines its structure and meaning independently of most target-machine details.
 
 It typically includes:
+
 1. Lexical analysis.
 2. Syntax analysis.
 3. AST construction.
@@ -196,7 +198,7 @@ A lexer is also called a scanner or tokenizer.
 ### Token types
 
 | Token | Example |
-|---|---|
+| --- | --- |
 | Keyword | `int`, `if`, `return` |
 | Identifier | `counter`, `calculate` |
 | Integer literal | `42` |
@@ -257,6 +259,7 @@ Token {
 ```
 
 Where:
+
 - `type`: Token category.
 - `lexeme`: Actual source text.
 - `literal_value`: Interpreted value, when applicable.
@@ -303,6 +306,7 @@ A deterministic finite automaton (DFA) can recognize regular token patterns.
 Tools generate scanners from token specifications.
 
 Examples:
+
 - Lex.
 - Flex.
 - re2c.
@@ -344,6 +348,7 @@ Example:
 Some languages require context-sensitive lexer modes.
 
 Examples:
+
 - String literals.
 - Template strings.
 - Embedded languages.
@@ -376,15 +381,14 @@ A grammar defines the valid structures of a language.
 
 A context-free grammar (CFG) is commonly represented as:
 
-\[
-G=(V,\Sigma,R,S)
-\]
+$G=(V,\Sigma,R,S)$
 
 Where:
-- \(V\): Nonterminal symbols.
-- \(\Sigma\): Terminal symbols.
-- \(R\): Production rules.
-- \(S\): Start symbol.
+
+- $(V)$: Nonterminal symbols.
+- $(\Sigma)$: Terminal symbols.
+- $(R)$: Production rules.
+- $(S)$: Start symbol.
 
 Example grammar:
 
@@ -418,7 +422,7 @@ Expression -> Term + Term
 ### Parsing strategies
 
 | Strategy | Direction | Characteristics | Examples |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Recursive descent | Top-down | Functions correspond to grammar rules | Handwritten parsers |
 | LL(1) | Top-down | Left-to-right, leftmost derivation, one-token lookahead | Predictive parsers |
 | LL(k) | Top-down | Uses up to k tokens of lookahead | Parser generators |
@@ -584,7 +588,7 @@ The AST represents multiplication as a child of addition, preserving operator pr
 ### AST vs Parse Tree
 
 | Dimension | Parse Tree | AST |
-|---|---|---|
+| --- | --- | --- |
 | Purpose | Represent grammatical derivation | Represent program structure |
 | Grammar details | Preserved | Usually removed |
 | Punctuation | Often included | Usually omitted |
@@ -647,6 +651,7 @@ Separate AST traversal logic from AST node definitions.
 An AST can be transformed into another AST while preserving or intentionally changing program behavior.
 
 Examples:
+
 - Simplifying expressions.
 - Desugaring high-level syntax.
 - Inlining functions.
@@ -657,6 +662,7 @@ Examples:
 A CST preserves more syntactic detail than an AST, often including punctuation, whitespace, and comments.
 
 CSTs are especially useful for:
+
 - Source-to-source transformations.
 - Code formatting.
 - Refactoring tools.
@@ -706,6 +712,7 @@ Check whether variables are assigned before being used, according to the languag
 **5. Control-flow analysis**
 
 Analyze:
+
 - Reachability.
 - Return paths.
 - Unreachable statements.
@@ -731,7 +738,7 @@ A symbol table stores information about program identifiers.
 Example:
 
 | Identifier | Kind | Type | Scope |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `x` | Variable | Integer | Function |
 | `calculate` | Function | Integer → Integer | Module |
 | `MAX` | Constant | Integer | Global |
@@ -787,6 +794,7 @@ A compiler may infer that `x` is an integer.
 ### Static semantics
 
 Rules that can be checked without executing the program, such as:
+
 - Type compatibility.
 - Declaration rules.
 - Scope restrictions.
@@ -797,6 +805,7 @@ Rules that can be checked without executing the program, such as:
 Describe how a program behaves during execution.
 
 Examples:
+
 - Evaluation of expressions.
 - Function calls.
 - State transitions.
@@ -839,6 +848,7 @@ Usage:
 ```
 
 Important concepts:
+
 - Lexical scope.
 - Shadowing.
 - Imports.
@@ -851,6 +861,7 @@ Important concepts:
 #### Type checking
 
 A compiler may use:
+
 - Structural typing.
 - Nominal typing.
 - Subtyping.
@@ -865,6 +876,7 @@ A compiler may use:
 Analyzes code without executing it.
 
 Examples:
+
 - Nullability analysis.
 - Definite assignment.
 - Taint analysis.
@@ -879,6 +891,7 @@ Examples:
 A mathematical framework for analyzing program behavior using abstract representations of program states.
 
 Instead of tracking every concrete value, an analyzer tracks properties such as:
+
 - Value ranges.
 - Possible null values.
 - Sign information.
@@ -1003,6 +1016,7 @@ x = t2
 ```
 
 Advantages:
+
 - Simple instruction structure.
 - Easy optimization.
 - Explicit temporary values.
@@ -1075,6 +1089,7 @@ A CFG represents possible execution paths through a program.
 ### Basic block
 
 A basic block is a straight-line sequence of instructions with:
+
 - One entry point.
 - One exit point.
 - No internal branching except at the end.
@@ -1084,6 +1099,7 @@ A basic block is a straight-line sequence of instructions with:
 Compiler analyses often propagate information across a CFG.
 
 Examples:
+
 - Reaching definitions.
 - Live variable analysis.
 - Available expressions.
@@ -1093,7 +1109,7 @@ Examples:
 ### Common IR systems
 
 | IR | Characteristics |
-|---|---|
+| --- | --- |
 | LLVM IR | Typed, SSA-based, low-level |
 | GCC GIMPLE | Simplified compiler representation |
 | JVM bytecode | Stack-oriented virtual machine instructions |
@@ -1113,6 +1129,7 @@ Examples:
 **Definition:** Compiler optimization transforms program representations to improve execution characteristics while preserving required observable behavior.
 
 Optimization may target:
+
 - Execution speed.
 - Memory consumption.
 - Code size.
@@ -1129,6 +1146,7 @@ An optimization must preserve the language-defined observable behavior.
 This is called semantics preservation.
 
 Some transformations require assumptions about:
+
 - Integer overflow.
 - Floating-point rounding.
 - Exceptions.
@@ -1262,6 +1280,7 @@ Transform certain tail-position calls into jumps or equivalent operations, where
 Optimizes across function boundaries.
 
 Examples:
+
 - Interprocedural constant propagation.
 - Function specialization.
 - Dead-function elimination.
@@ -1297,7 +1316,7 @@ Whether the transformation is valid depends on integer overflow rules and the la
 Typical compiler optimization levels:
 
 | Level | General purpose |
-|---|---|
+| --- | --- |
 | `-O0` | Minimal optimization; useful for debugging |
 | `-O1` | Basic optimization |
 | `-O2` | Broad performance optimization |
@@ -1311,7 +1330,7 @@ Exact behavior differs by compiler and version.
 ### Trade-offs
 
 | Optimization | Potential benefit | Potential cost |
-|---|---|---|
+| --- | --- | --- |
 | Inlining | Removes call overhead | Code-size growth |
 | Unrolling | Reduces loop overhead | Larger instruction footprint |
 | Vectorization | Higher throughput | Alignment and remainder handling |
@@ -1438,6 +1457,7 @@ Vector:
 The backend translates optimized IR into target-specific instructions.
 
 It must understand the target architecture's:
+
 - Instruction set.
 - Register organization.
 - Calling convention.
@@ -1521,6 +1541,7 @@ When available registers are insufficient, some values must be stored in memory.
 Registers are generally faster to access than main memory.
 
 Efficient allocation reduces:
+
 - Memory loads.
 - Memory stores.
 - Instruction count.
@@ -1539,7 +1560,7 @@ Variable C ----- Variable D
 
 The graph is colored so adjacent nodes receive different register colors.
 
-If the target has \(k\) available registers, the allocator attempts to color the graph with \(k\) colors.
+If the target has $(k)$ available registers, the allocator attempts to color the graph with $(k)$ colors.
 
 ### Graph-coloring allocation
 
@@ -1558,6 +1579,7 @@ Typical steps:
 A faster algorithm commonly used in JIT compilers.
 
 Basic process:
+
 1. Compute live intervals.
 2. Sort intervals by start position.
 3. Track available registers.
@@ -1708,7 +1730,7 @@ A backend must adapt to target-specific details.
 ### Target-specific considerations
 
 | Concern | Description |
-|---|---|
+| --- | --- |
 | ISA | Available machine instructions |
 | Registers | Number and types of registers |
 | ABI | Binary interface conventions |
@@ -1781,7 +1803,7 @@ Support macro definitions and expansion within assembly source.
 ### Common sections
 
 | Section | Purpose |
-|---|---|
+| --- | --- |
 | `.text` | Executable instructions |
 | `.data` | Initialized writable data |
 | `.bss` | Zero-initialized or uninitialized static data |
@@ -1803,6 +1825,7 @@ Exact section names and formats depend on the platform.
 ### Symbols
 
 A symbol represents a named entity such as:
+
 - Function.
 - Global variable.
 - Static object.
@@ -1874,11 +1897,13 @@ Remove unused sections or functions when safe and supported.
 Library code is incorporated into the linked output.
 
 Advantages:
+
 - Fewer runtime library dependencies.
 - More predictable deployment.
 - Potentially easier distribution.
 
 Disadvantages:
+
 - Larger executables.
 - Updates may require relinking.
 - Duplicate library code across applications.
@@ -1888,16 +1913,19 @@ Disadvantages:
 External shared libraries are referenced and loaded at runtime or through dynamic loading mechanisms.
 
 Examples:
+
 - `.so` on Linux.
 - `.dll` on Windows.
 - `.dylib` on macOS.
 
 Advantages:
+
 - Shared code among applications.
 - Smaller executable files.
 - Libraries can be updated independently within compatibility constraints.
 
 Disadvantages:
+
 - Runtime dependencies.
 - Version conflicts.
 - Deployment complexity.
@@ -1908,6 +1936,7 @@ Disadvantages:
 LTO allows optimization across compilation units during linking.
 
 It may enable:
+
 - Cross-module inlining.
 - Interprocedural analysis.
 - Dead-code elimination.
@@ -1987,6 +2016,7 @@ A dynamic loader resolves external shared-library dependencies and prepares the 
 A runtime system provides the environment required to execute a program.
 
 It may include:
+
 - Memory management.
 - Garbage collection.
 - Exception handling.
@@ -2031,6 +2061,7 @@ Program code executes directly as machine instructions, typically under operatin
 **Managed execution**
 
 A runtime controls or supervises important aspects of execution, such as:
+
 - Memory management.
 - Type safety.
 - Exceptions.
@@ -2056,6 +2087,7 @@ Managed execution does not necessarily mean every operation is interpreted.
 Provides an execution environment for an individual application or runtime.
 
 Examples:
+
 - JVM.
 - CLR.
 - WebAssembly runtime.
@@ -2065,6 +2097,7 @@ Examples:
 Provides a virtualized hardware environment capable of running an operating system.
 
 Examples:
+
 - KVM.
 - VMware.
 - Hyper-V.
@@ -2106,7 +2139,7 @@ ADD R3, R1, R2
 ### Stack vs register VM
 
 | Dimension | Stack-based | Register-based |
-|---|---|---|
+| --- | --- | --- |
 | Operand specification | Implicit stack | Explicit registers |
 | Instruction size | Often compact | May be larger |
 | Instruction count | Can be higher | Can be lower |
@@ -2147,7 +2180,7 @@ CPython uses a stack-based bytecode execution model, although its internal bytec
 ### Examples
 
 | Bytecode / IR | Runtime or ecosystem |
-|---|---|
+| --- | --- |
 | JVM bytecode | Java Virtual Machine |
 | CLR CIL | .NET Common Language Runtime |
 | CPython bytecode | CPython |
@@ -2181,6 +2214,7 @@ Interpreter JIT
 A runtime may validate bytecode before execution.
 
 Checks can include:
+
 - Instruction validity.
 - Operand types.
 - Stack consistency.
@@ -2207,6 +2241,7 @@ Checks can include:
 **Root set:** References considered starting points for reachability analysis.
 
 Roots commonly include:
+
 - Stack references.
 - Global references.
 - Runtime handles.
@@ -2232,10 +2267,12 @@ Reclaim Unmarked Memory
 ```
 
 Advantages:
+
 - Conceptually simple.
 - Does not necessarily move objects.
 
 Disadvantages:
+
 - Can cause fragmentation.
 - May require substantial pauses in stop-the-world implementations.
 
@@ -2248,10 +2285,12 @@ Disadvantages:
 5. Reclaim unused space.
 
 Advantages:
+
 - Reduces fragmentation.
 - Improves allocation locality.
 
 Disadvantages:
+
 - Object movement and pointer updating introduce costs.
 - Not every object or runtime can be moved freely.
 
@@ -2262,10 +2301,12 @@ Disadvantages:
 3. Discard the old region.
 
 Advantages:
+
 - Fast allocation in the destination region.
 - Naturally compacts live objects.
 
 Disadvantages:
+
 - Requires suitable memory organization.
 - May require extra space.
 
@@ -2274,6 +2315,7 @@ Disadvantages:
 Based on the observation that many objects die young.
 
 Common regions:
+
 - Young generation.
 - Old generation.
 - Sometimes additional intermediate generations.
@@ -2314,7 +2356,7 @@ Multiple collector threads cooperate to perform collection work.
 ### GC trade-offs
 
 | Property | Consideration |
-|---|---|
+| --- | --- |
 | Throughput | Total application work completed |
 | Pause time | Duration application threads are stopped |
 | Memory overhead | Additional space needed by collector |
@@ -2329,10 +2371,12 @@ An alternative or complementary memory-management mechanism.
 Each object maintains a count of references. When the count reaches zero, its memory can be reclaimed.
 
 **Advantages:**
+
 - Often prompt reclamation.
 - Can support deterministic cleanup patterns.
 
 **Disadvantages:**
+
 - Reference-update overhead.
 - Cyclic references require additional handling.
 - Atomic reference counting can be expensive in concurrent systems.
@@ -2410,6 +2454,7 @@ Optimized Native Code
 Optimize based on assumptions about observed behavior.
 
 Example:
+
 - A function frequently receives integer values.
 - The JIT generates an integer-specialized version.
 - Runtime guards verify assumptions.
@@ -2453,7 +2498,7 @@ Cache information about method or property access patterns to speed up repeated 
 ### AOT vs JIT
 
 | Dimension | AOT | JIT |
-|---|---|---|
+| --- | --- | --- |
 | Compilation | Before execution | During execution |
 | Runtime profiling | Usually unavailable to compiler | Can use live profiling |
 | Startup | May be faster at runtime | Can require warm-up |
@@ -2494,11 +2539,13 @@ Result
 ```
 
 Advantages:
+
 - Simple architecture.
 - Easy to prototype.
 - Direct relationship to source syntax.
 
 Disadvantages:
+
 - Repeated tree traversal overhead.
 - Can be slower than bytecode execution.
 
@@ -2525,6 +2572,7 @@ Instruction Pointer
 ```
 
 Advantages:
+
 - Compact execution representation.
 - Lower overhead than repeatedly interpreting complex AST nodes in many implementations.
 - Easy integration with JIT compilation.
@@ -2648,6 +2696,7 @@ gcc -g source.c -o program
 ```
 
 Meaning:
+
 - `-E`: Preprocess only.
 - `-S`: Generate assembly.
 - `-c`: Generate object file.
@@ -2669,7 +2718,7 @@ LLVM is not simply one compiler. It is an ecosystem of libraries and tools.
 ### Main components
 
 | Component | Responsibility |
-|---|---|
+| --- | --- |
 | Clang | C, C++, Objective-C frontend |
 | LLVM IR | Common intermediate representation |
 | LLVM optimizer | Optimization passes |
@@ -2746,6 +2795,7 @@ It addresses a limitation of traditional compiler pipelines: a single low-level 
 Different domains have different useful abstractions.
 
 Examples:
+
 - Tensor operations.
 - Linear algebra.
 - GPU computation.
@@ -2823,7 +2873,7 @@ Simplifying and standardizing IR operations.
 ### 8.7.4 Compiler Construction Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | Flex | Lexical analyzer generation |
 | Bison | Parser generation |
 | ANTLR | Lexer and parser generation |
@@ -2841,6 +2891,7 @@ Simplifying and standardizing IR operations.
 ### Language-server infrastructure
 
 Modern language tooling often relies on:
+
 - ASTs.
 - Incremental parsing.
 - Symbol indexes.
@@ -2926,6 +2977,7 @@ A function implemented by the surrounding environment and exposed to Wasm.
 ### WASM execution model
 
 WebAssembly uses a structured instruction format with:
+
 - Value types.
 - Functions.
 - Locals.
@@ -2940,6 +2992,7 @@ WebAssembly uses a structured instruction format with:
 The sandbox restricts direct access to host resources. Access is generally mediated by explicitly provided imports and runtime capabilities.
 
 However, Wasm is not automatically immune to all vulnerabilities:
+
 - Application logic can still be insecure.
 - Imported host functions can expose unsafe capabilities.
 - Resource exhaustion is possible.
@@ -2950,6 +3003,7 @@ However, Wasm is not automatically immune to all vulnerabilities:
 WebAssembly System Interface provides standardized interfaces for interacting with host capabilities outside a browser.
 
 It supports use cases such as:
+
 - Command-line applications.
 - Server-side execution.
 - Edge workloads.
@@ -2960,6 +3014,7 @@ It supports use cases such as:
 The Component Model aims to support interoperable, composable WebAssembly components with defined interfaces and resource interactions.
 
 Important ideas:
+
 - Interface types.
 - Component composition.
 - Language interoperability.
@@ -3180,6 +3235,7 @@ Output
 ```
 
 Potential benefits:
+
 - Fewer kernel launches.
 - Reduced intermediate memory traffic.
 - Better accelerator utilization.
@@ -3359,11 +3415,11 @@ It is based heavily on control-flow graphs.
 
 ### Dominator
 
-A node \(d\) dominates node \(n\) if every path from the entry node to \(n\) passes through \(d\).
+A node (d) dominates node (n) if every path from the entry node to (n) passes through (d).
 
 ### Post-dominator
 
-A node \(p\) post-dominates node \(n\) if every path from \(n\) to program exit passes through \(p\).
+A node (p) post-dominates node (n) if every path from (n) to program exit passes through (p).
 
 ### Applications
 
@@ -3386,7 +3442,7 @@ A node \(p\) post-dominates node \(n\) if every path from \(n\) to program exit 
 ### Common analyses
 
 | Analysis | Purpose |
-|---|---|
+| --- | --- |
 | Reaching definitions | Determine which assignments may reach a point |
 | Live variable analysis | Determine whether values may be used later |
 | Available expressions | Identify computations already performed |
@@ -3409,19 +3465,20 @@ print(y)
 
 A common forward analysis uses:
 
-\[
+$$
 IN[B] = \bigcup_{P \in Pred(B)} OUT[P]
-\]
+$$
 
-\[
+$$
 OUT[B] = GEN[B] \cup (IN[B] - KILL[B])
-\]
+$$
 
 Where:
-- \(IN[B]\): Facts entering block \(B\).
-- \(OUT[B]\): Facts leaving block \(B\).
-- \(GEN[B]\): Facts generated by block \(B\).
-- \(KILL[B]\): Facts invalidated by block \(B\).
+
+- $(IN[B])$: Facts entering block $(B)$.
+- $(OUT[B])$: Facts leaving block $(B)$.
+- $(GEN[B])$: Facts generated by block $(B)$.
+- $(KILL[B])$: Facts invalidated by block $(B)$.
 
 The exact equations vary by analysis.
 
@@ -3490,6 +3547,7 @@ print(c)
 ```
 
 The backward slice of `print(c)` includes:
+
 - `a = 10`
 - `c = a + 5`
 - `print(c)`
@@ -3517,7 +3575,7 @@ It does not need the statements that only determine `d`.
 ### Main concepts
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Source | Origin of data |
 | Tainted value | Value marked as potentially untrusted |
 | Propagation | Transfer of taint through operations |
@@ -3568,6 +3626,7 @@ Compiler toolchains provide more than executable generation. They also support p
 **Definition:** Debug information maps generated machine instructions and runtime locations back to source-level constructs.
 
 Common information:
+
 - Source file and line mappings.
 - Variable locations.
 - Function names.
@@ -3628,7 +3687,7 @@ A debugger allows developers to inspect and control program execution.
 ### Profiling types
 
 | Type | Purpose |
-|---|---|
+| --- | --- |
 | CPU profiling | Identify CPU-intensive functions |
 | Memory profiling | Measure allocation and memory usage |
 | Heap profiling | Analyze heap allocation patterns |
@@ -3667,6 +3726,7 @@ Wider frames represent greater aggregate sampled cost, not necessarily longer in
 Identify suspicious or potentially incorrect code.
 
 Examples:
+
 - Unused variables.
 - Implicit conversions.
 - Uninitialized values.
@@ -3678,7 +3738,7 @@ Examples:
 Detect certain classes of errors during instrumented execution.
 
 | Sanitizer | Detects |
-|---|---|
+| --- | --- |
 | AddressSanitizer | Many memory-access errors |
 | UndefinedBehaviorSanitizer | Selected undefined behaviors |
 | MemorySanitizer | Uses of uninitialized memory |
@@ -3764,6 +3824,7 @@ The central goal is to establish semantic preservation across compiler transform
 A code producer supplies a proof or certificate that a consumer can verify before accepting the code.
 
 The concept can support:
+
 - Safety.
 - Policy compliance.
 - Type correctness.
@@ -3773,6 +3834,7 @@ The concept can support:
 ### Limitations
 
 Formal verification of a compiler does not automatically prove:
+
 - The source program implements the intended requirements.
 - The hardware is correct.
 - The operating system is correct.
@@ -3793,6 +3855,7 @@ Compiler toolchains are part of the software supply chain and can introduce or e
 ### 8.13.1 Compiler Attack Surface
 
 Potential targets:
+
 - Compiler frontend.
 - Parser.
 - Macro expansion.
@@ -3865,7 +3928,7 @@ It is associated with defenses against the trusting-trust problem.
 ### Host vs target
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | Build machine | Machine where compilation is performed |
 | Host machine | Machine where the compiler itself runs |
 | Target machine | Machine for which generated code is intended |
@@ -3971,6 +4034,7 @@ Programming languages may use several execution strategies, often in combination
 Source code is translated into machine instructions for a particular target architecture.
 
 Examples:
+
 - C with GCC or Clang.
 - Rust with rustc and LLVM.
 - C++ with GCC, Clang, or MSVC.
@@ -3980,6 +4044,7 @@ Examples:
 Source code is compiled into a portable instruction representation.
 
 Examples:
+
 - Java.
 - C#.
 - Kotlin/JVM.
@@ -3990,6 +4055,7 @@ Examples:
 **Definition:** Transpilation converts source code into another source language or language version at a similar abstraction level.
 
 Examples:
+
 - TypeScript → JavaScript.
 - Modern JavaScript → older JavaScript.
 - JSX → JavaScript.
@@ -4000,6 +4066,7 @@ Examples:
 Source code or an intermediate representation is executed by an interpreter.
 
 Examples:
+
 - Traditional shell interpreters.
 - AST-based language implementations.
 - Bytecode interpreters.
@@ -4011,6 +4078,7 @@ Frequently executed portions are compiled during execution.
 ### 8.15.6 Hybrid Implementations
 
 Combine:
+
 - Source compilation.
 - Bytecode.
 - Interpretation.
@@ -4021,7 +4089,7 @@ Combine:
 ### Language implementation comparison
 
 | Language / Ecosystem | Common implementation approach |
-|---|---|
+| --- | --- |
 | C | Native AOT compilation |
 | C++ | Native AOT compilation |
 | Rust | Native AOT compilation |
@@ -4062,7 +4130,7 @@ A language specification and a particular language implementation are different 
 ### Common build systems
 
 | Tool | Common use |
-|---|---|
+| --- | --- |
 | Make | General-purpose build automation |
 | CMake | Cross-platform build configuration |
 | Ninja | Fast low-level build execution |
@@ -4105,6 +4173,7 @@ Only rebuild components affected by changed inputs.
 ### Dependency graph
 
 A build system models dependencies between:
+
 - Source files.
 - Generated files.
 - Libraries.
@@ -4254,6 +4323,7 @@ Compiler engineering continues to evolve in response to heterogeneous hardware, 
 A major direction is representing programs through multiple intermediate abstractions.
 
 Benefits:
+
 - Preserve domain-specific information longer.
 - Support specialized optimization.
 - Reuse compiler infrastructure.
@@ -4261,6 +4331,7 @@ Benefits:
 - Support heterogeneous targets.
 
 Applications:
+
 - Tensor compilation.
 - GPU code generation.
 - Hardware synthesis.
@@ -4272,6 +4343,7 @@ Applications:
 Machine learning is increasingly investigated as a way to improve compiler decisions.
 
 Potential applications:
+
 - Inlining decisions.
 - Register allocation.
 - Instruction scheduling.
@@ -4288,6 +4360,7 @@ Potential applications:
 Large language models can generate optimization hints, pragmas, or candidate transformations.
 
 A research direction may combine:
+
 - Program understanding.
 - Compiler diagnostics.
 - Performance feedback.
@@ -4302,6 +4375,7 @@ Claims such as a particular speedup over `-Ofast` are workload- and experiment-s
 Neural and symbolic techniques can be combined to optimize RTL and digital hardware.
 
 Potential techniques:
+
 - Learned candidate generation.
 - Formal equivalence checking.
 - Logic rewriting.
@@ -4309,6 +4383,7 @@ Potential techniques:
 - PPA optimization.
 
 PPA refers to:
+
 - Power.
 - Performance.
 - Area.
@@ -4320,6 +4395,7 @@ Formal equivalence is particularly important because an optimized hardware desig
 Automatically search compiler configurations or generated code variants.
 
 Techniques:
+
 - Genetic algorithms.
 - Bayesian optimization.
 - Reinforcement learning.
@@ -4328,6 +4404,7 @@ Techniques:
 - Empirical benchmarking.
 
 Applications:
+
 - GPU kernels.
 - Matrix multiplication.
 - Tensor computation.
@@ -4338,6 +4415,7 @@ Applications:
 ### 8.17.6 Heterogeneous Compilation
 
 Compilers increasingly target combinations of:
+
 - CPU.
 - GPU.
 - NPU.
@@ -4346,6 +4424,7 @@ Compilers increasingly target combinations of:
 - Specialized accelerators.
 
 Challenges:
+
 - Data movement.
 - Memory hierarchy.
 - Synchronization.
@@ -4359,6 +4438,7 @@ Challenges:
 Optimization increasingly considers energy consumption alongside execution time.
 
 Potential strategies:
+
 - Instruction selection for energy efficiency.
 - Memory-access reduction.
 - Dynamic voltage/frequency awareness.
@@ -4371,6 +4451,7 @@ Potential strategies:
 Modern development environments need compilation that responds rapidly to source changes.
 
 Important concepts:
+
 - Incremental parsing.
 - Incremental type checking.
 - Dependency invalidation.
@@ -4383,6 +4464,7 @@ These techniques improve IDE responsiveness and large-project development.
 ### 8.17.9 Compiler Support for Memory Safety
 
 Modern compiler and language systems increasingly integrate:
+
 - Bounds checking.
 - Ownership analysis.
 - Lifetime checking.
@@ -4396,6 +4478,7 @@ Modern compiler and language systems increasingly integrate:
 An important research direction is making aggressive optimization more trustworthy.
 
 Approaches:
+
 - Proof-producing transformations.
 - Translation validation.
 - Verified IR transformations.
@@ -4406,6 +4489,7 @@ Approaches:
 ### 8.17.11 WebAssembly as a General Runtime Target
 
 WebAssembly is evolving beyond browser execution toward:
+
 - Portable plugins.
 - Component-based systems.
 - Serverless workloads.
@@ -4418,6 +4502,7 @@ WebAssembly is evolving beyond browser execution toward:
 eBPF provides a restricted bytecode and verification-based execution environment, particularly important in Linux.
 
 Applications:
+
 - Network observability.
 - Traffic filtering.
 - Tracing.
@@ -4429,6 +4514,7 @@ Its verifier and execution constraints distinguish it from general-purpose nativ
 ### 8.17.13 Compiler Optimization for Quantum Computing
 
 Quantum compiler research explores:
+
 - Circuit optimization.
 - Gate decomposition.
 - Quantum resource estimation.
@@ -4443,6 +4529,7 @@ The target is not a conventional CPU instruction set but a quantum hardware or s
 ### 8.17.14 Compiler Support for Privacy and Security
 
 Emerging directions include:
+
 - Constant-time compilation.
 - Information-flow enforcement.
 - Secure enclave compilation.
@@ -4475,6 +4562,7 @@ Implement a tokenizer supporting:
 - Comments.
 
 Test:
+
 - Invalid characters.
 - Unterminated strings.
 - Longest-match behavior.
@@ -4505,6 +4593,7 @@ Test precedence:
 ### Exercise 3 — Add semantic analysis
 
 Extend the language with:
+
 - Variables.
 - Assignments.
 - Types.
@@ -4513,6 +4602,7 @@ Extend the language with:
 - Return statements.
 
 Implement:
+
 - Symbol tables.
 - Name resolution.
 - Type checking.
@@ -4522,6 +4612,7 @@ Implement:
 ### Exercise 4 — Implement an interpreter
 
 Support:
+
 - Integer and Boolean values.
 - Variables.
 - Arithmetic.
@@ -4550,6 +4641,7 @@ x = t2
 ### Exercise 6 — Implement basic optimizations
 
 Implement:
+
 - Constant folding.
 - Constant propagation.
 - Dead-code elimination.
@@ -4562,6 +4654,7 @@ Compare the original and optimized IR.
 Convert conditional assignments into SSA form.
 
 Understand:
+
 - Basic blocks.
 - Dominators.
 - Phi nodes.
@@ -4580,6 +4673,7 @@ gcc -c source.c
 ```
 
 Compare:
+
 - Preprocessed source.
 - Assembly.
 - Object file.
@@ -4594,6 +4688,7 @@ clang -S -emit-llvm source.c -o source.ll
 ```
 
 Inspect:
+
 - Functions.
 - Basic blocks.
 - Instructions.
@@ -4611,6 +4706,7 @@ Create two C source files.
 Compile separately and link them.
 
 Investigate:
+
 - Undefined symbols.
 - Symbol resolution.
 - Relocation.
@@ -4621,6 +4717,7 @@ Investigate:
 Use a language runtime with JIT compilation.
 
 Investigate:
+
 - Interpreter execution.
 - Profiling.
 - Hot function detection.
@@ -4632,6 +4729,7 @@ Investigate:
 Use a cross-compiler targeting ARM or RISC-V.
 
 Investigate:
+
 - Target triple.
 - Sysroot.
 - Linker script.
@@ -4643,6 +4741,7 @@ Investigate:
 ### Exercise 13 — Compiler security
 
 Investigate:
+
 - Reproducible builds.
 - Compiler version pinning.
 - Dependency verification.
@@ -4654,6 +4753,7 @@ Investigate:
 ### Exercise 14 — Build a small domain-specific compiler
 
 Choose one domain:
+
 - Mathematical expressions.
 - Configuration language.
 - Query language.
@@ -4689,6 +4789,7 @@ Interpreter or Code Generator
 ## 8.19 Compiler Engineering Mastery Checklist
 
 ### Frontend
+
 - [ ] Explain compiler and interpreter architectures.
 - [ ] Understand lexical analysis.
 - [ ] Understand tokens, lexemes, and token patterns.
@@ -4705,6 +4806,7 @@ Interpreter or Code Generator
 - [ ] Explain static analysis.
 
 ### Middle-end
+
 - [ ] Explain intermediate representations.
 - [ ] Understand three-address code.
 - [ ] Explain SSA and phi functions.
@@ -4717,6 +4819,7 @@ Interpreter or Code Generator
 - [ ] Understand program slicing.
 
 ### Backend
+
 - [ ] Explain instruction selection.
 - [ ] Understand register allocation.
 - [ ] Explain interference graphs.
@@ -4726,6 +4829,7 @@ Interpreter or Code Generator
 - [ ] Explain target-specific code generation.
 
 ### Toolchain
+
 - [ ] Understand assembly and object files.
 - [ ] Explain symbols and relocations.
 - [ ] Distinguish static and dynamic linking.
@@ -4735,6 +4839,7 @@ Interpreter or Code Generator
 - [ ] Understand sysroots and linker scripts.
 
 ### Runtime
+
 - [ ] Explain virtual machines.
 - [ ] Distinguish stack-based and register-based VMs.
 - [ ] Understand bytecode.
@@ -4745,6 +4850,7 @@ Interpreter or Code Generator
 - [ ] Explain runtime profiling.
 
 ### Advanced
+
 - [ ] Understand LLVM and MLIR.
 - [ ] Explain WebAssembly and WASI.
 - [ ] Understand SQL query compilation.
@@ -4825,7 +4931,4 @@ Interpreter or Code Generator
 62. How do compiler backends support different hardware architectures?
 
 ---
-
-**End of Topic 8 — Compilers & Interpreters**
-
 **Key takeaway:** Compiler engineering is the process of transforming program meaning into executable instructions. The frontend understands the source, the middle-end analyzes and optimizes representations, the backend maps computation onto hardware, and the runtime manages execution. Mastering these layers explains how programming languages become efficient, portable, and reliable software.

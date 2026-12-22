@@ -1,5 +1,4 @@
 
-
 # 20 · FINTECH & PAYMENTS — CONTINUED
 
 ## 20.8 Payment Platform Architecture
@@ -61,7 +60,7 @@ Supporting services operate alongside the transaction path:
 ### Logical Architecture Layers
 
 | Layer | Responsibilities |
-|---|---|
+| --- | --- |
 | Channel | POS, ATM, SoftPOS, mobile, web |
 | Acceptance | Terminal integration, card reading, QR, NFC |
 | Gateway | API exposure, request validation, authentication |
@@ -76,12 +75,14 @@ Supporting services operate alongside the transaction path:
 ### Microservices vs Modular Monolith
 
 **Modular monolith:**
+
 - One deployable application.
 - Internally separated modules.
 - Simpler transactions and deployment.
 - Often appropriate for early-stage payment systems.
 
 **Microservices:**
+
 - Independently deployable services.
 - Separate scaling and ownership.
 - More complex distributed transactions.
@@ -191,7 +192,7 @@ Ongoing Monitoring
 Risk assessment can consider:
 
 | Factor | Example |
-|---|---|
+| --- | --- |
 | Business category | Travel, retail, gaming |
 | Geography | Domestic or cross-border |
 | Transaction profile | Average amount, volume, frequency |
@@ -264,7 +265,7 @@ Typical terminal architecture:
 ### Terminal Types
 
 | Type | Characteristics |
-|---|---|
+| --- | --- |
 | Countertop POS | Fixed installation, often Ethernet |
 | Portable POS | Battery-powered, Wi-Fi or cellular |
 | Smart POS | Android-based, application ecosystem |
@@ -393,7 +394,7 @@ This is a simplified lifecycle. Actual schemes and processors have additional st
 ### Important Transaction Operations
 
 | Operation | Purpose |
-|---|---|
+| --- | --- |
 | Authorization | Requests approval for a transaction |
 | Capture | Requests financial completion of an authorized transaction |
 | Sale | May combine authorization and capture |
@@ -472,9 +473,9 @@ Each financial event is represented by balanced debit and credit entries.
 
 For every journal entry:
 
-\[
+$$
 \sum \text{Debits} = \sum \text{Credits}
-\]
+$$
 
 Illustrative merchant settlement accounting:
 
@@ -497,7 +498,7 @@ Merchant payable: 98
 A simplified journal might be:
 
 | Account | Debit | Credit |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Settlement receivable | 100 | |
 | Merchant payable | | 98 |
 | Processing fee revenue | | 2 |
@@ -580,7 +581,7 @@ It may be:
 Suppose an acquirer has the following obligations:
 
 | Item | Amount |
-|---|---:|
+| --- | ---: |
 | Funds collected for merchants | NPR 1,000,000 |
 | Interchange and network costs | NPR 12,000 |
 | Acquirer fees | NPR 8,000 |
@@ -623,7 +624,7 @@ No single identifier is guaranteed to be globally unique across all systems. Mat
 ### Exception Categories
 
 | Exception | Meaning |
-|---|---|
+| --- | --- |
 | Missing transaction | Present in one system but absent in another |
 | Duplicate | Same financial event recorded more than once |
 | Amount mismatch | Different amounts across systems |
@@ -709,7 +710,7 @@ Actual hierarchies vary by environment, scheme, HSM architecture, and key-manage
 ### Common Key Types
 
 | Key | Purpose |
-|---|---|
+| --- | --- |
 | TMK | Terminal Master Key |
 | TPK | Terminal PIN Key |
 | TAK | Terminal Authentication Key |
@@ -855,7 +856,7 @@ Useful controls:
 ### EMV and PCI Are Different
 
 | Standard / Program | Focus |
-|---|---|
+| --- | --- |
 | PCI DSS | Protection of account data environments |
 | PCI PTS | Security requirements for PIN transaction devices |
 | PCI P2PE | Protection of account data from capture to decryption |
@@ -974,7 +975,7 @@ A timeout should not automatically trigger a new financial request through anoth
 ### Fraud Categories
 
 | Category | Description |
-|---|---|
+| --- | --- |
 | Lost/stolen card fraud | Unauthorized use of compromised physical card |
 | Counterfeit fraud | Use of copied or cloned card data |
 | Card-not-present fraud | Unauthorized remote card transaction |
@@ -1022,7 +1023,7 @@ Possible features:
 ### Fraud Metrics
 
 | Metric | Meaning |
-|---|---|
+| --- | --- |
 | Fraud rate | Fraudulent value or count relative to total activity |
 | False positive rate | Legitimate transactions incorrectly flagged |
 | False negative rate | Fraudulent transactions not detected |
@@ -1134,7 +1135,7 @@ Webhooks are usually delivered at least once, not guaranteed exactly once.
 ### Error Classification
 
 | Error class | Example | Typical handling |
-|---|---|---|
+| --- | --- | --- |
 | Validation | Invalid amount | Correct request |
 | Authentication | Invalid credential | Fix authentication |
 | Authorization | Insufficient permission | Review access |
@@ -1155,7 +1156,7 @@ Webhooks are usually delivered at least once, not guaranteed exactly once.
 Payment systems require monitoring at transaction, service, network, and business levels.
 
 | Metric | Why it matters |
-|---|---|
+| --- | --- |
 | Authorization rate | Measures payment acceptance |
 | Decline distribution | Reveals issuer and routing patterns |
 | End-to-end latency | Measures customer experience |
@@ -1267,7 +1268,7 @@ Regulatory requirements evolve. A production system should use the latest applic
 ### Domestic vs International Processing
 
 | Area | Domestic processing | International processing |
-|---|---|---|
+| --- | --- | --- |
 | Currency | Often NPR | Multiple currencies |
 | Routing | Domestic participants | International networks and partners |
 | Settlement | Domestic settlement arrangements | Cross-border settlement arrangements |
@@ -1313,7 +1314,7 @@ The actual architecture depends on the contractual and technical responsibilitie
 ### ISO 8583 vs ISO 20022
 
 | Dimension | ISO 8583 | ISO 20022 |
-|---|---|---|
+| --- | --- | --- |
 | Typical use | Card transaction messaging | Broad financial messaging |
 | Structure | Bitmap and data elements | Structured message model |
 | Representation | Often packed or encoded binary/ASCII | XML or other defined representations |
@@ -1326,7 +1327,7 @@ Neither standard simply replaces the other across all payment systems.
 ### ISO 20022 Message Families
 
 | Family | General purpose |
-|---|---|
+| --- | --- |
 | pain | Payment initiation |
 | pacs | Payments clearing and settlement |
 | camt | Cash management |
@@ -1373,6 +1374,7 @@ The following projects progress from message handling to a small payment platfor
 **Goal:** Understand payment messages at byte and field level.
 
 Tasks:
+
 - Parse MTI.
 - Decode primary and secondary bitmaps.
 - Identify present data elements.
@@ -1381,6 +1383,7 @@ Tasks:
 - Compare authorization and reversal messages.
 
 Tools:
+
 - Python.
 - An ISO 8583 library.
 - Hex editors.
@@ -1393,6 +1396,7 @@ Deliverable: An ISO 8583 parser and message inspector.
 **Goal:** Build a payment lifecycle engine.
 
 Tasks:
+
 - Model authorization.
 - Implement capture and void.
 - Implement refund.
@@ -1408,6 +1412,7 @@ Deliverable: A payment state-machine service.
 **Goal:** Prevent duplicate financial effects.
 
 Tasks:
+
 - Create payment endpoint.
 - Add idempotency keys.
 - Store request fingerprints.
@@ -1422,6 +1427,7 @@ Deliverable: An API with safe retry behavior.
 **Goal:** Build a simplified routing engine.
 
 Tasks:
+
 - Normalize inbound requests.
 - Configure simulated processors.
 - Implement routing rules.
@@ -1437,6 +1443,7 @@ Deliverable: A switch simulator with multiple connectors.
 **Goal:** Record financial effects safely.
 
 Tasks:
+
 - Create accounts.
 - Implement journal entries.
 - Enforce debit-credit equality.
@@ -1452,6 +1459,7 @@ Deliverable: A minimal double-entry ledger.
 **Goal:** Understand financial correctness across systems.
 
 Tasks:
+
 - Generate synthetic clearing records.
 - Generate settlement records.
 - Match transactions.
@@ -1466,6 +1474,7 @@ Deliverable: A reconciliation engine.
 **Goal:** Understand a POS transaction from the terminal to the host.
 
 Tasks:
+
 - Simulate terminal request generation.
 - Construct synthetic ISO 8583 messages.
 - Add terminal and merchant identifiers.
@@ -1481,6 +1490,7 @@ Deliverable: A POS-to-switch integration simulator.
 **Goal:** Learn payment cryptographic architecture without handling production keys.
 
 Tasks:
+
 - Understand key hierarchies.
 - Simulate key identifiers and key states.
 - Explore MAC verification using test keys.
@@ -1497,6 +1507,7 @@ Do not implement production PIN processing or key management using ordinary appl
 **Goal:** Build a risk-scoring pipeline.
 
 Tasks:
+
 - Generate synthetic transaction data.
 - Engineer velocity and behavioral features.
 - Create a rule-based baseline.
@@ -1512,6 +1523,7 @@ Deliverable: A fraud analytics prototype.
 **Goal:** Monitor a distributed payment workflow.
 
 Tasks:
+
 - Emit structured logs.
 - Propagate trace identifiers.
 - Collect transaction metrics.
@@ -1527,6 +1539,7 @@ Deliverable: A small payment observability stack.
 ## 20.23 Mastery Checklist
 
 ### Ecosystem and Standards
+
 - [ ] Understand issuer, acquirer, network, gateway, and aggregator.
 - [ ] Explain four-party and three-party card models.
 - [ ] Understand ISO 8583 structure and common MTIs.
@@ -1535,6 +1548,7 @@ Deliverable: A small payment observability stack.
 - [ ] Distinguish authorization, clearing, and settlement.
 
 ### Card and Terminal Technology
+
 - [ ] Explain EMV chip transaction processing.
 - [ ] Understand AID, CAPK, CVM, TVR, and TSI.
 - [ ] Distinguish contact, contactless, and SoftPOS.
@@ -1543,6 +1557,7 @@ Deliverable: A small payment observability stack.
 - [ ] Understand terminal security boundaries.
 
 ### Processing and Financial Architecture
+
 - [ ] Design a payment switch.
 - [ ] Explain issuer decisioning.
 - [ ] Model payment state transitions.
@@ -1552,6 +1567,7 @@ Deliverable: A small payment observability stack.
 - [ ] Design settlement and reconciliation workflows.
 
 ### Security and Compliance
+
 - [ ] Understand PCI DSS scope.
 - [ ] Distinguish PCI DSS, PTS, P2PE, and EMV.
 - [ ] Explain HSM responsibilities.
@@ -1560,6 +1576,7 @@ Deliverable: A small payment observability stack.
 - [ ] Apply secure development practices to payment systems.
 
 ### Reliability and Operations
+
 - [ ] Implement safe retry behavior.
 - [ ] Understand circuit breakers and failover.
 - [ ] Design distributed tracing.
@@ -1572,7 +1589,7 @@ Deliverable: A small payment observability stack.
 ## 20.24 Quick Revision
 
 | Concept | Essential understanding |
-|---|---|
+| --- | --- |
 | Issuer | Manages cardholder relationship and authorization |
 | Acquirer | Enables merchant acceptance and settlement |
 | Network | Connects participants and defines scheme rules |
@@ -1603,29 +1620,3 @@ Deliverable: A small payment observability stack.
 | Chargeback | Dispute-related reversal of a transaction's financial effect |
 
 ---
-
-## 20.25 Transition to Next Topic
-
-**Next: #21 · Blockchain & Web3**
-
-The next topic builds on distributed systems, cryptography, ledgers, financial infrastructure, and digital assets.
-
-It will cover:
-
-- Distributed ledger fundamentals.
-- Cryptographic hashes and digital signatures.
-- Public-key cryptography and wallet architecture.
-- Bitcoin and UTXO models.
-- Ethereum and account-based models.
-- Smart contracts and virtual machines.
-- Consensus mechanisms.
-- Proof of Work and Proof of Stake.
-- DeFi protocols.
-- Stablecoins and tokenized assets.
-- Bridges and interoperability.
-- Layer 2 scaling.
-- Blockchain security and smart-contract auditing.
-- Privacy, regulation, and enterprise blockchain.
-
-**Conceptual bridge:** Payment platforms maintain trusted financial records through controlled institutions and regulated infrastructure. Blockchain systems explore alternative ways to maintain shared state and verify ownership across distributed participants.
-

@@ -279,25 +279,25 @@ It forms a theoretical foundation for relational query processing.
 
 **Selection:**
 
-[\
-\sigma\_{age>18}(Customer)\
-]
+$
+\sigma\_{age>18}(Customer)
+$
 
 Returns customers whose age is greater than 18.
 
 **Projection:**
 
-[\
-\pi\_{name,email}(Customer)\
-]
+$
+\pi\_{name,email}(Customer)
+$
 
 Returns only the name and email attributes.
 
 **Join:**
 
-[\
-Customer\bowtie\_{Customer.id=Order.customer_id}Order\
-]
+$
+Customer\bowtie\_{Customer.id=Order.customer_id}Order
+$
 
 Combines customers with their orders.
 
@@ -692,17 +692,17 @@ Common notations:
 
 A functional dependency describes how one attribute set determines another.
 
-[\
-X\rightarrow Y\
-]
+$
+X\rightarrow Y
+$
 
 Means each value of X determines exactly one value of Y within the relation.
 
 **Example:**
 
-[\
-customer_id\rightarrow customer_name\
-]
+$
+customer_id\rightarrow customer_name
+$
 
 A customer ID determines the associated customer name.
 
@@ -763,9 +763,9 @@ Formal condition: For every non-trivial functional dependency (X\rightarrow A), 
 
 For every non-trivial functional dependency:
 
-[\
-X\rightarrow Y\
-]
+$
+X\rightarrow Y
+$
 
 X must be a superkey.
 
@@ -1217,9 +1217,9 @@ Scan Row N
 
 Typical cost:
 
-[\
-O(N)\
-]
+$
+O(N)
+$
 
 **With a balanced tree index:**
 
@@ -1238,9 +1238,9 @@ O(N)\
 
 Typical lookup complexity:
 
-[\
-O(\log N)\
-]
+$
+O(\log N)
+$
 
 Actual performance depends on tree height, page I/O, caching, selectivity, and query execution.
 
@@ -1298,9 +1298,9 @@ Actual performance depends on tree height, page I/O, caching, selectivity, and q
 
 A hash function maps a key to a bucket.
 
-[\
-bucket=hash(key)\
-]
+$
+bucket=hash(key)
+$
 
 **Advantages:**
 
@@ -2065,9 +2065,9 @@ An embedding maps an object such as text, an image, or a document into a numeric
 
 Example:
 
-[\
-v=[0.12,0.87,-0.31,0.44,\ldots]\
-]
+$
+v=[0.12,0.87,-0.31,0.44,\ldots]
+$
 
 **Similarity measures:**
 
@@ -2078,10 +2078,10 @@ v=[0.12,0.87,-0.31,0.44,\ldots]\
 
 **Cosine similarity:**
 
-[\
+$
 \cos(\theta)=\
-\frac{A\cdot B}{|A||B|}\
-]
+\frac{A\cdot B}{|A||B|}
+$
 
 **Approximate nearest-neighbor (ANN) algorithms:**
 
@@ -3403,9 +3403,9 @@ Typical entities:
 
 Every accounting transaction produces balanced debit and credit entries.
 
-[\
-\sum Debits=\sum Credits\
-]
+$
+\sum Debits=\sum Credits
+$
 
 **Example:**
 
@@ -4130,21 +4130,21 @@ Research and technologies include:
 
 **Functional dependency:**
 
-[\
-X\rightarrow Y\
-]
+$
+X\rightarrow Y
+$
 
 **B-tree search complexity:**
 
-[\
-O(\log N)\
-]
+$
+O(\log N)
+$
 
 **Hash lookup average complexity:**
 
-[\
-O(1)\
-]
+$
+O(1)
+$
 
 Under suitable hashing assumptions; worst-case behavior can be worse.
 
@@ -4152,47 +4152,18 @@ Under suitable hashing assumptions; worst-case behavior can be worse.
 
 **Cosine similarity:**
 
-[\
-\cos(\theta)=\frac{A\cdot B}{|A||B|}\
-]
+$
+\cos(\theta)=\frac{A\cdot B}{|A||B|}
+$
 
 **Double-entry accounting:**
 
-[\
-\sum Debits=\sum Credits\
-]
+$
+\sum Debits=\sum Credits
+$
 
 **Data availability:**
 
-[\
-Availability=\frac{Uptime}{Uptime+Downtime}\
-]
-
----
-
-## 14.26 Transition to the Next Topic
-
-**Next: 15 · SOFTWARE ENGINEERING**
-
-Database engineering provides the foundations for reliable data storage, transaction processing, query optimization, and data platforms. Software engineering builds on these capabilities to develop maintainable, testable, secure, and evolvable software systems.
-
-The next topic explores:
-
-- Software development life cycle (SDLC)
-- Requirements engineering
-- Software architecture and design
-- Design principles and patterns
-- Modularization and component design
-- Version control and Git
-- Testing strategies and automation
-- Continuous integration and delivery
-- DevOps and platform engineering
-- Agile and project management
-- Code quality and maintainability
-- Software security engineering
-- Documentation and technical governance
-- Reliability and software evolution
-
-**Core transition:** From managing persistent data to engineering complete software systems that use it reliably.
-
-Add database consistency modelsAdd a database comparison matrix
+$
+Availability=\frac{Uptime}{Uptime+Downtime}
+$

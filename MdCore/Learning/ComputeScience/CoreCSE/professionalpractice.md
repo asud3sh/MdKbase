@@ -740,9 +740,9 @@ Uses optimistic, most likely, and pessimistic estimates.
 
 A common PERT estimate is:
 
-[\
-E=\frac{O+4M+P}{6}\
-]
+$
+E=\frac{O+4M+P}{6}
+$
 
 Where:
 
@@ -1805,10 +1805,10 @@ An agreement with users or customers defining service expectations and potential
 
 A simplified availability calculation is:
 
-[\
+$
 A=\frac{T\_{\text{uptime}}}\
-{T\_{\text{uptime}}+T\_{\text{downtime}}}\
-]
+{T\_{\text{uptime}}+T\_{\text{downtime}}}
+$
 
 Availability targets are often expressed as percentages.
 
@@ -1827,9 +1827,9 @@ An error budget is the allowable unreliability implied by an SLO.
 
 For an availability target of 99.9%:
 
-[\
-\text{Error Budget}=1-0.999=0.001\
-]
+$
+\text{Error Budget}=1-0.999=0.001
+$
 
 This means 0.1% of the measured period may be unavailable under the SLO definition.
 
@@ -3693,7 +3693,3 @@ The following principles summarize the professional mindset expected of a comput
 The objective of this knowledge base is not simply to memorize technologies, languages, frameworks, or tools. It is to develop the ability to understand unfamiliar problems, reason about complex systems, select appropriate approaches, implement dependable solutions, evaluate evidence, and continue learning as computing evolves.
 
 A capable engineer does not need to know every technology. A capable engineer needs the foundations, judgment, and learning discipline to understand new technologies and apply them responsibly.
-
-**The curriculum concludes here; professional development does not.**
-
-Add a concise professional-practice executive summary

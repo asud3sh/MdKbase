@@ -76,58 +76,58 @@ Graphics and signal processing rely on linear algebra, geometry, calculus, proba
 
 A 3D vector:
 
-\[
+$
 \mathbf{v}=
 \begin{bmatrix}
 x\\y\\z
 \end{bmatrix}
-\]
+$
 
 **Matrix:** A rectangular arrangement of values used to represent transformations, systems of equations, and linear operations.
 
-\[
+$
 A=
 \begin{bmatrix}
 a_{11}&a_{12}\\
 a_{21}&a_{22}
 \end{bmatrix}
-\]
+$
 
 ### Vector Operations
 
 **Addition:**
 
-\[
+$
 \mathbf{a}+\mathbf{b}=
 \begin{bmatrix}
 a_x+b_x\\
 a_y+b_y\\
 a_z+b_z
 \end{bmatrix}
-\]
+$
 
 **Scalar multiplication:**
 
-\[
+$
 k\mathbf{a}=
 \begin{bmatrix}
 ka_x\\ka_y\\ka_z
 \end{bmatrix}
-\]
+$
 
 **Dot product:**
 
-\[
+$
 \mathbf{a}\cdot\mathbf{b}
 =a_xb_x+a_yb_y+a_zb_z
-\]
+$
 
 Also:
 
-\[
+$
 \mathbf{a}\cdot\mathbf{b}
 =\|\mathbf{a}\|\|\mathbf{b}\|\cos\theta
-\]
+$
 
 Applications:
 
@@ -138,14 +138,14 @@ Applications:
 
 **Cross product:**
 
-\[
+$
 \mathbf{a}\times\mathbf{b}=
 \begin{bmatrix}
 a_yb_z-a_zb_y\\
 a_zb_x-a_xb_z\\
 a_xb_y-a_yb_x
 \end{bmatrix}
-\]
+$
 
 Applications:
 
@@ -158,21 +158,21 @@ Applications:
 
 **Euclidean norm:**
 
-\[
+$
 \|\mathbf{x}\|_2=\sqrt{\sum_i x_i^2}
-\]
+$
 
 **Manhattan norm:**
 
-\[
+$
 \|\mathbf{x}\|_1=\sum_i|x_i|
-\]
+$
 
 **Infinity norm:**
 
-\[
+$
 \|\mathbf{x}\|_\infty=\max_i|x_i|
-\]
+$
 
 ### 19.1.2 Coordinate Systems
 
@@ -190,25 +190,25 @@ Common coordinate systems:
 
 2D:
 
-\[
+$
 P=(x,y)
-\]
+$
 
 3D:
 
-\[
+$
 P=(x,y,z)
-\]
+$
 
 #### Polar Coordinates
 
-\[
+$
 x=r\cos\theta
-\]
+$
 
-\[
+$
 y=r\sin\theta
-\]
+$
 
 Where:
 
@@ -217,27 +217,27 @@ Where:
 
 #### Cylindrical Coordinates
 
-\[
+$
 x=r\cos\theta,\quad
 y=r\sin\theta,\quad
 z=z
-\]
+$
 
 #### Spherical Coordinates
 
 One common convention:
 
-\[
+$
 x=r\sin\theta\cos\phi
-\]
+$
 
-\[
+$
 y=r\sin\theta\sin\phi
-\]
+$
 
-\[
+$
 z=r\cos\theta
-\]
+$
 
 Conventions differ regarding which angle represents elevation or inclination.
 
@@ -247,21 +247,21 @@ Homogeneous coordinates represent geometric transformations using matrices, incl
 
 A 2D point:
 
-\[
+$
 P=
 \begin{bmatrix}
 x\\y\\1
 \end{bmatrix}
-\]
+$
 
 A 3D point:
 
-\[
+$
 P=
 \begin{bmatrix}
 x\\y\\z\\1
 \end{bmatrix}
-\]
+$
 
 A 3D direction vector commonly uses \(w=0\), while a position uses \(w=1\).
 
@@ -281,17 +281,17 @@ Important operations:
 
 **Matrix multiplication:**
 
-\[
+$
 C=AB
-\]
+$
 
 Each element of \(C\) is the dot product of a row of \(A\) with a column of \(B\).
 
 Matrix multiplication is generally not commutative:
 
-\[
+$
 AB\neq BA
-\]
+$
 
 This matters in graphics because transformation order changes the result.
 
@@ -299,9 +299,9 @@ This matters in graphics because transformation order changes the result.
 
 A linear transformation maps vectors through matrix multiplication:
 
-\[
+$
 \mathbf{y}=A\mathbf{x}
-\]
+$
 
 Common transformations:
 
@@ -319,19 +319,19 @@ Trigonometry is essential for rotations, projections, animation, and periodic si
 
 Important relationships:
 
-\[
+$
 \sin^2\theta+\cos^2\theta=1
-\]
+$
 
-\[
+$
 \tan\theta=\frac{\sin\theta}{\cos\theta}
-\]
+$
 
 Angular conversion:
 
-\[
+$
 180^\circ=\pi\text{ radians}
-\]
+$
 
 Applications:
 
@@ -347,9 +347,9 @@ Calculus describes continuous change.
 
 **Derivative:**
 
-\[
+$
 f'(x)=\frac{df}{dx}
-\]
+$
 
 Applications:
 
@@ -360,9 +360,9 @@ Applications:
 
 **Integral:**
 
-\[
+$
 \int_a^b f(x)\,dx
-\]
+$
 
 Applications:
 
@@ -375,25 +375,25 @@ Applications:
 
 A complex number is:
 
-\[
+$
 z=a+jb
-\]
+$
 
-Where \(j^2=-1\).
+Where $(j^2=-1)$.
 
 In polar form:
 
-\[
+$
 z=re^{j\theta}
-\]
+$
 
 Complex numbers are central to Fourier analysis, frequency-domain signal processing, electrical engineering, and wave analysis.
 
 Euler's formula:
 
-\[
+$
 e^{j\theta}=\cos\theta+j\sin\theta
-\]
+$
 
 It connects complex exponentials with sinusoidal signals.
 
@@ -414,21 +414,21 @@ Important concepts:
 
 **Mean:**
 
-\[
+$
 \mu=\frac{1}{N}\sum_{i=1}^{N}x_i
-\]
+$
 
 **Variance:**
 
-\[
+$
 \sigma^2=\frac{1}{N}\sum_{i=1}^{N}(x_i-\mu)^2
-\]
+$
 
 **Covariance:**
 
-\[
+$
 Cov(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]
-\]
+$
 
 These concepts are used in filtering, noise modeling, image enhancement, and sensor fusion.
 
@@ -462,7 +462,7 @@ Important topics:
 Two broad categories:
 
 | Category | Description |
-|---|---|
+| --- | --- |
 | 2D graphics | Represents objects in two-dimensional space |
 | 3D graphics | Represents objects in three-dimensional space and projects them onto a display |
 
@@ -533,9 +533,9 @@ Raster graphics represent images as grids of pixels.
 
 An image can be represented as:
 
-\[
+$
 I(x,y)=\text{Pixel value at position }(x,y)
-\]
+$
 
 Properties:
 
@@ -604,28 +604,28 @@ A pixel stores a visual sample.
 
 An RGB pixel contains:
 
-\[
+$
 Pixel=(R,G,B)
-\]
+$
 
 For 8-bit channels:
 
-\[
+$
 R,G,B\in[0,255]
-\]
+$
 
 An RGBA pixel adds an alpha channel:
 
-\[
+$
 Pixel=(R,G,B,A)
-\]
+$
 
 **Alpha:** Represents opacity or coverage, depending on the representation.
 
 ### Color Models
 
 | Model | Components | Typical use |
-|---|---|---|
+| --- | --- | --- |
 | RGB | Red, Green, Blue | Displays and digital images |
 | RGBA | RGB plus Alpha | Transparency |
 | CMYK | Cyan, Magenta, Yellow, Black | Print |
@@ -656,11 +656,11 @@ For physically meaningful lighting calculations, values are often converted to l
 
 Alpha compositing combines foreground and background colors.
 
-For a foreground color \(C_f\), background color \(C_b\), and foreground alpha \(\alpha_f\):
+For a foreground color $(C_f)$, background color $(C_b)$, and foreground alpha $(\alpha_f)$:
 
-\[
+$
 C_{out}=\alpha_fC_f+(1-\alpha_f)C_b
-\]
+$
 
 This simplified equation assumes compatible color representations and opaque background.
 
@@ -672,9 +672,9 @@ Premultiplied alpha stores color channels already multiplied by alpha, often imp
 
 **Aspect ratio:**
 
-\[
+$
 AR=\frac{Width}{Height}
-\]
+$
 
 Examples:
 
@@ -711,53 +711,53 @@ Basic primitives:
 
 Moves an object without changing its orientation or size.
 
-\[
+$
 x'=x+t_x
-\]
+$
 
-\[
+$
 y'=y+t_y
-\]
+$
 
 Homogeneous transformation:
 
-\[
+$
 T=
 \begin{bmatrix}
 1&0&t_x\\
 0&1&t_y\\
 0&0&1
 \end{bmatrix}
-\]
+$
 
 ### 19.3.3 Scaling
 
 Changes object size.
 
-\[
+$
 x'=s_xx
-\]
+$
 
-\[
+$
 y'=s_yy
-\]
+$
 
 Matrix:
 
-\[
+$
 S=
 \begin{bmatrix}
 s_x&0&0\\
 0&s_y&0\\
 0&0&1
 \end{bmatrix}
-\]
+$
 
 Uniform scaling uses:
 
-\[
+$
 s_x=s_y
-\]
+$
 
 Non-uniform scaling uses different scale factors.
 
@@ -765,24 +765,24 @@ Non-uniform scaling uses different scale factors.
 
 Rotates an object around the origin.
 
-\[
+$
 x'=x\cos\theta-y\sin\theta
-\]
+$
 
-\[
+$
 y'=x\sin\theta+y\cos\theta
-\]
+$
 
 Matrix:
 
-\[
+$
 R(\theta)=
 \begin{bmatrix}
 \cos\theta&-\sin\theta&0\\
 \sin\theta&\cos\theta&0\\
 0&0&1
 \end{bmatrix}
-\]
+$
 
 Positive rotation is counterclockwise in the usual Cartesian convention. Screen coordinate systems may use a downward-positive vertical axis, changing the apparent direction.
 
@@ -792,64 +792,64 @@ Reflection creates a mirrored representation.
 
 Reflection across the x-axis:
 
-\[
+$
 R_x=
 \begin{bmatrix}
 1&0&0\\
 0&-1&0\\
 0&0&1
 \end{bmatrix}
-\]
+$
 
 Reflection across the y-axis:
 
-\[
+$
 R_y=
 \begin{bmatrix}
 -1&0&0\\
 0&1&0\\
 0&0&1
 \end{bmatrix}
-\]
+$
 
 ### 19.3.6 Shearing
 
 Shearing shifts one coordinate proportionally to another.
 
-\[
+$
 x'=x+sh_xy
-\]
+$
 
-\[
+$
 y'=y+sh_yx
-\]
+$
 
 Matrix:
 
-\[
+$
 H=
 \begin{bmatrix}
 1&sh_x&0\\
 sh_y&1&0\\
 0&0&1
 \end{bmatrix}
-\]
+$
 
 ### 19.3.7 Composite Transformations
 
 Multiple transformations can be combined by matrix multiplication.
 
-\[
+$
 P'=T R S P
-\]
+$
 
 With column vectors, the rightmost transformation is applied first.
 
 Therefore:
 
-\[
+$
 TRSP
-\]
+$
 
 means scaling, then rotation, then translation.
 
@@ -863,9 +863,9 @@ To rotate around point \((p_x,p_y)\):
 2. Apply rotation.
 3. Translate back.
 
-\[
+$
 M=T(p_x,p_y)R(\theta)T(-p_x,-p_y)
-\]
+$
 
 ### 19.3.9 Coordinate Transformations
 
@@ -939,7 +939,7 @@ Clipping removes parts of geometric objects outside a specified viewing region.
 Algorithms:
 
 | Algorithm | Purpose |
-|---|---|
+| --- | --- |
 | Cohen-Sutherland | Line clipping |
 | Liang-Barsky | Parametric line clipping |
 | Cyrus-Beck | Line clipping against convex polygons |
@@ -955,9 +955,9 @@ Algorithms:
 
 3D graphics represents objects using three spatial coordinates.
 
-\[
+$
 P=(x,y,z)
-\]
+$
 
 Basic primitives:
 
@@ -975,7 +975,7 @@ Basic primitives:
 
 #### Translation
 
-\[
+$
 T=
 \begin{bmatrix}
 1&0&0&t_x\\
@@ -983,11 +983,11 @@ T=
 0&0&1&t_z\\
 0&0&0&1
 \end{bmatrix}
-\]
+$
 
 #### Scaling
 
-\[
+$
 S=
 \begin{bmatrix}
 s_x&0&0&0\\
@@ -995,11 +995,11 @@ s_x&0&0&0\\
 0&0&s_z&0\\
 0&0&0&1
 \end{bmatrix}
-\]
+$
 
 #### Rotation Around X-Axis
 
-\[
+$
 R_x=
 \begin{bmatrix}
 1&0&0&0\\
@@ -1007,11 +1007,11 @@ R_x=
 0&\sin\theta&\cos\theta&0\\
 0&0&0&1
 \end{bmatrix}
-\]
+$
 
 #### Rotation Around Y-Axis
 
-\[
+$
 R_y=
 \begin{bmatrix}
 \cos\theta&0&\sin\theta&0\\
@@ -1019,11 +1019,11 @@ R_y=
 -\sin\theta&0&\cos\theta&0\\
 0&0&0&1
 \end{bmatrix}
-\]
+$
 
 #### Rotation Around Z-Axis
 
-\[
+$
 R_z=
 \begin{bmatrix}
 \cos\theta&-\sin\theta&0&0\\
@@ -1031,7 +1031,7 @@ R_z=
 0&0&1&0\\
 0&0&0&1
 \end{bmatrix}
-\]
+$
 
 ### 19.4.3 Euler Angles
 
@@ -1054,9 +1054,9 @@ The order changes the result.
 
 Quaternions represent 3D orientation using four components.
 
-\[
+$
 q=w+xi+yj+zk
-\]
+$
 
 They are useful for:
 
@@ -1111,15 +1111,15 @@ Important concepts:
 
 For a closed convex polyhedron:
 
-\[
+$
 V-E+F=2
-\]
+$
 
 Where:
 
-- \(V\): Number of vertices
-- \(E\): Number of edges
-- \(F\): Number of faces
+- $(V)$: Number of vertices
+- $(E)$: Number of edges
+- $(F)$: Number of faces
 
 This is a special case of Euler's formula for surfaces.
 
@@ -1127,17 +1127,17 @@ This is a special case of Euler's formula for surfaces.
 
 A surface normal is perpendicular to a surface.
 
-For triangle vertices \(A,B,C\):
+For triangle vertices $(A,B,C)$:
 
-\[
+$
 \mathbf{n}=(B-A)\times(C-A)
-\]
+$
 
 A normalized normal:
 
-\[
+$
 \hat{\mathbf{n}}=\frac{\mathbf{n}}{\|\mathbf{n}\|}
-\]
+$
 
 Normals are essential for lighting and shading.
 
@@ -1145,14 +1145,14 @@ Normals are essential for lighting and shading.
 
 A parametric surface is described by two parameters:
 
-\[
+$
 P(u,v)=
 \begin{bmatrix}
 x(u,v)\\
 y(u,v)\\
 z(u,v)
 \end{bmatrix}
-\]
+$
 
 Applications:
 
@@ -1168,19 +1168,19 @@ Bézier curves use control points to define smooth curves.
 
 For a cubic Bézier curve:
 
-\[
+$
 B(t)=(1-t)^3P_0+
 3(1-t)^2tP_1+
 3(1-t)t^2P_2+
 t^3P_3
-\]
+$
 
-Where \(t\in[0,1]\).
+Where $(t\in[0,1])$.
 
 Properties:
 
-- Begins at \(P_0\).
-- Ends at \(P_3\).
+- Begins at $(P_0)$.
+- Ends at $(P_3)$.
 - Control points influence the curve.
 - Useful for paths and smooth shapes.
 
@@ -1259,9 +1259,9 @@ Properties:
 
 A simplified projection onto the XY plane:
 
-\[
+$
 P'=(x,y)
-\]
+$
 
 ### 19.5.3 Perspective Projection
 
@@ -1269,15 +1269,15 @@ Objects farther from the camera appear smaller.
 
 A simplified pinhole-camera model:
 
-\[
+$
 x'=f\frac{x}{z}
-\]
+$
 
-\[
+$
 y'=f\frac{y}{z}
-\]
+$
 
-Where \(f\) is focal length under the chosen coordinate convention.
+Where (f) is focal length under the chosen coordinate convention.
 
 ### 19.5.4 Camera Model
 
@@ -1285,9 +1285,9 @@ A camera maps world coordinates into image coordinates.
 
 A common pinhole camera equation:
 
-\[
+$
 \tilde p=K[R|t]\tilde P
-\]
+$
 
 Where:
 
@@ -1362,17 +1362,17 @@ Calibration is important for:
 
 Converts normalized device coordinates into screen coordinates.
 
-A simplified mapping for screen dimensions \(W,H\):
+A simplified mapping for screen dimensions $(W,H)$:
 
-\[
+$
 x_s=\frac{x_{ndc}+1}{2}W
-\]
+$
 
-\[
+$
 y_s=\frac{1-y_{ndc}}{2}H
-\]
+$
 
-This assumes an NDC range of \([-1,1]\) and a screen coordinate system with downward-positive \(y\).
+This assumes an NDC range of $([-1,1])$ and a screen coordinate system with downward-positive $(y)$.
 
 Graphics APIs can use different depth and coordinate conventions.
 
@@ -1452,15 +1452,15 @@ Models light scattered approximately uniformly from a surface.
 
 Lambertian diffuse term:
 
-\[
+$
 I_d=k_d\max(0,\mathbf{n}\cdot\mathbf{l})
-\]
+$
 
 Where:
 
-- \(k_d\): Diffuse coefficient
-- \(\mathbf{n}\): Surface normal
-- \(\mathbf{l}\): Direction toward light
+- $(k_d)$: Diffuse coefficient
+- $(\mathbf{n})$: Surface normal
+- $(\mathbf{l})$: Direction toward light
 
 #### Specular Reflection
 
@@ -1468,31 +1468,31 @@ Models concentrated reflected light.
 
 The Phong model uses:
 
-\[
+$
 I_s=k_s\max(0,\mathbf{r}\cdot\mathbf{v})^n
-\]
+$
 
 Where:
 
-- \(k_s\): Specular coefficient
-- \(\mathbf{r}\): Reflection direction
-- \(\mathbf{v}\): Viewing direction
-- \(n\): Shininess exponent
+- $(k_s)$: Specular coefficient
+- $(\mathbf{r})$: Reflection direction
+- $(\mathbf{v})$: Viewing direction
+- $(n)$: Shininess exponent
 
 ### 19.6.6 Phong Reflection Model
 
 A simplified combined model:
 
-\[
+$
 I=I_a+I_d+I_s
-\]
+$
 
 It approximates ambient, diffuse, and specular contributions.
 
 ### 19.6.7 Shading Techniques
 
 | Technique | Description |
-|---|---|
+| --- | --- |
 | Flat shading | One normal per polygon |
 | Gouraud shading | Interpolates vertex lighting |
 | Phong shading | Interpolates normals and calculates lighting per fragment |
@@ -1514,23 +1514,23 @@ Important parameters:
 
 The rendering equation provides a general mathematical description of light transport:
 
-\[
+$
 L_o(x,\omega_o)=L_e(x,\omega_o)+
 \int_\Omega
 f_r(x,\omega_i,\omega_o)
 L_i(x,\omega_i)
 (\mathbf{n}\cdot\omega_i)
 d\omega_i
-\]
+$
 
 Where:
 
-- \(L_o\): Outgoing radiance
-- \(L_e\): Emitted radiance
-- \(f_r\): Bidirectional reflectance distribution function
-- \(L_i\): Incoming radiance
-- \(\omega_i\): Incoming direction
-- \(\omega_o\): Outgoing direction
+- $(L_o)$: Outgoing radiance
+- $(L_e)$: Emitted radiance
+- $(f_r)$: Bidirectional reflectance distribution function
+- $(L_i)$: Incoming radiance
+- $(\omega_i)$: Incoming direction
+- $(\omega_o)$: Outgoing direction
 
 ### 19.6.9 BRDF
 
@@ -1662,9 +1662,9 @@ Texture mapping assigns texture coordinates to geometric surfaces.
 
 UV coordinates:
 
-\[
+$
 (u,v)\in[0,1]^2
-\]
+$
 
 A 3D surface point is associated with a 2D texture location.
 
@@ -1772,11 +1772,11 @@ Object A          Object B          Object C
 
 **Linear interpolation:**
 
-\[
+$
 Lerp(a,b,t)=a+(b-a)t
-\]
+$
 
-Where \(t\in[0,1]\).
+Where $(t\in[0,1])$.
 
 Applications:
 
@@ -1822,21 +1822,21 @@ Skinning deforms a mesh according to bone transformations.
 
 Linear Blend Skinning combines transformations weighted by vertex influence.
 
-\[
+$
 v'=\sum_i w_iT_iv
-\]
+$
 
 Where:
 
-- \(v\): Original vertex
-- \(T_i\): Bone transformation
-- \(w_i\): Influence weight
+- $(v)$: Original vertex
+- $(T_i)$: Bone transformation
+- $(w_i)$: Influence weight
 
 Usually:
 
-\[
+$
 \sum_iw_i=1
-\]
+$
 
 ### 19.8.6 Inverse Kinematics
 
@@ -1866,27 +1866,27 @@ Common systems:
 
 **Position:**
 
-\[
+$
 \mathbf{x}(t)
-\]
+$
 
 **Velocity:**
 
-\[
+$
 \mathbf{v}=\frac{d\mathbf{x}}{dt}
-\]
+$
 
 **Acceleration:**
 
-\[
+$
 \mathbf{a}=\frac{d\mathbf{v}}{dt}
-\]
+$
 
 **Newton's Second Law:**
 
-\[
+$
 \mathbf{F}=m\mathbf{a}
-\]
+$
 
 ### 19.8.9 Collision Detection
 
@@ -1907,23 +1907,23 @@ Simulation systems approximate continuous motion over discrete time steps.
 
 **Explicit Euler:**
 
-\[
+$
 v_{t+\Delta t}=v_t+a_t\Delta t
-\]
+$
 
-\[
+$
 x_{t+\Delta t}=x_t+v_t\Delta t
-\]
+$
 
 **Semi-Implicit Euler:**
 
-\[
+$
 v_{t+\Delta t}=v_t+a_t\Delta t
-\]
+$
 
-\[
+$
 x_{t+\Delta t}=x_t+v_{t+\Delta t}\Delta t
-\]
+$
 
 Other methods:
 
@@ -1955,7 +1955,7 @@ Common applications:
 ### CPU vs GPU
 
 | Dimension | CPU | GPU |
-|---|---|---|
+| --- | --- | --- |
 | Design | General-purpose processing | Highly parallel processing |
 | Core structure | Fewer complex cores | Many simpler processing units |
 | Strength | Control flow and serial tasks | Data-parallel workloads |
@@ -2100,22 +2100,22 @@ Examples:
 
 Mathematically:
 
-\[
+$
 x(t)
-\]
+$
 
 represents a continuous-time signal.
 
-\[
+$
 x[n]
-\]
+$
 
 represents a discrete-time signal.
 
 ### 19.10.2 Signal Classification
 
 | Classification | Types |
-|---|---|
+| --- | --- |
 | Time representation | Continuous, discrete |
 | Amplitude | Continuous, quantized |
 | Predictability | Deterministic, random |
@@ -2130,31 +2130,31 @@ Defined for every value of continuous time.
 
 Example:
 
-\[
+$
 x(t)=A\sin(2\pi ft+\phi)
-\]
+$
 
 Where:
 
-- \(A\): Amplitude
-- \(f\): Frequency
-- \(\phi\): Phase
+- $(A)$: Amplitude
+- $(f)$: Frequency
+- $(\phi)$: Phase
 
 ### 19.10.4 Discrete-Time Signals
 
 Defined only at discrete sample indices.
 
-\[
+$
 x[n]=A\sin(\omega n+\phi)
-\]
+$
 
 Where:
 
-\[
+$
 \omega=2\pi\frac{f}{f_s}
-\]
+$
 
-Here \(f_s\) is the sampling frequency.
+Here $(f_s)$ is the sampling frequency.
 
 ### 19.10.5 Signal Properties
 
@@ -2164,75 +2164,75 @@ Here \(f_s\) is the sampling frequency.
 
 **Period:**
 
-\[
+$
 T=\frac{1}{f}
-\]
+$
 
 **Phase:** Relative position within a cycle.
 
 **Wavelength:**
 
-\[
+$
 \lambda=\frac{v}{f}
-\]
+$
 
-Where \(v\) is propagation speed.
+Where (v) is propagation speed.
 
 ### 19.10.6 Periodic Signals
 
 A continuous-time periodic signal satisfies:
 
-\[
+$
 x(t+T)=x(t)
-\]
+$
 
 A discrete-time periodic signal satisfies:
 
-\[
+$
 x[n+N]=x[n]
-\]
+$
 
-for an integer period \(N\).
+for an integer period (N).
 
 ### 19.10.7 Even and Odd Signals
 
 **Even:**
 
-\[
+$
 x(-t)=x(t)
-\]
+$
 
 **Odd:**
 
-\[
+$
 x(-t)=-x(t)
-\]
+$
 
 Any signal can be decomposed into even and odd components:
 
-\[
+$
 x_e(t)=\frac{x(t)+x(-t)}{2}
-\]
+$
 
-\[
+$
 x_o(t)=\frac{x(t)-x(-t)}{2}
-\]
+$
 
 ### 19.10.8 Energy and Power Signals
 
 For a continuous-time signal, energy is:
 
-\[
+$
 E=\int_{-\infty}^{\infty}|x(t)|^2dt
-\]
+$
 
 Average power is:
 
-\[
+$
 P=\lim_{T\rightarrow\infty}
 \frac{1}{2T}
 \int_{-T}^{T}|x(t)|^2dt
-\]
+$
 
 Discrete-time equivalents use summation.
 
@@ -2246,9 +2246,9 @@ An LTI system satisfies two properties:
 
 **Linearity:** Superposition holds.
 
-\[
+$
 T(ax_1+bx_2)=aT(x_1)+bT(x_2)
-\]
+$
 
 **Time invariance:** A time shift in the input produces the same time shift in the output.
 
@@ -2256,31 +2256,31 @@ LTI systems are foundational in classical signal processing.
 
 ### 19.10.10 Impulse Response
 
-The impulse response \(h(t)\) is the output of an LTI system when its input is an impulse.
+The impulse response $(h(t))$ is the output of an LTI system when its input is an impulse.
 
 For a discrete-time LTI system:
 
-\[
+$
 y[n]=x[n]*h[n]
-\]
+$
 
-The symbol \(*\) denotes convolution.
+The symbol (*) denotes convolution.
 
 ### 19.10.11 Convolution
 
 Continuous-time convolution:
 
-\[
+$
 y(t)=\int_{-\infty}^{\infty}
 x(\tau)h(t-\tau)d\tau
-\]
+$
 
 Discrete-time convolution:
 
-\[
+$
 y[n]=\sum_{k=-\infty}^{\infty}
 x[k]h[n-k]
-\]
+$
 
 Convolution describes how an LTI system transforms an input signal.
 
@@ -2298,10 +2298,10 @@ Correlation measures similarity between signals as one is shifted relative to an
 
 Cross-correlation:
 
-\[
+$
 R_{xy}[\ell]=
 \sum_nx[n]y[n+\ell]
-\]
+$
 
 Applications:
 
@@ -2316,23 +2316,23 @@ Applications:
 
 SNR compares signal power with noise power.
 
-\[
+$
 SNR=\frac{P_{signal}}{P_{noise}}
-\]
+$
 
 In decibels:
 
-\[
+$
 SNR_{dB}=10\log_{10}
 \left(\frac{P_{signal}}{P_{noise}}\right)
-\]
+$
 
 For equal impedance and power proportional to squared amplitude:
 
-\[
+$
 SNR_{dB}=20\log_{10}
 \left(\frac{A_{signal}}{A_{noise}}\right)
-\]
+$
 
 ### 19.10.14 Noise Types
 
@@ -2355,26 +2355,26 @@ SNR_{dB}=20\log_{10}
 
 Sampling converts a continuous-time signal into a discrete-time sequence.
 
-\[
+$
 x[n]=x(nT_s)
-\]
+$
 
 Where:
 
-\[
+$
 T_s=\frac{1}{f_s}
-\]
+$
 
 - \(T_s\): Sampling interval
 - \(f_s\): Sampling frequency
 
 ### 19.11.2 Nyquist-Shannon Sampling Theorem
 
-A band-limited signal with maximum frequency \(f_{max}\) can theoretically be reconstructed from uniform samples when:
+A band-limited signal with maximum frequency $(f_{max})$ can theoretically be reconstructed from uniform samples when:
 
-\[
+$
 f_s>2f_{max}
-\]
+$
 
 The minimum theoretical sampling frequency is known as the Nyquist rate.
 
@@ -2409,28 +2409,28 @@ Quantization maps continuous amplitude values into discrete levels.
 
 For an ideal uniform quantizer:
 
-\[
+$
 \Delta=\frac{V_{max}-V_{min}}{L}
-\]
+$
 
 Where:
 
-- \(\Delta\): Quantization step size
-- \(L\): Number of quantization intervals
+- $(\Delta)$: Quantization step size
+- $(L)$: Number of quantization intervals
 
-For \(b\) bits:
+For $(b)$ bits:
 
-\[
+$
 L=2^b
-\]
+$
 
 ### 19.11.6 Quantization Error
 
 Quantization error is the difference between the original value and the quantized value.
 
-\[
+$
 e_q=x-x_q
-\]
+$
 
 For an ideal uniform quantizer, the error is often approximated as uniformly distributed over a quantization interval under suitable assumptions.
 
@@ -2509,15 +2509,15 @@ A signal can be analyzed in terms of its frequency components rather than only i
 
 Time domain:
 
-\[
+$
 x(t)
-\]
+$
 
 Frequency domain:
 
-\[
+$
 X(f)
-\]
+$
 
 Frequency analysis reveals:
 
@@ -2534,62 +2534,62 @@ A periodic signal can be represented as a sum of sinusoidal components.
 
 A trigonometric Fourier series:
 
-\[
+$
 x(t)=\frac{a_0}{2}+
 \sum_{n=1}^{\infty}
 [a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)]
-\]
+$
 
 Where:
 
-\[
+$
 \omega_0=\frac{2\pi}{T}
-\]
+$
 
 ### 19.12.3 Fourier Transform
 
 The continuous-time Fourier transform is:
 
-\[
+$
 X(f)=\int_{-\infty}^{\infty}
 x(t)e^{-j2\pi ft}dt
-\]
+$
 
 Inverse Fourier transform:
 
-\[
+$
 x(t)=\int_{-\infty}^{\infty}
 X(f)e^{j2\pi ft}df
-\]
+$
 
 The Fourier transform represents a signal through its frequency components.
 
 ### 19.12.4 Discrete-Time Fourier Transform
 
-\[
+$
 X(e^{j\omega})=
 \sum_{n=-\infty}^{\infty}
 x[n]e^{-j\omega n}
-\]
+$
 
-The DTFT is continuous in frequency and periodic with period \(2\pi\).
+The DTFT is continuous in frequency and periodic with period $(2\pi)$.
 
 ### 19.12.5 Discrete Fourier Transform
 
-For \(N\) samples:
+For (N) samples:
 
-\[
+$
 X[k]=\sum_{n=0}^{N-1}
 x[n]e^{-j2\pi kn/N}
-\]
+$
 
 Inverse DFT:
 
-\[
+$
 x[n]=\frac{1}{N}
 \sum_{k=0}^{N-1}
 X[k]e^{j2\pi kn/N}
-\]
+$
 
 ### 19.12.6 Fast Fourier Transform
 
@@ -2597,15 +2597,15 @@ FFT is a family of algorithms that computes the DFT efficiently.
 
 Typical complexity:
 
-\[
+$
 O(N\log N)
-\]
+$
 
 Compared with direct DFT computation:
 
-\[
+$
 O(N^2)
-\]
+$
 
 Applications:
 
@@ -2618,11 +2618,11 @@ Applications:
 
 ### 19.12.7 Frequency Resolution
 
-For an \(N\)-point DFT with sampling frequency \(f_s\):
+For an (N)-point DFT with sampling frequency $(f_s)$:
 
-\[
+$
 \Delta f=\frac{f_s}{N}
-\]
+$
 
 Longer observation windows generally provide finer frequency-bin spacing.
 
@@ -2648,10 +2648,10 @@ Common windows:
 
 The STFT analyzes how frequency content changes over time.
 
-\[
+$
 STFT\{x[n]\}(m,\omega)=
 \sum_nx[n]w[n-mH]e^{-j\omega n}
-\]
+$
 
 Where:
 
@@ -2722,7 +2722,7 @@ Applications:
 ### 19.13.2 Filter Classification by Frequency Response
 
 | Filter | Function |
-|---|---|
+| --- | --- |
 | Low-pass | Passes low frequencies |
 | High-pass | Passes high frequencies |
 | Band-pass | Passes a frequency band |
@@ -2741,9 +2741,9 @@ Two major digital filter families:
 
 An FIR filter uses a finite number of input samples.
 
-\[
+$
 y[n]=\sum_{k=0}^{M}b_kx[n-k]
-\]
+$
 
 Properties:
 
@@ -2755,11 +2755,11 @@ Properties:
 
 An IIR filter uses both input and previous output samples.
 
-\[
+$
 y[n]=
 \sum_{k=0}^{M}b_kx[n-k]
 -\sum_{k=1}^{N}a_ky[n-k]
-\]
+$
 
 Properties:
 
@@ -2839,21 +2839,21 @@ The Kalman filter estimates the internal state of a dynamic system from noisy me
 
 A linear state-space model:
 
-\[
+$
 x_k=Ax_{k-1}+Bu_k+w_k
-\]
+$
 
-\[
+$
 z_k=Hx_k+v_k
-\]
+$
 
 Where:
 
-- \(x_k\): State
-- \(u_k\): Control input
-- \(z_k\): Measurement
-- \(w_k\): Process noise
-- \(v_k\): Measurement noise
+- $(x_k)$: State
+- $(u_k)$: Control input
+- $(z_k)$: Measurement
+- $(w_k)$: Process noise
+- $(v_k)$: Measurement noise
 
 The algorithm alternates between:
 
@@ -2892,9 +2892,9 @@ Digital audio represents sound as discrete numerical samples.
 
 A sampled audio signal:
 
-\[
+$
 x[n]
-\]
+$
 
 Common properties:
 
@@ -2987,9 +2987,9 @@ The Mel scale approximates perceptual frequency spacing.
 
 A commonly used approximation is:
 
-\[
+$
 m=2595\log_{10}\left(1+\frac{f}{700}\right)
-\]
+$
 
 ### 19.14.9 MFCC
 
@@ -3125,14 +3125,14 @@ A spatial filter operates on local image neighborhoods.
 
 A convolution kernel:
 
-\[
+$
 K=
 \begin{bmatrix}
 k_{11}&k_{12}&k_{13}\\
 k_{21}&k_{22}&k_{23}\\
 k_{31}&k_{32}&k_{33}
 \end{bmatrix}
-\]
+$
 
 The filter is applied over the image to calculate output pixel values.
 
@@ -3247,15 +3247,15 @@ Methods:
 
 **Mean Squared Error:**
 
-\[
+$
 MSE=\frac{1}{N}\sum_i(x_i-\hat x_i)^2
-\]
+$
 
 **Peak Signal-to-Noise Ratio:**
 
-\[
+$
 PSNR=10\log_{10}\left(\frac{MAX^2}{MSE}\right)
-\]
+$
 
 **Structural Similarity Index (SSIM):** Compares luminance, contrast, and structural similarity.
 
@@ -3273,14 +3273,14 @@ Video is a time-ordered sequence of images called frames.
 
 A video stream can be represented as:
 
-\[
+$
 V(x,y,t)
-\]
+$
 
 Where:
 
-- \(x,y\): Spatial coordinates
-- \(t\): Time
+- $(x,y)$: Spatial coordinates
+- $(t)$: Time
 
 ### 19.16.2 Frame Rate
 
@@ -3441,7 +3441,7 @@ Applications:
 ### 19.17.2 Data Visualization Types
 
 | Visualization | Purpose |
-|---|---|
+| --- | --- |
 | Line plot | Time-series trends |
 | Scatter plot | Relationships between variables |
 | Heatmap | Spatial or matrix-valued intensity |
@@ -3455,9 +3455,9 @@ Applications:
 
 A scalar field assigns a scalar value to every point in a domain.
 
-\[
+$
 f(x,y,z)
-\]
+$
 
 Examples:
 
@@ -3470,12 +3470,12 @@ Examples:
 
 A vector field assigns a vector to each point.
 
-\[
+$
 \mathbf{F}(x,y,z)=
 \begin{bmatrix}
 F_x\\F_y\\F_z
 \end{bmatrix}
-\]
+$
 
 Examples:
 
@@ -3674,7 +3674,7 @@ Important concepts:
 ### Graphics and 3D Modeling
 
 | Tool | Primary use |
-|---|---|
+| --- | --- |
 | Blender | 3D modeling, animation, rendering |
 | Autodesk Maya | 3D animation and production |
 | Autodesk 3ds Max | 3D modeling and visualization |
@@ -3690,7 +3690,7 @@ Important concepts:
 ### Graphics APIs and GPU Development
 
 | Technology | Primary use |
-|---|---|
+| --- | --- |
 | OpenGL | Cross-platform graphics API |
 | Vulkan | Explicit low-level graphics and compute |
 | Direct3D | Microsoft graphics API |
@@ -3705,7 +3705,7 @@ Important concepts:
 ### Signal Processing and Scientific Computing
 
 | Tool | Primary use |
-|---|---|
+| --- | --- |
 | NumPy | Numerical arrays |
 | SciPy | Scientific and signal-processing algorithms |
 | Matplotlib | Visualization |
@@ -4026,7 +4026,7 @@ Deliverable: A basic augmented-reality prototype.
 ## 19.22 Quick Revision
 
 | Concept | Essential idea |
-|---|---|
+| --- | --- |
 | Vector | Magnitude and direction representation |
 | Matrix | Representation of linear operations |
 | Homogeneous coordinates | Support affine transformations through matrices |
@@ -4076,133 +4076,68 @@ Deliverable: A basic augmented-reality prototype.
 
 **2D rotation:**
 
-\[
+$
 R(\theta)=
 \begin{bmatrix}
 \cos\theta&-\sin\theta\\
 \sin\theta&\cos\theta
 \end{bmatrix}
-\]
+$
 
 **3D camera projection:**
 
-\[
+$
 \tilde p=K[R|t]\tilde P
-\]
+$
 
 **Lambertian diffuse lighting:**
 
-\[
+$
 I_d=k_d\max(0,\mathbf n\cdot\mathbf l)
-\]
+$
 
 **Newton's second law:**
 
-\[
+$
 \mathbf F=m\mathbf a
-\]
+$
 
 **Convolution:**
 
-\[
+$
 y[n]=\sum_kx[k]h[n-k]
-\]
+$
 
 **Nyquist condition:**
 
-\[
+$
 f_s>2f_{max}
-\]
+$
 
 **DFT:**
 
-\[
+$
 X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}
-\]
+$
 
 **FFT complexity:**
 
-\[
+$
 O(N\log N)
-\]
+$
 
 **SNR:**
 
-\[
+$
 SNR_{dB}=10\log_{10}
 \left(\frac{P_{signal}}{P_{noise}}\right)
-\]
+$
 
 **PSNR:**
 
-\[
+$
 PSNR=10\log_{10}
 \left(\frac{MAX^2}{MSE}\right)
-\]
+$
 
 ---
-
-## 19.23 Transition to Topic 20 — Fintech and Payment Systems
-
-Graphics and Signal Processing provide techniques for representing and interpreting visual and physical information. Fintech and Payment Systems apply computing, networking, cryptography, distributed systems, security, and financial protocols to electronic transactions.
-
-The next topic connects software engineering with real-world payment infrastructure.
-
-```text
-            GRAPHICS & SIGNAL PROCESSING
-                         |
-            +------------+-------------+
-            |                          |
-       Image Processing           Audio Processing
-            |                          |
-        OCR / QR                 Voice Interfaces
-            |                          |
-            +------------+-------------+
-                         |
-                  FINTECH SYSTEMS
-                         |
-        +----------------+----------------+
-        |                |                |
-    POS Devices      Payment APIs     Core Switches
-        |                |                |
-    QR / EMV          ISO 8583          Routing
-        |                |                |
-        +----------------+----------------+
-                         |
-                 PAYMENT ECOSYSTEM
-                         |
-        +----------------+----------------+
-        |                |                |
-      Issuers         Acquirers          Networks
-        |                |                |
-        +----------------+----------------+
-                         |
-              Secure Transaction Processing
-```
-
-**Next topic: #20 · FINTECH & PAYMENT SYSTEMS**
-
-Planned areas:
-
-1. Financial technology foundations
-2. Banking and payment ecosystem
-3. Payment instruments and transaction lifecycle
-4. Card payment architecture
-5. EMV and chip-card processing
-6. ISO 8583 messaging
-7. QR payments and instant payments
-8. Payment gateways, switches, and routing
-9. Acquiring and merchant management
-10. Issuing and card management
-11. HSM architecture and cryptography
-12. PIN security and key management
-13. POS terminals and embedded payment systems
-14. Android POS and SoftPOS
-15. PCI DSS and payment security
-16. Settlement, reconciliation, and disputes
-17. Fraud detection and risk management
-18. Payment APIs and distributed architecture
-19. Payment operations and monitoring
-20. Modern payment infrastructure and emerging technologies
-
-**End of Topic 19 — Graphics & Signal Processing.**

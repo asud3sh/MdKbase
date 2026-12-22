@@ -1,5 +1,4 @@
 
-
 # 22 · CLOUD & EDGE COMPUTING
 
 ## 22.1 Cloud Computing Fundamentals
@@ -23,7 +22,7 @@ The NIST cloud computing model identifies five essential characteristics:
 ### Cloud Service Models
 
 | Model | Customer responsibility | Provider responsibility | Examples |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | IaaS | OS, applications, data, runtime | Physical infrastructure, virtualization | EC2, Azure VMs |
 | PaaS | Application and data | Infrastructure, OS, runtime | App Engine, Azure App Service |
 | SaaS | Configuration and usage | Complete application stack | Gmail, Salesforce |
@@ -34,7 +33,7 @@ The NIST cloud computing model identifies five essential characteristics:
 ### Deployment Models
 
 | Model | Description | Example |
-|---|---|---|
+| --- | --- | --- |
 | Public cloud | Provider-operated shared infrastructure | AWS, Azure, GCP |
 | Private cloud | Infrastructure dedicated to one organization | OpenStack |
 | Hybrid cloud | Integrated private and public infrastructure | On-premises + AWS |
@@ -87,7 +86,7 @@ However, cloud is not automatically cheaper. Costs can increase through:
 AWS provides infrastructure and managed services across compute, storage, networking, databases, analytics, AI, and security.
 
 | Service | Purpose |
-|---|---|
+| --- | --- |
 | EC2 | Virtual machines |
 | S3 | Object storage |
 | EBS | Block storage |
@@ -108,7 +107,7 @@ AWS provides infrastructure and managed services across compute, storage, networ
 Azure is strongly integrated with Microsoft enterprise technologies and hybrid infrastructure.
 
 | Service | Purpose |
-|---|---|
+| --- | --- |
 | Azure Virtual Machines | Virtual machines |
 | Blob Storage | Object storage |
 | Azure Disk Storage | Block storage |
@@ -128,7 +127,7 @@ Azure is strongly integrated with Microsoft enterprise technologies and hybrid i
 GCP is known for its data analytics, Kubernetes ecosystem, and machine learning services.
 
 | Service | Purpose |
-|---|---|
+| --- | --- |
 | Compute Engine | Virtual machines |
 | Cloud Storage | Object storage |
 | Persistent Disk | Block storage |
@@ -258,7 +257,7 @@ Key metrics:
 **RTO (Recovery Time Objective):** Target time to restore service.
 
 | Strategy | Characteristics |
-|---|---|
+| --- | --- |
 | Backup and restore | Lower cost, longer recovery |
 | Pilot light | Minimal critical infrastructure running |
 | Warm standby | Reduced-capacity operational environment |
@@ -342,7 +341,7 @@ Containers commonly use:
 ### VM vs Container
 
 | Dimension | VM | Container |
-|---|---|---|
+| --- | --- | --- |
 | Isolation | Virtual hardware and guest OS | OS-level isolation |
 | Kernel | Separate guest kernel | Shared host kernel |
 | Startup | Usually slower | Usually faster |
@@ -400,7 +399,7 @@ Advanced concepts:
 ### Compute Models
 
 | Model | Description |
-|---|---|
+| --- | --- |
 | Virtual machines | General-purpose virtualized servers |
 | Containers | Packaged application execution |
 | Managed containers | Provider-managed container execution |
@@ -589,7 +588,7 @@ Typical applications:
 ### Comparison
 
 | Property | Object | Block | File |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Access model | API/object key | Storage blocks | File and directory |
 | Metadata | Rich | Limited at block layer | Filesystem metadata |
 | Typical use | Media, backup, data lake | Database, VM disk | Shared files |
@@ -653,7 +652,7 @@ Managed examples:
 ### Data Lake vs Data Warehouse
 
 | Data lake | Data warehouse |
-|---|---|
+| --- | --- |
 | Stores varied raw data | Stores structured analytical data |
 | Supports schema-on-read patterns | Often uses schema-on-write |
 | Useful for exploration and ML | Useful for reporting and BI |
@@ -960,7 +959,7 @@ Docker is a popular ecosystem for building, distributing, and running containers
 Core concepts:
 
 | Concept | Meaning |
-|---|---|
+| --- | --- |
 | Image | Immutable application package |
 | Container | Running instance of an image |
 | Dockerfile | Image build instructions |
@@ -1016,7 +1015,7 @@ Kubernetes orchestrates containerized applications across a cluster of machines.
 ### Kubernetes Objects
 
 | Object | Purpose |
-|---|---|
+| --- | --- |
 | Pod | Smallest deployable unit |
 | Deployment | Manages stateless application replicas |
 | StatefulSet | Manages stateful workloads with stable identity |
@@ -1167,7 +1166,7 @@ State files may contain sensitive values and must be protected through secure re
 ### Other IaC Tools
 
 | Tool | Focus |
-|---|---|
+| --- | --- |
 | Terraform | Multi-provider infrastructure provisioning |
 | OpenTofu | Open-source Terraform-compatible IaC |
 | Pulumi | Infrastructure definitions using general-purpose languages |
@@ -1602,15 +1601,15 @@ Cloud costs should be related to business outcomes.
 
 Examples:
 
-\[
+$
 CostPerRequest =
 \frac{TotalInfrastructureCost}{SuccessfulRequests}
-\]
+$
 
-\[
+$
 CostPerCustomer =
 \frac{TotalServiceCost}{ActiveCustomers}
-\]
+$
 
 Other useful measures:
 
@@ -1656,7 +1655,7 @@ Rather than sending every event to a centralized cloud, edge systems can process
 ### Why Edge Computing?
 
 | Driver | Benefit |
-|---|---|
+| --- | --- |
 | Latency | Faster local response |
 | Bandwidth | Less data sent upstream |
 | Privacy | Sensitive data can remain local |
@@ -1677,7 +1676,7 @@ Rather than sending every event to a centralized cloud, edge systems can process
 ### Cloud vs Edge
 
 | Dimension | Cloud | Edge |
-|---|---|---|
+| --- | --- | --- |
 | Location | Centralized regions | Near data source |
 | Compute | Large shared capacity | Constrained or distributed |
 | Latency | Network-dependent | Often lower |
@@ -1743,7 +1742,7 @@ DATABASE / ANALYTICS
 ### IoT Communication Protocols
 
 | Protocol | Purpose |
-|---|---|
+| --- | --- |
 | MQTT | Lightweight publish/subscribe messaging |
 | CoAP | Lightweight REST-like protocol |
 | HTTP/HTTPS | Web-based communication |
@@ -1858,9 +1857,9 @@ Typical constraints:
 
 Example:
 
-\[
+$
 FP32 \rightarrow INT8
-\]
+$
 
 Benefits:
 
@@ -2256,7 +2255,7 @@ Sources:
 ### Streaming vs Batch
 
 | Batch | Streaming |
-|---|---|
+| --- | --- |
 | Processes collected data periodically | Processes events continuously |
 | Higher processing delay | Lower processing delay |
 | Useful for historical analysis | Useful for immediate response |
@@ -2412,7 +2411,7 @@ A cloud exit plan should consider:
 Common migration strategies are often described using the "6 Rs":
 
 | Strategy | Description |
-|---|---|
+| --- | --- |
 | Rehost | Move with minimal changes |
 | Replatform | Make limited platform optimizations |
 | Refactor / Re-architect | Redesign application architecture |
@@ -2868,6 +2867,7 @@ Use local virtual machines, containers, emulators, free-tier services, or low-co
 **Goal:** Understand virtualization.
 
 Tasks:
+
 - Install VirtualBox or KVM.
 - Create a Linux VM.
 - Configure virtual networking.
@@ -2881,6 +2881,7 @@ Deliverable: Local virtualization environment.
 **Goal:** Package an application.
 
 Tasks:
+
 - Create a minimal application.
 - Write a Dockerfile.
 - Build an image.
@@ -2896,6 +2897,7 @@ Deliverable: Containerized application.
 **Goal:** Understand object storage.
 
 Tasks:
+
 - Create a test bucket.
 - Upload files.
 - Configure versioning.
@@ -2911,6 +2913,7 @@ Deliverable: Secure object-storage workflow.
 **Goal:** Understand cloud networking.
 
 Tasks:
+
 - Create a VPC.
 - Define public and private subnets.
 - Configure routing.
@@ -2925,6 +2928,7 @@ Deliverable: Segmented cloud network.
 **Goal:** Build event-driven compute.
 
 Tasks:
+
 - Create a function.
 - Expose an HTTP endpoint.
 - Validate input.
@@ -2940,6 +2944,7 @@ Deliverable: Serverless API.
 **Goal:** Understand orchestration.
 
 Tasks:
+
 - Set up Minikube, K3s, or kind.
 - Deploy an application.
 - Configure a Deployment.
@@ -2955,6 +2960,7 @@ Deliverable: Kubernetes deployment.
 **Goal:** Automate infrastructure.
 
 Tasks:
+
 - Define infrastructure using Terraform or OpenTofu.
 - Use variables and outputs.
 - Generate a plan.
@@ -2970,6 +2976,7 @@ Deliverable: Reproducible infrastructure configuration.
 **Goal:** Instrument a distributed service.
 
 Tasks:
+
 - Export application metrics.
 - Deploy Prometheus.
 - Configure Grafana.
@@ -2984,6 +2991,7 @@ Deliverable: Observability stack.
 **Goal:** Apply cloud security principles.
 
 Tasks:
+
 - Create least-privilege identities.
 - Restrict network access.
 - Store secrets securely.
@@ -2999,6 +3007,7 @@ Deliverable: Cloud security assessment.
 **Goal:** Build an IoT communication system.
 
 Tasks:
+
 - Deploy Mosquitto.
 - Create a simulated sensor.
 - Publish data to topics.
@@ -3014,6 +3023,7 @@ Deliverable: Secure MQTT pipeline.
 **Goal:** Build a gateway for disconnected devices.
 
 Tasks:
+
 - Simulate multiple sensors.
 - Aggregate measurements.
 - Buffer messages locally.
@@ -3028,6 +3038,7 @@ Deliverable: Edge gateway prototype.
 **Goal:** Run inference on constrained hardware.
 
 Tasks:
+
 - Select a small public dataset.
 - Train a lightweight classifier.
 - Quantize the model.
@@ -3042,6 +3053,7 @@ Deliverable: TinyML inference application.
 **Goal:** Understand decentralized training.
 
 Tasks:
+
 - Partition a dataset among simulated clients.
 - Train local models.
 - Aggregate model updates.
@@ -3056,6 +3068,7 @@ Deliverable: Federated learning experiment.
 **Goal:** Design a complete IoT data pipeline.
 
 Tasks:
+
 - Generate synthetic device telemetry.
 - Process data at the edge.
 - Send events through MQTT.
@@ -3070,6 +3083,7 @@ Deliverable: Edge-to-cloud monitoring platform.
 **Goal:** Understand resilience.
 
 Tasks:
+
 - Deploy multiple application replicas.
 - Add a load balancer.
 - Introduce health checks.
@@ -3085,6 +3099,7 @@ Deliverable: High-availability architecture.
 **Goal:** Understand cloud economics.
 
 Tasks:
+
 - Create a sample workload cost model.
 - Categorize compute, storage, and network costs.
 - Calculate cost per request.
@@ -3099,6 +3114,7 @@ Deliverable: Cloud cost analysis.
 ## 22.29 Mastery Checklist
 
 ### Cloud Fundamentals
+
 - [ ] Explain the five NIST cloud characteristics.
 - [ ] Distinguish IaaS, PaaS, SaaS, and FaaS.
 - [ ] Understand public, private, hybrid, and community clouds.
@@ -3107,6 +3123,7 @@ Deliverable: Cloud cost analysis.
 - [ ] Explain RTO and RPO.
 
 ### Virtualization and Compute
+
 - [ ] Explain hypervisors.
 - [ ] Distinguish Type 1 and Type 2 virtualization.
 - [ ] Understand VMs and containers.
@@ -3115,6 +3132,7 @@ Deliverable: Cloud cost analysis.
 - [ ] Compare compute models.
 
 ### Storage and Networking
+
 - [ ] Distinguish object, block, and file storage.
 - [ ] Understand relational and NoSQL cloud databases.
 - [ ] Explain data lakes and warehouses.
@@ -3124,6 +3142,7 @@ Deliverable: Cloud cost analysis.
 - [ ] Explain private connectivity.
 
 ### Cloud-Native Engineering
+
 - [ ] Understand microservices and modular monoliths.
 - [ ] Explain API gateways.
 - [ ] Understand event-driven architecture.
@@ -3133,6 +3152,7 @@ Deliverable: Cloud cost analysis.
 - [ ] Explain service meshes.
 
 ### Security and Operations
+
 - [ ] Understand shared responsibility.
 - [ ] Explain IAM and least privilege.
 - [ ] Understand key management and encryption.
@@ -3142,6 +3162,7 @@ Deliverable: Cloud cost analysis.
 - [ ] Apply DevSecOps principles.
 
 ### Edge and IoT
+
 - [ ] Explain edge computing.
 - [ ] Understand edge gateways.
 - [ ] Explain MQTT and QoS.
@@ -3152,6 +3173,7 @@ Deliverable: Cloud cost analysis.
 - [ ] Understand intermittent connectivity and eventual consistency.
 
 ### Practical Engineering
+
 - [ ] Build and deploy a container.
 - [ ] Provision infrastructure through IaC.
 - [ ] Deploy a Kubernetes workload.
@@ -3166,7 +3188,7 @@ Deliverable: Cloud cost analysis.
 ## 22.30 Quick Revision
 
 | Concept | Core idea |
-|---|---|
+| --- | --- |
 | Cloud computing | On-demand computing resources |
 | IaaS | Provider-managed infrastructure |
 | PaaS | Managed application platform |
@@ -3200,33 +3222,3 @@ Deliverable: Cloud cost analysis.
 | Digital twin | Digital representation of a physical system |
 | RTO | Target recovery time |
 | RPO | Acceptable recovery data loss |
-
----
-
-## 22.31 Transition to Next Topic
-
-**Next: #23 · QUANTUM COMPUTING**
-
-Cloud and edge computing provide the infrastructure for increasingly complex computational systems. Quantum computing introduces a different computational model based on quantum states, superposition, interference, and entanglement.
-
-Planned areas:
-
-1. Classical computing limitations.
-2. Quantum mechanics foundations.
-3. Qubits and quantum states.
-4. Superposition and measurement.
-5. Entanglement.
-6. Quantum gates and circuits.
-7. Quantum algorithms.
-8. Shor's algorithm.
-9. Grover's algorithm.
-10. Quantum error correction.
-11. Quantum hardware.
-12. Quantum programming.
-13. Quantum machine learning.
-14. Quantum cryptography.
-15. Post-quantum cryptography.
-16. Practical simulation and laboratory projects.
-
-**Conceptual bridge:** Classical cloud computing distributes conventional computation across infrastructure. Quantum computing explores new computational primitives, while cloud platforms can provide remote access to quantum processors and simulators.
-

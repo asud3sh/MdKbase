@@ -1,5 +1,4 @@
 
-
 # 24 · GAME THEORY & OPERATIONS RESEARCH
 
 ## 24.1 Introduction to Game Theory and Operations Research
@@ -51,7 +50,7 @@ Applications include:
 ### Game Theory vs Operations Research
 
 | Dimension | Game Theory | Operations Research |
-|---|---|---|
+| --- | --- | --- |
 | Main concern | Strategic interaction | Optimization and decision-making |
 | Decision-makers | Usually multiple interacting players | One or more decision-makers |
 | Core question | What should each player do given others' actions? | What is the best feasible decision? |
@@ -86,9 +85,9 @@ A set is a collection of distinct elements.
 
 Example:
 
-\[
+$
 A=\{1,2,3\}
-\]
+$
 
 Game theory uses sets to represent:
 
@@ -105,17 +104,17 @@ For example, a preference relation can represent whether a player prefers one ou
 
 A function maps elements from one set to another.
 
-\[
+$
 f:X\rightarrow Y
-\]
+$
 
 In optimization, objective functions map decisions to measurable values.
 
 Example:
 
-\[
+$
 f(x)=3x+5
-\]
+$
 
 In game theory, a payoff function maps strategy combinations to utility values.
 
@@ -123,22 +122,22 @@ In game theory, a payoff function maps strategy combinations to utility values.
 
 A decision vector may represent several decision variables:
 
-\[
+$
 x=
 \begin{bmatrix}
 x_1\\
 x_2\\
 x_3
 \end{bmatrix}
-\]
+$
 
 Matrices represent relationships among variables and constraints.
 
 A linear system can be written as:
 
-\[
+$
 Ax=b
-\]
+$
 
 Where:
 
@@ -150,29 +149,29 @@ Where:
 
 Probability models uncertainty.
 
-For an event \(A\):
+For an event (A):
 
-\[
+$
 0\leq P(A)\leq1
-\]
+$
 
 The probability of an event's complement is:
 
-\[
+$
 P(A^c)=1-P(A)
-\]
+$
 
 Conditional probability:
 
-\[
+$
 P(A|B)=\frac{P(A\cap B)}{P(B)}
-\]
+$
 
 For independent events:
 
-\[
+$
 P(A\cap B)=P(A)P(B)
-\]
+$
 
 Probability is essential for:
 
@@ -189,25 +188,25 @@ Expected value represents the probability-weighted average of possible outcomes.
 
 For a discrete random variable:
 
-\[
+$
 E[X]=\sum_i x_iP(X=x_i)
-\]
+$
 
 Example:
 
 | Outcome | Probability | Value |
-|---|---:|---:|
+| --- | ---: | ---: |
 | A | 0.5 | 100 |
 | B | 0.3 | 50 |
 | C | 0.2 | -20 |
 
-\[
+$
 E[X]=0.5(100)+0.3(50)+0.2(-20)
-\]
+$
 
-\[
+$
 E[X]=61
-\]
+$
 
 Expected value is useful but does not capture all aspects of risk. Two decisions with equal expected values may have very different variance and downside exposure.
 
@@ -228,15 +227,15 @@ Important statistical concepts include:
 
 Variance:
 
-\[
+$
 Var(X)=E[(X-E[X])^2]
-\]
+$
 
 Standard deviation:
 
-\[
+$
 \sigma=\sqrt{Var(X)}
-\]
+$
 
 These measures help quantify variability and uncertainty.
 
@@ -246,22 +245,22 @@ Differentiation helps identify local extrema.
 
 For a differentiable objective:
 
-\[
+$
 f'(x)=0
-\]
+$
 
 may identify candidate stationary points.
 
 For multivariable functions, the gradient is:
 
-\[
+$
 \nabla f(x)=
 \begin{bmatrix}
 \frac{\partial f}{\partial x_1}\\
 \vdots\\
 \frac{\partial f}{\partial x_n}
 \end{bmatrix}
-\]
+$
 
 The Hessian matrix contains second-order partial derivatives and helps analyze curvature.
 
@@ -269,21 +268,21 @@ These concepts are foundational for continuous optimization.
 
 ### 24.2.8 Convexity
 
-A set \(C\) is convex if the line segment between any two points in the set remains inside the set.
+A set (C) is convex if the line segment between any two points in the set remains inside the set.
 
-A function \(f\) is convex if:
+A function (f) is convex if:
 
-\[
+$
 f(\lambda x+(1-\lambda)y)
 \leq
 \lambda f(x)+(1-\lambda)f(y)
-\]
+$
 
 for:
 
-\[
+$
 0\leq\lambda\leq1
-\]
+$
 
 Convex optimization is especially important because, under appropriate conditions, local minima are also global minima.
 
@@ -299,26 +298,26 @@ Optimization is the process of finding the best feasible solution according to a
 
 A general optimization problem is:
 
-\[
+$
 \text{Optimize } f(x)
-\]
+$
 
 Subject to:
 
-\[
+$
 g_i(x)\leq0
-\]
+$
 
-\[
+$
 h_j(x)=0
-\]
+$
 
 Where:
 
-- \(x\): decision variables
-- \(f(x)\): objective function
-- \(g_i(x)\): inequality constraints
-- \(h_j(x)\): equality constraints
+- $(x)$: decision variables
+- $(f(x))$: objective function
+- $(g_i(x))$: inequality constraints
+- $(h_j(x))$: equality constraints
 
 Optimization may involve:
 
@@ -345,7 +344,7 @@ Examples:
 Variables may be:
 
 | Type | Description | Example |
-|---|---|---|
+| --- | --- | --- |
 | Continuous | Any value in a range | Temperature, power |
 | Integer | Whole-number values | Number of servers |
 | Binary | 0 or 1 | Facility open/closed |
@@ -357,21 +356,21 @@ An objective function measures the quality of a decision.
 
 Example: minimize total operating cost.
 
-\[
+$
 \min C(x)=c_1x_1+c_2x_2
-\]
+$
 
 Example: maximize revenue.
 
-\[
+$
 \max R(x)=p_1x_1+p_2x_2
-\]
+$
 
 Multi-objective optimization may consider several objectives simultaneously:
 
-\[
+$
 \min \left(f_1(x),f_2(x),\ldots,f_k(x)\right)
-\]
+$
 
 Objectives can conflict. For example, reducing latency may increase cost.
 
@@ -425,19 +424,19 @@ This distinction matters when selecting optimization algorithms.
 
 General form:
 
-\[
+$
 \max c^Tx
-\]
+$
 
 Subject to:
 
-\[
+$
 Ax\leq b
-\]
+$
 
-\[
+$
 x\geq0
-\]
+$
 
 ### 24.4.2 Example: Production Planning
 
@@ -445,8 +444,8 @@ A company manufactures products A and B.
 
 Let:
 
-- \(x_1\): units of product A
-- \(x_2\): units of product B
+- $(x_1)$: units of product A
+- $(x_2)$: units of product B
 
 Profit per unit:
 
@@ -455,25 +454,25 @@ Profit per unit:
 
 Resource constraints:
 
-\[
+$
 2x_1+x_2\leq100
-\]
+$
 
-\[
+$
 x_1+2x_2\leq80
-\]
+$
 
 Non-negativity:
 
-\[
+$
 x_1,x_2\geq0
-\]
+$
 
 Objective:
 
-\[
+$
 \max Z=40x_1+30x_2
-\]
+$
 
 The task is to find the production quantities that maximize profit without exceeding resource limits.
 
@@ -559,9 +558,9 @@ Integer Programming (IP) requires some or all decision variables to take integer
 
 Example:
 
-\[
+$
 x_i\in\mathbb{Z}
-\]
+$
 
 This is necessary when decisions involve indivisible quantities.
 
@@ -576,9 +575,9 @@ Examples:
 
 Binary variables take values:
 
-\[
+$
 x_i\in\{0,1\}
-\]
+$
 
 They model yes/no decisions.
 
@@ -605,25 +604,25 @@ MILP is useful for many real-world planning problems.
 
 The knapsack problem selects items to maximize value subject to a capacity constraint.
 
-\[
+$
 \max \sum_i v_ix_i
-\]
+$
 
 Subject to:
 
-\[
+$
 \sum_i w_ix_i\leq W
-\]
+$
 
-\[
+$
 x_i\in\{0,1\}
-\]
+$
 
 Where:
 
-- \(v_i\): item value
-- \(w_i\): item weight
-- \(W\): capacity
+- $(v_i)$: item value
+- $(w_i)$: item weight
+- $(W)$: capacity
 
 Applications:
 
@@ -719,19 +718,19 @@ Nonlinear Programming (NLP) includes problems where the objective or constraints
 
 General form:
 
-\[
+$
 \min f(x)
-\]
+$
 
 Subject to:
 
-\[
+$
 g_i(x)\leq0
-\]
+$
 
-\[
+$
 h_j(x)=0
-\]
+$
 
 Applications:
 
@@ -756,15 +755,15 @@ Under standard assumptions, a local minimum is also a global minimum.
 
 Gradient descent iteratively updates parameters in the direction opposite the gradient.
 
-\[
+$
 x_{t+1}=x_t-\eta\nabla f(x_t)
-\]
+$
 
 Where:
 
-- \(x_t\): current parameter vector
-- \(\eta\): learning rate
-- \(\nabla f(x_t)\): gradient
+- $(x_t)$: current parameter vector
+- $(\eta)$: learning rate
+- $(\nabla f(x_t))$: gradient
 
 It is widely used in machine learning and numerical optimization.
 
@@ -772,11 +771,11 @@ It is widely used in machine learning and numerical optimization.
 
 Newton's method uses second-order information.
 
-\[
+$
 x_{t+1}=x_t-H^{-1}\nabla f(x_t)
-\]
+$
 
-Where \(H\) is the Hessian matrix.
+Where (H) is the Hessian matrix.
 
 Practical implementations may use approximations because explicitly computing and inverting the Hessian can be expensive.
 
@@ -786,31 +785,31 @@ Lagrange multipliers help solve constrained optimization problems.
 
 For an equality-constrained problem:
 
-\[
+$
 \min f(x)
-\]
+$
 
 Subject to:
 
-\[
+$
 g(x)=0
-\]
+$
 
 Construct the Lagrangian:
 
-\[
+$
 \mathcal{L}(x,\lambda)=f(x)+\lambda g(x)
-\]
+$
 
 Stationary conditions are:
 
-\[
+$
 \nabla_x\mathcal{L}=0
-\]
+$
 
-\[
+$
 g(x)=0
-\]
+$
 
 ### 24.6.6 Karush-Kuhn-Tucker Conditions
 
@@ -841,15 +840,15 @@ A strategic game generally contains:
 
 A game can be represented as:
 
-\[
+$
 G=(N,S,u)
-\]
+$
 
 Where:
 
-- \(N\): set of players
-- \(S\): strategy space
-- \(u\): payoff functions
+- $(N)$: set of players
+- $(S)$: strategy space
+- $(u)$: payoff functions
 
 Each player's payoff depends on the strategy combination selected by all players.
 
@@ -887,15 +886,15 @@ A strategic-form game represents players, available strategies, and resulting pa
 For two players with two strategies each:
 
 | | Player B: Left | Player B: Right |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Player A: Up | (3, 3) | (0, 5) |
 | Player A: Down | (5, 0) | (1, 1) |
 
 Each cell contains:
 
-\[
+$
 (\text{Player A payoff},\text{Player B payoff})
-\]
+$
 
 ### 24.7.5 Dominant Strategy
 
@@ -917,28 +916,29 @@ Repeated elimination of dominated strategies may simplify a game, although the o
 
 A best response is a strategy that maximizes a player's payoff given the strategies chosen by other players.
 
-\[
+$
 BR_i(s_{-i})
 =
+
 \arg\max_{s_i\in S_i}
 u_i(s_i,s_{-i})
-\]
+$
 
-Where \(s_{-i}\) represents the strategies of all other players.
+Where $(s_{-i})$ represents the strategies of all other players.
 
 ### 24.7.8 Nash Equilibrium
 
 A Nash equilibrium is a strategy profile in which no player can improve their payoff by unilaterally changing their strategy.
 
-For every player \(i\):
+For every player (i):
 
-\[
+$
 u_i(s_i^*,s_{-i}^*)
 \geq
 u_i(s_i,s_{-i}^*)
-\]
+$
 
-for every alternative strategy \(s_i\).
+for every alternative strategy $(s_i)$.
 
 A Nash equilibrium does not necessarily maximize total social welfare.
 
@@ -976,7 +976,7 @@ Two players choose:
 Example payoff matrix:
 
 | | B: Cooperate | B: Defect |
-|---|---:|---:|
+| --- | ---: | ---: |
 | A: Cooperate | (3, 3) | (0, 5) |
 | A: Defect | (5, 0) | (1, 1) |
 
@@ -984,9 +984,9 @@ Defection is the dominant strategy for both players.
 
 The Nash equilibrium is:
 
-\[
+$
 (\text{Defect},\text{Defect})
-\]
+$
 
 But mutual cooperation produces a higher payoff for both.
 
@@ -1034,9 +1034,9 @@ In a zero-sum game, one player's gain is exactly balanced by another player's lo
 
 For two players:
 
-\[
+$
 u_1(s)+u_2(s)=0
-\]
+$
 
 Examples:
 
@@ -1155,17 +1155,17 @@ A Bayesian Nash equilibrium is a strategy profile in which each player's strateg
 
 Bayes' theorem updates beliefs after observing evidence.
 
-\[
+$
 P(H|E)=
 \frac{P(E|H)P(H)}{P(E)}
-\]
+$
 
 Where:
 
-- \(H\): hypothesis
-- \(E\): observed evidence
-- \(P(H)\): prior probability
-- \(P(H|E)\): posterior probability
+- $(H)$: hypothesis
+- $(E)$: observed evidence
+- $(P(H))$: prior probability
+- $(P(H|E))$: posterior probability
 
 Applications:
 
@@ -1220,11 +1220,11 @@ A coalition is a subset of players who cooperate.
 
 A characteristic function:
 
-\[
+$
 v(S)
-\]
+$
 
-represents the value a coalition \(S\) can achieve.
+represents the value a coalition $(S)$ can achieve.
 
 Questions include:
 
@@ -1237,14 +1237,14 @@ Questions include:
 
 The Shapley value assigns each player a share based on their average marginal contribution across all possible coalition orders.
 
-For player \(i\):
+For player $(i)$:
 
-\[
+$
 \phi_i(v)=
 \sum_{S\subseteq N\setminus\{i\}}
 \frac{|S|!(n-|S|-1)!}{n!}
 \left[v(S\cup\{i\})-v(S)\right]
-\]
+$
 
 It is used in:
 
@@ -1284,7 +1284,7 @@ An auction is a mechanism for allocating goods, services, or resources based on 
 Common types:
 
 | Auction | Description |
-|---|---|
+| --- | --- |
 | English | Open ascending bids |
 | Dutch | Open descending price |
 | First-price sealed-bid | Highest bidder pays their bid |
@@ -1384,15 +1384,15 @@ For example, the utility gained from an additional unit of money may decrease as
 
 Expected utility:
 
-\[
+$
 EU(a)=\sum_i P(s_i)U(a,s_i)
-\]
+$
 
 Where:
 
-- \(a\): action
-- \(s_i\): possible state
-- \(U(a,s_i)\): utility of the outcome
+- $(a)$: action
+- $(s_i)$: possible state
+- $(U(a,s_i))$: utility of the outcome
 
 ### 24.11.6 Risk Aversion
 
@@ -1424,14 +1424,14 @@ Example: Selecting a cloud provider based on:
 
 A simple scoring model is:
 
-\[
+$
 Score(a)=\sum_i w_is_i(a)
-\]
+$
 
 Where:
 
-- \(w_i\): criterion weight
-- \(s_i(a)\): score of alternative \(a\) on criterion \(i\)
+- $(w_i)$: criterion weight
+- $(s_i(a))$: score of alternative $(a)$ on criterion $(i)$
 
 Weights should be justified and sensitivity-tested because rankings can change with different weights or normalization methods.
 
@@ -1500,23 +1500,23 @@ The Bellman equation expresses the relationship between the value of a state and
 
 A general discounted form is:
 
-\[
+$
 V(s)=
 \max_a
 \left[
 R(s,a)+
 \gamma\sum_{s'}P(s'|s,a)V(s')
 \right]
-\]
+$
 
 Where:
 
-- \(s\): current state
-- \(a\): action
-- \(R(s,a)\): immediate reward
-- \(\gamma\): discount factor
-- \(P(s'|s,a)\): transition probability
-- \(V(s')\): future value
+- $(s)$: current state
+- $(a)$: action
+- $(R(s,a))$: immediate reward
+- $(\gamma)$: discount factor
+- $(P(s'|s,a))$: transition probability
+- $(V(s'))$: future value
 
 ### 24.12.7 Dynamic Programming Applications
 
@@ -1541,7 +1541,7 @@ Dijkstra's algorithm is a greedy algorithm rather than a general dynamic-program
 ### 24.12.9 Dynamic Programming vs Greedy Algorithms
 
 | Dynamic Programming | Greedy |
-|---|---|
+| --- | --- |
 | Considers subproblem structure | Makes locally optimal choices |
 | Stores intermediate results | Often does not need a full table |
 | Can explore multiple alternatives | Commits to a local choice |
@@ -1586,14 +1586,14 @@ A data center chooses initial capacity, then adjusts resources after actual dema
 
 Chance constraints require a constraint to hold with a specified probability.
 
-\[
+$
 P(g(x,\xi)\leq0)\geq1-\epsilon
-\]
+$
 
 Where:
 
-- \(\xi\): uncertain input
-- \(\epsilon\): tolerated violation probability
+- $(\xi)$: uncertain input
+- $(\epsilon)$: tolerated violation probability
 
 ### 24.13.4 Robust Optimization
 
@@ -1721,9 +1721,9 @@ Departures
 
 The arrival rate is commonly represented by:
 
-\[
+$
 \lambda
-\]
+$
 
 It measures average arrivals per unit time.
 
@@ -1731,9 +1731,9 @@ It measures average arrivals per unit time.
 
 The service rate is represented by:
 
-\[
+$
 \mu
-\]
+$
 
 It measures average services completed per unit time by a server.
 
@@ -1741,15 +1741,15 @@ It measures average services completed per unit time by a server.
 
 For a simple single-server system:
 
-\[
+$
 \rho=\frac{\lambda}{\mu}
-\]
+$
 
 For a stable M/M/1 queue:
 
-\[
+$
 \lambda<\mu
-\]
+$
 
 As utilization approaches 1, waiting time increases rapidly.
 
@@ -1757,15 +1757,15 @@ As utilization approaches 1, waiting time increases rapidly.
 
 Little's Law states:
 
-\[
+$
 L=\lambda W
-\]
+$
 
 Where:
 
-- \(L\): average number of items in the system
-- \(\lambda\): average throughput or arrival rate in a stable system
-- \(W\): average time spent in the system
+- $(L)$: average number of items in the system
+- $(\lambda)$: average throughput or arrival rate in a stable system
+- $(W)$: average time spent in the system
 
 This law applies under broad stable-system conditions.
 
@@ -1778,30 +1778,30 @@ An M/M/1 queue assumes:
 - One server
 - Infinite queue capacity
 - First-come, first-served service
-- Stability condition \(\lambda<\mu\)
+- Stability condition $(\lambda<\mu)$
 
 Important formulas:
 
-\[
+$
 L=\frac{\rho}{1-\rho}
-\]
+$
 
-\[
+$
 W=\frac{1}{\mu-\lambda}
-\]
+$
 
-\[
+$
 L_q=\frac{\rho^2}{1-\rho}
-\]
+$
 
-\[
+$
 W_q=\frac{\rho}{\mu-\lambda}
-\]
+$
 
 Where:
 
-- \(L_q\): average number waiting in queue
-- \(W_q\): average waiting time before service
+- $(L_q)$: average number waiting in queue
+- $(W_q)$: average waiting time before service
 
 ### 24.14.8 M/M/c Queue
 
@@ -1871,14 +1871,14 @@ Tail latency is particularly important in distributed systems where one slow com
 
 A graph consists of:
 
-\[
+$
 G=(V,E)
-\]
+$
 
 Where:
 
-- \(V\): vertices or nodes
-- \(E\): edges or connections
+- $(V)$: vertices or nodes
+- $(E)$: edges or connections
 
 Graphs can represent:
 
@@ -1983,15 +1983,15 @@ Objectives:
 
 The Economic Order Quantity (EOQ) model identifies an order quantity that balances ordering and holding costs under simplifying assumptions.
 
-\[
+$
 EOQ=\sqrt{\frac{2DS}{H}}
-\]
+$
 
 Where:
 
-- \(D\): annual demand
-- \(S\): ordering cost per order
-- \(H\): annual holding cost per unit
+- $(D)$: annual demand
+- $(S)$: ordering cost per order
+- $(H)$: annual holding cost per unit
 
 The classical model assumes stable demand, constant lead time, and simplified cost structures.
 
@@ -2001,20 +2001,20 @@ The reorder point indicates when new inventory should be ordered.
 
 A simple model:
 
-\[
+$
 ROP=dL
-\]
+$
 
 Where:
 
-- \(d\): average demand per time unit
-- \(L\): lead time
+- $(d)$: average demand per time unit
+- $(L)$: lead time
 
 With safety stock:
 
-\[
+$
 ROP=dL+SS
-\]
+$
 
 ### 24.16.4 Safety Stock
 
@@ -2125,15 +2125,15 @@ PERT models activity durations as uncertain.
 
 A common expected-time approximation is:
 
-\[
+$
 t_e=\frac{a+4m+b}{6}
-\]
+$
 
 Where:
 
-- \(a\): optimistic estimate
-- \(m\): most likely estimate
-- \(b\): pessimistic estimate
+- $(a)$: optimistic estimate
+- $(m)$: most likely estimate
+- $(b)$: pessimistic estimate
 
 This formula assumes a particular approximation to the activity-time distribution and should not be treated as a universal probability model.
 
@@ -2201,17 +2201,17 @@ A Markov Decision Process (MDP) models sequential decision-making under uncertai
 
 An MDP is commonly defined by:
 
-\[
+$
 (S,A,P,R,\gamma)
-\]
+$
 
 Where:
 
-- \(S\): states
-- \(A\): actions
-- \(P\): transition probabilities
-- \(R\): reward function
-- \(\gamma\): discount factor
+- $(S)$: states
+- $(A)$: actions
+- $(P)$: transition probabilities
+- $(R)$: reward function
+- $(\gamma)$: discount factor
 
 The Markov property means the next-state distribution depends on the current state and action, rather than the full history, under the chosen state representation.
 
@@ -2234,20 +2234,20 @@ Core components:
 
 Q-learning estimates action values.
 
-\[
+$
 Q(s,a)\leftarrow Q(s,a)+
 \alpha
 \left[
 r+\gamma\max_{a'}Q(s',a')-Q(s,a)
 \right]
-\]
+$
 
 Where:
 
-- \(\alpha\): learning rate
-- \(r\): reward
-- \(\gamma\): discount factor
-- \(s'\): next state
+- $(\alpha)$: learning rate
+- $(r)$: reward
+- $(\gamma)$: discount factor
+- $(s')$: next state
 
 ### 24.18.6 Multi-Agent Reinforcement Learning
 
@@ -2425,12 +2425,12 @@ Optimization can improve:
 
 For example, a payment router may choose among eligible acquirers based on a weighted objective:
 
-\[
+$
 Cost=
 w_1(\text{Fees})+
 w_2(\text{Latency})+
 w_3(\text{Failure Risk})
-\]
+$
 
 The router must also satisfy hard constraints such as:
 
@@ -2450,7 +2450,7 @@ A lower-cost route is not necessarily acceptable if it violates a compliance or 
 ### 24.20.1 Python Optimization Libraries
 
 | Library | Purpose |
-|---|---|
+| --- | --- |
 | NumPy | Numerical computing |
 | SciPy | Scientific and numerical optimization |
 | pandas | Data analysis |
@@ -2467,7 +2467,7 @@ A lower-cost route is not necessarily acceptable if it violates a compliance or 
 ### 24.20.2 Commercial and Open-Source Solvers
 
 | Solver | Category |
-|---|---|
+| --- | --- |
 | HiGHS | Open-source LP, MIP, and QP solver |
 | CBC | Open-source mixed-integer solver |
 | GLPK | Open-source LP and MIP solver |
@@ -2898,7 +2898,7 @@ Select one domain:
 ## 24.23 Quick Revision
 
 | Concept | Core Meaning |
-|---|---|
+| --- | --- |
 | Game theory | Mathematical study of strategic interactions |
 | Operations research | Mathematical optimization and decision science |
 | Decision variable | A controllable model variable |
@@ -2939,113 +2939,113 @@ Select one domain:
 
 **General optimization**
 
-\[
+$
 \min/\max\ f(x)
-\]
+$
 
 Subject to:
 
-\[
+$
 g_i(x)\leq0,\qquad h_j(x)=0
-\]
+$
 
 **Linear programming**
 
-\[
+$
 \max c^Tx
-\]
+$
 
 Subject to:
 
-\[
+$
 Ax\leq b,\qquad x\geq0
-\]
+$
 
 **Expected value**
 
-\[
+$
 E[X]=\sum_i x_iP(X=x_i)
-\]
+$
 
 **Variance**
 
-\[
+$
 Var(X)=E[(X-E[X])^2]
-\]
+$
 
 **Gradient descent**
 
-\[
+$
 x_{t+1}=x_t-\eta\nabla f(x_t)
-\]
+$
 
 **Lagrangian**
 
-\[
+$
 \mathcal{L}(x,\lambda)=f(x)+\lambda g(x)
-\]
+$
 
 **Nash equilibrium condition**
 
-\[
+$
 u_i(s_i^*,s_{-i}^*)\geq
 u_i(s_i,s_{-i}^*)
-\]
+$
 
 **Shapley value**
 
-\[
+$
 \phi_i(v)=
 \sum_{S\subseteq N\setminus\{i\}}
 \frac{|S|!(n-|S|-1)!}{n!}
 [v(S\cup\{i\})-v(S)]
-\]
+$
 
 **Bellman equation**
 
-\[
+$
 V(s)=\max_a
 \left[
 R(s,a)+\gamma\sum_{s'}P(s'|s,a)V(s')
 \right]
-\]
+$
 
 **Q-learning update**
 
-\[
+$
 Q(s,a)\leftarrow Q(s,a)+
 \alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]
-\]
+$
 
 **Little's Law**
 
-\[
+$
 L=\lambda W
-\]
+$
 
 **M/M/1 utilization**
 
-\[
+$
 \rho=\frac{\lambda}{\mu}
-\]
+$
 
 **M/M/1 average time in system**
 
-\[
+$
 W=\frac{1}{\mu-\lambda}
-\]
+$
 
 **Economic Order Quantity**
 
-\[
+$
 EOQ=\sqrt{\frac{2DS}{H}}
-\]
+$
 
 **PERT expected duration**
 
-\[
+$
 t_e=\frac{a+4m+b}{6}
-\]
+$
 
 ---
 
@@ -3097,31 +3097,3 @@ The central lesson is that good decision-making requires more than selecting the
 Game theory helps understand how decision-makers interact. Operations research helps determine how resources and actions should be allocated. Together, they form a powerful foundation for intelligent, efficient, and strategic systems.
 
 ---
-
-## 24.26 Transition to the Next Topic
-
-# 25 · BIOINFORMATICS & COMPUTATIONAL BIOLOGY
-
-The next topic applies computer science, mathematics, statistics, and algorithms to biological systems.
-
-It will cover:
-
-- Biological foundations for computing
-- DNA, RNA, and proteins
-- Genomics and transcriptomics
-- Sequence alignment
-- Genome assembly
-- Phylogenetics
-- Biological databases
-- Structural bioinformatics
-- Protein structure and function
-- Systems biology
-- Computational drug discovery
-- Machine learning in biology
-- Single-cell analysis
-- Biological networks
-- Medical and clinical data analysis
-- Reproducible computational biology workflows
-
-**Connection:** Operations research optimizes decisions in complex systems; computational biology applies algorithms, statistical models, and optimization to understand complex biological systems.
-

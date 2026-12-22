@@ -40,23 +40,23 @@ A compound proposition combines simpler propositions using logical connectives.
 
 | Symbol                    | Name          | Meaning                         |
 | ------------------------- | ------------- | ------------------------------- |
-| \\(¬P\\)                  | NOT           | Negation of P                   |
-| \\(P \land Q\\)           | AND           | Both P and Q are true           |
-| \\(P \lor Q\\)            | OR            | At least one is true            |
-| \\(P \oplus Q\\)          | XOR           | Exactly one is true             |
-| \\(P \rightarrow Q\\)     | Implication   | If P, then Q                    |
-| \\(P \leftrightarrow Q\\) | Biconditional | P and Q have equal truth values |
+| $(¬P)$                | NOT           | Negation of P                   |
+| $(P \land Q)$           | AND           | Both P and Q are true           |
+| $(P \lor Q) $           | OR            | At least one is true            |
+| $(P \oplus Q)$          | XOR           | Exactly one is true             |
+| $(P \rightarrow Q)$     | Implication   | If P, then Q                    |
+| $(P \leftrightarrow Q)$ | Biconditional | P and Q have equal truth values |
 
 **Truth tables**
 
 A truth table enumerates every possible combination of input truth values and calculates the result.
 
-| P | Q | \\(P \land Q\\) | \\(P \lor Q\\) | \\(P \rightarrow Q\\) | \\(P \leftrightarrow Q\\) |
+| $P$ | $Q$ | $(P \land Q)$ | $(P \lor Q$) | $(P \rightarrow Q)$ | $(P \leftrightarrow Q)$ |
 | - | - | --------------- | -------------- | --------------------- | ------------------------- |
-| T | T | T               | T              | T                     | T                         |
-| T | F | F               | T              | F                     | F                         |
-| F | T | F               | T              | T                     | F                         |
-| F | F | F               | F              | T                     | T                         |
+| T | T | T | T | T | T |
+| T | F | F | T | F | F |
+| F | T | F | T | T | F |
+| F | F | F | F | T | T |
 
 Important observations:
 
@@ -71,24 +71,24 @@ Two propositions are logically equivalent when they have identical truth values 
 
 Notation:
 
-\\[ P \equiv Q \\]
+$[ P \equiv Q ]$
 
 Important equivalences:
 
 | Law             | Expression                                          |
 | --------------- | --------------------------------------------------- |
-| Double negation | \\(¬(¬P) \equiv P\\)                                |
-| De Morgan       | \\(¬(P \land Q) \equiv ¬P \lor ¬Q\\)                |
-| De Morgan       | \\(¬(P \lor Q) \equiv ¬P \land ¬Q\\)                |
-| Implication     | \\(P \rightarrow Q \equiv ¬P \lor Q\\)              |
-| Contrapositive  | \\(P \rightarrow Q \equiv ¬Q \rightarrow ¬P\\)      |
-| Commutative     | \\(P \land Q \equiv Q \land P\\)                    |
-| Associative     | \\((P \land Q)\land R \equiv P\land(Q\land R)\\)    |
-| Distributive    | \\(P\land(Q\lor R)\equiv(P\land Q)\lor(P\land R)\\) |
+| Double negation | $(¬(¬P) \equiv P$)                                |
+| De Morgan       | $(¬(P \land Q) \equiv ¬P \lor ¬Q)$                |
+| De Morgan       | $(¬(P \lor Q) \equiv ¬P \land ¬Q)$                |
+| Implication     | $(P \rightarrow Q \equiv ¬P \lor Q)$              |
+| Contrapositive  | $(P \rightarrow Q \equiv ¬Q \rightarrow ¬P)$      |
+| Commutative     | $(P \land Q \equiv Q \land P)$                    |
+| Associative     | $((P \land Q)\land R \equiv P\land(Q\land R))$    |
+| Distributive    | $(P\land(Q\lor R)\equiv(P\land Q)\lor(P\land R))$ |
 
 **Necessary and sufficient conditions**
 
-For an implication \\(P \rightarrow Q\\):
+For an implication $(P \rightarrow Q)$:
 
 - P is a sufficient condition for Q.
 - Q is a necessary condition for P.
@@ -104,8 +104,8 @@ The reverse implication is not necessarily true.
 
 **Tautology, contradiction and contingency**
 
-- **Tautology:** Always true, such as \\(P \lor ¬P\\).
-- **Contradiction:** Always false, such as \\(P \land ¬P\\).
+- **Tautology:** Always true, such as $(P \lor ¬P)$.
+- **Contradiction:** Always false, such as $(P \land ¬P)$.
 - **Contingency:** True for some assignments and false for others.
 
 **Inference rules**
@@ -114,11 +114,11 @@ Inference rules determine which conclusions can validly be derived from premises
 
 | Rule                     | Form                                                        | Meaning                             |
 | ------------------------ | ----------------------------------------------------------- | ----------------------------------- |
-| Modus ponens             | \\(P,\ P\rightarrow Q \vdash Q\\)                           | Affirm the premise                  |
-| Modus tollens            | \\(¬Q,\ P\rightarrow Q \vdash ¬P\\)                         | Deny the conclusion                 |
-| Hypothetical syllogism   | \\(P\rightarrow Q,\ Q\rightarrow R \vdash P\rightarrow R\\) | Chain implications                  |
-| Disjunction elimination  | \\(P\lor Q,\ ¬P \vdash Q\\)                                 | Eliminate an impossible alternative |
-| Conjunction introduction | \\(P,\ Q \vdash P\land Q\\)                                 | Combine facts                       |
+| Modus ponens             | $(P,\ P\rightarrow Q \vdash Q)$                           | Affirm the premise                  |
+| Modus tollens            | $(¬Q,\ P\rightarrow Q \vdash ¬P)$                         | Deny the conclusion                 |
+| Hypothetical syllogism   | $(P\rightarrow Q,\ Q\rightarrow R \vdash P\rightarrow R)$ | Chain implications                  |
+| Disjunction elimination  | $(P\lor Q,\ ¬P \vdash Q) $                                | Eliminate an impossible alternative |
+| Conjunction introduction | $(P,\ Q \vdash P\land Q) $                                | Combine facts                       |
 
 **Example:**
 
@@ -150,11 +150,11 @@ A predicate represents a property or relationship.
 
 Examples:
 
-\\[ Human(x) \\]
+$[ Human(x)]$
 
 means that x is human.
 
-\\[ GreaterThan(x,y) \\]
+$[ GreaterThan(x,y)]$
 
 means that x is greater than y.
 
@@ -162,27 +162,27 @@ means that x is greater than y.
 
 | Symbol         | Name             | Meaning                           |
 | -------------- | ---------------- | --------------------------------- |
-| \\(\forall\\)  | Universal        | For every element                 |
-| \\(\exists\\)  | Existential      | There exists at least one element |
-| \\(\exists!\\) | Unique existence | Exactly one element exists        |
+| $(\forall)$  | Universal        | For every element                 |
+| $(\exists)$  | Existential      | There exists at least one element |
+| $(\exists!)$ | Unique existence | Exactly one element exists        |
 
 Examples:
 
 **Universal statement**
 
-\\[ \forall x \in \mathbb{N},\quad x+0=x \\]
+$[ \forall x \in \mathbb{N},\quad x+0=x ]$
 
 Every natural number remains unchanged when zero is added.
 
 **Existential statement**
 
-\\[ \exists x \in \mathbb{Z},\quad x^2=9 \\]
+$[ \exists x \in \mathbb{Z},\quad x^2=9 ]$
 
 There exists an integer whose square is 9.
 
 **Unique existence**
 
-\\[ \exists!x,\quad x+2=5 \\]
+$[ \exists!x,\quad x+2=5 ]$
 
 Exactly one value of x satisfies the equation.
 
@@ -190,9 +190,9 @@ Exactly one value of x satisfies the equation.
 
 Quantifier negation is important in mathematical proofs and formal specifications.
 
-\\[ ¬(\forall x,\ P(x)) \equiv \exists x,\ ¬P(x) \\]
+$[ ¬(\forall x,\ P(x)) \equiv \exists x,\ ¬P(x) ]$
 
-\\[ ¬(\exists x,\ P(x)) \equiv \forall x,\ ¬P(x) \\]
+$[ ¬(\exists x,\ P(x)) \equiv \forall x,\ ¬P(x) ]$
 
 In plain language:
 
@@ -205,7 +205,7 @@ A variable is bound when it falls within the scope of a quantifier.
 
 For example:
 
-\\[ \forall x,\ P(x,y) \\]
+$[ \forall x,\ P(x,y)]$
 
 Here x is bound, while y is free.
 
@@ -217,7 +217,7 @@ A quantifier must be interpreted over a domain.
 
 For example:
 
-\\[ \forall x,\ x>0 \\]
+$[ \forall x,\ x>0]$
 
 has different meanings depending on whether x ranges over positive integers, all integers, or real numbers.
 
@@ -238,14 +238,14 @@ A proof is a logically valid argument establishing that a mathematical statement
 
 A statement commonly has the form:
 
-\\[ P \rightarrow Q \\]
+$[ P \rightarrow Q ]$
 
 The goal is to establish that whenever P is true, Q must also be true.
 
 | Technique              | Method                                                 | When to use                             |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------- |
 | Direct proof           | Assume P and derive Q                                  | Straightforward implications            |
-| Contrapositive         | Prove \\(¬Q\rightarrow¬P\\)                            | When the reverse direction is easier    |
+| Contrapositive         | Prove $(¬Q\rightarrow¬P)$                            | When the reverse direction is easier    |
 | Contradiction          | Assume the claim is false and derive an impossibility  | When direct reasoning is difficult      |
 | Mathematical induction | Base case plus inductive step                          | Statements over natural numbers         |
 | Strong induction       | Assume all smaller cases                               | Recurrences and recursive structures    |
@@ -259,37 +259,37 @@ The goal is to establish that whenever P is true, Q must also be true.
 
 To prove:
 
-\\[ P \rightarrow Q \\]
+$[ P \rightarrow Q ]$
 
 Assume P and logically derive Q.
 
-Example: If n is even, then \\(n^2\\) is even.
+Example: If n is even, then $(n^2)$ is even.
 
 Let:
 
-\\[ n=2k \\]
+$[ n=2k ]$
 
 Then:
 
-\\[ n^2=4k^2=2(2k^2) \\]
+$[ n^2=4k^2=2(2k^2) ]$
 
-Therefore, \\(n^2\\) is even.
+Therefore, $(n^2)$ is even.
 
 **Proof by contrapositive**
 
 The implication:
 
-\\[ P\rightarrow Q \\]
+$[ P\rightarrow Q ]$
 
 is equivalent to:
 
-\\[ ¬Q\rightarrow¬P \\]
+$[ ¬Q\rightarrow¬P ]$
 
-Example: Prove that if \\(n^2\\) is odd, then n is odd.
+Example: Prove that if $(n^2)$ is odd, then n is odd.
 
 Contrapositive:
 
-If n is even, then \\(n^2\\) is even.
+If n is even, then $(n^2)$ is even.
 
 This follows from the direct proof above.
 
@@ -301,11 +301,11 @@ Example: Prove that there is no largest prime number.
 
 Assume there are finitely many primes:
 
-\\[ p_1,p_2,\ldots,p_n \\]
+$[ p_1,p_2,\ldots,p_n ]$
 
 Construct:
 
-\\[ N=p_1p_2\cdots p_n+1 \\]
+$[ N=p_1p_2\cdots p_n+1 ]$
 
 N is not divisible by any prime in the assumed complete list. It must either be prime itself or have a prime factor not in the list. Both possibilities contradict the assumption that the list contains every prime.
 
@@ -331,19 +331,19 @@ Structure:
 
 Example:
 
-\\[ \sum\_{i=1}^{n}i=\frac{n(n+1)}{2} \\]
+$[ \sum\_{i=1}^{n}i=\frac{n(n+1)}{2} ]$
 
 Base case:
 
-\\[ 1=\frac{1(1+1)}{2}=1 \\]
+$[ 1=\frac{1(1+1)}{2}=1 ]$
 
 Assume the statement holds for n:
 
-\\[ \sum\_{i=1}^{n}i=\frac{n(n+1)}{2} \\]
+$[ \sum\_{i=1}^{n}i=\frac{n(n+1)}{2} ]$
 
 For n+1:
 
-\\[ \begin{aligned} \sum\_{i=1}^{n+1}i &=\frac{n(n+1)}{2}+(n+1)\\\ &=\frac{(n+1)(n+2)}{2} \end{aligned} \\]
+$[ \begin{aligned} \sum\_{i=1}^{n+1}i &=\frac{n(n+1)}{2}+(n+1)\ &=\frac{(n+1)(n+2)}{2} \end{aligned} ]$
 
 Therefore, the statement holds for n+1.
 
@@ -367,7 +367,7 @@ Example: To prove a property about every binary tree:
 
 To disprove:
 
-\\[ \forall x,\ P(x) \\]
+$[ \forall x,\ P(x) ]$
 
 it is sufficient to find one x for which P(x) is false.
 
@@ -383,7 +383,7 @@ Therefore, the claim is false.
 
 Diagonalization constructs an object that differs from every object in an assumed complete enumeration.
 
-Cantor's diagonal argument demonstrates that the real numbers in an interval such as \\((0,1)\\) cannot be listed in a sequence.
+Cantor's diagonal argument demonstrates that the real numbers in an interval such as $((0,1))$ cannot be listed in a sequence.
 
 The same broad reasoning technique appears in theoretical computer science, especially in proofs of undecidability.
 
@@ -413,43 +413,43 @@ It is particularly important because computers manipulate discrete information: 
 
 Example:
 
-\\[ A=\\{1,2,3,4\\} \\]
+$[ A={1,2,3,4}]$
 
 Important notation:
 
-| Symbol               | Meaning           |
+| Symbol | Meaning |
 | -------------------- | ----------------- |
-| \\(\in\\)            | Element of        |
-| \\(\notin\\)         | Not an element of |
-| \\(\subseteq\\)      | Subset            |
-| \\(\subset\\)        | Proper subset     |
-| \\(\varnothing\\)    | Empty set         |
-| \\(\cup\\)           | Union             |
-| \\(\cap\\)           | Intersection      |
-| \\(\setminus\\)      | Difference        |
-| \\(A^c\\)            | Complement        |
-| \\(A\times B\\)      | Cartesian product |
-| \\(\mathcal{P}(A)\\) | Power set         |
-| \\(\|A\|\\)          | Cardinality       |
+| $(\in)$ | Element of |
+| $(\notin)$ | Not an element of |
+| $(\subseteq)$ | Subset |
+| $(\subset)$ | Proper subset |
+| $(\varnothing)$ | Empty set |
+| $(\cup)$ | Union |
+| $(\cap)$ | Intersection |
+| $(\setminus)$ | Difference |
+| $(A^c)$ | Complement |
+| $(A\times B)$ | Cartesian product |
+| $(\mathcal{P}(A))$ | Power set |
+| $(\|A\|)$ | Cardinality |
 
 **Set operations**
 
 Let:
 
-\\[ A=\\{1,2,3\\} \\]
+$[ A={1,2,3} ]$
 
-\\[ B=\\{3,4,5\\} \\]
+$[ B={3,4,5} ]$
 
 Then:
 
-- Union: \\(A\cup B=\\{1,2,3,4,5\\}\\)
-- Intersection: \\(A\cap B=\\{3\\}\\)
-- Difference: \\(A\setminus B=\\{1,2\\}\\)
-- Symmetric difference: \\(A\triangle B=\\{1,2,4,5\\}\\)
+- Union: $(A\cup B={1,2,3,4,5})$
+- Intersection: $(A\cap B={3})$
+- Difference: $(A\setminus B={1,2})$
+- Symmetric difference: $(A\triangle B={1,2,4,5})$
 
 **Cartesian product**
 
-\\[ A\times B=\\{(a,b)\mid a\in A,\ b\in B\\} \\]
+$[ A\times B={(a,b)\mid a\in A,\ b\in B} ]$
 
 It contains every ordered pair formed from an element of A and an element of B.
 
@@ -459,15 +459,15 @@ The power set contains every subset of a set.
 
 If:
 
-\\[ A=\\{a,b\\} \\]
+$[ A={a,b}]$
 
 then:
 
-\\[ \mathcal{P}(A)=\\{\varnothing,\\{a\\},\\{b\\},\\{a,b\\}\\} \\]
+$[ \mathcal{P}(A)={\varnothing,{a},{b},{a,b}} ]$
 
 For a finite set with n elements:
 
-\\[ |\mathcal{P}(A)|=2^n \\]
+$[ |\mathcal{P}(A)|=2^n ]$
 
 **Cardinality**
 
@@ -496,7 +496,7 @@ Sets form the mathematical basis of:
 
 **Definition:** A binary relation R from A to B is a subset of the Cartesian product:
 
-\\[ R\subseteq A\times B \\]
+$[ R\subseteq A\times B ]$
 
 A relation expresses which elements are associated with which other elements.
 
@@ -510,12 +510,12 @@ For a relation R on set A:
 
 | Property      | Definition                        |
 | ------------- | --------------------------------- |
-| Reflexive     | \\(aRa\\) for every a             |
-| Irreflexive   | \\(aRa\\) is false for every a    |
-| Symmetric     | \\(aRb\rightarrow bRa\\)          |
-| Antisymmetric | \\(aRb\land bRa\rightarrow a=b\\) |
-| Asymmetric    | \\(aRb\rightarrow ¬(bRa)\\)       |
-| Transitive    | \\(aRb\land bRc\rightarrow aRc\\) |
+| Reflexive     | $(aRa)$ for every a             |
+| Irreflexive   | $(aRa)$ is false for every a    |
+| Symmetric     | $(aRb\rightarrow bRa) $         |
+| Antisymmetric | $(aRb\land bRa\rightarrow a=b)$ |
+| Asymmetric    | $(aRb\rightarrow ¬(bRa))$       |
+| Transitive    | $(aRb\land bRc\rightarrow aRc)$ |
 
 **Equivalence relations**
 
@@ -529,7 +529,7 @@ Equivalence relations partition a set into equivalence classes.
 
 Example: Two integers are equivalent modulo 3 if their difference is divisible by 3.
 
-\\[ a\equiv b\pmod 3 \\]
+$[ a\equiv b\pmod 3 ]$
 
 This divides integers into three equivalence classes according to their remainder.
 
@@ -541,7 +541,7 @@ A partial order is:
 - Antisymmetric.
 - Transitive.
 
-Example: The subset relation \\(\subseteq\\) on sets.
+Example: The subset relation $(\subseteq)$ on sets.
 
 Not every pair of elements must be comparable. This is why it is called a partial order.
 
@@ -566,7 +566,7 @@ Relations are used in:
 
 **Definition:** A function maps every element in a domain to exactly one element in a codomain.
 
-\\[ f:A\rightarrow B \\]
+$[ f:A\rightarrow B ]$
 
 - Domain: A, the set of inputs.
 - Codomain: B, the declared output set.
@@ -585,15 +585,15 @@ Relations are used in:
 
 Injectivity:
 
-\\[ f(a)=f(b)\rightarrow a=b \\]
+$[ f(a)=f(b)\rightarrow a=b ]$
 
 Surjectivity:
 
-\\[ \forall y\in B,\ \exists x\in A:\ f(x)=y \\]
+$[ \forall y\in B,\ \exists x\in A:\ f(x)=y ]$
 
 Bijectivity:
 
-\\[ \text{Injective}+\text{Surjective} \\]
+$[ \text{Injective}+\text{Surjective} ]$
 
 A function has an inverse function over its codomain when it is bijective.
 
@@ -601,13 +601,13 @@ A function has an inverse function over its codomain when it is bijective.
 
 For functions:
 
-\\[ f:A\rightarrow B \\]
+$[ f:A\rightarrow B ]$
 
-\\[ g:B\rightarrow C \\]
+$[ g:B\rightarrow C ]$
 
 their composition is:
 
-\\[ (g\circ f)(x)=g(f(x)) \\]
+$[ (g\circ f)(x)=g(f(x)) ]$
 
 **Why it matters**
 
@@ -630,47 +630,47 @@ It is useful when calculating the number of possible states, configurations, sch
 
 If one task can be performed in m ways and another mutually exclusive task in n ways, the total number of choices is:
 
-\\[ m+n \\]
+$[ m+n ]$
 
 **Multiplication principle**
 
 If a process has two independent stages with m and n possibilities, respectively:
 
-\\[ m\times n \\]
+$[ m\times n ]$
 
 Example: A password with four positions, each having ten possible digits, has:
 
-\\[ 10^4=10,000 \\]
+$[ 10^4=10,000 ]$
 
 possible combinations.
 
 **Factorial**
 
-\\[ n!=n(n-1)(n-2)\cdots 1 \\]
+$[ n!=n(n-1)(n-2)\cdots 1 ]$
 
 By convention:
 
-\\[ 0!=1 \\]
+$[ 0!=1 ]$
 
 **Permutations**
 
 Permutations count ordered arrangements.
 
-\\[ P(n,k)=\frac{n!}{(n-k)!} \\]
+$[ P(n,k)=\frac{n!}{(n-k)!} ]$
 
 Example: Arranging three people selected from five:
 
-\\[ P(5,3)=60 \\]
+$[ P(5,3)=60 ]$
 
 **Combinations**
 
 Combinations count unordered selections.
 
-\\[ C(n,k)=\binom nk=\frac{n!}{k!(n-k)!} \\]
+$[ C(n,k)=\binom nk=\frac{n!}{k!(n-k)!} ]$
 
 Example: Selecting three people from five:
 
-\\[ \binom 53=10 \\]
+$[ \binom 53=10 ]$
 
 **Permutation vs combination**
 
@@ -687,7 +687,7 @@ Generalized form:
 
 If N objects are distributed among k containers, at least one contains:
 
-\\[ \left\lceil\frac Nk\right\rceil \\]
+$[ \left\lceil\frac Nk\right\rceil ]$
 
 objects.
 
@@ -697,17 +697,17 @@ Applications include collision arguments, hashing analysis, and existence proofs
 
 For two sets:
 
-\\[ |A\cup B|=|A|+|B|-|A\cap B| \\]
+$[ |A\cup B|=|A|+|B|-|A\cap B| ]$
 
 For three sets:
 
-\\[ \begin{aligned} |A\cup B\cup C| ={}&|A|+|B|+|C|\\\ &-|A\cap B|-|A\cap C|-|B\cap C|\\\ &+|A\cap B\cap C| \end{aligned} \\]
+$[ \begin{aligned} |A\cup B\cup C| ={}&|A|+|B|+|C|\ &-|A\cap B|-|A\cap C|-|B\cap C|\ &+|A\cap B\cap C| \end{aligned} ]$
 
 It prevents double-counting when combining overlapping groups.
 
 **Binomial theorem**
 
-\\[ (a+b)^n=\sum\_{k=0}^{n}\binom nk a^{n-k}b^k \\]
+$[ (a+b)^n=\sum\_{k=0}^{n}\binom nk a^{n-k}b^k ]$
 
 It connects combinatorics, algebra, probability, and algorithm analysis.
 
@@ -717,11 +717,11 @@ A recurrence defines a sequence using earlier values.
 
 Example: Fibonacci sequence:
 
-\\[ F(n)=F(n-1)+F(n-2) \\]
+$[ F(n)=F(n-1)+F(n-2) ]$
 
 with:
 
-\\[ F(0)=0,\quad F(1)=1 \\]
+$[ F(0)=0,\quad F(1)=1 ]$
 
 Recurrences are important for analyzing recursive algorithms.
 
@@ -729,25 +729,25 @@ Recurrences are important for analyzing recursive algorithms.
 
 For divide-and-conquer recurrences of the form:
 
-\\[ T(n)=aT(n/b)+f(n) \\]
+$[ T(n)=aT(n/b)+f(n) ]$
 
-where \\(a\geq1\\), \\(b>1\\), and \\(f(n)\\) is asymptotically positive, compare \\(f(n)\\) with:
+where $(a\geq1)$, $(b>1)$, and $(f(n))$ is asymptotically positive, compare $(f(n))$ with:
 
-\\[ n^{\log_b a} \\]
+$[ n^{\log_b a} ]$
 
 The main cases are:
 
-1\. If \\(f(n)\\) is polynomially smaller, then:
+1. If $(f(n))$ is polynomially smaller, then:
 
-\\[ T(n)=\Theta(n^{\log_b a}) \\]
+$[ T(n)=\Theta(n^{\log_b a}) ]$
 
-2\. If \\(f(n)\\) is of the same order, subject to the regularity conditions of the theorem:
+1. If $(f(n))$ is of the same order, subject to the regularity conditions of the theorem:
 
-\\[ T(n)=\Theta(n^{\log_b a}\log n) \\]
+$[ T(n)=\Theta(n^{\log_b a}\log n) ]$
 
-3\. If \\(f(n)\\) is polynomially larger and the regularity condition holds:
+1. If $(f(n))$ is polynomially larger and the regularity condition holds:
 
-\\[ T(n)=\Theta(f(n)) \\]
+$[ T(n)=\Theta(f(n)) ]$
 
 The theorem is not applicable to every recurrence.
 
@@ -755,7 +755,7 @@ The theorem is not applicable to every recurrence.
 
 A generating function represents a sequence as coefficients of a power series:
 
-\\[ G(x)=\sum\_{n=0}^{\infty}a_nx^n \\]
+$[ G(x)=\sum\_{n=0}^{\infty}a_nx^n ]$
 
 They help solve recurrences and counting problems.
 
@@ -775,61 +775,61 @@ Combinatorics and recurrence analysis support:
 
 **Definition:** Modular arithmetic studies integer arithmetic where values wrap around after reaching a fixed modulus.
 
-\\[ a\equiv b\pmod n \\]
+$[ a\equiv b\pmod n ]$
 
-means that n divides \\(a-b\\).
+means that n divides $(a-b)$.
 
 Example:
 
-\\[ 17\equiv5\pmod{12} \\]
+$[ 17\equiv5\pmod{12} ]$
 
 Both numbers have the same remainder when divided by 12.
 
 **Operations**
 
-\\[ (a+b)\bmod n \\]
+$[ (a+b)\bmod n ]$
 
-\\[ (a-b)\bmod n \\]
+$[ (a-b)\bmod n ]$
 
-\\[ (a\times b)\bmod n \\]
+$[ (a\times b)\bmod n ]$
 
 Example:
 
-\\[ (8+9)\bmod 10=7 \\]
+$[ (8+9)\bmod 10=7 ]$
 
 **Congruence properties**
 
 If:
 
-\\[ a\equiv b\pmod n \\]
+$[ a\equiv b\pmod n ]$
 
 and:
 
-\\[ c\equiv d\pmod n \\]
+$[ c\equiv d\pmod n ]$
 
 then:
 
-\\[ a+c\equiv b+d\pmod n \\]
+$[ a+c\equiv b+d\pmod n ]$
 
-\\[ ac\equiv bd\pmod n \\]
+$[ ac\equiv bd\pmod n ]$
 
 **Modular inverse**
 
-The modular inverse of a modulo n is an integer \\(a^{-1}\\) satisfying:
+The modular inverse of a modulo n is an integer $(a^{-1})$ satisfying:
 
-\\[ aa^{-1}\equiv1\pmod n \\]
+$[ aa^{-1}\equiv1\pmod n ]$
 
 It exists if and only if:
 
-\\[ \gcd(a,n)=1 \\]
+$[ \gcd(a,n)=1 ]$
 
 Example:
 
-\\[ 3\times7=21\equiv1\pmod{10} \\]
+$[ 3\times7=21\equiv1\pmod{10} ]$
 
 Therefore:
 
-\\[ 3^{-1}\equiv7\pmod{10} \\]
+$[ 3^{-1}\equiv7\pmod{10} ]$
 
 **Chinese Remainder Theorem**
 
@@ -837,13 +837,13 @@ The Chinese Remainder Theorem provides a solution to systems of congruences when
 
 Example:
 
-\\[ x\equiv2\pmod3 \\]
+$[ x\equiv2\pmod3 ]$
 
-\\[ x\equiv3\pmod5 \\]
+$[ x\equiv3\pmod5 ]$
 
 The smallest nonnegative solution is:
 
-\\[ x=8 \\]
+$[ x=8 ]$
 
 **Applications**
 
@@ -863,11 +863,11 @@ It has a particularly important role in cryptography and computational security.
 
 **Divisibility**
 
-\\[ a\mid b \\]
+$[ a\mid b ]$
 
 means there exists an integer k such that:
 
-\\[ b=ak \\]
+$[ b=ak ]$
 
 **Prime numbers**
 
@@ -875,7 +875,7 @@ A prime number is an integer greater than 1 whose only positive divisors are 1 a
 
 Examples:
 
-\\[ 2,3,5,7,11,13,\ldots \\]
+$[ 2,3,5,7,11,13,\ldots ]$
 
 The number 1 is not prime.
 
@@ -885,7 +885,7 @@ Every integer greater than 1 can be expressed uniquely as a product of prime num
 
 Example:
 
-\\[ 60=2^2\times3\times5 \\]
+$[ 60=2^2\times3\times5 ]$
 
 **Greatest common divisor**
 
@@ -893,11 +893,11 @@ The GCD is the largest positive integer dividing both numbers.
 
 Euclid's algorithm:
 
-\\[ \gcd(a,b)=\gcd(b,a\bmod b) \\]
+$[ \gcd(a,b)=\gcd(b,a\bmod b) ]$
 
 Example:
 
-\\[ \gcd(48,18)=6 \\]
+$[ \gcd(48,18)=6 ]$
 
 Its running time is logarithmic in the size of the smaller input, measured in the usual arithmetic-operation model.
 
@@ -905,39 +905,39 @@ Its running time is logarithmic in the size of the smaller input, measured in th
 
 Computes integers x and y such that:
 
-\\[ ax+by=\gcd(a,b) \\]
+$[ ax+by=\gcd(a,b) ]$
 
 It is used to calculate modular inverses.
 
 **Euler's totient function**
 
-\\[ \phi(n) \\]
+$[ \phi(n) ]$
 
 counts the positive integers up to n that are relatively prime to n.
 
 For a prime p:
 
-\\[ \phi(p)=p-1 \\]
+$[ \phi(p)=p-1 ]$
 
 For distinct primes p and q:
 
-\\[ \phi(pq)=(p-1)(q-1) \\]
+$[ \phi(pq)=(p-1)(q-1) ]$
 
 **Fermat's Little Theorem**
 
 For prime p and integer a not divisible by p:
 
-\\[ a^{p-1}\equiv1\pmod p \\]
+$[ a^{p-1}\equiv1\pmod p ]$
 
 **Euler's theorem**
 
 If:
 
-\\[ \gcd(a,n)=1 \\]
+$[ \gcd(a,n)=1 ]$
 
 then:
 
-\\[ a^{\phi(n)}\equiv1\pmod n \\]
+$[ a^{\phi(n)}\equiv1\pmod n ]$
 
 **Chinese Remainder Theorem**
 
@@ -974,7 +974,7 @@ This is computationally difficult for sufficiently large, appropriately selected
 
 **Definition:** A graph is a mathematical structure consisting of vertices and edges.
 
-\\[ G=(V,E) \\]
+$[ G=(V,E) ]$
 
 - V: Set of vertices.
 - E: Set of edges connecting vertices.
@@ -1024,8 +1024,8 @@ C ----- D
 
 For a graph with V vertices:
 
-- Adjacency matrix requires \\(O(V^2)\\) space.
-- Adjacency list generally requires \\(O(V+E)\\) space.
+- Adjacency matrix requires $(O(V^2))$ space.
+- Adjacency list generally requires $(O(V+E))$ space.
 
 **Graph traversal**
 
@@ -1034,14 +1034,14 @@ Breadth-first search (BFS):
 - Explores vertices level by level.
 - Uses a queue.
 - Finds shortest paths in unweighted graphs.
-- Complexity: \\(O(V+E)\\) using adjacency lists.
+- Complexity: $(O(V+E))$ using adjacency lists.
 
 Depth-first search (DFS):
 
 - Explores deeply before backtracking.
 - Uses a stack or recursion.
 - Useful for cycle detection, connected components, and topological sorting.
-- Complexity: \\(O(V+E)\\) using adjacency lists.
+- Complexity: $(O(V+E))$ using adjacency lists.
 
 **Shortest-path algorithms**
 
@@ -1051,7 +1051,7 @@ Depth-first search (DFS):
 | Dijkstra       | Nonnegative weighted edges                                         |
 | Bellman–Ford   | Allows negative edge weights and detects reachable negative cycles |
 | Floyd–Warshall | All-pairs shortest paths                                           |
-| A\*            | Goal-directed shortest-path search using a heuristic               |
+| $A\* $           | Goal-directed shortest-path search using a heuristic               |
 
 **Minimum spanning tree**
 
@@ -1103,7 +1103,7 @@ The maximum-flow problem seeks the greatest flow from a source to a destination 
 
 The max-flow min-cut theorem states:
 
-\\[ \text{Maximum flow}=\text{Minimum cut capacity} \\]
+$[ \text{Maximum flow}=\text{Minimum cut capacity} ]$
 
 Important algorithms include:
 
@@ -1130,7 +1130,7 @@ A tree is a connected, undirected graph containing no cycles.
 
 For a tree with n vertices:
 
-\\[ |E|=n-1 \\]
+$[ |E|=n-1 ]$
 
 **Tree terminology**
 
@@ -1187,7 +1187,7 @@ Trees are foundational to:
 
 **Definition:** Boolean algebra is an algebraic system operating on two values:
 
-\\[ \\{0,1\\} \\]
+$[ {0,1} ]$
 
 where 0 represents false and 1 represents true.
 
@@ -1195,27 +1195,27 @@ where 0 represents false and 1 represents true.
 
 | Operation | Symbol             | Meaning                        |
 | --------- | ------------------ | ------------------------------ |
-| AND       | \\(A\land B\\)     | True when both are true        |
-| OR        | \\(A\lor B\\)      | True when at least one is true |
-| NOT       | \\(¬A\\)           | Reverses the value             |
-| NAND      | \\(¬(A\land B)\\)  | NOT AND                        |
-| NOR       | \\(¬(A\lor B)\\)   | NOT OR                         |
-| XOR       | \\(A\oplus B\\)    | True when inputs differ        |
-| XNOR      | \\(¬(A\oplus B)\\) | True when inputs match         |
+| AND       | $(A\land B)$     | True when both are true        |
+| OR        | $(A\lor B) $     | True when at least one is true |
+| NOT       | $(¬A)$           | Reverses the value             |
+| NAND      | $(¬(A\land B))$  | NOT AND                        |
+| NOR       | $(¬(A\lor B))$   | NOT OR                         |
+| XOR       | $(A\oplus B)$    | True when inputs differ        |
+| XNOR      | $(¬(A\oplus B))$ | True when inputs match         |
 
 **Important Boolean laws**
 
 | Law          | Expression                                     |
 | ------------ | ---------------------------------------------- |
-| Identity     | \\(A\land1=A;\ A\lor0=A\\)                     |
-| Null         | \\(A\land0=0;\ A\lor1=1\\)                     |
-| Idempotent   | \\(A\land A=A;\ A\lor A=A\\)                   |
-| Complement   | \\(A\land¬A=0;\ A\lor¬A=1\\)                   |
-| Commutative  | \\(A\land B=B\land A\\)                        |
-| Associative  | \\((A\land B)\land C=A\land(B\land C)\\)       |
-| Distributive | \\(A\land(B\lor C)=(A\land B)\lor(A\land C)\\) |
-| Absorption   | \\(A\land(A\lor B)=A\\)                        |
-| De Morgan    | \\(¬(A\land B)=¬A\lor¬B\\)                     |
+| Identity     | $(A\land1=A;\ A\lor0=A)$                     |
+| Null         | $(A\land0=0;\ A\lor1=1) $                    |
+| Idempotent   | $(A\land A=A;\ A\lor A=A)$                   |
+| Complement   | $(A\land¬A=0;\ A\lor¬A=1)$                   |
+| Commutative  | $(A\land B=B\land A)$                        |
+| Associative  | $((A\land B)\land C=A\land(B\land C))$       |
+| Distributive | $(A\land(B\lor C)=(A\land B)\lor(A\land C))$ |
+| Absorption   | $(A\land(A\lor B)=A)$                        |
+| De Morgan    | $(¬(A\land B)=¬A\lor¬B)$                     |
 
 **Canonical forms**
 
@@ -1225,7 +1225,7 @@ An OR of AND terms.
 
 Example:
 
-\\[ AB+¬AC \\]
+$[ AB+¬AC ]$
 
 Product of Sums (POS):
 
@@ -1233,7 +1233,7 @@ An AND of OR terms.
 
 Example:
 
-\\[ (A+B)(¬A+C) \\]
+$[ (A+B)(¬A+C) ]$
 
 **Logic gates**
 
@@ -1287,47 +1287,47 @@ Continuous mathematics studies quantities that vary over continuous domains. App
 
 A probability space consists of:
 
-\\[ (\Omega,\mathcal{F},P) \\]
+$[ (\Omega,\mathcal{F},P) ]$
 
-- \\(\Omega\\): Sample space containing possible outcomes.
-- \\(\mathcal{F}\\): Collection of measurable events.
+- $(\Omega)$: Sample space containing possible outcomes.
+- $(\mathcal{F})$: Collection of measurable events.
 - P: Probability measure.
 
 **Probability axioms**
 
-1\. Non-negativity:
+1. Non-negativity:
 
-\\[ P(A)\geq0 \\]
+$[ P(A)\geq0 ]$
 
-2\. Normalization:
+1. Normalization:
 
-\\[ P(\Omega)=1 \\]
+$[ P(\Omega)=1 ]$
 
-3\. Countable additivity: For pairwise disjoint events,
+1. Countable additivity: For pairwise disjoint events,
 
-\\[ P\left(\bigcup_i A_i\right)=\sum_iP(A_i) \\]
+$[ P\left(\bigcup_i A_i\right)=\sum_iP(A_i) ]$
 
 **Basic probability rules**
 
 Complement:
 
-\\[ P(A^c)=1-P(A) \\]
+$[ P(A^c)=1-P(A) ]$
 
 Addition:
 
-\\[ P(A\cup B)=P(A)+P(B)-P(A\cap B) \\]
+$[ P(A\cup B)=P(A)+P(B)-P(A\cap B) ]$
 
 **Conditional probability**
 
 The probability of A occurring given that B has occurred:
 
-\\[ P(A\mid B)=\frac{P(A\cap B)}{P(B)} \\]
+$[ P(A\mid B)=\frac{P(A\cap B)}{P(B)} ]$
 
-provided \\(P(B)>0\\).
+provided $(P(B)>0)$.
 
 **Bayes' theorem**
 
-\\[ P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)} \\]
+$[ P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)} ]$
 
 Bayes' theorem updates prior beliefs using observed evidence.
 
@@ -1337,7 +1337,7 @@ Example: A fraud detection system estimates the probability that a transaction i
 
 Events A and B are independent if:
 
-\\[ P(A\cap B)=P(A)P(B) \\]
+$[ P(A\cap B)=P(A)P(B) ]$
 
 Independence does not mean that two events are mutually exclusive.
 
@@ -1354,25 +1354,25 @@ Types:
 
 For a discrete random variable:
 
-\\[ E[X]=\sum_x xP(X=x) \\]
+$[ E[X]=\sum_x xP(X=x) ]$
 
 For a continuous random variable with density f:
 
-\\[ E[X]=\int\_{-\infty}^{\infty}xf(x)\\,dx \\]
+$[ E[X]=\int\_{-\infty}^{\infty}xf(x),dx ]$
 
 Expected value represents the probability-weighted average.
 
 **Variance**
 
-\\[ Var(X)=E[(X-E[X])^2] \\]
+$[ Var(X)=E[(X-E[X])^2] ]$
 
 Equivalent expression:
 
-\\[ Var(X)=E[X^2]-E[X]^2 \\]
+$[ Var(X)=E[X^2]-E[X]^2 ]$
 
 Standard deviation:
 
-\\[ \sigma=\sqrt{Var(X)} \\]
+$[ \sigma=\sqrt{Var(X)} ]$
 
 **Important distributions**
 
@@ -1393,13 +1393,13 @@ Standard deviation:
 
 These provide bounds on how far random variables may deviate from their expected values.
 
-Markov's inequality, for nonnegative X and \\(a>0\\):
+Markov's inequality, for nonnegative $X$ and $(a>0)$:
 
-\\[ P(X\geq a)\leq\frac{E[X]}a \\]
+$[ P(X\geq a)\leq\frac{E[X]}a ]$
 
 Chebyshev's inequality:
 
-\\[ P(|X-E[X]|\geq a)\leq\frac{Var(X)}{a^2} \\]
+$[ P(|X-E[X]|\geq a)\leq\frac{Var(X)}{a^2} ]$
 
 Chernoff bounds provide stronger exponential tail bounds under suitable independence assumptions.
 
@@ -1483,7 +1483,7 @@ A point estimate uses one value to estimate an unknown parameter.
 
 Example:
 
-\\[ \bar{x}=\frac1n\sum\_{i=1}^{n}x_i \\]
+$[ \bar{x}=\frac1n\sum\_{i=1}^{n}x_i ]$
 
 **Confidence intervals**
 
@@ -1495,9 +1495,9 @@ A 95% confidence procedure does not mean that a particular computed interval has
 
 A hypothesis test evaluates evidence against a null hypothesis.
 
-- \\(H_0\\): Null hypothesis.
-- \\(H_1\\): Alternative hypothesis.
-- \\(\alpha\\): Significance level.
+- $(H_0)$: Null hypothesis.
+- $(H_1)$: Alternative hypothesis.
+- $(\alpha)$: Significance level.
 - p-value: Probability, assuming the null hypothesis and model assumptions, of obtaining a test statistic at least as extreme as the observed one.
 
 A small p-value does not measure the probability that the null hypothesis is true.
@@ -1511,19 +1511,19 @@ A small p-value does not measure the probability that the null hypothesis is tru
 
 Statistical power:
 
-\\[ Power=1-\beta \\]
+$[ Power=1-\beta ]$
 
-where \\(\beta\\) is the probability of a Type II error.
+where $(\beta)$ is the probability of a Type II error.
 
 **Regression**
 
 Linear regression models relationships between variables.
 
-\\[ y=\beta_0+\beta_1x+\epsilon \\]
+$[ y=\beta_0+\beta_1x+\epsilon ]$
 
 Multiple linear regression:
 
-\\[ y=\beta_0+\beta_1x_1+\cdots+\beta_kx_k+\epsilon \\]
+$[ y=\beta_0+\beta_1x_1+\cdots+\beta_kx_k+\epsilon ]$
 
 Regression can support prediction and explanation, but the interpretation depends on model assumptions and study design.
 
@@ -1533,7 +1533,7 @@ Correlation measures association between variables.
 
 Pearson correlation:
 
-\\[ r=\frac{Cov(X,Y)}{\sigma_X\sigma_Y} \\]
+$[ r=\frac{Cov(X,Y)}{\sigma_X\sigma_Y} ]$
 
 Correlation does not establish causation.
 
@@ -1549,7 +1549,7 @@ Possible explanations for correlation include:
 
 Bayesian inference updates probability distributions using observed data.
 
-\\[ Posterior\propto Likelihood\times Prior \\]
+$[ Posterior\propto Likelihood\times Prior ]$
 
 It provides a framework for incorporating prior information and updating uncertainty.
 
@@ -1580,23 +1580,23 @@ It is one of the most important mathematical foundations of machine learning, gr
 
 Example:
 
-\\[ v= \begin{bmatrix} 2\\\ 3 \end{bmatrix} \\]
+$[ v= \begin{bmatrix} 2\ 3 \end{bmatrix} ]$
 
-\\[ A= \begin{bmatrix} 1&2\\\ 3&4 \end{bmatrix} \\]
+$[ A= \begin{bmatrix} 1&2\ 3&4 \end{bmatrix} ]$
 
 **Vector operations**
 
 Addition:
 
-\\[ u+v \\]
+$[ u+v ]$
 
 Scalar multiplication:
 
-\\[ cv \\]
+$[ cv ]$
 
 Dot product:
 
-\\[ u\cdot v=\sum_i u_iv_i \\]
+$[ u\cdot v=\sum_i u_iv_i ]$
 
 The dot product measures alignment and is used in projections, similarity calculations, and machine learning.
 
@@ -1606,15 +1606,15 @@ A norm measures vector magnitude.
 
 Euclidean norm:
 
-\\[ \\|x\\|\_2=\sqrt{\sum_i x_i^2} \\]
+$[ |x|\_2=\sqrt{\sum_i x_i^2} ]$
 
 Manhattan norm:
 
-\\[ \\|x\\|\_1=\sum_i|x_i| \\]
+$[ |x|\_1=\sum_i|x_i| ]$
 
 Infinity norm:
 
-\\[ \\|x\\|\_\infty=\max_i|x_i| \\]
+$[ |x|\_\infty=\max_i|x_i| ]$
 
 **Matrices**
 
@@ -1629,21 +1629,21 @@ Important operations:
 
 Matrix multiplication:
 
-\\[ C=AB \\]
+$[ C=AB ]$
 
 where:
 
-\\[ C\_{ij}=\sum_k A\_{ik}B\_{kj} \\]
+$[ C\_{ij}=\sum_k A\_{ik}B\_{kj} ]$
 
 Matrix multiplication is generally not commutative:
 
-\\[ AB\neq BA \\]
+$[ AB\neq BA ]$
 
 **Systems of linear equations**
 
 A linear system can be represented as:
 
-\\[ Ax=b \\]
+$[ Ax=b ]$
 
 Possible outcomes:
 
@@ -1685,18 +1685,18 @@ It provides information about:
 
 For a square matrix A:
 
-\\[ Av=\lambda v \\]
+$[ Av=\lambda v ]$
 
 where:
 
 - v is an eigenvector.
-- \\(\lambda\\) is its corresponding eigenvalue.
+- ($\lambda$) is its corresponding eigenvalue.
 
 An eigenvector retains its direction under the transformation, although its magnitude and orientation may change according to the eigenvalue.
 
 **Singular Value Decomposition**
 
-\\[ A=U\Sigma V^T \\]
+$[ A=U\Sigma V^T ]$
 
 SVD decomposes a matrix into orthogonal transformations and scaling.
 
@@ -1738,7 +1738,7 @@ It has two main branches:
 
 A limit describes the value a function approaches as its input approaches a particular point.
 
-\\[ \lim\_{x\rightarrow a}f(x)=L \\]
+$[ \lim\_{x\rightarrow a}f(x)=L ]$
 
 Limits provide the formal foundation of derivatives and integrals.
 
@@ -1752,7 +1752,7 @@ Informally, its graph has no break at that point.
 
 A derivative measures instantaneous rate of change.
 
-\\[ f'(x)=\lim\_{h\rightarrow0}\frac{f(x+h)-f(x)}h \\]
+$[ f'(x)=\lim\_{h\rightarrow0}\frac{f(x+h)-f(x)}h ]$
 
 Interpretations:
 
@@ -1765,24 +1765,24 @@ Interpretations:
 
 | Rule     | Expression                     |
 | -------- | ------------------------------ |
-| Constant | \\(\frac d{dx}c=0\\)           |
-| Power    | \\(\frac d{dx}x^n=nx^{n-1}\\)  |
-| Sum      | \\((f+g)'=f'+g'\\)             |
-| Product  | \\((fg)'=f'g+fg'\\)            |
-| Quotient | \\((f/g)'=(f'g-fg')/g^2\\)     |
-| Chain    | \\((f(g(x)))'=f'(g(x))g'(x)\\) |
+| Constant | $(\frac d{dx}c=0)$           |
+| Power    | $(\frac d{dx}x^n=nx^{n-1})$  |
+| Sum      | $((f+g)'=f'+g')$             |
+| Product  | $((fg)'=f'g+fg')$            |
+| Quotient | $((f/g)'=(f'g-fg')/g^2)$     |
+| Chain    | $((f(g(x)))'=f'(g(x))g'(x))$ |
 
 **Partial derivatives**
 
 For multivariable functions, partial derivatives measure change with respect to one variable while holding the others fixed.
 
-\\[ \frac{\partial f}{\partial x} \\]
+$[ \frac{\partial f}{\partial x} ]$
 
 **Gradient**
 
 The gradient is a vector of partial derivatives:
 
-\\[ \nabla f= \begin{bmatrix} \frac{\partial f}{\partial x_1}\\\ \frac{\partial f}{\partial x_2}\\\ \vdots\\\ \frac{\partial f}{\partial x_n} \end{bmatrix} \\]
+$[ \nabla f= \begin{bmatrix} \frac{\partial f}{\partial x_1}\ \frac{\partial f}{\partial x_2}\ \vdots\ \frac{\partial f}{\partial x_n} \end{bmatrix} ]$
 
 It points in the direction of steepest local increase for a differentiable scalar-valued function under the standard Euclidean geometry.
 
@@ -1804,11 +1804,11 @@ Integration measures accumulation.
 
 Indefinite integral:
 
-\\[ \int f(x)\\,dx \\]
+$[ \int f(x),dx ]$
 
 Definite integral:
 
-\\[ \int_a^b f(x)\\,dx \\]
+$[ \int_a^b f(x),dx ]$
 
 The definite integral can represent signed area, accumulated quantity, or total change.
 
@@ -1818,7 +1818,7 @@ Differentiation and integration are closely connected.
 
 Under appropriate conditions:
 
-\\[ \frac d{dx}\int_a^x f(t)\\,dt=f(x) \\]
+$[ \frac d{dx}\int_a^x f(t),dt=f(x) ]$
 
 **Multivariable calculus**
 
@@ -1848,13 +1848,13 @@ Important topics:
 
 A general optimization problem:
 
-\\[ \min_x f(x) \\]
+$[ \min_x f(x) ]$
 
 subject to:
 
-\\[ g_i(x)\leq0 \\]
+$[ g_i(x)\leq0 ]$
 
-\\[ h_j(x)=0 \\]
+$[ h_j(x)=0 ]$
 
 **Important concepts**
 
@@ -1870,9 +1870,9 @@ subject to:
 
 A function f is convex if:
 
-\\[ f(tx+(1-t)y)\leq tf(x)+(1-t)f(y) \\]
+$[ f(tx+(1-t)y)\leq tf(x)+(1-t)f(y) ]$
 
-for \\(0\leq t\leq1\\).
+for $(0\leq t\leq1)$.
 
 For convex optimization problems, every local minimum is also a global minimum, provided the problem is formulated over a convex feasible domain.
 
@@ -1882,9 +1882,9 @@ Non-convex problems may have multiple local minima and more complicated landscap
 
 Gradient descent:
 
-\\[ x\_{t+1}=x_t-\eta\nabla f(x_t) \\]
+$[ x\_{t+1}=x_t-\eta\nabla f(x_t) ]$
 
-where \\(\eta\\) is the learning rate.
+where ($\eta$) is the learning rate.
 
 Stochastic gradient descent uses gradients estimated from samples or mini-batches.
 
@@ -1900,7 +1900,7 @@ Adam combines adaptive per-parameter learning rates with momentum-like estimates
 
 Newton's method uses gradient and curvature information:
 
-\\[ x\_{t+1}=x_t-H^{-1}\nabla f(x_t) \\]
+$[ x\_{t+1}=x_t-H^{-1}\nabla f(x_t) ]$
 
 where H is the Hessian.
 
@@ -1912,15 +1912,15 @@ Lagrange multipliers incorporate equality constraints into an objective.
 
 For:
 
-\\[ \min f(x) \\]
+$[ \min f(x) ]$
 
 subject to:
 
-\\[ g(x)=0 \\]
+$[ g(x)=0 ]$
 
 the Lagrangian is:
 
-\\[ \mathcal L(x,\lambda)=f(x)+\lambda g(x) \\]
+$[ \mathcal L(x,\lambda)=f(x)+\lambda g(x) ]$
 
 **Karush–Kuhn–Tucker conditions**
 
@@ -1937,11 +1937,11 @@ Under suitable regularity assumptions, KKT conditions are necessary for optimali
 
 **Linear programming**
 
-\\[ \min c^Tx \\]
+$[ \min c^Tx ]$
 
 subject to:
 
-\\[ Ax\leq b,\quad x\geq0 \\]
+$[ Ax\leq b,\quad x\geq0 ]$
 
 Linear programming optimizes a linear objective over a feasible region described by linear constraints.
 
@@ -1949,7 +1949,7 @@ Linear programming optimizes a linear objective over a feasible region described
 
 A common form is:
 
-\\[ \min_x\frac12x^TQx+c^Tx \\]
+$[ \min_x\frac12x^TQx+c^Tx ]$
 
 subject to linear constraints.
 
@@ -1986,7 +1986,7 @@ Entropy measures the uncertainty of a random variable.
 
 For discrete X:
 
-\\[ H(X)=-\sum_xp(x)\log_2p(x) \\]
+$[ H(X)=-\sum_xp(x)\log_2p(x) ]$
 
 Entropy is measured in bits when the logarithm is base 2.
 
@@ -1994,25 +1994,25 @@ A predictable variable has low entropy; a highly uncertain variable has higher e
 
 **Joint entropy**
 
-\\[ H(X,Y) \\]
+$[ H(X,Y) ]$
 
 measures the uncertainty associated with two random variables considered together.
 
 **Conditional entropy**
 
-\\[ H(X\mid Y) \\]
+$[ H(X\mid Y) ]$
 
 measures the remaining uncertainty in X after observing Y.
 
 **Mutual information**
 
-\\[ I(X;Y)=H(X)-H(X\mid Y) \\]
+$[ I(X;Y)=H(X)-H(X\mid Y) ]$
 
 It measures how much information one variable provides about another.
 
 **KL divergence**
 
-\\[ D\_{KL}(P\\|Q)=\sum_xp(x)\log\frac{p(x)}{q(x)} \\]
+$[ D\_{KL}(P|Q)=\sum_xp(x)\log\frac{p(x)}{q(x)} ]$
 
 KL divergence measures how one probability distribution differs from another.
 
@@ -2020,7 +2020,7 @@ It is not symmetric and is not a metric in the mathematical sense.
 
 **Cross-entropy**
 
-\\[ H(P,Q)=-\sum_xp(x)\log q(x) \\]
+$[ H(P,Q)=-\sum_xp(x)\log q(x) ]$
 
 It measures the expected encoding cost when a distribution Q is used to represent data generated by P.
 
@@ -2057,7 +2057,7 @@ Channel capacity is the maximum information rate that can be communicated reliab
 
 For a discrete memoryless channel:
 
-\\[ C=\max\_{P(X)}I(X;Y) \\]
+$[ C=\max\_{P(X)}I(X;Y) ]$
 
 **Kolmogorov complexity**
 
@@ -2108,29 +2108,29 @@ Departures
 
 **Important parameters**
 
-- \\(\lambda\\): Arrival rate.
-- \\(\mu\\): Service rate per server.
+- ($\lambda$): Arrival rate.
+- ($\mu$): Service rate per server.
 - L: Average number of entities in the system.
 - Lq: Average number waiting in the queue.
 - W: Average time in the system.
 - Wq: Average waiting time in the queue.
-- \\(\rho\\): Server utilization.
+- ($\rho$): Server utilization.
 
 **Little's Law**
 
-\\[ L=\lambda W \\]
+$[ L=\lambda W ]$
 
 It relates average population, arrival rate, and average time in a stable system.
 
 For the waiting queue:
 
-\\[ L_q=\lambda W_q \\]
+$[ L_q=\lambda W_q ]$
 
 **Kendall notation**
 
 A common queue notation is:
 
-\\[ A/S/c \\]
+$[ A/S/c ]$
 
 where:
 
@@ -2148,23 +2148,23 @@ M/M/1 means:
 
 For a stable M/M/1 queue:
 
-\\[ \rho=\frac{\lambda}{\mu}<1 \\]
+$[ \rho=\frac{\lambda}{\mu}<1 ]$
 
 Average number in the system:
 
-\\[ L=\frac{\rho}{1-\rho} \\]
+$[ L=\frac{\rho}{1-\rho} ]$
 
 Average time in the system:
 
-\\[ W=\frac1{\mu-\lambda} \\]
+$[ W=\frac1{\mu-\lambda} ]$
 
 Average number waiting:
 
-\\[ L_q=\frac{\rho^2}{1-\rho} \\]
+$[ L_q=\frac{\rho^2}{1-\rho} ]$
 
 Average waiting time:
 
-\\[ W_q=\frac{\rho}{\mu-\lambda} \\]
+$[ W_q=\frac{\rho}{\mu-\lambda} ]$
 
 **Important caution**
 
@@ -2227,7 +2227,7 @@ Feedback allows a system to correct deviations between desired and actual behavi
 
 PID combines three control components:
 
-\\[ u(t)=K_pe(t)+K_i\int e(t)dt+K_d\frac{de(t)}{dt} \\]
+$[ u(t)=K_pe(t)+K_i\int e(t)dt+K_d\frac{de(t)}{dt} ]$
 
 - Proportional: Responds to current error.
 - Integral: Responds to accumulated error.
@@ -2237,9 +2237,9 @@ PID combines three control components:
 
 A continuous-time linear system can be represented as:
 
-\\[ \dot{x}=Ax+Bu \\]
+$[ \dot{x}=Ax+Bu ]$
 
-\\[ y=Cx+Du \\]
+$[ y=Cx+Du ]$
 
 where:
 
@@ -2263,7 +2263,7 @@ Important stability concepts include:
 
 A discrete-time state-space system can be represented as:
 
-\\[ x\_{k+1}=Ax_k+Bu_k \\]
+$[ x\_{k+1}=Ax_k+Bu_k ]$
 
 This is useful in digital controllers and sampled systems.
 
@@ -2287,7 +2287,7 @@ It models systems whose behavior evolves under uncertainty.
 
 A stochastic process can be represented as:
 
-\\[ \\{X_t:t\in T\\} \\]
+$[ {X_t:t\in T} ]$
 
 where T is an index set, commonly representing time.
 
@@ -2295,7 +2295,7 @@ where T is an index set, commonly representing time.
 
 A process has the Markov property if its future state depends on the present state rather than the entire past, conditional on the present.
 
-\\[ P(X\_{t+1}\mid X_t,\ldots,X_0) = P(X\_{t+1}\mid X_t) \\]
+$[ P(X\_{t+1}\mid X_t,\ldots,X_0) = P(X\_{t+1}\mid X_t) ]$
 
 **Markov chains**
 
@@ -2318,15 +2318,15 @@ Example:
 
 The transition matrix P describes the probabilities of moving between states.
 
-A stationary distribution \\(\pi\\), when it exists, satisfies:
+A stationary distribution ($\pi$), when it exists, satisfies:
 
-\\[ \pi P=\pi \\]
+$[ \pi P=\pi ]$
 
 **Martingales**
 
 A martingale is a stochastic process whose expected next value, conditioned on the available past information, equals its current value:
 
-\\[ E[X\_{n+1}\mid\mathcal F_n]=X_n \\]
+$[ E[X\_{n+1}\mid\mathcal F_n]=X_n ]$
 
 It is a mathematical model of a fair process under the specified probability framework.
 
@@ -2367,12 +2367,12 @@ It is an advanced foundation for modern probability and analysis.
 
 A measurable space consists of:
 
-\\[ (\Omega,\mathcal F) \\]
+$[ (\Omega,\mathcal F) ]$
 
 where:
 
-- \\(\Omega\\) is a set.
-- \\(\mathcal F\\) is a sigma-algebra over that set.
+- ($\Omega$) is a set.
+- ($\mathcal F$) is a sigma-algebra over that set.
 
 **Sigma-algebra**
 
@@ -2388,9 +2388,9 @@ It also contains the empty set and is closed under countable intersections.
 
 A measure assigns a nonnegative size to measurable sets.
 
-A measure \\(\mu\\) satisfies:
+A measure ($\mu$) satisfies:
 
-\\[ \mu(\varnothing)=0 \\]
+$[ \mu(\varnothing)=0 ]$
 
 and countable additivity over pairwise disjoint measurable sets.
 
@@ -2476,9 +2476,9 @@ It is an advanced subject and is not a prerequisite for ordinary programming or 
 
 A set C is convex if, for every pair of points x and y in C:
 
-\\[ tx+(1-t)y\in C \\]
+$[ tx+(1-t)y\in C ]$
 
-for every \\(0\leq t\leq1\\).
+for every $(0\leq t\leq1)$.
 
 In other words, the line segment connecting any two points in the set lies entirely inside the set.
 
@@ -2486,7 +2486,7 @@ In other words, the line segment connecting any two points in the set lies entir
 
 A function is convex if:
 
-\\[ f(tx+(1-t)y)\leq tf(x)+(1-t)f(y) \\]
+$[ f(tx+(1-t)y)\leq tf(x)+(1-t)f(y) ]$
 
 **Subgradients**
 
@@ -2494,7 +2494,7 @@ For a convex function, a subgradient generalizes the concept of a derivative to 
 
 A vector g is a subgradient at x if:
 
-\\[ f(y)\geq f(x)+g^T(y-x) \\]
+$[ f(y)\geq f(x)+g^T(y-x) ]$
 
 for all y in the function's domain.
 
@@ -2502,7 +2502,7 @@ for all y in the function's domain.
 
 The convex conjugate of f is:
 
-\\[ f^\*(y)=\sup_x(y^Tx-f(x)) \\]
+$[ f^\*(y)=\sup_x(y^Tx-f(x)) ]$
 
 It is important in convex duality and optimization.
 
@@ -2557,7 +2557,7 @@ Conditioning measures how sensitive a mathematical problem is to small changes i
 
 For a nonsingular matrix A, a common condition number is:
 
-\\[ \kappa(A)=\\|A\\|\\|A^{-1}\\| \\]
+$[ \kappa(A)=|A||A^{-1}| ]$
 
 A large condition number indicates that the problem may be sensitive to perturbations.
 

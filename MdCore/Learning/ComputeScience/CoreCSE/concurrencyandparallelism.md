@@ -15,6 +15,7 @@ These concepts are essential in operating systems, multicore processors, distrib
 **Definition:** The ability of a system to manage multiple tasks that make progress during overlapping periods.
 
 Tasks may execute:
+
 - Interleaved on a single CPU core.
 - Simultaneously on multiple CPU cores.
 - Across multiple processors or machines.
@@ -56,7 +57,7 @@ Tasks execute simultaneously.
 ### Concurrency vs Parallelism
 
 | Property | Concurrency | Parallelism |
-|---|---|---|
+| --- | --- | --- |
 | Main concern | Managing multiple tasks | Simultaneous execution |
 | Requires multiple cores | No | Usually |
 | Execution | Interleaved or simultaneous | Simultaneous |
@@ -81,6 +82,7 @@ Task C:                                      C1 ---- C2
 The operating system manages multiple processes or threads.
 
 Types:
+
 - Preemptive multitasking.
 - Cooperative multitasking.
 - Time-sharing.
@@ -97,7 +99,7 @@ Multiple processes execute independently, potentially across multiple processor 
 ### Concurrency Abstraction Levels
 
 | Level | Description |
-|---|---|
+| --- | --- |
 | Instruction-level | Independent machine instructions overlap |
 | Data-level | Same operation applied to multiple data elements |
 | Task-level | Independent tasks execute concurrently |
@@ -134,6 +136,7 @@ Processes provide isolation between applications.
 A thread is an execution sequence within a process.
 
 Threads in the same process commonly share:
+
 - Code.
 - Global data.
 - Heap.
@@ -141,6 +144,7 @@ Threads in the same process commonly share:
 - Process resources.
 
 Each thread has its own:
+
 - Stack.
 - Registers.
 - Program counter.
@@ -150,7 +154,7 @@ Each thread has its own:
 ### Process vs Thread
 
 | Property | Process | Thread |
-|---|---|---|
+| --- | --- | --- |
 | Address space | Usually independent | Shared within process |
 | Resource ownership | Own process resources | Uses process resources |
 | Creation cost | Generally higher | Generally lower |
@@ -164,12 +168,14 @@ Each thread has its own:
 Threads managed by a runtime or user-space library.
 
 Advantages:
+
 - Low creation overhead.
 - Fast scheduling.
 - Custom scheduling policies.
 - Can support very large numbers of logical tasks.
 
 Limitations:
+
 - Runtime must coordinate with the OS.
 - Blocking operations can affect execution depending on the threading model.
 - Parallelism depends on how the runtime maps tasks to kernel execution contexts.
@@ -179,11 +185,13 @@ Limitations:
 Threads managed and scheduled by the operating system.
 
 Advantages:
+
 - Can execute in parallel across CPU cores.
 - OS can schedule individual threads.
 - Blocking one thread need not block other threads in the process.
 
 Limitations:
+
 - Kernel scheduling overhead.
 - Context-switching cost.
 - Resource consumption.
@@ -206,6 +214,7 @@ User Threads:
 ```
 
 Characteristics:
+
 - User-space scheduling.
 - Low overhead.
 - No true multicore parallelism through that single kernel thread.
@@ -223,6 +232,7 @@ T4 -------- K4
 ```
 
 Characteristics:
+
 - Supports parallel execution.
 - Kernel manages scheduling.
 - Higher resource overhead than purely user-managed threads.
@@ -240,6 +250,7 @@ User Tasks:
 ```
 
 Characteristics:
+
 - Flexible scheduling.
 - Potentially large task counts.
 - Parallel execution over multiple kernel threads.
@@ -248,12 +259,15 @@ Characteristics:
 ### Fibers and Coroutines
 
 **Fiber**
+
 - A lightweight execution context, often scheduled cooperatively in user space.
 
 **Coroutine**
+
 - A function or execution unit that can suspend and resume its execution.
 
 Coroutines are useful for:
+
 - Asynchronous I/O.
 - State machines.
 - Cooperative scheduling.
@@ -264,6 +278,7 @@ Coroutines are useful for:
 Threads implemented and scheduled by a language runtime rather than directly corresponding one-to-one with operating-system threads.
 
 Examples and related models:
+
 - Go goroutines.
 - Erlang processes.
 - Java virtual threads.
@@ -297,6 +312,7 @@ An event loop processes events and dispatches callbacks or resumable tasks.
 ```
 
 Useful for:
+
 - Network servers.
 - GUI applications.
 - Asynchronous runtimes.
@@ -345,6 +361,7 @@ Actual states and transitions depend on the OS and runtime.
 The scheduler determines which runnable thread receives processor time.
 
 Important scheduling dimensions:
+
 - Priority.
 - Fairness.
 - CPU affinity.
@@ -358,6 +375,7 @@ Important scheduling dimensions:
 The scheduler can interrupt a running thread and select another runnable thread.
 
 Advantages:
+
 - Better responsiveness.
 - Supports time-sharing.
 - Prevents one ordinary thread from monopolizing a CPU indefinitely.
@@ -367,11 +385,13 @@ Advantages:
 A task voluntarily yields execution.
 
 Advantages:
+
 - Simpler task switching.
 - Reduced scheduling complexity.
 - Predictable cooperative control flow.
 
 Limitations:
+
 - A task that fails to yield can delay others.
 - Blocking operations can stall the execution context.
 
@@ -384,11 +404,13 @@ A thread receives a bounded execution interval, or time slice, before the schedu
 Constrains a thread or process to run on selected CPU cores.
 
 Potential benefits:
+
 - Improved cache locality.
 - Reduced migration.
 - More predictable execution.
 
 Potential drawbacks:
+
 - Reduced scheduling flexibility.
 - Uneven CPU utilization.
 - Poor affinity decisions can reduce performance.
@@ -410,6 +432,7 @@ Worker 3 Queue: [D]
 ```
 
 Used by:
+
 - Fork-join runtimes.
 - Parallel task schedulers.
 - Some language runtimes.
@@ -418,7 +441,7 @@ Used by:
 ### Scheduling Policies
 
 | Policy | Description | Typical Use |
-|---|---|---|
+| --- | --- | --- |
 | FIFO | Execute tasks in arrival order | Simple task queues |
 | Round Robin | Rotate among runnable tasks | Time-sharing |
 | Priority | Prefer higher-priority tasks | OS and real-time scheduling |
@@ -435,6 +458,7 @@ Used by:
 Shared state is data accessible by multiple concurrent execution contexts.
 
 Examples:
+
 - Global variables.
 - Shared objects.
 - Database records.
@@ -471,6 +495,7 @@ A data race occurs when multiple threads access the same memory location concurr
 A data race can cause undefined behavior in languages such as C and C++.
 
 **Distinction:**
+
 - Race condition is a broader correctness problem caused by execution ordering.
 - Data race is a specific unsynchronized memory-access problem.
 
@@ -511,6 +536,7 @@ Without synchronization, availability may change after the check.
 A security-relevant race in which a condition is checked and the resource changes before it is used.
 
 Common examples:
+
 - File path validation.
 - Permission checks.
 - Temporary file handling.
@@ -521,6 +547,7 @@ Common examples:
 A function is reentrant if it can be safely entered again before a previous invocation has completed.
 
 This often requires:
+
 - No unsafe shared mutable state.
 - Local or independently managed state.
 - Safe handling of external resources.
@@ -531,6 +558,7 @@ This often requires:
 A component is thread-safe if it behaves correctly when accessed concurrently under its documented usage contract.
 
 Thread safety may be achieved through:
+
 - Immutable data.
 - Locks.
 - Atomic operations.
@@ -566,6 +594,7 @@ unlock(mutex)
 ```
 
 Properties:
+
 - Usually has ownership semantics.
 - The thread that locks it is expected to unlock it.
 - Contending threads may block or use adaptive spinning.
@@ -583,10 +612,12 @@ acquire_lock();
 ```
 
 Advantages:
+
 - Avoids sleeping and wake-up overhead.
 - Useful for very short critical sections.
 
 Disadvantages:
+
 - Wastes CPU cycles while waiting.
 - Poor for long waits.
 - Can perform badly under oversubscription.
@@ -594,6 +625,7 @@ Disadvantages:
 ### Read-Write Lock
 
 Allows:
+
 - Multiple concurrent readers.
 - A single writer with exclusive access.
 
@@ -610,6 +642,7 @@ Writer:       W1
 Useful when reads greatly outnumber writes.
 
 Trade-offs:
+
 - More complex than mutexes.
 - Writer starvation may occur in some implementations.
 - Overhead can exceed benefits for short operations.
@@ -627,10 +660,12 @@ Attempts to acquire a lock within a specified time limit.
 ### Lock Granularity
 
 **Coarse-Grained Locking**
+
 - One lock protects a large region or object graph.
 - Simpler but may reduce concurrency.
 
 **Fine-Grained Locking**
+
 - Multiple locks protect smaller regions.
 - Can improve concurrency.
 - Increases complexity and deadlock risk.
@@ -640,6 +675,7 @@ Attempts to acquire a lock within a specified time limit.
 Occurs when multiple execution contexts compete for the same lock.
 
 High contention can cause:
+
 - Blocking.
 - Scheduling overhead.
 - Cache-line bouncing.
@@ -659,6 +695,7 @@ A situation where multiple threads queue behind a lock holder, and scheduling or
 A synchronization primitive represented by a counter.
 
 Operations:
+
 - `wait()` / P: decrement when possible; otherwise block.
 - `signal()` / V: increment and potentially wake a waiter.
 
@@ -686,7 +723,7 @@ Task D releases: count = 3
 ### Mutex vs Semaphore
 
 | Property | Mutex | Semaphore |
-|---|---|---|
+| --- | --- | --- |
 | Main purpose | Mutual exclusion | Resource counting or signaling |
 | Ownership | Usually owned by locking thread | Generally no owner |
 | Counter | Binary state | Integer count |
@@ -714,6 +751,7 @@ unlock(mutex)
 The wait operation atomically releases the mutex while sleeping and reacquires it before returning.
 
 **Why use a loop?**
+
 - Spurious wake-ups may occur.
 - Another thread may consume the condition before the awakened thread proceeds.
 - The condition must be checked again while holding the lock.
@@ -721,6 +759,7 @@ The wait operation atomically releases the mutex while sleeping and reacquires i
 ### Monitor
 
 A high-level synchronization construct that combines:
+
 - Shared state.
 - Mutual exclusion.
 - Operations on that state.
@@ -749,7 +788,7 @@ Unlike a reusable barrier, a basic latch is generally one-shot.
 ### Semaphore, Mutex, Monitor and Barrier
 
 | Primitive | Main Purpose |
-|---|---|
+| --- | --- |
 | Mutex | Protect critical sections |
 | Semaphore | Resource counting and signaling |
 | Condition Variable | Wait for a condition |
@@ -804,20 +843,25 @@ Thread B:
 ### Deadlock Handling
 
 **Prevention**
+
 - Design the system so at least one necessary condition cannot hold.
 
 Examples:
+
 - Enforce a global resource acquisition order.
 - Avoid holding one lock while requesting another.
 - Use non-blocking acquisition where appropriate.
 
 **Avoidance**
+
 - Grant requests only when the resulting state remains safe.
 
 **Detection**
+
 - Identify cycles or resource-allocation dependencies.
 
 **Recovery**
+
 - Abort selected operations.
 - Release resources.
 - Roll back transactions.
@@ -828,14 +872,13 @@ Examples:
 A deadlock-avoidance algorithm that checks whether resource allocation leaves the system in a safe state.
 
 Important structures:
+
 - Available resources.
 - Maximum demand.
 - Current allocation.
 - Remaining need.
 
-\[
-Need = Max - Allocation
-\]
+$Need = Max - Allocation$
 
 A state is safe if there exists an ordering in which every process can obtain its remaining required resources, finish, and release its resources.
 
@@ -852,6 +895,7 @@ For multiple resource instances, a cycle alone is not always sufficient to prove
 Threads remain active but repeatedly react to one another without making useful progress.
 
 Example:
+
 - Two threads repeatedly release and retry resources in response to each other.
 
 ### Starvation
@@ -859,6 +903,7 @@ Example:
 A thread waits indefinitely because other threads continually receive resources or execution opportunities.
 
 Possible causes:
+
 - Unfair scheduling.
 - Priority imbalance.
 - Lock acquisition policies.
@@ -871,6 +916,7 @@ A high-priority task is blocked by a lower-priority task holding a required reso
 A medium-priority task may prevent the lower-priority task from running and releasing that resource.
 
 Mitigations:
+
 - Priority inheritance.
 - Priority ceiling protocols.
 - Short critical sections.
@@ -879,7 +925,7 @@ Mitigations:
 ### Comparison
 
 | Problem | Main Characteristic |
-|---|---|
+| --- | --- |
 | Deadlock | Tasks cannot progress |
 | Livelock | Tasks execute but make no useful progress |
 | Starvation | A task is indefinitely denied resources |
@@ -894,7 +940,7 @@ IPC allows processes or independent execution contexts to exchange information a
 ### IPC Mechanisms
 
 | Mechanism | Characteristics | Typical Use |
-|---|---|---|
+| --- | --- | --- |
 | Anonymous Pipe | Usually unidirectional byte stream | Parent-child communication |
 | Named Pipe (FIFO) | Named byte stream | Unrelated local processes |
 | Message Queue | Structured messages | Asynchronous communication |
@@ -919,6 +965,7 @@ Process B
 ```
 
 Characteristics:
+
 - Commonly used in Unix pipelines.
 - Often unidirectional.
 - Requires coordination of readers and writers.
@@ -933,11 +980,13 @@ A FIFO has a filesystem-visible name and can connect unrelated local processes.
 Processes send and receive discrete messages.
 
 Advantages:
+
 - Message boundaries are preserved.
 - Supports asynchronous communication.
 - Can decouple sender and receiver.
 
 Considerations:
+
 - Queue limits.
 - Message ordering.
 - Serialization.
@@ -948,11 +997,13 @@ Considerations:
 Multiple processes map the same memory region.
 
 Advantages:
+
 - High throughput.
 - Avoids repeated message copying in suitable designs.
 - Useful for large data transfers.
 
 Challenges:
+
 - Synchronization.
 - Memory ownership.
 - Buffer lifecycle.
@@ -964,6 +1015,7 @@ Challenges:
 Provide local inter-process communication through a socket interface.
 
 Useful for:
+
 - Local services.
 - Daemons.
 - Database clients.
@@ -974,6 +1026,7 @@ Useful for:
 Enable communication between processes over a network.
 
 Common types:
+
 - TCP stream sockets.
 - UDP datagram sockets.
 - Raw sockets, subject to platform privileges and restrictions.
@@ -981,6 +1034,7 @@ Common types:
 ### IPC Selection
 
 Choose based on:
+
 - Data volume.
 - Latency.
 - Process boundaries.
@@ -1003,6 +1057,7 @@ Concurrent software needs explicit rules for visibility and ordering.
 Defines the guarantees governing how memory operations appear to different threads.
 
 A memory model specifies:
+
 - Ordering constraints.
 - Atomicity.
 - Visibility.
@@ -1024,6 +1079,7 @@ A relation that establishes ordering between operations.
 If operation A happens-before operation B, the memory model guarantees the required visibility and ordering from A to B.
 
 Common sources:
+
 - Mutex unlock followed by a successful lock of the same mutex.
 - Release operation observed by an acquire operation.
 - Thread creation and joining rules.
@@ -1042,9 +1098,11 @@ Allows more reordering and requires programmers to establish only the necessary 
 ### Acquire and Release Semantics
 
 **Release**
+
 - Publishes prior writes to an appropriate synchronization relationship.
 
 **Acquire**
+
 - Ensures subsequent reads and writes observe operations published through the corresponding synchronization relationship.
 
 Conceptual example:
@@ -1075,6 +1133,7 @@ Types and guarantees vary by architecture and programming language.
 Operations that appear indivisible with respect to concurrent access.
 
 Examples:
+
 - Atomic load.
 - Atomic store.
 - Atomic exchange.
@@ -1099,6 +1158,7 @@ else:
 ```
 
 Used in:
+
 - Lock-free algorithms.
 - Concurrent counters.
 - Atomic state transitions.
@@ -1111,6 +1171,7 @@ A CAS operation may observe a value that changed from A to B and back to A.
 The value appears unchanged, even though the underlying state has changed.
 
 Mitigations:
+
 - Version counters.
 - Tagged pointers.
 - Hazard pointers.
@@ -1120,6 +1181,7 @@ Mitigations:
 ### Language Memory Models
 
 Examples:
+
 - C and C++ memory models.
 - Java Memory Model.
 - Rust atomic and synchronization semantics.
@@ -1153,7 +1215,7 @@ An operation completes if it eventually executes in isolation without interferen
 ### Progress Guarantees
 
 | Guarantee | Meaning |
-|---|---|
+| --- | --- |
 | Blocking | Progress may depend on another thread releasing a resource |
 | Obstruction-free | Progress when executing alone |
 | Lock-free | System-wide progress |
@@ -1188,6 +1250,7 @@ Removing a node from a concurrent structure does not automatically make it safe 
 Other threads may still hold references.
 
 Techniques:
+
 - Hazard pointers.
 - Epoch-based reclamation.
 - Read-copy-update (RCU).
@@ -1207,6 +1270,7 @@ Objects are reclaimed only after all threads have passed through a safe epoch bo
 A synchronization technique optimized for read-heavy workloads.
 
 Typical pattern:
+
 1. Readers access data with minimal synchronization.
 2. Writers create or update a copy.
 3. Writers publish the new version.
@@ -1219,6 +1283,7 @@ Common in operating-system kernels and read-heavy systems.
 Lock-free programming can improve progress guarantees, but it is not automatically faster.
 
 Challenges:
+
 - Memory reclamation.
 - ABA.
 - Cache contention.
@@ -1297,6 +1362,7 @@ Input
 A problem is divided into smaller subproblems, solved independently, and combined.
 
 Example:
+
 - Parallel merge sort.
 - Parallel tree traversal.
 - Parallel matrix multiplication.
@@ -1324,12 +1390,15 @@ A task forks parallel subtasks and later joins their results.
 A programming model for processing large datasets.
 
 **Map**
+
 - Transforms input records into intermediate key-value pairs.
 
 **Shuffle**
+
 - Groups values by key.
 
 **Reduce**
+
 - Aggregates values for each key.
 
 ```text
@@ -1367,7 +1436,7 @@ Useful for graph algorithms and distributed parallel computation.
 ### Parallel Programming Model Comparison
 
 | Model | Main Idea | Typical Workloads |
-|---|---|---|
+| --- | --- | --- |
 | Data Parallel | Same operation over partitions | Arrays, tensors |
 | Task Parallel | Different tasks execute concurrently | Services, applications |
 | Pipeline | Work flows through stages | Media processing |
@@ -1384,6 +1453,7 @@ Useful for graph algorithms and distributed parallel computation.
 A parallel algorithm divides a problem into independent or partially independent units.
 
 Common strategies:
+
 - Data decomposition.
 - Functional decomposition.
 - Recursive decomposition.
@@ -1395,11 +1465,13 @@ Common strategies:
 The size of work assigned to an individual task.
 
 **Fine-Grained Tasks**
+
 - Small tasks.
 - More scheduling and coordination overhead.
 - Greater flexibility.
 
 **Coarse-Grained Tasks**
+
 - Larger tasks.
 - Less scheduling overhead.
 - Potentially lower load balance.
@@ -1409,9 +1481,11 @@ The size of work assigned to an individual task.
 Distributes work so processing units remain effectively utilized.
 
 **Static Load Balancing**
+
 - Work assigned before execution.
 
 **Dynamic Load Balancing**
+
 - Work assigned or redistributed during execution.
 
 ### Load Imbalance
@@ -1419,6 +1493,7 @@ Distributes work so processing units remain effectively utilized.
 Occurs when some workers finish much earlier than others.
 
 Consequences:
+
 - Idle processors.
 - Reduced throughput.
 - Longer completion time.
@@ -1426,6 +1501,7 @@ Consequences:
 ### Granularity vs Overhead
 
 A parallel task should perform enough useful work to justify:
+
 - Task creation.
 - Scheduling.
 - Synchronization.
@@ -1435,26 +1511,29 @@ A parallel task should perform enough useful work to justify:
 ### Work and Span
 
 **Work (T₁)**
+
 - Total amount of computation performed by a program.
 
 **Span (T∞)**
+
 - Length of the longest dependency chain, assuming unlimited processors.
 
 A lower bound on execution time using \(P\) processors is:
 
-\[
+$$
 T_P \geq \max\left(\frac{T_1}{P}, T_\infty\right)
-\]
+$$
 
 This highlights two limitations:
+
 - Total work.
 - Critical-path dependencies.
 
 ### Parallelism
 
-\[
+$$
 Parallelism = \frac{T_1}{T_\infty}
-\]
+$$
 
 This estimates the average available parallelism of an algorithm.
 
@@ -1462,9 +1541,9 @@ This estimates the average available parallelism of an algorithm.
 
 Sequential:
 
-\[
+$$
 S = \sum_{i=1}^{n} x_i
-\]
+$$
 
 Parallel reduction:
 
@@ -1490,19 +1569,20 @@ A tree reduction can reduce the dependency depth from \(O(n)\) to \(O(\log n)\),
 
 Measures how much faster a parallel implementation executes compared with a sequential implementation.
 
-\[
+$$
 Speedup(P) = \frac{T_1}{T_P}
-\]
+$$
 
 Where:
-- \(T_1\): Sequential execution time.
-- \(T_P\): Execution time using \(P\) processors.
+
+- $($T_1)$: Sequential execution time.
+- $(T_P)$: Execution time using $(P)$ processors.
 
 ### Linear Speedup
 
-\[
+$$
 Speedup(P)=P
-\]
+$$
 
 An idealized case in which performance improves proportionally to processor count.
 
@@ -1511,6 +1591,7 @@ An idealized case in which performance improves proportionally to processor coun
 Occurs when measured speedup exceeds the processor count.
 
 Possible reasons:
+
 - Better cache utilization.
 - Reduced memory pressure.
 - Algorithmic differences.
@@ -1523,6 +1604,7 @@ It does not mean processors perform more than their physical computational capac
 Occurs when speedup is lower than the number of processors.
 
 Common causes:
+
 - Serial work.
 - Synchronization overhead.
 - Communication overhead.
@@ -1532,35 +1614,31 @@ Common causes:
 
 ### Efficiency
 
-\[
-Efficiency(P)=\frac{Speedup(P)}{P}
-\]
+$Efficiency(P)=\frac{Speedup(P)}{P}$
 
 ### Amdahl's Law
 
 Models speedup when a fraction of a workload remains serial.
 
-\[
-Speedup(P)=\frac{1}{S+\frac{1-S}{P}}
-\]
+$Speedup(P)=\frac{1}{S+\frac{1-S}{P}}$
 
 Where:
-- \(S\): Serial fraction.
-- \(P\): Number of processors.
 
-As \(P\) increases, the serial portion limits total speedup.
+- $(S)$: Serial fraction.
+- $(P)$: Number of processors.
+
+As $(P)$ increases, the serial portion limits total speedup.
 
 ### Gustafson's Law
 
 Models scaling by increasing the problem size as more processors become available.
 
-\[
-Speedup(P)=P-S(P-1)
-\]
+$Speedup(P)=P-S(P-1)$
 
 Where:
-- \(S\): Serial fraction of execution time on the parallel system.
-- \(P\): Number of processors.
+
+- $(S)$: Serial fraction of execution time on the parallel system.
+- $(P)$: Number of processors.
 
 ### Strong Scaling
 
@@ -1577,7 +1655,7 @@ Question: Can execution time remain approximately constant as the system grows?
 ### Scaling Comparison
 
 | Concept | Problem Size | Main Goal |
-|---|---|---|
+| --- | --- | --- |
 | Strong Scaling | Fixed | Reduce execution time |
 | Weak Scaling | Grows with processors | Maintain execution time |
 | Amdahl's Law | Fixed-workload model | Understand serial limits |
@@ -1586,6 +1664,7 @@ Question: Can execution time remain approximately constant as the system grows?
 ### Parallel Overhead
 
 Sources include:
+
 - Task creation.
 - Thread scheduling.
 - Synchronization.
@@ -1601,9 +1680,7 @@ A parallel algorithm is cost-optimal when its total processor-time cost is withi
 
 Conceptually:
 
-\[
-P \times T_P = O(T_1)
-\]
+$$P \times T_P = O(T_1)$$
 
 ### Scalability Factors
 
@@ -1629,6 +1706,7 @@ Modern CPUs exploit several forms of parallelism internally.
 Multiple independent instructions are executed or overlapped.
 
 Techniques:
+
 - Pipelining.
 - Superscalar execution.
 - Out-of-order execution.
@@ -1640,6 +1718,7 @@ Techniques:
 One instruction processes multiple data elements.
 
 Technologies:
+
 - SIMD.
 - Vector instructions.
 - GPU execution.
@@ -1654,10 +1733,12 @@ Multiple independent threads execute on different cores or hardware contexts.
 Allows multiple hardware threads to share resources within one physical core.
 
 Benefits:
+
 - Better utilization when one thread stalls.
 - Improved throughput for suitable workloads.
 
 Trade-offs:
+
 - Resource contention.
 - Shared caches and execution units.
 - Variable per-thread performance.
@@ -1677,7 +1758,7 @@ Executes predicted paths before control-flow outcomes are confirmed.
 ### Parallelism Comparison
 
 | Type | Parallelized Unit |
-|---|---|
+| --- | --- |
 | ILP | Instructions |
 | DLP | Data elements |
 | TLP | Threads |
@@ -1741,18 +1822,22 @@ The system or runtime manages an operation and notifies the application when it 
 ### Readiness vs Completion
 
 **Readiness-Based I/O**
+
 - Notifies that an operation can likely proceed without blocking.
 - The application performs the operation.
 
 Examples:
+
 - `epoll`.
 - `kqueue`.
 - `poll`.
 
 **Completion-Based I/O**
+
 - Notifies that an initiated operation has completed.
 
 Examples:
+
 - Windows I/O Completion Ports.
 - Certain asynchronous storage interfaces.
 - `io_uring` completion queues.
@@ -1789,6 +1874,7 @@ A loop that waits for and dispatches events.
 A callback is a function invoked when an event or operation completes.
 
 Challenges:
+
 - Nested callbacks.
 - Error propagation.
 - Complex control flow.
@@ -1820,6 +1906,7 @@ The `await` operation suspends the current asynchronous task rather than necessa
 Allows an asynchronous operation or task to be stopped or abandoned.
 
 Important concerns:
+
 - Cooperative cancellation.
 - Resource cleanup.
 - Partial completion.
@@ -1831,6 +1918,7 @@ Important concerns:
 A mechanism for preventing producers from overwhelming consumers.
 
 Examples:
+
 - Bounded queues.
 - Flow control.
 - Demand signaling.
@@ -1842,6 +1930,7 @@ Examples:
 Organizes concurrent tasks into explicit parent-child scopes.
 
 Principles:
+
 - Child tasks have bounded lifetimes.
 - Parent tasks coordinate completion.
 - Errors propagate through defined relationships.
@@ -1851,7 +1940,7 @@ Principles:
 ### Asynchronous vs Multithreaded Programming
 
 | Property | Asynchronous | Multithreaded |
-|---|---|---|
+| --- | --- | --- |
 | Main goal | Avoid blocking while waiting | Execute multiple threads |
 | Parallel execution | Not required | Possible |
 | Thread count | Can use few threads | Usually multiple threads |
@@ -1869,6 +1958,7 @@ Different languages provide different abstractions and guarantees for concurrent
 ### C
 
 Common mechanisms:
+
 - POSIX threads.
 - C11 threads.
 - C11 atomics.
@@ -1877,6 +1967,7 @@ Common mechanisms:
 - Semaphores through platform APIs.
 
 Key concerns:
+
 - Data races.
 - Undefined behavior.
 - Memory ordering.
@@ -1885,6 +1976,7 @@ Key concerns:
 ### C++
 
 Common mechanisms:
+
 - `std::thread`.
 - `std::jthread`.
 - `std::mutex`.
@@ -1899,6 +1991,7 @@ Modern C++ also supports stop tokens and cooperative cancellation through releva
 ### Rust
 
 Concurrency features:
+
 - Threads.
 - Channels.
 - Mutexes.
@@ -1910,6 +2003,7 @@ Concurrency features:
 Rust's type system helps prevent many data races in safe code.
 
 Important concepts:
+
 - `Send`.
 - `Sync`.
 - Ownership.
@@ -1924,6 +2018,7 @@ Unsafe code and external interfaces still require careful reasoning.
 ### Python
 
 Common mechanisms:
+
 - `threading`.
 - `multiprocessing`.
 - `asyncio`.
@@ -1937,6 +2032,7 @@ Modern Python versions also provide optional free-threaded builds. Their availab
 ### Java
 
 Common mechanisms:
+
 - `Thread`.
 - Executors.
 - Fork/Join framework.
@@ -1951,6 +2047,7 @@ The Java Memory Model defines visibility and ordering guarantees.
 ### Go
 
 Concurrency features:
+
 - Goroutines.
 - Channels.
 - Select.
@@ -1963,6 +2060,7 @@ Go emphasizes lightweight concurrent tasks and communication through channels, w
 ### JavaScript and TypeScript
 
 Common mechanisms:
+
 - Event loop.
 - Promises.
 - Async/await.
@@ -1975,6 +2073,7 @@ A typical JavaScript execution context runs a single main thread, while worker m
 ### Erlang and Elixir
 
 Features:
+
 - Lightweight processes.
 - Message passing.
 - Actor model.
@@ -1984,7 +2083,7 @@ Features:
 ### Language Comparison
 
 | Language | Common Concurrency Model |
-|---|---|
+| --- | --- |
 | C | Threads and atomics |
 | C++ | Threads, futures, atomics, parallel algorithms |
 | Rust | Ownership-based threads and async |
@@ -2003,6 +2102,7 @@ Features:
 A standard threading API widely used on Unix-like systems.
 
 Features:
+
 - Thread creation and joining.
 - Mutexes.
 - Condition variables.
@@ -2015,6 +2115,7 @@ Features:
 An API for shared-memory parallel programming.
 
 Features:
+
 - Compiler directives.
 - Parallel regions.
 - Work sharing.
@@ -2029,6 +2130,7 @@ Commonly used in scientific computing and numerical applications.
 A standard programming model and API for communication among processes, especially in distributed-memory systems.
 
 Features:
+
 - Point-to-point communication.
 - Collective communication.
 - Broadcast.
@@ -2041,6 +2143,7 @@ Features:
 Libraries and toolchains for parallel programming across CPU and accelerator environments.
 
 oneTBB provides:
+
 - Task-based parallelism.
 - Concurrent containers.
 - Parallel algorithms.
@@ -2051,6 +2154,7 @@ oneTBB provides:
 NVIDIA's parallel computing platform and programming model.
 
 Key concepts:
+
 - Kernels.
 - Threads.
 - Thread blocks.
@@ -2065,6 +2169,7 @@ Key concepts:
 A cross-platform framework for heterogeneous parallel computing.
 
 Targets may include:
+
 - CPUs.
 - GPUs.
 - DSPs.
@@ -2081,6 +2186,7 @@ A Rust data-parallelism library providing parallel iterators and work-stealing e
 ### Tokio
 
 An asynchronous Rust runtime providing:
+
 - Task scheduling.
 - Async I/O.
 - Timers.
@@ -2090,6 +2196,7 @@ An asynchronous Rust runtime providing:
 ### Go Runtime
 
 Manages:
+
 - Goroutine scheduling.
 - Stack growth.
 - Network polling.
@@ -2099,7 +2206,7 @@ Manages:
 ### Framework Comparison
 
 | Framework | Main Model | Common Domain |
-|---|---|---|
+| --- | --- | --- |
 | Pthreads | OS threads | Systems programming |
 | OpenMP | Shared-memory parallelism | HPC |
 | MPI | Message passing | Clusters |
@@ -2146,6 +2253,7 @@ Processes exchange data through network messages rather than directly accessing 
 ### Actor Model
 
 An actor:
+
 - Owns private state.
 - Receives messages.
 - Processes messages sequentially within its actor semantics.
@@ -2157,6 +2265,7 @@ An actor:
 A coordinator or distributed scheduler assigns tasks to available workers.
 
 Challenges:
+
 - Network latency.
 - Node failures.
 - Duplicate execution.
@@ -2171,6 +2280,7 @@ Challenges:
 Coordinate access to shared resources across machines.
 
 Challenges:
+
 - Network partitions.
 - Lease expiration.
 - Clock uncertainty.
@@ -2188,6 +2298,7 @@ All participating nodes wait until the required participants reach a synchroniza
 Combines results from multiple nodes.
 
 Examples:
+
 - Global sum.
 - Average.
 - Minimum and maximum.
@@ -2196,6 +2307,7 @@ Examples:
 ### Fault Tolerance
 
 Distributed parallel systems must handle:
+
 - Worker crashes.
 - Network failures.
 - Lost messages.
@@ -2212,6 +2324,7 @@ Idempotency is useful for safe retries in distributed task execution.
 ### Exactly-Once Processing
 
 Exactly-once behavior is generally an end-to-end application property built from mechanisms such as:
+
 - Durable state.
 - Deduplication.
 - Transactional processing.
@@ -2233,7 +2346,7 @@ A transaction is a logical unit of database work.
 ### ACID Properties
 
 | Property | Meaning |
-|---|---|
+| --- | --- |
 | Atomicity | All-or-nothing behavior |
 | Consistency | Preserves database invariants |
 | Isolation | Controls interaction among concurrent transactions |
@@ -2244,6 +2357,7 @@ A transaction is a logical unit of database work.
 Controls the anomalies that concurrent transactions may observe.
 
 Common isolation levels:
+
 - Read Uncommitted.
 - Read Committed.
 - Repeatable Read.
@@ -2254,15 +2368,19 @@ Actual semantics vary by database implementation.
 ### Concurrency Anomalies
 
 **Dirty Read**
+
 - A transaction reads uncommitted data from another transaction.
 
 **Non-Repeatable Read**
+
 - Re-reading a row returns a different value because another transaction committed an update.
 
 **Phantom Read**
+
 - Repeating a predicate query returns a different set of rows due to concurrent changes.
 
 **Lost Update**
+
 - One transaction overwrites another transaction's update.
 
 ### Lock-Based Concurrency Control
@@ -2270,6 +2388,7 @@ Actual semantics vary by database implementation.
 Databases use locks to protect rows, tables, pages, or other resources.
 
 Common lock modes:
+
 - Shared lock.
 - Exclusive lock.
 - Intent lock.
@@ -2289,6 +2408,7 @@ Strict two-phase locking retains exclusive locks until commit or rollback.
 Assumes conflicts are relatively uncommon.
 
 Typical stages:
+
 1. Read.
 2. Compute.
 3. Validate.
@@ -2299,11 +2419,13 @@ Typical stages:
 Maintains multiple versions of data so readers and writers can often proceed with reduced blocking.
 
 Benefits:
+
 - Consistent snapshots.
 - Improved read concurrency.
 - Reduced reader-writer blocking.
 
 Trade-offs:
+
 - Version storage.
 - Vacuuming or garbage collection.
 - Transaction visibility complexity.
@@ -2318,6 +2440,7 @@ An approach that provides serializable transaction behavior while allowing snaps
 Transactions may acquire locks in conflicting orders.
 
 The database detects or prevents deadlocks by:
+
 - Building wait relationships.
 - Choosing a victim transaction.
 - Rolling back and retrying.
@@ -2327,6 +2450,7 @@ The database detects or prevents deadlocks by:
 Maintain a bounded collection of reusable database connections.
 
 Benefits:
+
 - Reduced connection setup cost.
 - Controlled database concurrency.
 - Resource management.
@@ -2344,6 +2468,7 @@ Real-time systems are judged not only by the correctness of their results but al
 A task with timing requirements.
 
 Attributes:
+
 - Release time.
 - Execution time.
 - Deadline.
@@ -2356,6 +2481,7 @@ Attributes:
 A missed deadline constitutes system failure under the specified requirements.
 
 Examples:
+
 - Safety-critical control.
 - Certain flight-control functions.
 - Critical medical devices.
@@ -2365,6 +2491,7 @@ Examples:
 A missed deadline reduces quality or performance but does not necessarily constitute catastrophic failure.
 
 Examples:
+
 - Multimedia streaming.
 - Interactive media.
 - Some communication services.
@@ -2376,28 +2503,32 @@ A result delivered after its deadline has little or no value, but occasional dea
 ### Scheduling Algorithms
 
 **Rate Monotonic Scheduling (RMS)**
+
 - Fixed-priority scheduling.
 - Shorter-period tasks receive higher priority.
 
 **Earliest Deadline First (EDF)**
+
 - Dynamic-priority scheduling.
 - The task with the nearest absolute deadline receives priority.
 
 **Least Laxity First (LLF)**
+
 - Prioritizes the task with the least remaining slack time.
 
 ### Response Time
 
 A simplified response-time model:
 
-\[
+$$
 R = C + B + I
-\]
+$$
 
 Where:
-- \(C\): Execution time.
-- \(B\): Blocking time.
-- \(I\): Interference from other tasks.
+
+- $(C)$: Execution time.
+- $(B)$: Blocking time.
+- $(I)$: Interference from other tasks.
 
 Real-time analysis requires accounting for scheduling, preemption, interrupts, resource access, and platform-specific timing behavior.
 
@@ -2406,6 +2537,7 @@ Real-time analysis requires accounting for scheduling, preemption, interrupts, r
 Variation in the timing of task execution or event arrival.
 
 Low jitter is important in:
+
 - Motor control.
 - Industrial automation.
 - Audio processing.
@@ -2416,6 +2548,7 @@ Low jitter is important in:
 A high-priority task may be delayed by a lower-priority task holding a required resource.
 
 Mitigations:
+
 - Priority inheritance.
 - Priority ceiling.
 - Bounded critical sections.
@@ -2464,6 +2597,7 @@ Groups of GPU threads that can cooperate through synchronization and shared memo
 ### GPU Synchronization
 
 Mechanisms include:
+
 - Thread-block barriers.
 - Atomic operations.
 - Memory fences.
@@ -2478,6 +2612,7 @@ Synchronization scope matters. A barrier inside a workgroup does not automatical
 Data may need to move between host memory and device memory.
 
 Potential bottlenecks:
+
 - Transfer latency.
 - Interconnect bandwidth.
 - Memory allocation.
@@ -2487,6 +2622,7 @@ Potential bottlenecks:
 ### Kernel Fusion
 
 Combines multiple GPU operations into a single kernel to reduce:
+
 - Launch overhead.
 - Intermediate memory traffic.
 - Temporary allocations.
@@ -2539,6 +2675,7 @@ Systematically explores possible thread interleavings or synchronization schedul
 Detects many data races during instrumented execution.
 
 Limitations:
+
 - Not every race is detectable.
 - Instrumentation changes runtime behavior.
 - Supported platforms and language features vary.
@@ -2546,6 +2683,7 @@ Limitations:
 ### Address Sanitizer (ASan)
 
 Detects memory errors such as:
+
 - Out-of-bounds access.
 - Use-after-free.
 - Some stack lifetime errors.
@@ -2571,6 +2709,7 @@ A Rust testing tool for exploring possible concurrent execution interleavings in
 ### Model Checking
 
 Explores system states to verify properties such as:
+
 - Mutual exclusion.
 - Deadlock freedom.
 - Safety.
@@ -2584,6 +2723,7 @@ A correctness condition for concurrent objects.
 Each operation should appear to take effect at a single instant between its invocation and response, while respecting real-time ordering of non-overlapping operations.
 
 Useful for reasoning about:
+
 - Concurrent queues.
 - Concurrent maps.
 - Atomic data structures.
@@ -2592,16 +2732,20 @@ Useful for reasoning about:
 ### Safety and Liveness
 
 **Safety**
+
 - Something bad never happens.
 
 Examples:
+
 - No two threads enter a mutually exclusive critical section simultaneously.
 - No invalid state transition occurs.
 
 **Liveness**
+
 - Something good eventually happens.
 
 Examples:
+
 - A waiting thread eventually progresses.
 - A request eventually completes under stated assumptions.
 
@@ -2625,6 +2769,7 @@ Examples:
 ### Reduce Shared Mutable State
 
 Prefer:
+
 - Immutable data.
 - Ownership transfer.
 - Thread-local state.
@@ -2658,6 +2803,7 @@ Prefer:
 Oversubscription occurs when too many runnable software threads compete for available hardware execution contexts.
 
 Possible effects:
+
 - Context-switch overhead.
 - Cache disruption.
 - Increased latency.
@@ -2670,6 +2816,7 @@ Place frequently written independent variables on separate cache lines where mea
 ### Batch Operations
 
 Combine small operations into larger units to reduce:
+
 - Synchronization.
 - Scheduling.
 - Communication.
@@ -2689,6 +2836,7 @@ Keep related computation and data close to the processing unit that uses them.
 ### Measure Before Optimizing
 
 Important measurements:
+
 - Throughput.
 - Average latency.
 - Tail latency.
@@ -2704,6 +2852,7 @@ Important measurements:
 The latency experienced by the slowest fraction of requests.
 
 Common percentiles:
+
 - p50.
 - p90.
 - p95.
@@ -2727,6 +2876,7 @@ Producers generate work and consumers process it.
 ```
 
 Important concerns:
+
 - Queue capacity.
 - Blocking behavior.
 - Backpressure.
@@ -2738,6 +2888,7 @@ Important concerns:
 A fixed or dynamically managed collection of worker threads processes submitted tasks.
 
 Benefits:
+
 - Reuses threads.
 - Controls concurrency.
 - Reduces thread creation overhead.
@@ -2787,7 +2938,7 @@ Prevents producers from generating work faster than consumers can process it.
 ### Linux Concurrency Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | `top` / `htop` | Process and thread monitoring |
 | `ps -L` | Inspect process threads |
 | `pidstat` | Per-process and per-thread statistics |
@@ -2806,7 +2957,7 @@ Prevents producers from generating work faster than consumers can process it.
 ### Concurrency Testing Tools
 
 | Tool | Main Purpose |
-|---|---|
+| --- | --- |
 | ThreadSanitizer | Data-race detection |
 | AddressSanitizer | Memory-error detection |
 | Helgrind | Synchronization and race analysis |
@@ -2818,7 +2969,7 @@ Prevents producers from generating work faster than consumers can process it.
 ### Parallel Computing Tools
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | OpenMP | Shared-memory parallelism |
 | MPI | Distributed-memory parallelism |
 | OpenCL | Heterogeneous computing |
@@ -2833,71 +2984,85 @@ Prevents producers from generating work faster than consumers can process it.
 ### Suggested Practical Labs
 
 **Lab 1 — Sequential vs Concurrent Execution**
+
 - Implement independent tasks.
 - Compare sequential and concurrent execution.
 - Observe scheduling and interleaving.
 
 **Lab 2 — Process vs Thread**
+
 - Create multiple processes and threads.
 - Compare memory sharing.
 - Observe resource usage and creation overhead.
 
 **Lab 3 — Race Condition**
+
 - Implement a shared counter.
 - Run multiple workers.
 - Observe incorrect results without synchronization.
 - Correct the implementation with a mutex and atomic operations.
 
 **Lab 4 — Mutex and Condition Variable**
+
 - Implement a producer-consumer queue.
 - Use a mutex and condition variables.
 - Handle empty and full queue conditions.
 
 **Lab 5 — Semaphore**
+
 - Limit the number of concurrent workers.
 - Simulate a bounded resource pool.
 - Observe blocking and wake-up behavior.
 
 **Lab 6 — Deadlock**
+
 - Create a controlled lock-ordering problem.
 - Observe deadlock.
 - Correct it using a consistent lock hierarchy.
 
 **Lab 7 — Thread Pool**
+
 - Implement or use a worker pool.
 - Submit many tasks.
 - Measure throughput and queue delay.
 
 **Lab 8 — Parallel Reduction**
+
 - Sum a large array sequentially and in parallel.
 - Compare execution time.
 - Investigate task granularity and reduction overhead.
 
 **Lab 9 — False Sharing**
+
 - Compare independently updated counters stored close together and separately aligned.
 - Measure cache-coherence effects.
 
 **Lab 10 — Async I/O**
+
 - Build a small asynchronous network client or server.
 - Compare blocking and non-blocking approaches.
 - Observe event-loop behavior.
 
 **Lab 11 — Lock-Free Data Structure**
+
 - Study an atomic stack or queue.
 - Examine CAS and the ABA problem.
 - Investigate safe memory reclamation.
 
 **Lab 12 — Parallel Performance**
+
 - Measure speedup and efficiency across different worker counts.
 - Identify serial bottlenecks.
 - Compare strong and weak scaling.
 
 **Lab 13 — GPU Parallelism**
+
 - Implement a vector operation using a GPU framework.
 - Compare CPU and GPU execution.
 - Include data-transfer overhead in measurements.
 
 **Lab 14 — Distributed Task Processing**
+
 - Split a dataset across workers.
 - Aggregate results.
 - Introduce worker failures and retries.
@@ -2912,6 +3077,7 @@ Prevents producers from generating work faster than consumers can process it.
 Makes task lifetimes, cancellation, and error propagation explicit.
 
 Research and ecosystem development focus on:
+
 - Safer task scopes.
 - Cancellation propagation.
 - Resource ownership.
@@ -2923,6 +3089,7 @@ Research and ecosystem development focus on:
 Modern runtimes increasingly support large numbers of lightweight concurrent execution contexts.
 
 Examples:
+
 - Java virtual threads.
 - Go goroutines.
 - Erlang processes.
@@ -2935,6 +3102,7 @@ The key challenge is efficient scheduling, blocking integration, and resource ma
 Language runtimes are evolving beyond global interpreter locks or single-thread execution constraints.
 
 Important research areas:
+
 - Object synchronization.
 - Memory reclamation.
 - Atomic reference counting.
@@ -2945,6 +3113,7 @@ Important research areas:
 ### Async Runtime Optimization
 
 Current development focuses on:
+
 - Efficient event notification.
 - Work stealing.
 - Low-overhead task scheduling.
@@ -2958,6 +3127,7 @@ Current development focuses on:
 Linux asynchronous I/O continues to evolve around submission and completion queues.
 
 Important considerations:
+
 - Kernel-version support.
 - Security restrictions.
 - Buffer management.
@@ -2970,6 +3140,7 @@ Important considerations:
 eBPF enables constrained programs to execute within selected kernel subsystems.
 
 Applications:
+
 - Observability.
 - Networking.
 - Security monitoring.
@@ -2983,6 +3154,7 @@ It is not unrestricted kernel programming: verification, helper availability, pr
 As systems grow to many cores and memory nodes, data locality becomes increasingly important.
 
 Research directions:
+
 - Memory-aware scheduling.
 - Dynamic task placement.
 - NUMA-aware allocation.
@@ -2994,6 +3166,7 @@ Research directions:
 Combines CPUs, GPUs, NPUs, FPGAs, and specialized accelerators.
 
 Challenges:
+
 - Workload partitioning.
 - Scheduling across device types.
 - Memory transfer.
@@ -3006,6 +3179,7 @@ Challenges:
 Explores memory architectures that separate conventional memory from storage or distribute memory resources across systems.
 
 Research areas:
+
 - Remote memory access.
 - Memory pooling.
 - Failure recovery.
@@ -3017,6 +3191,7 @@ Research areas:
 Moves computation closer to stored data to reduce data movement.
 
 Potential applications:
+
 - Graph analytics.
 - Database processing.
 - AI inference.
@@ -3034,6 +3209,7 @@ Modern AI training and inference rely on several forms of parallelism:
 - Distributed parameter and optimizer state.
 
 Important challenges:
+
 - Accelerator utilization.
 - Communication overhead.
 - Collective operations.
@@ -3044,6 +3220,7 @@ Important challenges:
 ### Fault-Tolerant Parallel Runtime Systems
 
 Focus on:
+
 - Worker recovery.
 - Task replay.
 - Checkpointing.
@@ -3054,6 +3231,7 @@ Focus on:
 ### Formal Verification of Concurrent Systems
 
 Important directions:
+
 - Model checking.
 - Separation logic.
 - Linearizability proofs.
@@ -3066,14 +3244,14 @@ Important directions:
 ## 11.27 Key Equations and Concepts — Quick Reference
 
 | Concept | Formula / Principle |
-|---|---|
-| Speedup | \(T_1/T_P\) |
-| Efficiency | \(Speedup/P\) |
-| Amdahl's Law | \(1/(S+(1-S)/P)\) |
-| Gustafson's Law | \(P-S(P-1)\) |
-| Parallelism | \(T_1/T_\infty\) |
-| Work lower bound | \(T_P \geq T_1/P\) |
-| Critical-path lower bound | \(T_P \geq T_\infty\) |
+| --- | --- |
+| Speedup | $(T_1/T_P)$ |
+| Efficiency | $(Speedup/P)$ |
+| Amdahl's Law | $(1/(S+(1-S)/P))$ |
+| Gustafson's Law | $(P-S(P-1))$ |
+| Parallelism | $(T_1/T_\infty)$ |
+| Work lower bound | $(T_P \geq T_1/P)$ |
+| Critical-path lower bound | $(T_P \geq T_\infty)$ |
 | Task response time | Execution + blocking + interference |
 | Remaining resources | Maximum demand − allocation |
 | Strong scaling | Fixed problem size |
@@ -3086,7 +3264,7 @@ Important directions:
 ### Important Distinctions
 
 | Concept A | Concept B |
-|---|---|
+| --- | --- |
 | Concurrency | Parallelism |
 | Process | Thread |
 | User thread | Kernel thread |
@@ -3112,6 +3290,7 @@ Important directions:
 ## 11.28 Mastery Checklist
 
 ### Foundations
+
 - [ ] Explain concurrency and parallelism.
 - [ ] Distinguish processes, threads, and lightweight tasks.
 - [ ] Understand user-level and kernel-level threading.
@@ -3119,6 +3298,7 @@ Important directions:
 - [ ] Understand event-driven execution.
 
 ### Synchronization
+
 - [ ] Understand critical sections and mutual exclusion.
 - [ ] Explain mutexes, spinlocks, semaphores, and condition variables.
 - [ ] Understand monitors, barriers, and latches.
@@ -3126,6 +3306,7 @@ Important directions:
 - [ ] Understand deadlock, livelock, starvation, and priority inversion.
 
 ### Memory and Atomicity
+
 - [ ] Understand atomic operations and compare-and-swap.
 - [ ] Explain memory ordering and happens-before.
 - [ ] Understand acquire/release semantics.
@@ -3134,6 +3315,7 @@ Important directions:
 - [ ] Explain safe memory reclamation.
 
 ### Parallel Programming
+
 - [ ] Understand data, task, and pipeline parallelism.
 - [ ] Explain fork-join and MapReduce.
 - [ ] Understand work, span, and task granularity.
@@ -3143,6 +3325,7 @@ Important directions:
 - [ ] Distinguish strong and weak scaling.
 
 ### Asynchronous Programming
+
 - [ ] Understand event loops and callbacks.
 - [ ] Explain futures, promises, and async/await.
 - [ ] Distinguish blocking, non-blocking, and asynchronous I/O.
@@ -3151,6 +3334,7 @@ Important directions:
 - [ ] Understand structured concurrency.
 
 ### Distributed and Real-Time Systems
+
 - [ ] Understand message passing and the actor model.
 - [ ] Explain distributed task scheduling.
 - [ ] Understand distributed coordination and failure handling.
@@ -3159,6 +3343,7 @@ Important directions:
 - [ ] Explain priority inversion and jitter.
 
 ### Practical Engineering
+
 - [ ] Use threads and synchronization primitives.
 - [ ] Implement producer-consumer and worker-pool patterns.
 - [ ] Detect races with appropriate tools.

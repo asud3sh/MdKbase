@@ -1,5 +1,4 @@
 
-
 # 26 · ROBOTICS & AUTONOMOUS SYSTEMS
 
 Robotics combines computer science, control theory, electronics, mechanics, mathematics, artificial intelligence, and real-time computing to build machines capable of perceiving, reasoning about, and interacting with the physical world.
@@ -68,7 +67,7 @@ The cycle repeats continuously. Sensor observations update the robot's internal 
 ## Core Disciplines
 
 | Discipline | Contribution |
-|---|---|
+| --- | --- |
 | Computer science | Algorithms, software, data structures |
 | Mathematics | Geometry, linear algebra, probability |
 | Mechanical engineering | Structure, mechanisms, actuators |
@@ -169,7 +168,7 @@ Typical responsibilities:
 ## Robot Classification
 
 | Category | Characteristics | Examples |
-|---|---|---|
+| --- | --- | --- |
 | Fixed industrial | Stationary, programmed workspace | Assembly arms |
 | Mobile | Moves through an environment | Delivery robots |
 | Manipulator | Performs object manipulation | Robotic arms |
@@ -222,7 +221,7 @@ Important distinctions:
 Autonomy is better understood as a spectrum than as a single binary property.
 
 | Level | Behavior |
-|---|---|
+| --- | --- |
 | Teleoperation | Human directly controls actions |
 | Assisted operation | System supports human decisions |
 | Supervised autonomy | Robot acts independently under supervision |
@@ -257,28 +256,28 @@ Important concepts:
 
 A position vector in three-dimensional space:
 
-\[
+$
 \mathbf{p} =
 \begin{bmatrix}
 x\\y\\z
 \end{bmatrix}
-\]
+$
 
 A rotation matrix transforms a vector's orientation:
 
-\[
+$
 \mathbf{p}'=R\mathbf{p}
-\]
+$
 
 For a valid three-dimensional rotation matrix:
 
-\[
+$
 R^TR=I
-\]
+$
 
-\[
+$
 \det(R)=1
-\]
+$
 
 ## Calculus
 
@@ -286,21 +285,21 @@ Calculus describes changes in position, velocity, acceleration, and forces.
 
 Position:
 
-\[
+$
 x(t)
-\]
+$
 
 Velocity:
 
-\[
+$
 v(t)=\frac{dx(t)}{dt}
-\]
+$
 
 Acceleration:
 
-\[
+$
 a(t)=\frac{d^2x(t)}{dt^2}
-\]
+$
 
 For rotational motion, angular velocity and angular acceleration describe changes in orientation.
 
@@ -322,17 +321,17 @@ Important concepts:
 
 Gaussian noise is commonly modeled as:
 
-\[
+$
 x \sim \mathcal{N}(\mu,\sigma^2)
-\]
+$
 
 A multivariate Gaussian:
 
-\[
+$
 \mathbf{x}\sim\mathcal{N}(\boldsymbol{\mu},\Sigma)
-\]
+$
 
-Here, \(\Sigma\) represents the covariance matrix.
+Here, $(\Sigma)$ represents the covariance matrix.
 
 ## Optimization
 
@@ -350,19 +349,19 @@ Applications include:
 
 A generic optimization problem:
 
-\[
+$
 \min_{\mathbf{x}} f(\mathbf{x})
-\]
+$
 
 subject to:
 
-\[
+$
 g_i(\mathbf{x})\leq 0
-\]
+$
 
-\[
+$
 h_j(\mathbf{x})=0
-\]
+$
 
 ## Numerical Methods
 
@@ -392,7 +391,7 @@ A coordinate frame defines an origin and a set of axes used to describe position
 Common robotics frames:
 
 | Frame | Description |
-|---|---|
+| --- | --- |
 | World frame | Global reference environment |
 | Map frame | Reference frame for a constructed map |
 | Odometry frame | Locally continuous motion reference |
@@ -423,21 +422,21 @@ WORLD FRAME
 
 A point in 2D:
 
-\[
+$
 \mathbf{p} =
 \begin{bmatrix}
 x\\y
 \end{bmatrix}
-\]
+$
 
 A point in 3D:
 
-\[
+$
 \mathbf{p} =
 \begin{bmatrix}
 x\\y\\z
 \end{bmatrix}
-\]
+$
 
 ## Homogeneous Coordinates
 
@@ -445,44 +444,44 @@ Homogeneous coordinates combine rotation and translation into a single matrix re
 
 A 3D point becomes:
 
-\[
+$
 \tilde{\mathbf{p}}=
 \begin{bmatrix}
 x\\y\\z\\1
 \end{bmatrix}
-\]
+$
 
 A rigid-body transformation:
 
-\[
+$
 T =
 \begin{bmatrix}
 R&t\\
 0&1
 \end{bmatrix}
-\]
+$
 
 Where:
 
-- \(R\): 3 × 3 rotation matrix.
-- \(t\): 3 × 1 translation vector.
+- $(R)$: 3 × 3 rotation matrix.
+- $(t)$: 3 × 1 translation vector.
 
 Transformation:
 
-\[
+$
 \tilde{\mathbf{p}}_B =
 T_{BA}\tilde{\mathbf{p}}_A
-\]
+$
 
-The notation \(T_{BA}\) means the transformation that expresses coordinates from frame A in frame B.
+The notation $(T_{BA})$ means the transformation that expresses coordinates from frame A in frame B.
 
 ## Transformation Composition
 
 Multiple transformations can be combined.
 
-\[
+$
 T_{CA}=T_{CB}T_{BA}
-\]
+$
 
 Example:
 
@@ -536,15 +535,15 @@ Limitations:
 
 A quaternion:
 
-\[
+$
 q=w+xi+yj+zk
-\]
+$
 
 Unit quaternion condition:
 
-\[
+$
 w^2+x^2+y^2+z^2=1
-\]
+$
 
 Advantages:
 
@@ -588,12 +587,12 @@ It relates joint positions, velocities, and accelerations to the robot's positio
 
 A robot configuration is a vector of independent joint variables.
 
-\[
+$
 \mathbf{q}=
 \begin{bmatrix}
 q_1\\q_2\\\vdots\\q_n
 \end{bmatrix}
-\]
+$
 
 For a revolute joint, the variable is an angle.
 
@@ -603,9 +602,9 @@ For a prismatic joint, the variable is a linear displacement.
 
 **Forward Kinematics (FK):** Calculates the position and orientation of the end effector from known joint configurations.
 
-\[
+$
 T=f(\mathbf{q})
-\]
+$
 
 Example: A two-link planar robotic arm.
 
@@ -613,20 +612,20 @@ Example: A two-link planar robotic arm.
 
 Let:
 
-- \(L_1,L_2\): Link lengths.
-- \(\theta_1,\theta_2\): Joint angles.
+- $(L_1,L_2)$: Link lengths.
+- $(\theta_1,\theta_2)$: Joint angles.
 
 End-effector position:
 
-\[
+$
 x=L_1\cos\theta_1+
 L_2\cos(\theta_1+\theta_2)
-\]
+$
 
-\[
+$
 y=L_1\sin\theta_1+
 L_2\sin(\theta_1+\theta_2)
-\]
+$
 
 The equations determine where the end effector is located.
 
@@ -637,15 +636,15 @@ The Denavit-Hartenberg (DH) convention is a systematic method for describing tra
 Four parameters:
 
 | Parameter | Meaning |
-|---|---|
-| \(a_i\) | Link length |
-| \(\alpha_i\) | Link twist |
-| \(d_i\) | Link offset |
-| \(\theta_i\) | Joint angle |
+| --- | --- |
+| $(a_i)$ | Link length |
+| $(\alpha_i)$ | Link twist |
+| $(d_i)$ | Link offset |
+| $(\theta_i)$ | Joint angle |
 
 The standard DH transformation matrix:
 
-\[
+$
 T_i^{i-1} =
 \begin{bmatrix}
 \cos\theta_i & -\sin\theta_i\cos\alpha_i & \sin\theta_i\sin\alpha_i & a_i\cos\theta_i\\
@@ -653,7 +652,7 @@ T_i^{i-1} =
 0 & \sin\alpha_i & \cos\alpha_i & d_i\\
 0 & 0 & 0 & 1
 \end{bmatrix}
-\]
+$
 
 The complete forward transformation is obtained by multiplying the link transformations in sequence.
 
@@ -663,9 +662,9 @@ Note: Modified DH conventions use a different frame assignment and matrix order.
 
 **Inverse Kinematics (IK):** Calculates joint configurations required to achieve a desired end-effector position and orientation.
 
-\[
+$
 \mathbf{q}=f^{-1}(T_{\text{desired}})
-\]
+$
 
 Unlike forward kinematics, inverse kinematics may have:
 
@@ -676,25 +675,26 @@ Unlike forward kinematics, inverse kinematics may have:
 
 For a two-link planar arm:
 
-\[
+$
 \cos\theta_2=
 \frac{x^2+y^2-L_1^2-L_2^2}
 {2L_1L_2}
-\]
+$
 
 Then:
 
-\[
+$
 \theta_2=\cos^{-1}(\cos\theta_2)
-\]
+$
 
-\[
+$
 \theta_1=
 \operatorname{atan2}(y,x)
 -
+
 \operatorname{atan2}
 (L_2\sin\theta_2,L_1+L_2\cos\theta_2)
-\]
+$
 
 There may be two elbow configurations: elbow-up and elbow-down.
 
@@ -715,21 +715,21 @@ A typical iterative approach:
 
 The Jacobian maps joint velocities to end-effector velocities.
 
-\[
+$
 \dot{\mathbf{x}}=J(\mathbf{q})\dot{\mathbf{q}}
-\]
+$
 
 Where:
 
-- \(\dot{\mathbf{x}}\): End-effector linear and angular velocity.
-- \(J\): Robot Jacobian.
-- \(\dot{\mathbf{q}}\): Joint velocity vector.
+- $(\dot{\mathbf{x}})$: End-effector linear and angular velocity.
+- $(J)$: Robot Jacobian.
+- $(\dot{\mathbf{q}})$: Joint velocity vector.
 
 For a suitable full-rank Jacobian:
 
-\[
+$
 \dot{\mathbf{q}}=J^{-1}\dot{\mathbf{x}}
-\]
+$
 
 For redundant or singular systems, a pseudoinverse or damped least-squares method may be used.
 
@@ -746,13 +746,13 @@ Consequences:
 
 Damped least squares:
 
-\[
+$
 \dot{\mathbf{q}}=
 J^T(JJ^T+\lambda^2I)^{-1}
 \dot{\mathbf{x}}
-\]
+$
 
-The damping factor \(\lambda\) helps manage near-singular configurations.
+The damping factor $(\lambda)$ helps manage near-singular configurations.
 
 ## Redundant Robots
 
@@ -780,49 +780,50 @@ Kinematics describes how a robot moves; dynamics explains why it moves that way.
 
 Newton's second law:
 
-\[
+$
 F=ma
-\]
+$
 
 Rotational dynamics:
 
-\[
+$
 \tau=I\alpha
-\]
+$
 
 Where:
 
-- \(F\): Force.
-- \(m\): Mass.
-- \(a\): Linear acceleration.
-- \(\tau\): Torque.
-- \(I\): Moment of inertia.
-- \(\alpha\): Angular acceleration.
+- $(F)$: Force.
+- $(m)$: Mass.
+- $(a)$: Linear acceleration.
+- $(\tau)$: Torque.
+- $(I)$: Moment of inertia.
+- $(\alpha)$: Angular acceleration.
 
 ## Lagrangian Mechanics
 
 The Lagrangian is:
 
-\[
+$
 L=T-V
-\]
+$
 
 Where:
 
-- \(T\): Kinetic energy.
-- \(V\): Potential energy.
+- $(T)$: Kinetic energy.
+- $(V)$: Potential energy.
 
-For generalized coordinates \(q_i\):
+For generalized coordinates $(q_i)$:
 
-\[
+$
 \frac{d}{dt}
 \left(
 \frac{\partial L}{\partial \dot q_i}
 \right)
 -
+
 \frac{\partial L}{\partial q_i}
 =Q_i
-\]
+$
 
 This formulation is especially useful for deriving equations of motion for multi-joint robots.
 
@@ -830,22 +831,23 @@ This formulation is especially useful for deriving equations of motion for multi
 
 A common manipulator dynamics model:
 
-\[
+$
 M(q)\ddot q+
 C(q,\dot q)\dot q+
 g(q)+
 \tau_f
 =
+
 \tau
-\]
+$
 
 Where:
 
-- \(M(q)\): Inertia matrix.
-- \(C(q,\dot q)\dot q\): Coriolis and centrifugal effects.
-- \(g(q)\): Gravity terms.
-- \(\tau_f\): Friction and other modeled disturbances.
-- \(\tau\): Applied joint torques.
+- $(M(q))$: Inertia matrix.
+- $(C(q,\dot q)\dot q)$: Coriolis and centrifugal effects.
+- $(g(q))$: Gravity terms.
+- $(\tau_f)$: Friction and other modeled disturbances.
+- $(\tau)$: Applied joint torques.
 
 This model is central to advanced robot control.
 
@@ -867,46 +869,46 @@ A differential-drive robot uses two independently controlled wheels.
 
 Let:
 
-- \(v_L\): Left wheel linear velocity.
-- \(v_R\): Right wheel linear velocity.
-- \(r\): Wheel radius.
-- \(b\): Distance between wheels.
+- $(v_L)$: Left wheel linear velocity.
+- $(v_R)$: Right wheel linear velocity.
+- $(r)$: Wheel radius.
+- $(b)$: Distance between wheels.
 
 Linear velocity:
 
-\[
+$
 v=\frac{v_R+v_L}{2}
-\]
+$
 
 Angular velocity:
 
-\[
+$
 \omega=\frac{v_R-v_L}{b}
-\]
+$
 
 If wheel angular velocities are used:
 
-\[
+$
 v_L=r\omega_L
-\]
+$
 
-\[
+$
 v_R=r\omega_R
-\]
+$
 
 The robot's planar motion can be represented as:
 
-\[
+$
 \dot{x}=v\cos\theta
-\]
+$
 
-\[
+$
 \dot{y}=v\sin\theta
-\]
+$
 
-\[
+$
 \dot{\theta}=\omega
-\]
+$
 
 This model is widely used for mobile robot navigation.
 
@@ -924,9 +926,9 @@ Common profiles:
 
 Jerk is the rate of change of acceleration:
 
-\[
+$
 j(t)=\frac{da(t)}{dt}
-\]
+$
 
 Reducing jerk can improve mechanical life, passenger comfort, and object-handling stability.
 
@@ -934,9 +936,9 @@ Reducing jerk can improve mechanical life, passenger comfort, and object-handlin
 
 A trajectory specifies the desired motion over time.
 
-\[
+$
 q_d(t),\quad \dot q_d(t),\quad \ddot q_d(t)
-\]
+$
 
 A complete trajectory can include:
 
@@ -953,9 +955,9 @@ A complete trajectory can include:
 
 A simplified model:
 
-\[
+$
 M_d\ddot{x}+B_d\dot{x}+K_dx=F
-\]
+$
 
 **Admittance control:** Uses measured force to generate desired motion.
 
@@ -972,7 +974,7 @@ A sensor converts a physical quantity into a measurable signal.
 Important sensor characteristics:
 
 | Characteristic | Meaning |
-|---|---|
+| --- | --- |
 | Accuracy | Closeness to the true value |
 | Precision | Repeatability of measurements |
 | Resolution | Smallest distinguishable change |
@@ -1252,7 +1254,7 @@ Selection depends on:
 ## Communication Protocols
 
 | Protocol | Typical Use |
-|---|---|
+| --- | --- |
 | UART | Serial communication |
 | SPI | High-speed peripheral communication |
 | I²C | Sensor and peripheral communication |
@@ -1310,7 +1312,7 @@ A task may need to finish within a defined deadline.
 For example:
 
 | Task | Illustrative period |
-|---|---:|
+| --- | ---: |
 | Motor control | 1 ms |
 | Encoder processing | 1–5 ms |
 | IMU acquisition | 1–10 ms |
@@ -1388,47 +1390,47 @@ REFERENCE ---> COMPARATOR ---> CONTROLLER
 
 The error is:
 
-\[
+$
 e(t)=r(t)-y(t)
-\]
+$
 
 Where:
 
-- \(r(t)\): Desired reference.
-- \(y(t)\): Measured output.
-- \(e(t)\): Control error.
+- $(r(t))$: Desired reference.
+- $(y(t))$: Measured output.
+- $(e(t))$: Control error.
 
 ## PID Control
 
 A Proportional-Integral-Derivative controller combines three control terms.
 
-\[
+$
 u(t)=K_pe(t)+
 K_i\int e(t)dt+
 K_d\frac{de(t)}{dt}
-\]
+$
 
 ### Proportional Term
 
-\[
+$
 u_P=K_pe(t)
-\]
+$
 
 Responds to the current error.
 
 ### Integral Term
 
-\[
+$
 u_I=K_i\int e(t)dt
-\]
+$
 
 Accumulates historical error and helps eliminate steady-state error.
 
 ### Derivative Term
 
-\[
+$
 u_D=K_d\frac{de(t)}{dt}
-\]
+$
 
 Responds to the rate of error change and can improve damping.
 
@@ -1470,20 +1472,20 @@ Inner loops generally operate faster than outer loops.
 
 A linear dynamic system:
 
-\[
+$
 \dot{x}=Ax+Bu
-\]
+$
 
-\[
+$
 y=Cx+Du
-\]
+$
 
 Where:
 
-- \(x\): State vector.
-- \(u\): Control input.
-- \(y\): Output.
-- \(A,B,C,D\): System matrices.
+- $(x)$: State vector.
+- $(u)$: Control input.
+- $(y)$: Output.
+- $(A,B,C,D)$: System matrices.
 
 This representation supports modern control theory.
 
@@ -1503,13 +1505,13 @@ Lyapunov's direct method analyzes stability using an energy-like scalar function
 
 A common sufficient condition for asymptotic stability near an equilibrium is:
 
-\[
+$
 V(x)>0
-\]
+$
 
-\[
+$
 \dot V(x)<0
-\]
+$
 
 for nonzero states in the region of interest.
 
@@ -1527,7 +1529,7 @@ At each control step:
 
 Generic objective:
 
-\[
+$
 \min_{u_{0:H-1}}
 \sum_{k=0}^{H-1}
 \left(
@@ -1536,7 +1538,7 @@ Generic objective:
 \right)
 +
 \|x_H-x_H^{ref}\|_P^2
-\]
+$
 
 Subject to system dynamics and operational constraints.
 
@@ -1553,7 +1555,7 @@ Its practical limitations include computational cost, model mismatch, and the ne
 ## Other Control Approaches
 
 | Method | Main idea |
-|---|---|
+| --- | --- |
 | State feedback | Control using estimated internal state |
 | LQR | Optimal linear quadratic control |
 | Adaptive control | Adjust controller behavior as system changes |
@@ -1576,12 +1578,12 @@ A mobile robot must estimate where it is and understand its environment.
 
 A robot pose in 2D:
 
-\[
+$
 \mathbf{x}=
 \begin{bmatrix}
 x\\y\\\theta
 \end{bmatrix}
-\]
+$
 
 A 3D pose includes three translational and three rotational components.
 
@@ -1601,7 +1603,7 @@ Odometry is useful for short-term motion estimation but accumulates drift.
 ## Absolute and Relative Localization
 
 | Type | Description | Examples |
-|---|---|---|
+| --- | --- | --- |
 | Relative | Estimates movement from previous state | Wheel odometry |
 | Absolute | Estimates pose relative to an external reference | GNSS |
 | Map-based | Matches observations against a map | LiDAR localization |
@@ -1613,18 +1615,18 @@ A robot can represent its uncertainty about its location using a probability dis
 
 Bayes' rule:
 
-\[
+$
 P(x|z)=
 \frac{P(z|x)P(x)}{P(z)}
-\]
+$
 
 Where:
 
-- \(x\): Robot state.
-- \(z\): Sensor observation.
-- \(P(x)\): Prior belief.
-- \(P(z|x)\): Observation likelihood.
-- \(P(x|z)\): Updated belief.
+- $(x)$: Robot state.
+- $(z)$: Sensor observation.
+- $(P(x))$: Prior belief.
+- $(P(z|x))$: Observation likelihood.
+- $(P(x|z))$: Updated belief.
 
 ## Kalman Filter
 
@@ -1632,28 +1634,28 @@ The Kalman Filter estimates the state of a linear system with Gaussian noise ass
 
 Prediction:
 
-\[
+$
 \hat{x}_{k|k-1}=A\hat{x}_{k-1|k-1}+Bu_k
-\]
+$
 
 Covariance prediction:
 
-\[
+$
 P_{k|k-1}=AP_{k-1|k-1}A^T+Q
-\]
+$
 
 Measurement update:
 
-\[
+$
 K_k=P_{k|k-1}H^T
 (HP_{k|k-1}H^T+R)^{-1}
-\]
+$
 
-\[
+$
 \hat{x}_{k|k}=
 \hat{x}_{k|k-1}+
 K_k(z_k-H\hat{x}_{k|k-1})
-\]
+$
 
 ## Extended Kalman Filter
 
@@ -1769,9 +1771,9 @@ However, it must estimate both.
 
 A simplified probabilistic formulation:
 
-\[
+$
 P(x_{0:t},m|z_{1:t},u_{1:t})
-\]
+$
 
 Where:
 
@@ -1820,7 +1822,7 @@ The system adjusts estimated poses and landmarks to satisfy sensor and motion co
 ## SLAM Types
 
 | Type | Sensor / Method |
-|---|---|
+| --- | --- |
 | LiDAR SLAM | Laser range measurements |
 | Visual SLAM | Camera images |
 | Visual-Inertial SLAM | Camera and IMU |
@@ -1872,14 +1874,14 @@ An image can be represented as a two-dimensional array of pixel values.
 
 For an RGB image:
 
-\[
+$
 I(x,y)=
 \begin{bmatrix}
 R(x,y)\\
 G(x,y)\\
 B(x,y)
 \end{bmatrix}
-\]
+$
 
 Important concepts:
 
@@ -1900,20 +1902,20 @@ Important concepts:
 
 A simplified camera projection:
 
-\[
+$
 u=f_x\frac{X}{Z}+c_x
-\]
+$
 
-\[
+$
 v=f_y\frac{Y}{Z}+c_y
-\]
+$
 
 Where:
 
-- \(X,Y,Z\): 3D point in camera coordinates.
-- \(f_x,f_y\): Focal lengths in pixel units.
-- \(c_x,c_y\): Principal point.
-- \(u,v\): Image coordinates.
+- $(X,Y,Z)$: 3D point in camera coordinates.
+- $(f_x,f_y)$: Focal lengths in pixel units.
+- $(c_x,c_y)$: Principal point.
+- $(u,v)$: Image coordinates.
 
 ### Camera Calibration
 
@@ -2031,7 +2033,7 @@ Planning determines how a robot should move from an initial state to a goal.
 ## Path vs Trajectory
 
 | Path | Trajectory |
-|---|---|
+| --- | --- |
 | Geometric route | Route with time information |
 | Describes spatial movement | Describes movement over time |
 | May ignore velocity | Includes velocity and acceleration |
@@ -2059,14 +2061,14 @@ Finds shortest paths with nonnegative edge costs.
 
 Uses a heuristic to guide search.
 
-\[
+$
 f(n)=g(n)+h(n)
-\]
+$
 
 Where:
 
-- \(g(n)\): Cost from start to current node.
-- \(h(n)\): Estimated cost to goal.
+- $(g(n))$: Cost from start to current node.
+- $(h(n))$: Estimated cost to goal.
 
 An admissible heuristic does not overestimate the true remaining cost.
 
@@ -2098,11 +2100,11 @@ An asymptotically optimal extension of RRT under suitable assumptions.
 
 Defines attractive forces toward the goal and repulsive forces away from obstacles.
 
-\[
+$
 F_{\text{total}}=
 F_{\text{attractive}}+
 F_{\text{repulsive}}
-\]
+$
 
 Advantages:
 
@@ -2129,13 +2131,13 @@ A trajectory may be optimized using:
 
 Example objective:
 
-\[
+$
 J=
 w_1J_{\text{obstacle}}+
 w_2J_{\text{smoothness}}+
 w_3J_{\text{time}}+
 w_4J_{\text{energy}}
-\]
+$
 
 ## Motion Planning Constraints
 
@@ -2253,7 +2255,7 @@ Dynamic obstacle avoidance must consider moving objects and their predicted traj
 ## Navigation Performance Metrics
 
 | Metric | Meaning |
-|---|---|
+| --- | --- |
 | Goal success rate | Fraction of missions completed |
 | Path length | Distance traveled |
 | Completion time | Mission duration |
@@ -2410,7 +2412,7 @@ ROS 2 uses QoS policies to control communication behavior.
 Important policies:
 
 | Policy | Purpose |
-|---|---|
+| --- | --- |
 | Reliability | Reliable or best-effort delivery |
 | Durability | Whether late subscribers receive previous samples |
 | History | Stored message policy |
@@ -2471,7 +2473,7 @@ Xacro adds macros and reusable expressions to simplify robot descriptions.
 ## Common ROS 2 Ecosystem Packages
 
 | Package / Project | Purpose |
-|---|---|
+| --- | --- |
 | rclcpp | C++ client library |
 | rclpy | Python client library |
 | rosbag2 | Data recording and playback |
@@ -2547,7 +2549,7 @@ Simulation results depend on the accuracy of these models and their parameters.
 ## Robotics Simulators
 
 | Simulator | Primary Use |
-|---|---|
+| --- | --- |
 | Gazebo | General-purpose robotics simulation |
 | Webots | Robot modeling and simulation |
 | MuJoCo | Contact-rich physics and control research |
@@ -2618,17 +2620,17 @@ It is particularly relevant to robotics because physical systems must make seque
 
 A standard Markov Decision Process consists of:
 
-\[
+$
 (S,A,P,R,\gamma)
-\]
+$
 
 Where:
 
-- \(S\): State space.
-- \(A\): Action space.
-- \(P\): Transition model.
-- \(R\): Reward function.
-- \(\gamma\): Discount factor.
+- $(S)$: State space.
+- $(A)$: Action space.
+- $(P)$: Transition model.
+- $(R)$: Reward function.
+- $(\gamma)$: Discount factor.
 
 The agent observes a state, selects an action, receives a reward, and transitions to a new state.
 
@@ -2677,13 +2679,13 @@ A robot's reward function should represent the intended task while discouraging 
 
 Example:
 
-\[
+$
 R=
 w_1R_{\text{progress}}-
 w_2C_{\text{collision}}-
 w_3C_{\text{energy}}-
 w_4C_{\text{smoothness}}
-\]
+$
 
 A poorly designed reward may encourage unintended shortcuts or unsafe behavior.
 
@@ -2693,12 +2695,12 @@ A poorly designed reward may encourage unintended shortcuts or unsafe behavior.
 
 Learns action values for discrete action spaces.
 
-\[
+$
 Q(s,a)\leftarrow Q(s,a)+
 \alpha[
 r+\gamma\max_{a'}Q(s',a')-Q(s,a)
 ]
-\]
+$
 
 ### Deep Q-Network
 
@@ -2774,7 +2776,7 @@ A learned policy should not be treated as a safety mechanism merely because it p
 ## Model-Based and Model-Free RL
 
 | Model-based RL | Model-free RL |
-|---|---|
+| --- | --- |
 | Uses a model of transitions | Learns behavior without an explicit transition model |
 | Can plan through predicted outcomes | Learns from interaction |
 | Model errors can cause poor decisions | Often requires substantial experience |
@@ -2843,7 +2845,7 @@ Assigns tasks to robots based on capabilities and costs.
 Example:
 
 | Robot | Capabilities |
-|---|---|
+| --- | --- |
 | Robot A | Mapping and inspection |
 | Robot B | Transport |
 | Robot C | Manipulation |
@@ -2851,11 +2853,11 @@ Example:
 
 Optimization objective:
 
-\[
+$
 \min \sum_{i,j}c_{ij}x_{ij}
-\]
+$
 
-Where \(x_{ij}\) represents assignment of robot \(i\) to task \(j\).
+Where $(x_{ij})$ represents assignment of robot $(i)$ to task $(j)$.
 
 ## Formation Control
 
@@ -2893,15 +2895,15 @@ Consensus enables distributed agents to agree on a shared value.
 
 A simple consensus update:
 
-\[
+$
 x_i(k+1)=
 \sum_{j\in N_i}w_{ij}x_j(k)
-\]
+$
 
 Where:
 
-- \(N_i\): Neighbors of agent \(i\).
-- \(w_{ij}\): Communication weights.
+- $(N_i)$: Neighbors of agent $(i)$.
+- $(w_{ij})$: Communication weights.
 
 Convergence depends on communication graph connectivity and update assumptions.
 
@@ -2962,7 +2964,7 @@ Autonomous vehicles combine sensing, perception, localization, planning, control
 ## Autonomous Vehicle Sensors
 
 | Sensor | Primary Function |
-|---|---|
+| --- | --- |
 | Camera | Visual scene understanding |
 | Radar | Range and relative velocity |
 | LiDAR | Geometric distance measurement |
@@ -3057,7 +3059,7 @@ Common methods:
 The SAE J3016 framework defines driving automation levels from 0 to 5.
 
 | Level | Description |
-|---|---|
+| --- | --- |
 | 0 | No driving automation |
 | 1 | Driver assistance |
 | 2 | Partial driving automation |
@@ -3182,7 +3184,7 @@ Human-Robot Interaction (HRI) studies how humans and robots communicate, coopera
 ## Interaction Types
 
 | Type | Description |
-|---|---|
+| --- | --- |
 | Teleoperation | Human directly controls the robot |
 | Supervisory control | Human oversees autonomous behavior |
 | Collaboration | Human and robot work together |
@@ -3260,9 +3262,9 @@ Examples:
 
 A simplified risk model:
 
-\[
+$
 Risk=Likelihood\times Severity
-\]
+$
 
 Real safety assessments may use additional dimensions such as exposure, avoidability, and diagnostic coverage.
 
@@ -3339,17 +3341,17 @@ Methods include:
 
 Mean Time Between Failures:
 
-\[
+$
 MTBF=\frac{\text{Total operating time}}
 {\text{Number of failures}}
-\]
+$
 
 Availability, under a simplified repairable-system model:
 
-\[
+$
 A=
 \frac{MTBF}{MTBF+MTTR}
-\]
+$
 
 Reliability engineering should also consider environmental conditions, component aging, maintenance practices, and common-cause failures.
 
@@ -3375,7 +3377,7 @@ Robots are cyber-physical systems. Their cybersecurity is inseparable from physi
 ## Security Threats
 
 | Threat | Potential Consequence |
-|---|---|
+| --- | --- |
 | Unauthorized control | Unsafe movement |
 | Firmware compromise | Persistent manipulation |
 | Sensor spoofing | Incorrect perception |
@@ -3444,7 +3446,7 @@ Robotics development requires multiple programming languages, libraries, tools, 
 ## Programming Languages
 
 | Language | Common Robotics Role |
-|---|---|
+| --- | --- |
 | C | Embedded programming and hardware control |
 | C++ | High-performance robotics software |
 | Python | Prototyping, AI, research, automation |
@@ -4202,7 +4204,7 @@ Applications:
 Robotics integrates nearly every major computer science and engineering discipline.
 
 | CSE Topic | Robotics Connection |
-|---|---|
+| --- | --- |
 | Mathematics | Geometry, calculus, probability, optimization |
 | Data Structures | Maps, graphs, trees, spatial indexes |
 | Algorithms | Search, planning, estimation |
@@ -4326,7 +4328,7 @@ This relationship also appears in:
 # 26.30 QUICK REVISION
 
 | Concept | Central Idea | Recall Cue |
-|---|---|---|
+| --- | --- | --- |
 | Robotics | Physical machines with sensing and action | Sense and act |
 | DoF | Independent configuration variables | Independent motion |
 | Coordinate frame | Spatial reference system | Where is it? |
@@ -4412,38 +4414,3 @@ A robust autonomous robot therefore requires:
 The field is moving toward increasingly intelligent, adaptive, collaborative, and general-purpose robotic systems. However, reliable autonomy still depends on sound engineering fundamentals: geometry, mechanics, estimation, control, embedded computing, and safety.
 
 ---
-
-# 26.32 TRANSITION TO THE NEXT TOPIC
-
-# 27 · EMBEDDED & REAL-TIME SYSTEMS
-
-Robotics demonstrates how software interacts with physical systems. Embedded and real-time systems explore the computing foundations that make such interactions possible.
-
-The next topic will examine:
-
-- Embedded systems foundations.
-- Microcontroller and microprocessor architecture.
-- Memory-mapped I/O.
-- GPIO, ADC, DAC, PWM, timers, and interrupts.
-- Embedded C and C++.
-- Rust for embedded development.
-- Device drivers and hardware abstraction.
-- RTOS architecture.
-- Task scheduling and synchronization.
-- Real-time scheduling theory.
-- Worst-case execution time.
-- Interrupt latency and jitter.
-- DMA and peripheral communication.
-- UART, SPI, I²C, CAN, USB, and Ethernet.
-- Embedded Linux.
-- Bootloaders and firmware updates.
-- Power management.
-- Watchdogs and fault recovery.
-- Functional safety and reliability.
-- Embedded cybersecurity.
-- IoT and edge computing.
-- Hardware-in-the-loop testing.
-- Practical embedded and real-time projects.
-
-**Connection:** Robotics applies computation to physical movement and autonomy; embedded and real-time systems provide the low-level computing, hardware interfaces, deterministic execution, and resource management required to make those systems operate reliably.
-
