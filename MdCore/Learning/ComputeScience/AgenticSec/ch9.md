@@ -261,7 +261,7 @@ Registration Data Access Protocol (RDAP) is a standardized protocol for accessin
 
 It is designed as a modern alternative to traditional WHOIS services.
 
-Official reference: [ICANN RDAP information](https://www.icann.org/rdap?utm_source=chatgpt.com).
+Official reference: [ICANN RDAP information](https://www.icann.org/rdap).
 
 ### **9.5.3. DNS record types**
 
@@ -399,7 +399,7 @@ This can help discover:
 
 Useful resource:
 
-[crt.sh — Certificate Transparency search](https://crt.sh/?utm_source=chatgpt.com).
+[crt.sh — Certificate Transparency search](https://crt.sh/).
 
 Important limitations:
 
@@ -471,12 +471,12 @@ Public routing intelligence can help identify network ownership and routing rela
 
 ### **9.7.4. IP intelligence resources**
 
-- [ARIN](https://www.arin.net/?utm_source=chatgpt.com)
-- [RIPE NCC](https://www.ripe.net/?utm_source=chatgpt.com)
-- [APNIC](https://www.apnic.net/?utm_source=chatgpt.com)
-- [BGP.Tools](https://bgp.tools/?utm_source=chatgpt.com)
-- [RIPEstat](https://stat.ripe.net/?utm_source=chatgpt.com)
-- [IANA](https://www.iana.org/?utm_source=chatgpt.com)
+- [ARIN](https://www.arin.net/)
+- [RIPE NCC](https://www.ripe.net/)
+- [APNIC](https://www.apnic.net/)
+- [BGP.Tools](https://bgp.tools/)
+- [RIPEstat](https://stat.ripe.net/)
+- [IANA](https://www.iana.org/)
 
 ### **9.7.5. Important distinction**
 
@@ -854,7 +854,7 @@ IOAs often provide more behavioral context than isolated IOCs.
 
 Threat intelligence collection, correlation, sharing, and event management.
 
-[Official website](https://www.misp-project.org/?utm_source=chatgpt.com)
+[Official website](https://www.misp-project.org/)
 
 [Part 4: Advanced Detection Strategies for AI-Synthesized Malware — Kelvin Lomboy](https://images.openai.com/static-rsc-4/grkZLLVjMAngeFOT-p0eOTFZ-q_IM9Q8FBQVkFOwwmD9ZGlMYK8a5EvuAgu0l6lM0I9EpQkNFqDb-qFfvWXxImZzVURviF1q4ryxNJPV8_QxMx1MHiA4H9RqRoRaxitiB2y8tCbksIegUnmIoatrj2Cjc5olwvr02ih-pgL35KU?purpose=inline)
 
@@ -862,7 +862,7 @@ Threat intelligence collection, correlation, sharing, and event management.
 
 Structured threat intelligence management and relationship analysis.
 
-[Documentation](https://docs.opencti.io/?utm_source=chatgpt.com)
+[Documentation](https://docs.opencti.io/)
 
 [Incident Response for Windows | Security | eBook](https://images.openai.com/static-rsc-4/V1tQUaUVCUlAk2UNjwozYXgSB0o-03xuryU3TsIktgI94gIglWYLrMLNgfxHiNCtl-fpmxq8IET0LpIYUrH_TQFHLu2bLSKpBlaXGWbyNEn6xFClSocPXB2s3i3F1txuax0cj5AdB0z3q2Pur1vll3Y6cOaWLBXeTduHRhYBHkI?purpose=inline)
 
@@ -870,7 +870,7 @@ Structured threat intelligence management and relationship analysis.
 
 Knowledge base of adversary tactics, techniques, and procedures.
 
-[Official knowledge base](https://attack.mitre.org/?utm_source=chatgpt.com)
+[Official knowledge base](https://attack.mitre.org/)
 
 ### **9.14.4. STIX and TAXII**
 
@@ -882,7 +882,7 @@ Together, they support structured sharing between organizations and security pla
 
 References:
 
-- [OASIS CTI documentation](https://oasis-open.github.io/cti-documentation/?utm_source=chatgpt.com).
+- [OASIS CTI documentation](https://oasis-open.github.io/cti-documentation/).
 - [OASIS Cyber Threat Intelligence Technical Committee](https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=cti\&utm_source=chatgpt.com).
 
 ## **9.15. Vulnerability intelligence and CVE research**
@@ -891,12 +891,12 @@ Intelligence gathering should identify vulnerabilities relevant to discovered te
 
 ### **9.15.1. Vulnerability intelligence sources**
 
-- [NIST National Vulnerability Database](https://nvd.nist.gov/?utm_source=chatgpt.com).
-- [CVE Program](https://www.cve.org/?utm_source=chatgpt.com).
-- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?utm_source=chatgpt.com).
-- [Open Source Vulnerabilities](https://osv.dev/?utm_source=chatgpt.com).
-- [GitHub Security Advisories](https://github.com/advisories?utm_source=chatgpt.com).
-- [Exploit Prediction Scoring System](https://www.first.org/epss/?utm_source=chatgpt.com).
+- [NIST National Vulnerability Database](https://nvd.nist.gov/).
+- [CVE Program](https://www.cve.org/).
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
+- [Open Source Vulnerabilities](https://osv.dev/).
+- [GitHub Security Advisories](https://github.com/advisories).
+- [Exploit Prediction Scoring System](https://www.first.org/epss/).
 
 ### **9.15.2. CVE, CWE, CVSS and EPSS**
 
@@ -1144,13 +1144,9 @@ Screenshots alone are often insufficient. Preserve structured source responses o
 
 ## **9.19. Practical laboratory — Authorized OSINT assessment**
 
-
-
 Practical laboratory
 
 Intermediate
-
-
 
 **Project:** Build an OSINT intelligence collection and reporting system.
 
@@ -1392,15 +1388,15 @@ Generate:
 
 ### **Essential references**
 
-- [OSINT Framework](https://osintframework.com/?utm_source=chatgpt.com).
-- [OWASP](https://www.owasp.org/?utm_source=chatgpt.com).
-- [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com).
-- [CISA](https://www.cisa.gov/?utm_source=chatgpt.com).
-- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework?utm_source=chatgpt.com).
-- [ICANN RDAP](https://www.icann.org/rdap?utm_source=chatgpt.com).
-- [RFC 9162 — Certificate Transparency Version 2.0](https://www.rfc-editor.org/rfc/rfc9162?utm_source=chatgpt.com).
-- [RFC 9082 — RDAP Query Format](https://www.rfc-editor.org/rfc/rfc9082?utm_source=chatgpt.com).
-- [RFC 9083 — RDAP JSON Responses](https://www.rfc-editor.org/rfc/rfc9083?utm_source=chatgpt.com).
+- [OSINT Framework](https://osintframework.com/).
+- [OWASP](https://www.owasp.org/).
+- [MITRE ATT&CK](https://attack.mitre.org/).
+- [CISA](https://www.cisa.gov/).
+- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework).
+- [ICANN RDAP](https://www.icann.org/rdap).
+- [RFC 9162 — Certificate Transparency Version 2.0](https://www.rfc-editor.org/rfc/rfc9162).
+- [RFC 9082 — RDAP Query Format](https://www.rfc-editor.org/rfc/rfc9082).
+- [RFC 9083 — RDAP JSON Responses](https://www.rfc-editor.org/rfc/rfc9083).
 
 ## **9.23. Chapter summary**
 

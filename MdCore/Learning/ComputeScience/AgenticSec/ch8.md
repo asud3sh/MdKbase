@@ -1535,7 +1535,7 @@ Security considerations when integrating MCP:
 - Audit calls and results.
 - Require approvals for consequential actions.
 
-Official reference: [Model Context Protocol documentation](https://modelcontextprotocol.io/?utm_source=chatgpt.com).
+Official reference: [Model Context Protocol documentation](https://modelcontextprotocol.io/).
 
 ### **8.17.5. Agent reliability**
 
@@ -1553,13 +1553,9 @@ Verification should be performed independently, with an auditable result.
 
 ## **8.18. Practical laboratory — Build a security automation utility**
 
-
-
 Practical laboratory
 
 Intermediate
-
-
 
 **Project:** Local Security Inventory and Integrity Tool
 
@@ -1788,17 +1784,17 @@ Integrate:
 
 ### **Technical references**
 
-- [Python documentation](https://docs.python.org/3/?utm_source=chatgpt.com)
-- [The Rust Programming Language](https://doc.rust-lang.org/book/?utm_source=chatgpt.com)
-- [The Rustonomicon](https://doc.rust-lang.org/nomicon/?utm_source=chatgpt.com)
-- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/?utm_source=chatgpt.com)
-- [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c?utm_source=chatgpt.com)
-- [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/?utm_source=chatgpt.com)
-- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/?utm_source=chatgpt.com)
-- [OWASP API Security](https://owasp.org/www-project-api-security/?utm_source=chatgpt.com)
-- [Google Fuzzing documentation](https://google.github.io/fuzzing/?utm_source=chatgpt.com)
-- [Semgrep documentation](https://semgrep.dev/docs/?utm_source=chatgpt.com)
-- [GitHub Code Security documentation](https://docs.github.com/en/code-security?utm_source=chatgpt.com)
+- [Python documentation](https://docs.python.org/3/)
+- [The Rust Programming Language](https://doc.rust-lang.org/book/)
+- [The Rustonomicon](https://doc.rust-lang.org/nomicon/)
+- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
+- [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c)
+- [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)
+- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP API Security](https://owasp.org/www-project-api-security/)
+- [Google Fuzzing documentation](https://google.github.io/fuzzing/)
+- [Semgrep documentation](https://semgrep.dev/docs/)
+- [GitHub Code Security documentation](https://docs.github.com/en/code-security)
 
 ## **8.22. Chapter summary**
 

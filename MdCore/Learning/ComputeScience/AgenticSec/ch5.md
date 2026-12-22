@@ -1598,7 +1598,7 @@ Useful event categories include:
 
 Sysmon can produce valuable telemetry for threat hunting and incident response.
 
-Official reference: [Sysmon documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon?utm_source=chatgpt.com).
+Official reference: [Sysmon documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon).
 
 ### **5.15.5. Digital-forensics principles**
 
@@ -1835,12 +1835,12 @@ No single layer is sufficient. A hardened operating system can still be compromi
 
 Useful official resources:
 
-- [Lynis](https://cisofy.com/lynis/?utm_source=chatgpt.com)
-- [OpenSCAP](https://www.open-scap.org/?utm_source=chatgpt.com)
-- [osquery](https://osquery.io/?utm_source=chatgpt.com)
-- [Velociraptor](https://github.com/Velocidex/velociraptor?utm_source=chatgpt.com)
-- [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/?utm_source=chatgpt.com)
-- [Windows Security documentation](https://learn.microsoft.com/en-us/windows/security/?utm_source=chatgpt.com)
+- [Lynis](https://cisofy.com/lynis/)
+- [OpenSCAP](https://www.open-scap.org/)
+- [osquery](https://osquery.io/)
+- [Velociraptor](https://github.com/Velocidex/velociraptor)
+- [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/)
+- [Windows Security documentation](https://learn.microsoft.com/en-us/windows/security/)
 
 ## **5.19. Connecting operating-system internals to cybersecurity disciplines**
 
@@ -1916,13 +1916,9 @@ The security model of an Android terminal is not identical to that of an RTOS-ba
 
 ## **5.20. Practical Lab 05 — Linux and Windows security assessment**
 
-
-
 Practical laboratory
 
 Intermediate
-
-
 
 **Objective:** Build an operating-system security assessment report by examining a Linux machine and a Windows test machine.
 
@@ -2190,35 +2186,35 @@ Findings:
 
 ### **Operating-system internals**
 
-- [Linux Kernel Documentation](https://docs.kernel.org/?utm_source=chatgpt.com)
-- [Linux Manual Pages](https://man7.org/linux/man-pages/?utm_source=chatgpt.com)
-- [Linux Kernel Documentation — latest](https://www.kernel.org/doc/html/latest/?utm_source=chatgpt.com)
-- [Windows Kernel Documentation](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/?utm_source=chatgpt.com)
-- [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/?utm_source=chatgpt.com)
+- [Linux Kernel Documentation](https://docs.kernel.org/)
+- [Linux Manual Pages](https://man7.org/linux/man-pages/)
+- [Linux Kernel Documentation — latest](https://www.kernel.org/doc/html/latest/)
+- [Windows Kernel Documentation](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/)
+- [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/)
 
 ### **Linux security**
 
-- [Ubuntu Security Documentation](https://documentation.ubuntu.com/security/?utm_source=chatgpt.com)
-- [SELinux](https://www.redhat.com/en/topics/linux/what-is-selinux?utm_source=chatgpt.com)
-- [AppArmor](https://apparmor.net/?utm_source=chatgpt.com)
-- [systemd Manual Pages](https://www.freedesktop.org/software/systemd/man/latest/?utm_source=chatgpt.com)
-- [OpenSCAP](https://www.open-scap.org/?utm_source=chatgpt.com)
+- [Ubuntu Security Documentation](https://documentation.ubuntu.com/security/)
+- [SELinux](https://www.redhat.com/en/topics/linux/what-is-selinux)
+- [AppArmor](https://apparmor.net/)
+- [systemd Manual Pages](https://www.freedesktop.org/software/systemd/man/latest/)
+- [OpenSCAP](https://www.open-scap.org/)
 
 ### **Windows security**
 
-- [Windows Security](https://learn.microsoft.com/en-us/windows/security/?utm_source=chatgpt.com)
-- [Windows Server Security](https://learn.microsoft.com/en-us/windows-server/security/?utm_source=chatgpt.com)
-- [Windows Identity Protection](https://learn.microsoft.com/en-us/windows/security/identity-protection/?utm_source=chatgpt.com)
-- [Windows Application Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/?utm_source=chatgpt.com)
-- [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon?utm_source=chatgpt.com)
+- [Windows Security](https://learn.microsoft.com/en-us/windows/security/)
+- [Windows Server Security](https://learn.microsoft.com/en-us/windows-server/security/)
+- [Windows Identity Protection](https://learn.microsoft.com/en-us/windows/security/identity-protection/)
+- [Windows Application Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/)
+- [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
 ### **Memory safety and reverse engineering**
 
-- [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html?utm_source=chatgpt.com)
-- [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html?utm_source=chatgpt.com)
-- [Valgrind](https://valgrind.org/docs/manual/manual.html?utm_source=chatgpt.com)
-- [Ghidra](https://ghidra-sre.org/?utm_source=chatgpt.com)
-- [AFL++](https://aflplus.plus/?utm_source=chatgpt.com)
+- [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html)
+- [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)
+- [Valgrind](https://valgrind.org/docs/manual/manual.html)
+- [Ghidra](https://ghidra-sre.org/)
+- [AFL++](https://aflplus.plus/)
 
 ## **5.23. Chapter summary**
 

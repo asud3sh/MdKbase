@@ -197,7 +197,7 @@ For an engineering-focused lab:
 
 Proxmox VE is based on Debian and integrates KVM virtual machines, Linux containers, storage, networking, and management features.
 
-Official documentation: [Proxmox Virtual Environment](https://www.proxmox.com/en/proxmox-virtual-environment/overview?utm_source=chatgpt.com).
+Official documentation: [Proxmox Virtual Environment](https://www.proxmox.com/en/proxmox-virtual-environment/overview).
 
 ### **4.4.3. Virtual machine versus container**
 
@@ -311,7 +311,7 @@ The offensive environment is used for authorized reconnaissance, vulnerability a
 
 [Kali Linux 2025.2 Released with Revamped Kali Menu, 13 New Hacking Tools - 9to5Linux](https://images.openai.com/static-rsc-4/xwGH7q0kTCWP8ORHvyP9v2WcaclKjWaj0oYFhZVPlUEYXWbnv_gEuZ-zJ121CROd76UmctTXee1V7uSYlvhalmPMEUAc5dvSI8_PTPyUtRCNOpxCsPSa2qra7pIIDdhzVo6X2z5ulhpmiah4dcoGqbUY9sU4Bw0AU_nUPwnnXeg?purpose=inline)
 
-[9to5linux.com](https://9to5linux.com/kali-linux-2025-2-released-with-revamped-kali-menu-13-new-hacking-tools?utm_source=chatgpt.com)
+[9to5linux.com](https://9to5linux.com/kali-linux-2025-2-released-with-revamped-kali-menu-13-new-hacking-tools)
 
 Kali Linux
 
@@ -335,8 +335,8 @@ Important tool categories:
 
 Official resources:
 
-- [Kali Linux](https://www.kali.org/?utm_source=chatgpt.com)
-- [Kali Tools](https://www.kali.org/tools/?utm_source=chatgpt.com)
+- [Kali Linux](https://www.kali.org/)
+- [Kali Tools](https://www.kali.org/tools/)
 
 ### **4.6.2. Parrot Security**
 
@@ -356,7 +356,7 @@ It provides an alternative environment for:
 - Privacy-oriented work.
 - Security research.
 
-Official resource: [Parrot OS](https://parrotsec.org/?utm_source=chatgpt.com).
+Official resource: [Parrot OS](https://parrotsec.org/).
 
 ### **4.6.3. Offensive workstation configuration**
 
@@ -382,7 +382,7 @@ The defensive environment receives telemetry from target systems and supports mo
 
 [Alerts - Security Onion Documentation](https://images.openai.com/static-rsc-4/RjkHbnntymB0cIA9RL0oSq4blHNOkFuhxl6Llo0rAw7cylYkvGDklx_uGAVwiGJgATFEBT3bga4T20wgSlPGUuIZgK7WpcwHqf2aMJglud7qdI-BXvjYqqXbJ6Cwi4aXavqfAZWhb-joYf177v1QyizR1s56TfA78xdqEudvQEE?purpose=inline)
 
-[docs.securityonion.net](https://docs.securityonion.net/en/3/main/alerts/?utm_source=chatgpt.com)
+[docs.securityonion.net](https://docs.securityonion.net/en/3/main/alerts/)
 
 Security Onion
 
@@ -390,13 +390,13 @@ Security Onion is a platform for network security monitoring, threat hunting, an
 
 It integrates security monitoring capabilities and provides a centralized analyst workflow.
 
-Official documentation: [Security Onion documentation](https://docs.securityonion.net/?utm_source=chatgpt.com).
+Official documentation: [Security Onion documentation](https://docs.securityonion.net/).
 
 ### **4.7.2. Wazuh**
 
 [Zentrales Logging und Alerting](https://images.openai.com/static-rsc-4/TVCBjMe5-ACmS43oNdqoz9gplIZ2eU7GYx4ehSRPBrvS1xMHqdUpYheAJom2s8Oka7K4nGPkHG8euXcCQBlhAHCzmyjEbsIK_KOpUdowfXZYG-jREqrXnsUUqvGATmBw4zDL3LOm5qyx046m_F4ZGshhFjP5jWqHIBsAO4l_BF8?purpose=inline)
 
-[blog.meister-security.de](https://blog.meister-security.de/zentrales-logging/?utm_source=chatgpt.com)
+[blog.meister-security.de](https://blog.meister-security.de/zentrales-logging/)
 
 Wazuh
 
@@ -411,7 +411,7 @@ Common applications include:
 - Endpoint monitoring.
 - Security alerting.
 
-Official documentation: [Wazuh documentation](https://documentation.wazuh.com/?utm_source=chatgpt.com).
+Official documentation: [Wazuh documentation](https://documentation.wazuh.com/).
 
 ### **4.7.3. Zeek and Suricata**
 
@@ -421,13 +421,13 @@ Official documentation: [Wazuh documentation](https://documentation.wazuh.com/?u
 
 Network analysis framework that produces structured logs describing observed network activity and protocols.
 
-[Official website](https://zeek.org/?utm_source=chatgpt.com)
+[Official website](https://zeek.org/)
 
 **Suricata**
 
 Network IDS/IPS and security monitoring engine with signature and protocol-based inspection capabilities.
 
-[Official website](https://suricata.io/?utm_source=chatgpt.com)
+[Official website](https://suricata.io/)
 
 ### **4.7.4. Defensive telemetry architecture**
 
@@ -488,7 +488,7 @@ Use deliberately vulnerable applications instead of experimenting on real intern
 
 [Open-source testing: the Bug Bounty guide to code analysis | YesWeHack](https://images.openai.com/static-rsc-4/aYjx_d3gYWHvsLO3HXtadLpC4gp4GZWk5cPWh-WWWXuSVjPTChc9h2DNaIJCCrYkVxrt5qPxhdNDpoyKFwKEuqQQZ6OmXOM7TbDLe0VpH4RBpjA-mdIJGBaXen1JaJGP_DyeLaBAri-doS8DFO5GCijLeGl6j8h86F9b6QJUp1Q?purpose=inline)
 
-[yeswehack.com](https://www.yeswehack.com/learn-bug-bounty/open-source-guide-code-analysis?utm_source=chatgpt.com)
+[yeswehack.com](https://www.yeswehack.com/learn-bug-bounty/open-source-guide-code-analysis)
 
 OWASP Juice Shop
 
@@ -502,7 +502,7 @@ Juice Shop provides exercises involving:
 - Client-side vulnerabilities.
 - Configuration weaknesses.
 
-Official resource: [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/?utm_source=chatgpt.com).
+Official resource: [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/).
 
 ### **4.8.2. OWASP WebGoat**
 
@@ -514,25 +514,25 @@ OWASP WebGoat
 
 WebGoat is a deliberately insecure application designed to teach web application security concepts through exercises.
 
-Official resource: [OWASP WebGoat](https://owasp.org/www-project-webgoat/?utm_source=chatgpt.com).
+Official resource: [OWASP WebGoat](https://owasp.org/www-project-webgoat/).
 
 ### **4.8.3. DVWA**
 
 [Performing a Brute Force Attack on DVWA using Burp Suite | by Aswin Pramod | Medium](https://images.openai.com/static-rsc-4/t0V2LBY3mUyxeeVLxOPUh5Z9YCGJY13hRKik387OtfIEh6vsIcmOgJa8n3H8WT_Gi4jUD-OGnEgoxXPcU5h5057RK5qFFqxKtCpEL_5835Uz0VBtqrhg-b0Yg-3WEGd8rU40aXc9CDQdHKVgc1s_yjpnA47PBuQSTairIcmp5I8?purpose=inline)
 
-[medium.com](https://medium.com/%40aswinpramodonline/performing-a-brute-force-attack-on-dvwa-using-burp-suite-f42516740b68?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40aswinpramodonline/performing-a-brute-force-attack-on-dvwa-using-burp-suite-f42516740b68)
 
 Damn Vulnerable Web Application
 
 DVWA provides a deliberately vulnerable PHP application for practicing common web security weaknesses.
 
-Official resource: [DVWA GitHub repository](https://github.com/digininja/DVWA?utm_source=chatgpt.com).
+Official resource: [DVWA GitHub repository](https://github.com/digininja/DVWA).
 
 ### **4.8.4. Metasploitable**
 
 [Reconnaissance with nmap on Metasploitable2 | by Sw1tchBr34k | Medium](https://images.openai.com/static-rsc-4/K-7kGIsDqgBez64tbxausjtXZ9v1mRl6HBp3qOZjPgZs-rjzGlgDbsC3t8nbIegvFH-vlIMPAzKaOrbvNgaR7_A0sLSW2K4SrZH6AHiemPFCb5d-CYCsyAK0aAMnzWnmCqttsdbBcmOB2xcIfFBdRmECbdR0_NSpG2eQB25Qvc4?purpose=inline)
 
-[medium.com](https://medium.com/%40Sw1tchBr34k/reconnaissance-with-nmap-on-metasploitable2-4e6df2677cb2?utm_source=chatgpt.com)
+[medium.com](https://medium.com/%40Sw1tchBr34k/reconnaissance-with-nmap-on-metasploitable2-4e6df2677cb2)
 
 Metasploitable
 
@@ -545,7 +545,7 @@ It is particularly useful for:
 - Network security testing.
 - Controlled exploitation exercises.
 
-Official resource: [Metasploitable 2 documentation](https://docs.rapid7.com/metasploit/metasploitable-2/?utm_source=chatgpt.com).
+Official resource: [Metasploitable 2 documentation](https://docs.rapid7.com/metasploit/metasploitable-2/).
 
 ### **4.8.5. Vulnerable target comparison**
 
@@ -558,7 +558,7 @@ Official resource: [Metasploitable 2 documentation](https://docs.rapid7.com/meta
 | crAPI                      | API security testing                    |
 | Vulnerable Kubernetes labs | Container and orchestration security    |
 
-For API-focused practice, explore [OWASP crAPI](https://github.com/OWASP/crAPI?utm_source=chatgpt.com).
+For API-focused practice, explore [OWASP crAPI](https://github.com/OWASP/crAPI).
 
 **Safety requirement:** These targets are intentionally vulnerable. Keep them on an isolated virtual network, and do not expose their management interfaces or vulnerable services to the public internet.
 
@@ -604,9 +604,9 @@ Enterprise penetration testing and defensive engineering require a realistic Win
 
 Useful references:
 
-- [Microsoft Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/?utm_source=chatgpt.com)
-- [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon?utm_source=chatgpt.com)
-- [BloodHound](https://github.com/SpecterOps/BloodHound?utm_source=chatgpt.com)
+- [Microsoft Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/)
+- [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- [BloodHound](https://github.com/SpecterOps/BloodHound)
 
 Use a dedicated test domain with synthetic users and passwords. Never join vulnerable lab systems to a real corporate domain.
 
@@ -618,7 +618,7 @@ Modern security assessments must cover workloads beyond traditional virtual mach
 
 [Multi-container applications | Docker Docs](https://images.openai.com/static-rsc-4/u89kICITavU_w1nsKFmoj9lVeQuSs1lKY-KMb8eRuYmToeZIraAZKesZAL_KIdN_ALQFJZJSzAbPcrMagRYWsKv9X9CH43_bCuHH8GrUqNUZemhb_M_C3ez6CnA6QjJTy3_5GxHLA7cOGKRCplXmqLhmz_32RWdsbTv6VensI5w?purpose=inline)
 
-[docs.docker.com](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/?utm_source=chatgpt.com)
+[docs.docker.com](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
 
 Docker
 
@@ -636,16 +636,16 @@ Recommended components:
 
 Official resources:
 
-- [Docker documentation](https://docs.docker.com/?utm_source=chatgpt.com)
-- [Trivy](https://trivy.dev/?utm_source=chatgpt.com)
-- [Falco](https://falco.org/?utm_source=chatgpt.com)
-- [Open Policy Agent](https://www.openpolicyagent.org/?utm_source=chatgpt.com)
+- [Docker documentation](https://docs.docker.com/)
+- [Trivy](https://trivy.dev/)
+- [Falco](https://falco.org/)
+- [Open Policy Agent](https://www.openpolicyagent.org/)
 
 ### **4.10.2. Kubernetes environment**
 
 [A crash course on Kubernetes resources | Abstraction.blog](https://images.openai.com/static-rsc-4/wjiPGy1Q0Li_VlNBM1DjDmePzecNuXP6F-3Q3fzym9bxIXrG0IOiDrFo2doOZ6-FNmloe6oRPbIhut8FeJAFf_95mNfhCzzQsIf5bZhkkTACFSPEw8PdXS0unCVPmvHGCNCVQk_QqzvIGcqXGPSYZPJQoZAarFa1-t_RjPprO58?purpose=inline)
 
-[abstraction.blog](https://abstraction.blog/2023/02/28/kubernetes-resources-crash-course?utm_source=chatgpt.com)
+[abstraction.blog](https://abstraction.blog/2023/02/28/kubernetes-resources-crash-course)
 
 Kubernetes
 
@@ -675,10 +675,10 @@ Possible lab technologies:
 
 Official references:
 
-- [kind](https://kind.sigs.k8s.io/?utm_source=chatgpt.com)
-- [Minikube](https://minikube.sigs.k8s.io/docs/?utm_source=chatgpt.com)
-- [kube-bench](https://github.com/aquasecurity/kube-bench?utm_source=chatgpt.com)
-- [Kubescape](https://kubescape.io/?utm_source=chatgpt.com)
+- [kind](https://kind.sigs.k8s.io/)
+- [Minikube](https://minikube.sigs.k8s.io/docs/)
+- [kube-bench](https://github.com/aquasecurity/kube-bench)
+- [Kubescape](https://kubescape.io/)
 
 ### **4.10.3. Cloud security lab**
 
@@ -702,11 +702,11 @@ Cloud laboratories should use:
 
 Official resources:
 
-- [AWS documentation](https://docs.aws.amazon.com/?utm_source=chatgpt.com)
-- [Azure documentation](https://learn.microsoft.com/en-us/azure/?utm_source=chatgpt.com)
-- [Google Cloud documentation](https://cloud.google.com/docs?utm_source=chatgpt.com)
-- [OpenTofu documentation](https://opentofu.org/docs/?utm_source=chatgpt.com)
-- [LocalStack documentation](https://docs.localstack.cloud/?utm_source=chatgpt.com)
+- [AWS documentation](https://docs.aws.amazon.com/)
+- [Azure documentation](https://learn.microsoft.com/en-us/azure/)
+- [Google Cloud documentation](https://cloud.google.com/docs)
+- [OpenTofu documentation](https://opentofu.org/docs/)
+- [LocalStack documentation](https://docs.localstack.cloud/)
 
 ## **4.11. Malware analysis and digital-forensics laboratory**
 
@@ -843,16 +843,16 @@ The objective is to experiment with AI systems that assist security analysts, au
 
 Official documentation:
 
-- [Ollama](https://ollama.com/?utm_source=chatgpt.com)
-- [llama.cpp](https://github.com/ggml-org/llama.cpp?utm_source=chatgpt.com)
-- [LangGraph](https://langchain-ai.github.io/langgraph/?utm_source=chatgpt.com)
-- [AutoGen](https://microsoft.github.io/autogen/?utm_source=chatgpt.com)
-- [CrewAI](https://docs.crewai.com/?utm_source=chatgpt.com)
-- [Qdrant](https://qdrant.tech/documentation/?utm_source=chatgpt.com)
-- [Langfuse](https://langfuse.com/docs?utm_source=chatgpt.com)
-- [promptfoo](https://promptfoo.dev/docs/?utm_source=chatgpt.com)
-- [Garak](https://garak.ai/?utm_source=chatgpt.com)
-- [PyRIT](https://github.com/Azure/PyRIT?utm_source=chatgpt.com)
+- [Ollama](https://ollama.com/)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [LangGraph](https://langchain-ai.github.io/langgraph/)
+- [AutoGen](https://microsoft.github.io/autogen/)
+- [CrewAI](https://docs.crewai.com/)
+- [Qdrant](https://qdrant.tech/documentation/)
+- [Langfuse](https://langfuse.com/docs)
+- [promptfoo](https://promptfoo.dev/docs/)
+- [Garak](https://garak.ai/)
+- [PyRIT](https://github.com/Azure/PyRIT)
 
 Tool licenses and project maintenance status should be checked before adoption. In particular, distinguish open-source software from source-available projects and products with commercial-only features.
 
@@ -1068,13 +1068,9 @@ Use this checklist before running advanced experiments.
 
 ## **4.15. Practical Lab 04 — Build your cybersecurity laboratory**
 
-
-
 Practical laboratory
 
 Intermediate to advanced
-
-
 
 ### **Phase 1 — Prepare the host**
 
@@ -1241,56 +1237,56 @@ Verify:
 
 ### **Virtualization and infrastructure**
 
-- [Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment/overview?utm_source=chatgpt.com)
-- [VirtualBox Manual](https://www.virtualbox.org/manual/?utm_source=chatgpt.com)
-- [QEMU Documentation](https://www.qemu.org/docs/master/?utm_source=chatgpt.com)
-- [KVM](https://www.linux-kvm.org/?utm_source=chatgpt.com)
-- [Vagrant](https://developer.hashicorp.com/vagrant/docs?utm_source=chatgpt.com)
-- [Ansible](https://docs.ansible.com/?utm_source=chatgpt.com)
-- [OpenTofu](https://opentofu.org/docs/?utm_source=chatgpt.com)
+- [Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment/overview)
+- [VirtualBox Manual](https://www.virtualbox.org/manual/)
+- [QEMU Documentation](https://www.qemu.org/docs/master/)
+- [KVM](https://www.linux-kvm.org/)
+- [Vagrant](https://developer.hashicorp.com/vagrant/docs)
+- [Ansible](https://docs.ansible.com/)
+- [OpenTofu](https://opentofu.org/docs/)
 
 ### **Offensive security**
 
-- [Kali Linux Documentation](https://www.kali.org/docs/?utm_source=chatgpt.com)
-- [Parrot Documentation](https://parrotsec.org/docs/?utm_source=chatgpt.com)
-- [Nmap Reference Guide](https://nmap.org/book/man.html?utm_source=chatgpt.com)
-- [Wireshark Documentation](https://www.wireshark.org/docs/?utm_source=chatgpt.com)
-- [OWASP ZAP Documentation](https://www.zaproxy.org/docs/?utm_source=chatgpt.com)
-- [Metasploit Documentation](https://docs.metasploit.com/?utm_source=chatgpt.com)
+- [Kali Linux Documentation](https://www.kali.org/docs/)
+- [Parrot Documentation](https://parrotsec.org/docs/)
+- [Nmap Reference Guide](https://nmap.org/book/man.html)
+- [Wireshark Documentation](https://www.wireshark.org/docs/)
+- [OWASP ZAP Documentation](https://www.zaproxy.org/docs/)
+- [Metasploit Documentation](https://docs.metasploit.com/)
 
 ### **Defensive security**
 
-- [Wazuh Documentation](https://documentation.wazuh.com/?utm_source=chatgpt.com)
-- [Security Onion Documentation](https://docs.securityonion.net/?utm_source=chatgpt.com)
-- [Zeek Documentation](https://docs.zeek.org/?utm_source=chatgpt.com)
-- [Suricata Documentation](https://docs.suricata.io/?utm_source=chatgpt.com)
-- [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/?utm_source=chatgpt.com)
+- [Wazuh Documentation](https://documentation.wazuh.com/)
+- [Security Onion Documentation](https://docs.securityonion.net/)
+- [Zeek Documentation](https://docs.zeek.org/)
+- [Suricata Documentation](https://docs.suricata.io/)
+- [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/)
 
 ### **Vulnerable targets**
 
-- [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/?utm_source=chatgpt.com)
-- [OWASP WebGoat](https://owasp.org/www-project-webgoat/?utm_source=chatgpt.com)
-- [DVWA](https://github.com/digininja/DVWA?utm_source=chatgpt.com)
-- [OWASP crAPI](https://github.com/OWASP/crAPI?utm_source=chatgpt.com)
-- [Metasploitable 2](https://docs.rapid7.com/metasploit/metasploitable-2/?utm_source=chatgpt.com)
+- [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
+- [OWASP WebGoat](https://owasp.org/www-project-webgoat/)
+- [DVWA](https://github.com/digininja/DVWA)
+- [OWASP crAPI](https://github.com/OWASP/crAPI)
+- [Metasploitable 2](https://docs.rapid7.com/metasploit/metasploitable-2/)
 
 ### **Malware analysis and forensics**
 
-- [Ghidra](https://ghidra-sre.org/?utm_source=chatgpt.com)
-- [Volatility 3](https://volatility3.readthedocs.io/?utm_source=chatgpt.com)
-- [YARA](https://yara.readthedocs.io/?utm_source=chatgpt.com)
-- [capa](https://github.com/mandiant/capa?utm_source=chatgpt.com)
-- [CAPE Sandbox](https://www.circl.lu/services/cape-sandbox/?utm_source=chatgpt.com)
+- [Ghidra](https://ghidra-sre.org/)
+- [Volatility 3](https://volatility3.readthedocs.io/)
+- [YARA](https://yara.readthedocs.io/)
+- [capa](https://github.com/mandiant/capa)
+- [CAPE Sandbox](https://www.circl.lu/services/cape-sandbox/)
 
 ### **AI and agentic systems**
 
-- [Ollama](https://ollama.com/?utm_source=chatgpt.com)
-- [llama.cpp](https://github.com/ggml-org/llama.cpp?utm_source=chatgpt.com)
-- [LangGraph](https://langchain-ai.github.io/langgraph/?utm_source=chatgpt.com)
-- [Qdrant](https://qdrant.tech/documentation/?utm_source=chatgpt.com)
-- [Langfuse](https://langfuse.com/docs?utm_source=chatgpt.com)
-- [Garak](https://garak.ai/?utm_source=chatgpt.com)
-- [PyRIT](https://github.com/Azure/PyRIT?utm_source=chatgpt.com)
+- [Ollama](https://ollama.com/)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [LangGraph](https://langchain-ai.github.io/langgraph/)
+- [Qdrant](https://qdrant.tech/documentation/)
+- [Langfuse](https://langfuse.com/docs)
+- [Garak](https://garak.ai/)
+- [PyRIT](https://github.com/Azure/PyRIT)
 
 ## **4.18. Chapter summary**
 

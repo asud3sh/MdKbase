@@ -2556,7 +2556,7 @@ Potential applications:
 - Hybrid cloud infrastructure.
 - Secure service-to-service authentication.
 
-Official documentation: [SPIFFE and SPIRE](https://spiffe.io/?utm_source=chatgpt.com)
+Official documentation: [SPIFFE and SPIRE](https://spiffe.io/)
 
 ## **7.30. Cryptography and identity for agentic AI systems**
 
@@ -2696,13 +2696,9 @@ The model should never be the sole security authority deciding whether its own a
 
 ## **7.31. Practical laboratory — Cryptography and identity engineering**
 
-
-
 Practical laboratory
 
 Intermediate–Advanced
-
-
 
 **Objective:** Build and evaluate a small cryptographic and identity environment using open-source software and safe local test systems.
 
@@ -2989,42 +2985,42 @@ Complete these exercises to develop practical cryptographic and identity enginee
 
 ### **PKI and key management**
 
-21. Explain the components of PKI.
-22. Describe the certificate issuance lifecycle.
-23. Explain certificate chain validation.
-24. Differentiate CRL and OCSP.
-25. Explain certificate pinning and its operational risks.
-26. Describe TLS termination and re-encryption.
-27. Explain envelope encryption.
-28. Differentiate DEK and KEK.
-29. Explain key rotation and destruction.
-30. Describe the security responsibilities of an HSM.
+ 1. Explain the components of PKI.
+ 2. Describe the certificate issuance lifecycle.
+ 3. Explain certificate chain validation.
+ 4. Differentiate CRL and OCSP.
+ 5. Explain certificate pinning and its operational risks.
+ 6. Describe TLS termination and re-encryption.
+ 7. Explain envelope encryption.
+ 8. Differentiate DEK and KEK.
+ 9. Explain key rotation and destruction.
+10. Describe the security responsibilities of an HSM.
 
 ### **Identity and access management**
 
-31. Explain AAA.
-32. Differentiate authentication and authorization.
-33. Compare RBAC, ABAC, DAC, and MAC.
-34. Explain MFA and phishing-resistant authentication.
-35. Describe FIDO2 and WebAuthn.
-36. Explain OAuth 2.0 Authorization Code with PKCE.
-37. Differentiate OAuth 2.0 and OpenID Connect.
-38. Explain JWT structure and validation.
-39. Describe SAML federation.
-40. Explain Kerberos authentication.
-41. Describe privileged access management.
-42. Explain Zero Trust identity architecture.
+ 1. Explain AAA.
+ 2. Differentiate authentication and authorization.
+ 3. Compare RBAC, ABAC, DAC, and MAC.
+ 4. Explain MFA and phishing-resistant authentication.
+ 5. Describe FIDO2 and WebAuthn.
+ 6. Explain OAuth 2.0 Authorization Code with PKCE.
+ 7. Differentiate OAuth 2.0 and OpenID Connect.
+ 8. Explain JWT structure and validation.
+ 9. Describe SAML federation.
+10. Explain Kerberos authentication.
+11. Describe privileged access management.
+12. Explain Zero Trust identity architecture.
 
 ### **Payment and agentic security**
 
-43. Explain the purpose of HSMs in payment processing.
-44. Describe payment key hierarchies.
-45. Explain DUKPT at a conceptual level.
-46. Differentiate TR-31 and TR-34.
-47. Explain secure remote key injection.
-48. Design secure service identity for a payment gateway.
-49. Explain how an AI agent should authenticate to external tools.
-50. Design a least-privilege authorization model for an autonomous security agent.
+ 1. Explain the purpose of HSMs in payment processing.
+ 2. Describe payment key hierarchies.
+ 3. Explain DUKPT at a conceptual level.
+ 4. Differentiate TR-31 and TR-34.
+ 5. Explain secure remote key injection.
+ 6. Design secure service identity for a payment gateway.
+ 7. Explain how an AI agent should authenticate to external tools.
+ 8. Design a least-privilege authorization model for an autonomous security agent.
 
 ## **7.34. Recommended tools and learning resources**
 
@@ -3036,7 +3032,7 @@ Complete these exercises to develop practical cryptographic and identity enginee
 
 Certificate generation, TLS inspection, key generation, signatures, and cryptographic testing.
 
-[Official website](https://www.openssl.org/?utm_source=chatgpt.com)
+[Official website](https://www.openssl.org/)
 
 [Vault 1.18 introduces support for IPv6 and CMPv2 while improving security team user experience](https://images.openai.com/static-rsc-4/KoMzyG9lyipxGH_HBSB__I6uGHiW9vkC3JBzCL8ywBX59qxCazOlQdB-MJRH19XNimx-KytXdhtCcZKlAMD2jH-9ORr7dhv8KMbBno36mJr2MthrWL2S5ORzs16H_BAMTqbK8HVhXyM3Zxd0527YmHImOt4bYbEBmf_LZISGQgw?purpose=inline)
 
@@ -3044,7 +3040,7 @@ Certificate generation, TLS inspection, key generation, signatures, and cryptogr
 
 Secrets storage, dynamic credentials, access policies, and key lifecycle workflows.
 
-[Documentation](https://developer.hashicorp.com/vault/docs?utm_source=chatgpt.com)
+[Documentation](https://developer.hashicorp.com/vault/docs)
 
 [OpenBao Services by Adfinis | Secrets Management for Everyone](https://images.openai.com/static-rsc-4/Lstf4T-xd-2wHt_7iB7bMzerHpdCMZoQjBNmvRYf0w5RUDV0yjmJOn2qbim5Dnyf3tk3a9UCjWSk4U6AQ3RzB1xQ4ktmB2QbkT_6DREgibcZ184lrEBmtjyrvGyvfjBqb1pNNY1rr2sffEtKDmeD_Yh4MTOxh9LS93FvZP4mOkU?purpose=inline)
 
@@ -3052,7 +3048,7 @@ Secrets storage, dynamic credentials, access policies, and key lifecycle workflo
 
 Community-driven open-source secrets-management platform.
 
-[Official website](https://openbao.org/?utm_source=chatgpt.com)
+[Official website](https://openbao.org/)
 
 [Keycloak Authentication and Authorization in 2025: Pros and Cons](https://images.openai.com/static-rsc-4/heKNjNPR9kKB5liN-rkAgjvlGr9CI8GDXzqU7ADGvkMI_HvkVWfcjCmCg-hNjL-RHY_FdJV48ZOXVEf6YD4fHQQsyeFZiQo_NatP6H3NWP31B16YxumLsr2R75LFzMG_hXzR89PgcENmeVQ-FLEE3XYGmLKOxWtahlAwwQJffw0?purpose=inline)
 
@@ -3060,7 +3056,7 @@ Community-driven open-source secrets-management platform.
 
 OIDC, OAuth 2.0, SAML, SSO, and centralized identity management.
 
-[Documentation](https://www.keycloak.org/documentation?utm_source=chatgpt.com)
+[Documentation](https://www.keycloak.org/documentation)
 
 [SPIRE: A case for attestable workload identity | Solo.io](https://images.openai.com/static-rsc-4/buLAihT8kMUO7oa6rUP0zRD4VpmdfhDGr4rwmGgjJnj2mnXRMWW0Zgsqeo4lyvydySeXDf_xn9BUoPL9m-EpW03KRe49b1v82G1w_s-K8Ght5u802QuJWRUf0GG82KQ8BuNMormHIBTLoCFoi_Br3Uz2pyfd5SuJs3e74uz1f3E?purpose=inline)
 
@@ -3068,7 +3064,7 @@ OIDC, OAuth 2.0, SAML, SSO, and centralized identity management.
 
 Cryptographic workload identity and service-to-service trust.
 
-[Official documentation](https://spiffe.io/?utm_source=chatgpt.com)
+[Official documentation](https://spiffe.io/)
 
 ### **Software security and identity testing**
 
@@ -3087,18 +3083,18 @@ Cryptographic workload identity and service-to-service trust.
 
 ### **Standards and technical references**
 
-- [NIST Cryptographic Standards and Guidelines](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines?utm_source=chatgpt.com)
-- [NIST SP 800-57 — Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final?utm_source=chatgpt.com)
-- [NIST SP 800-63-4 — Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final?utm_source=chatgpt.com)
-- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446?utm_source=chatgpt.com)
-- [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519?utm_source=chatgpt.com)
-- [RFC 6749 — OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749?utm_source=chatgpt.com)
-- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html?utm_source=chatgpt.com)
-- [RFC 6238 — TOTP](https://www.rfc-editor.org/rfc/rfc6238?utm_source=chatgpt.com)
-- [W3C Web Authentication](https://www.w3.org/TR/webauthn-3/?utm_source=chatgpt.com)
-- [SPIFFE architecture](https://spiffe.io/docs/latest/spiffe-about/overview/?utm_source=chatgpt.com)
-- [PCI Security Standards Council](https://www.pcisecuritystandards.org/?utm_source=chatgpt.com)
-- [EMVCo specifications and resources](https://www.emvco.com/?utm_source=chatgpt.com)
+- [NIST Cryptographic Standards and Guidelines](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines)
+- [NIST SP 800-57 — Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final)
+- [NIST SP 800-63-4 — Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final)
+- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+- [RFC 7519 — JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 6749 — OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749)
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
+- [RFC 6238 — TOTP](https://www.rfc-editor.org/rfc/rfc6238)
+- [W3C Web Authentication](https://www.w3.org/TR/webauthn-3/)
+- [SPIFFE architecture](https://spiffe.io/docs/latest/spiffe-about/overview/)
+- [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
+- [EMVCo specifications and resources](https://www.emvco.com/)
 
 ## **7.35. Chapter summary**
 

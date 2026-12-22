@@ -1021,16 +1021,16 @@ No external scanning or testing is necessary for this first exercise.
 
 Primary references:
 
-1. [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com)
-2. [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?utm_source=chatgpt.com)
-3. [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework?utm_source=chatgpt.com)
-4. [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final?utm_source=chatgpt.com)
-5. [OWASP Top 10](https://owasp.org/www-project-top-ten/?utm_source=chatgpt.com)
-6. [MITRE CWE](https://cwe.mitre.org/?utm_source=chatgpt.com)
-7. [MITRE CAPEC](https://capec.mitre.org/?utm_source=chatgpt.com)
-8. [FIRST CVSS](https://www.first.org/cvss/?utm_source=chatgpt.com)
-9. [FIRST EPSS](https://www.first.org/epss/?utm_source=chatgpt.com)
-10. [CIS Critical Security Controls](https://www.cisecurity.org/controls?utm_source=chatgpt.com)
+1. [MITRE ATT&CK](https://attack.mitre.org/)
+2. [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+3. [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
+4. [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final)
+5. [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+6. [MITRE CWE](https://cwe.mitre.org/)
+7. [MITRE CAPEC](https://capec.mitre.org/)
+8. [FIRST CVSS](https://www.first.org/cvss/)
+9. [FIRST EPSS](https://www.first.org/epss/)
+10. [CIS Critical Security Controls](https://www.cisecurity.org/controls)
 
 **Next: Chapter 02 — Ethical Hacking, CEH and Professional Penetration Testing**
 

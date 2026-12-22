@@ -1766,7 +1766,7 @@ Investigation Report
 
 A graphical network protocol analyzer for inspecting captured traffic and investigating communication behavior.
 
-[Official website](https://www.wireshark.org/?utm_source=chatgpt.com)
+[Official website](https://www.wireshark.org/)
 
 Important features:
 
@@ -1816,7 +1816,7 @@ Display filters select packets already captured; capture filters determine which
 
 A command-line packet capture and analysis tool commonly available on Linux and Unix-like systems.
 
-[Official website](https://www.tcpdump.org/?utm_source=chatgpt.com)
+[Official website](https://www.tcpdump.org/)
 
 Examples:
 
@@ -1886,13 +1886,13 @@ The following tools form a practical network security toolkit.
 
 Host discovery, port scanning, service identification, and authorized network assessment.
 
-[Official website](https://nmap.org/?utm_source=chatgpt.com)
+[Official website](https://nmap.org/)
 
 **Masscan**
 
 High-speed port discovery. Its speed requires careful rate control and strict authorization.
 
-[Source repository](https://github.com/robertdavidgraham/masscan?utm_source=chatgpt.com)
+[Source repository](https://github.com/robertdavidgraham/masscan)
 
 [TryHackMe: Zeek Exercises Walkthrough (SOC Level 1)](https://images.openai.com/static-rsc-4/qAwS_NlqNk3DgBdrcWvmeGsPFBFi7lqIwLN4xdbLIdTZi1z5ydf96mEvdZcGMok_9n7rNrYxoxHXYtU953eXO-oiJJBA_tHbAerL79z2D_OOd6SpnTZMH5S3sAh2fJ-ggiSRUJ5tXG4jCXUWxMeCyQkBt2-Y7YLKr8_K-VpIk0c?purpose=inline)
 
@@ -1900,13 +1900,13 @@ High-speed port discovery. Its speed requires careful rate control and strict au
 
 Network protocol analysis, event generation, and security monitoring.
 
-[Official website](https://zeek.org/?utm_source=chatgpt.com)
+[Official website](https://zeek.org/)
 
 **Suricata**
 
 Intrusion detection, intrusion prevention, and network security monitoring.
 
-[Official website](https://suricata.io/?utm_source=chatgpt.com)
+[Official website](https://suricata.io/)
 
 [BSI  -  Federal Office for Information Security - Open Vulnerability Assessment system (OpenVAS)](https://images.openai.com/static-rsc-4/O17oY1KC2iA2yFpCyB_Ajj3hbYinocLG13hk6J8aWZn1rLJQLE4vCxWriUGVUe-t7LGiBDhlXsz5xz_wwOizVNfh3bsTdql8FHq4yRFApAW5TuckwMYdj1pIB3ceQFpvv4SN7GfDan1EfHr13aTvqD_9vVXWlD-Fh3TxI5i9I4U?purpose=inline)
 
@@ -1914,7 +1914,7 @@ Intrusion detection, intrusion prevention, and network security monitoring.
 
 Vulnerability scanning and security assessment.
 
-[Community Edition](https://www.greenbone.net/en/community-edition/?utm_source=chatgpt.com)
+[Community Edition](https://www.greenbone.net/en/community-edition/)
 
 [6 Daten analysieren - OPENVAS REPORT – Version 1.3.0](https://images.openai.com/static-rsc-4/jDMq1zkve-9L56sdRv_BO1wD54Lrb4WapfQwl2RTM_viCv-u9lJs_NNXX3BQpLOM4Cu52wJ7N0SPjdywB_qR2oPmuojKFvEeA8CY999wq1TonDDiESSZ9B0If7cPhdqe8KdNgW5w13s-6EQkGNSwwyBwBj11M_iQjUBH0LCSFwY?purpose=inline)
 
@@ -1922,7 +1922,7 @@ Vulnerability scanning and security assessment.
 
 Vulnerability scanning within the Greenbone ecosystem.
 
-[Documentation](https://greenbone.github.io/docs/?utm_source=chatgpt.com)
+[Documentation](https://greenbone.github.io/docs/)
 
 Other useful tools:
 
@@ -2320,13 +2320,9 @@ These are investigation triggers, not automatic proof of compromise.
 
 ## **6.28. Practical Lab 06 — Network discovery, segmentation and monitoring**
 
-
-
 Practical laboratory
 
 Intermediate–Advanced
-
-
 
 **Objective:** Build a small isolated enterprise network, discover its assets, inspect traffic, implement network segmentation, and validate monitoring.
 
@@ -2570,30 +2566,30 @@ Beyond the main laboratory, complete these exercises to strengthen your network 
 
 ### **Networking fundamentals**
 
-- [RFC Editor — Internet standards and specifications](https://www.rfc-editor.org/?utm_source=chatgpt.com)
-- [IANA Service Name and Transport Protocol Port Number Registry](https://www.iana.org/assignments/port-numbers/port-numbers.xhtml?utm_source=chatgpt.com)
-- [RFC 9293 — Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293?utm_source=chatgpt.com)
-- [RFC 8200 — IPv6 Specification](https://www.rfc-editor.org/rfc/rfc8200?utm_source=chatgpt.com)
-- [RFC 1035 — Domain Names](https://www.rfc-editor.org/rfc/rfc1035?utm_source=chatgpt.com)
-- [RFC 2131 — DHCP](https://www.rfc-editor.org/rfc/rfc2131?utm_source=chatgpt.com)
-- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446?utm_source=chatgpt.com)
+- [RFC Editor — Internet standards and specifications](https://www.rfc-editor.org/)
+- [IANA Service Name and Transport Protocol Port Number Registry](https://www.iana.org/assignments/port-numbers/port-numbers.xhtml)
+- [RFC 9293 — Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)
+- [RFC 8200 — IPv6 Specification](https://www.rfc-editor.org/rfc/rfc8200)
+- [RFC 1035 — Domain Names](https://www.rfc-editor.org/rfc/rfc1035)
+- [RFC 2131 — DHCP](https://www.rfc-editor.org/rfc/rfc2131)
+- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
 
 ### **Network security**
 
-- [CISA Secure Network Infrastructure resources](https://www.cisa.gov/resources-tools/resources/secure-network-infrastructure?utm_source=chatgpt.com)
-- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework?utm_source=chatgpt.com)
-- [NIST SP 800-41 — Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final?utm_source=chatgpt.com)
-- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks?utm_source=chatgpt.com)
+- [CISA Secure Network Infrastructure resources](https://www.cisa.gov/resources-tools/resources/secure-network-infrastructure)
+- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
+- [NIST SP 800-41 — Guidelines on Firewalls and Firewall Policy](https://csrc.nist.gov/pubs/sp/800/41/r1/final)
+- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
 
 ### **Network tools**
 
-- [Nmap Reference Guide](https://nmap.org/book/?utm_source=chatgpt.com)
-- [Wireshark Documentation](https://www.wireshark.org/docs/?utm_source=chatgpt.com)
-- [Zeek Documentation](https://docs.zeek.org/?utm_source=chatgpt.com)
-- [Suricata Documentation](https://docs.suricata.io/?utm_source=chatgpt.com)
-- [pfSense Documentation](https://docs.netgate.com/pfsense/en/latest/?utm_source=chatgpt.com)
-- [WireGuard](https://www.wireguard.com/?utm_source=chatgpt.com)
-- [OpenVPN Community Resources](https://openvpn.net/community-resources/?utm_source=chatgpt.com)
+- [Nmap Reference Guide](https://nmap.org/book/)
+- [Wireshark Documentation](https://www.wireshark.org/docs/)
+- [Zeek Documentation](https://docs.zeek.org/)
+- [Suricata Documentation](https://docs.suricata.io/)
+- [pfSense Documentation](https://docs.netgate.com/pfsense/en/latest/)
+- [WireGuard](https://www.wireguard.com/)
+- [OpenVPN Community Resources](https://openvpn.net/community-resources/)
 
 ## **6.32. Chapter summary**
 

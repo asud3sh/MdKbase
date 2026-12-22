@@ -451,8 +451,6 @@ CIS Controls v8.1 is the current version identified in the CIS publication mater
 
 CIS+1
 
-
-
 The controls are organized into 18 control areas:
 
 1. Inventory and Control of Enterprise Assets.
@@ -543,8 +541,6 @@ ISO/IEC 27001:2022 specifies requirements for establishing, implementing, mainta
 [image](https://www.google.com/s2/favicons?domain=https://www.iso.org\&sz=32)
 
 Information security management systems
-
-
 
 Its focus is organizational security governance and risk management.
 
@@ -1298,13 +1294,9 @@ Run intentionally vulnerable applications in an isolated lab. Do not scan or tes
 
 ## **3.17. Practical Lab 03 — Build a unified security assessment methodology**
 
-
-
 Practical laboratory
 
 Intermediate
-
-
 
 **Lab objective:** Develop a reusable assessment methodology for a web application and API, using multiple frameworks in a single assessment process.
 
@@ -1613,88 +1605,86 @@ The following are primary project or standards sources. Use their official repos
 
 ### **Assessment methodologies**
 
-- [Penetration Testing Execution Standard (PTES)](https://www.pentest-standard.org/?utm_source=chatgpt.com)
+- [Penetration Testing Execution Standard (PTES)](https://www.pentest-standard.org/)
 
-- [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final?utm_source=chatgpt.com)&#x20;
+- [NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment](https://csrc.nist.gov/pubs/sp/800/115/final)&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://csrc.nist.gov\&sz=32)
 
   NIST Computer Security Resource Center
 
-- [OSSTMM — Open Source Security Testing Methodology Manual](https://www.isecom.org/OSSTMM.3.pdf?utm_source=chatgpt.com)
+- [OSSTMM — Open Source Security Testing Methodology Manual](https://www.isecom.org/OSSTMM.3.pdf)
 
-- [CREST](https://www.crest-approved.org/?utm_source=chatgpt.com)
+- [CREST](https://www.crest-approved.org/)
 
 ### **OWASP**
 
-- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/?utm_source=chatgpt.com) — stable release 4.2; version 5.0 is under development according to the project.&#x20;
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) — stable release 4.2; version 5.0 is under development according to the project.&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://owasp.org\&sz=32)
 
   OWASP Foundation+1
 
-- [OWASP ASVS](https://asvs.owasp.org/?utm_source=chatgpt.com) — stable release 5.0.0.&#x20;
+- [OWASP ASVS](https://asvs.owasp.org/) — stable release 5.0.0.&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://asvs.owasp.org\&sz=32)
 
   OWASP Application Security Verification Standard
 
-- [OWASP API Security Project](https://owasp.org/www-project-api-security/?utm_source=chatgpt.com)
+- [OWASP API Security Project](https://owasp.org/www-project-api-security/)
 
-- [OWASP MASVS](https://mas.owasp.org/MASVS/?utm_source=chatgpt.com)
+- [OWASP MASVS](https://mas.owasp.org/MASVS/)
 
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/?utm_source=chatgpt.com) — the project identifies 2025 as its latest released version.&#x20;
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) — the project identifies 2025 as its latest released version.&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://owasp.org\&sz=32)
 
   OWASP Foundation
 
-- [OWASP Software Assurance Maturity Model](https://owasp.org/www-project-samm/?utm_source=chatgpt.com)
+- [OWASP Software Assurance Maturity Model](https://owasp.org/www-project-samm/)
 
 ### **NIST**
 
-- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework?utm_source=chatgpt.com)&#x20;
+- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://www.nist.gov\&sz=32)
 
   NIST+1
 
-- [NIST SP 800-53 — Security and Privacy Controls](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final?utm_source=chatgpt.com)
+- [NIST SP 800-53 — Security and Privacy Controls](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
 
-- [NIST Risk Management Framework](https://csrc.nist.gov/projects/risk-management?utm_source=chatgpt.com)
+- [NIST Risk Management Framework](https://csrc.nist.gov/projects/risk-management)
 
 ### **CIS and ISO**
 
-- [CIS Critical Security Controls v8.1](https://www.cisecurity.org/controls/v8-1?utm_source=chatgpt.com)&#x20;
+- [CIS Critical Security Controls v8.1](https://www.cisecurity.org/controls/v8-1)&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://www.cisecurity.org\&sz=32)
 
   CIS
 
-- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks?utm_source=chatgpt.com)
+- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
 
-- [ISO/IEC 27001:2022](https://www.iso.org/standard/27001?utm_source=chatgpt.com)&#x20;
+- [ISO/IEC 27001:2022](https://www.iso.org/standard/27001)&#x20;
 
   [image](https://www.google.com/s2/favicons?domain=https://www.iso.org\&sz=32)
 
   Information security management systems
 
-
-
 ### **Threat intelligence and vulnerability references**
 
-- [MITRE ATT&CK](https://attack.mitre.org/?utm_source=chatgpt.com)
-- [MITRE D3FEND](https://d3fend.mitre.org/?utm_source=chatgpt.com)
-- [CAPEC](https://capec.mitre.org/?utm_source=chatgpt.com)
-- [CWE](https://cwe.mitre.org/?utm_source=chatgpt.com)
-- [CVE](https://www.cve.org/?utm_source=chatgpt.com)
-- [CVSS](https://www.first.org/cvss/?utm_source=chatgpt.com)
-- [EPSS](https://www.first.org/epss/?utm_source=chatgpt.com)
-- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?utm_source=chatgpt.com)
+- [MITRE ATT&CK](https://attack.mitre.org/)
+- [MITRE D3FEND](https://d3fend.mitre.org/)
+- [CAPEC](https://capec.mitre.org/)
+- [CWE](https://cwe.mitre.org/)
+- [CVE](https://www.cve.org/)
+- [CVSS](https://www.first.org/cvss/)
+- [EPSS](https://www.first.org/epss/)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 
 ### **Payment security**
 
-\- [PCI Security Standards Council](https://www.pcisecuritystandards.org/?utm_source=chatgpt.com)
+\- [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
 
 ## **3.21. Chapter summary**
 

@@ -837,14 +837,14 @@ Tools are selected according to the assessment objective and approved scope.
 
 Official repositories and documentation:
 
-- [Kali Linux Documentation](https://www.kali.org/docs/?utm_source=chatgpt.com)
-- [Nmap Reference Guide](https://nmap.org/book/?utm_source=chatgpt.com)
-- [OWASP ZAP Documentation](https://www.zaproxy.org/docs/?utm_source=chatgpt.com)
-- [Greenbone Documentation](https://greenbone.github.io/docs/?utm_source=chatgpt.com)
-- [ProjectDiscovery Documentation](https://docs.projectdiscovery.io/?utm_source=chatgpt.com)
-- [Metasploit Documentation](https://docs.metasploit.com/?utm_source=chatgpt.com)
-- [Semgrep Documentation](https://semgrep.dev/docs/?utm_source=chatgpt.com)
-- [Wazuh Documentation](https://documentation.wazuh.com/?utm_source=chatgpt.com)
+- [Kali Linux Documentation](https://www.kali.org/docs/)
+- [Nmap Reference Guide](https://nmap.org/book/)
+- [OWASP ZAP Documentation](https://www.zaproxy.org/docs/)
+- [Greenbone Documentation](https://greenbone.github.io/docs/)
+- [ProjectDiscovery Documentation](https://docs.projectdiscovery.io/)
+- [Metasploit Documentation](https://docs.metasploit.com/)
+- [Semgrep Documentation](https://semgrep.dev/docs/)
+- [Wazuh Documentation](https://documentation.wazuh.com/)
 
 ## **2.14 Practical Laboratory — Professional Assessment Preparation**
 
@@ -866,7 +866,7 @@ Suggested target: OWASP Juice Shop.
 
 6
 
-Official project: [OWASP Juice Shop GitHub repository](https://github.com/juice-shop/juice-shop?utm_source=chatgpt.com).
+Official project: [OWASP Juice Shop GitHub repository](https://github.com/juice-shop/juice-shop).
 
 **Step 1 — Define the engagement**
 
@@ -991,16 +991,16 @@ lab-01-professional-assessment/
 
 ## **2.16 References and Further Learning**
 
-1. [EC-Council — Certified Ethical Hacker](https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/?utm_source=chatgpt.com)
-2. [Penetration Testing Execution Standard](https://pentest-standard.readthedocs.io/?utm_source=chatgpt.com)
-3. [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/?utm_source=chatgpt.com)
-4. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/?utm_source=chatgpt.com)
-5. [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final?utm_source=chatgpt.com)
-6. [CREST](https://www.crest-approved.org/?utm_source=chatgpt.com)
-7. [OffSec Training](https://www.offsec.com/?utm_source=chatgpt.com)
-8. [PortSwigger Web Security Academy](https://portswigger.net/web-security?utm_source=chatgpt.com)
-9. [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/?utm_source=chatgpt.com)
-10. [FIRST CVSS](https://www.first.org/cvss/?utm_source=chatgpt.com)
+1. [EC-Council — Certified Ethical Hacker](https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/)
+2. [Penetration Testing Execution Standard](https://pentest-standard.readthedocs.io/)
+3. [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+4. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
+5. [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final)
+6. [CREST](https://www.crest-approved.org/)
+7. [OffSec Training](https://www.offsec.com/)
+8. [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+9. [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
+10. [FIRST CVSS](https://www.first.org/cvss/)
 
 Chapter 02 complete
 

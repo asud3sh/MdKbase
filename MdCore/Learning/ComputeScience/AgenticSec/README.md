@@ -1,8 +1,6 @@
 # **Agentic Penetration Testing, Offensive Security & Defensive Cybersecurity Engineering**
 
-I recommend building this as a dedicated, comprehensive practical learning volume rather than treating it as merely a CEH preparation course.
-
-The objective should be to develop the ability to operate across the entire cybersecurity spectrum:
+The objective is to develop the ability to operate across the entire cybersecurity spectrum:
 
 - **Red Team:** Ethical hacking, penetration testing, adversarial simulation, vulnerability discovery and exploitation validation.
 - **Blue Team:** Security operations, threat detection, incident response, threat hunting and cyber defense.
@@ -27,9 +25,74 @@ The learning philosophy will be:
 
 All practical exercises should use owned systems, deliberately vulnerable applications, isolated virtual networks, authorized cloud environments or explicitly scoped assessment targets.
 
-# **Volume VI — Agentic Security Engineering, Advanced OffSec & Autonomous Cyber Defense**
-
-Comprehensive practical curriculum | Red Team · Blue Team · Purple Team · CEH · Penetration Testing · AI Security · Agentic Systems
+| Chapter | Subject |
+| --- | --- |
+| 01 | [Cybersecurity Engineering and the Modern Threat Landscape](./ch1.md) |
+| 02 | [Ethical Hacking, CEH and Professional Penetration Testing](./ch2.md) |
+| 03 | [Security Assessment Methodologies and Frameworks](./ch3.md) |
+| 04 | [Security Laboratory Engineering](./ch4.md) |
+| 05 | [Linux, Windows and Operating System Internals](./ch5.md) |
+| 06 | [Networking and Infrastructure Security](./ch6.md) |
+| 07 | [Cryptography, Identity and Trust Infrastructure](./ch7.md) |
+| 08 | [Programming and Security Automation](./ch8.md) |
+| 09 | [Intelligence Gathering and OSINT](./ch9.md) |
+| 10 | [Asset Discovery and Attack Surface Management](./ch10.md) |
+| 11 | [Network Reconnaissance and Enumeration](./ch11.md) |
+| 12 | [Vulnerability Intelligence and Management](./ch12.md) |
+| 13 | [Penetration Testing Methodology and Execution](./ch13.md) |
+| 14 | [Web Application Security Testing](./ch14.md) |
+| 15 | [API Security Assessment](./ch15.md) |
+| 16 | [Network and Infrastructure Penetration Testing](./ch16.md) |
+| 17 | [Active Directory and Enterprise Identity Security](./ch17.md) |
+| 18 | [Wireless, Mobile and Endpoint Security](./ch18.md) |
+| 19 | [Cloud, Container and Kubernetes Security](./ch19.md) |
+| 20 | [Advanced Exploit Research and Binary Security](./ch20.md) |
+| 21 | [Red Team Operations and Adversary Emulation](./ch21.md) |
+| 22 | [Social Engineering and Human-Centric Security](./ch22.md) |
+| 23 | [Malware Analysis and Threat Research](./ch23.md) |
+| 24 | [Exploit Mitigation, Vulnerability Research and Fuzzing](./ch24.md) |
+| 25 | [Security Operations Center Engineering](./ch25.md) |
+| 26 | [SIEM, XDR, EDR and Security Monitoring](./ch26.md) |
+| 27 | [Threat Hunting and Detection Engineering](./ch27.md) |
+| 28 | [Incident Response and Digital Forensics](./ch28.md) |
+| 29 | [Security Architecture and Defensive Engineering](./ch29.md) |
+| 30 | [Purple Team Operations and Continuous Security Validation](./ch30.md) |
+| 31 | [Artificial Intelligence for Cybersecurity](./ch31.md) |
+| 32 | [Agentic AI Architecture and Engineering](./ch32.md) |
+| 33 | [Agentic Penetration Testing Architecture](./ch33.md) |
+| 34 | [AI-Powered Offensive Security Tooling](./ch34.md) |
+| 35 | [Multi-Agent Red Team Systems](./ch35.md) |
+| 36 | [AI-Driven Vulnerability Discovery and Research](./ch36.md) |
+| 37 | [Agentic Security Assessment and Reporting](./ch37.md) |
+| 38 | [AI-Assisted SOC and Security Operations](./ch38.md) |
+| 39 | [Autonomous Threat Hunting and Detection](./ch39.md) |
+| 40 | [Agentic Incident Response and SOAR](./ch40.md) |
+| 41 | [Autonomous Defensive Security Engineering](./ch41.md) |
+| 42 | [AI and LLM Application Security](./ch42.md) |
+| 43 | [Agentic System Security and Trust Boundaries](./ch43.md) |
+| 44 | [AI Red Teaming and Adversarial Machine Learning](./ch44.md) |
+| 45 | [DevSecOps and Software Supply-Chain Security](./ch45.md) |
+| 46 | [Governance, Risk, Compliance and Security Auditing](./ch46.md) |
+| 47 | [Security Research, Bug Bounty and Professional OffSec](./ch47.md) |
+| 48 | [Advanced Capstone: Autonomous Red/Blue/Purple Security Operations](./ch48.md) |
+| 49 | [Offensive Security and Penetration Testing Tools](./ch49.md) |
+| 50 | [Defensive Security and SOC Tools](./ch50.md) |
+| 51 | [Cloud, Infrastructure and DevSecOps Tools](./ch51.md) |
+| 52 | [Agentic AI and Security Automation Tools](./ch52.md) |
+| 53 | [Laboratory 1 — Security Testing Environment](./ch53.md) |
+| 54 | [Laboratory 2 — Web and API Security](./ch54.md) |
+| 55 | [Laboratory 3 — Network and Infrastructure Security](./ch55.md) |
+| 56 | [Laboratory 4 — Enterprise Identity Security](./ch56.md) |
+| 57 | [Laboratory 5 — Cloud and Container Security](./ch57.md) |
+| 58 | [Laboratory 6 — Malware Analysis and Digital Forensics](./ch58.md) |
+| 59 | [Laboratory 7 — SOC and Threat Detection](./ch59.md) |
+| 60 | [Laboratory 8 — Agentic Penetration Testing](./ch60.md) |
+| 61 | [Laboratory 9 — Agentic SOC](./ch61.md) |
+| 62 | [Laboratory 10 — AI Security and Adversarial Testing](./ch62.md) |
+| 63 | [Laboratory 11 — Purple Team and Continuous Validation](./ch63.md) |
+| 64 | [Final Capstone — Autonomous Enterprise Security Platform](./ch64.md) |
+| 65 | [Practical Skills Assessment](./ch65.md) |
+| 66 | [Professional Certification Mapping](./ch66.md) |
 
 ## **Learning architecture**
 
