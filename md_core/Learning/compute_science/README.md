@@ -1,10 +1,10 @@
 ## Compute Science Contents
 
-- [CoreCSE](./CoreCSE/README.md)
-- [DevStack](./DevStack/README.md)
-- [Data Science](./DataScience/README.md)
-- [Embedded Systems](./EmbeddedSystem/README.md)
-- [FinTech](./Fintech/README.md)
-- [Networking](./Networking/README.md)
-- [Security](./Security/README.md)
-- [AI-Security](./AgenticSec/README.md)
+- [CoreCSE](./core_cse/README.md)
+- [DevStack](./dev_stack/README.md)
+- [Data Science](./data_science/README.md)
+- [Embedded Systems](./embedded_system/README.md)
+- [FinTech](./fintech/README.md)
+- [Networking](./networking/README.md)
+- [Security](./security/README.md)
+- [Agentic-Security](./agentic_security/README.md)
