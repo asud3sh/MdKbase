@@ -1,23 +1,5 @@
 # Data Science
 
-## **From Philosophical Foundations to Modern Intelligent Systems**
-
-The objective is to build a reference that explains:
-
-- Why data science exists and what kinds of knowledge it can produce.
-- The mathematics and statistical principles behind analytical methods.
-- How data is collected, represented, processed, and interpreted.
-- How statistical models and machine learning systems work.
-- How to move from analysis to prediction, explanation, and decision-making.
-- How to build reliable, reproducible, production-grade data systems.
-- Where the discipline is heading, including foundation models, scientific AI, autonomous research, and hybrid intelligence.
-
-**Primary language:** Python, because of its scientific ecosystem and broad applicability. Rust and C/C++ will be introduced where computational performance, systems engineering, or deployment justify them. SQL will be treated as a fundamental analytical language.
-
-The material will prioritize theory, mathematics, conceptual understanding, architecture, research methodology, and engineering trade-offs. Code will be included only when it materially improves understanding.
-
-# **Exploration**
-
 | No. | Chapter                                                 | Principal subject                                            |
 | --- | ------------------------------------------------------- | ------------------------------------------------------------ |
 | 01  | [Philosophical and Intellectual Foundations](./philosophical_roots.md)              | Knowledge, evidence, uncertainty, scientific reasoning       |

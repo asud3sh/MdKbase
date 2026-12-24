@@ -6,7 +6,7 @@ The volume follows a systems-engineering approach: understand security principle
 
 Comprehensive theory, engineering practices, tools, laboratories, and applied research
 
-### **Part I — Security Foundations and Architecture**
+### **Security Foundations and Architecture**
 
 | Chapter | Subject | Coverage |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Comprehensive theory, engineering practices, tools, laboratories, and applied re
 | 04 | [Threat Modeling, Attack Surfaces, Risk, and Security Assessment](./ch4.md) | STRIDE, attack trees, DREAD, PASTA, risk analysis, attack surface management |
 | 05 | [Identity, Authentication, Authorization, and Access Management](./ch5.md) | IAM, MFA, SSO, OAuth 2.0, OIDC, SAML, RBAC, ABAC, PAM |
 
-### **Part II — Cryptography and Infrastructure Security**
+### **Cryptography and Infrastructure Security**
 
 | Chapter | Subject | Coverage |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Comprehensive theory, engineering practices, tools, laboratories, and applied re
 | 09 | [Cloud, Virtualization, Container, and Kubernetes Security](./ch9.md) | Cloud IAM, workload isolation, secrets, image security, runtime security, Kubernetes controls |
 | 10 | [Embedded, IoT, Firmware, and Hardware Security](./ch10.md) | Secure boot, firmware analysis, device identity, hardware roots of trust, OTA security |
 
-### **Part III — Application Security and Secure Development**
+### **Application Security and Secure Development**
 
 | Chapter | Subject | Coverage |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Comprehensive theory, engineering practices, tools, laboratories, and applied re
 | 13 | [Vulnerability Research, Exploit Fundamentals, and Security Testing](./ch13.md) | Vulnerability classes, memory corruption, fuzzing, responsible disclosure, exploit analysis |
 | 14 | [Mobile Application and Client-Side Security](./ch14.md) | Android, iOS, application storage, API communication, reverse engineering, mobile testing |
 
-### **Part IV — Offensive Security and Penetration Testing**
+### **Offensive Security and Penetration Testing**
 
 | Chapter | Subject | Coverage |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Comprehensive theory, engineering practices, tools, laboratories, and applied re
 | 17 | [Web, API, and Application Penetration Testing](./ch17.md) | Web testing, API authorization, session security, business logic, testing methodology |
 | 18 | [Active Directory, Enterprise Identity, and Internal Security Assessment](./ch18.md) | Domain architecture, identity infrastructure, privilege management, enterprise attack paths |
 
-### **Part V — Defensive Security and Incident Response**
+### **Defensive Security and Incident Response**
 
 | Chapter | Subject | Coverage |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Comprehensive theory, engineering practices, tools, laboratories, and applied re
 | 20 | [Security Operations, SIEM, Detection Engineering, and Threat Intelligence](./ch20.md) | SOC architecture, SIEM, EDR/XDR, MITRE ATT&CK, detection rules, threat hunting |
 | 21 | [Incident Response, Digital Investigation, and Cyber Resilience](./ch21.md) | Incident lifecycle, containment, eradication, recovery, forensics, disaster recovery |
 
-### **Part VI — Governance, Advanced Security, and Research**
+### **Governance, Advanced Security, and Research**
 
 | Chapter | Subject | Coverage |
 | --- | --- | --- |

@@ -1,22 +1,4 @@
-# **Volume III — Fintech and Payment Systems Engineering**
-
-
-
-New specialist volume
-
-Chapter 01 / 24
-
-
-
-This volume explores the engineering, architecture, economics, technology, security, regulation, and operation of modern financial technology systems, with particular emphasis on **payment ecosystems and payment infrastructure**.
-
-The objective is to understand how money moves through digital systems, how payment institutions interact, how transactions are processed and settled, and how the underlying software and hardware infrastructure is engineered.
-
-The scope extends from monetary foundations and payment instruments to POS terminals, payment switches, gateways, processors, acquiring and issuing platforms, HSMs, TMS, digital wallets, real-time payment systems, and modern financial infrastructure.
-
-# **Volume III — Chapter Roadmap**
-
-**Fintech and Payment Systems Engineering — 24 Chapters**
+# Fintech and Payment Systems Engineering
 
 | Chapter | Subject |
 | --- | --- |
@@ -44,6 +26,3 @@ The scope extends from monetary foundations and payment instruments to POS termi
 | 22 | [Distributed Payment Architectures, Cloud, APIs, and Microservices](./ch22.md) |
 | 23 | [Payment Operations, Reliability, Observability, and Incident Management](./ch23.md) |
 | 24 | [Advanced Payment Architectures, Research Frontiers, and Integrated Systems](./ch24.md) |
-
-The chapters will progress from financial fundamentals to production-grade payment infrastructure. The technical emphasis will include C, Rust, Python, PostgreSQL, Redis, distributed systems, cryptography, networking, and secure hardware.
-
